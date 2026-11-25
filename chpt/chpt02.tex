@@ -2,8 +2,6 @@
 
 黑洞是广义相对论提出之后，首个也是最重要的研究课题。百年来围绕着黑洞的研究，使我们对相对论、引力、量子场论、统计物理都有了崭新的认识。
 
-Newton 引力下，Michell 和 Laplace 曾设想逃逸速度大于光速的“暗星”：由 $v_{\rm esc}^2=2GM/R$ 得临界半径 $R=2GM/c^2$。它与 Schwarzschild 半径数值相同，但 Newton 理论没有类光视界，不能据此推得黑洞的因果性质。
-
 \section{Birkhoff 定理}
 
 取球坐标 $x^\mu=(\bar t,\bar r,\theta,\phi)$，并以 $A,B=0,1$ 和 $i,j=2,3$ 分别表示 $\bar t,\bar r$ 与 $\theta,\phi$ 两组指标。球对称性是指旋转群 $\mathrm{SO}(3)$ 在每个 $(\bar t,\bar r)$ 不变的 2-球面上等距作用，其三个 Killing 矢量场可取为
@@ -20,22 +18,20 @@ Newton 引力下，Michell 和 Laplace 曾设想逃逸速度大于光速的“�
     +g_{\mu\lambda}\p_\nu\xi_{(a)}^\lambda
     =\cd_\mu\xi^{(a)}_\nu+\cd_\nu\xi^{(a)}_\mu.
 \]
-首先代入 $\xi_{(1)}$ 得 $\p_\phi g_{\mu\nu}=0$。再将 $\xi_{(2)},\xi_{(3)}$ 代入，并分别比较 $\sin\phi,\cos\phi$ 的系数，$AB,Ai,ij$ 分量依次给出
-\[
-    \p_\theta g_{AB}=0,\quad
-    g_{A2}=g_{A3}=0,\quad
-    \p_\theta g_{22}=0,\quad
-    g_{23}=0,\quad
+代入 $\xi_{(1)}$ 得 $\p_\phi g_{\mu\nu}=0$。将 $\xi_{(2)},\xi_{(3)}$ 代入，比较 $\sin\phi,\cos\phi$ 系数，$AB,Ai,ij$ 依次给出
+$
+    \p_\theta g_{AB}=\p_\theta g_{22}=0,
+    g_{A2}=g_{A3}=g_{23}=0,
     g_{33}=g_{22}\sin^2\theta.
-\]
-故只有 $g_{00},g_{01},g_{11},g_{22},g_{33}$ 可能非零；前三者及 $g_{22}$ 对 $\theta,\phi$ 的导数均为零。记 $\bar g_{AB}(\bar t,\bar r)=g_{AB}$、$g_{22}=K(\bar t,\bar r)$，则 $g_{33}=K(\bar t,\bar r)\sin^2\theta$。
-于是得到\footnote{此形式在数学上属于\textbf{扭曲积}(warped product)：度规可分离为 2 维和 $(n-2)$ 维部分：$g_{ab}(x^0,x^1)\d x^a\d x^b+K(x^0,x^1)\hat g_{ij}(x^2,\cdots,x^{n-1})\d x^i\d x^j$，其中 $ab$ 取 $0,1$；$ij$ 取 $2,\cdots,n-1$。}：
+$
+故只剩 $g_{00},g_{01},g_{11},g_{22},g_{33}$；前三者及 $g_{22}$ 对 $\theta,\phi$ 的导数均为零。记 $\bar g_{AB}(\bar t,\bar r)=g_{AB}$、$g_{22}=K(\bar t,\bar r)$，则 $g_{33}=K(\bar t,\bar r)\sin^2\theta$。
+得到球对称的等价定义\footnote{此形式在数学上属于\textbf{扭曲积}(warped product)：度规可分离为 2 维和 $(n-2)$ 维部分：$g_{ab}(x^0,x^1)\d x^a\d x^b+K(x^0,x^1)\hat g_{ij}(x^2,\cdots,x^{n-1})\d x^i\d x^j$，其中 $ab$ 取 $0,1$；$ij$ 取 $2,\cdots,n-1$。}：
 \[\d s^2=\bar g_{00}\d\bar t^2+\bar g_{11}\d\bar r^2+2\bar g_{01}\d\bar t\,\d\bar r+K\d\Omega^2.\]
 然而 $\d\Omega^2$ 系数可无关于坐标时。令 $r^2=K(\bar t,\bar r)$，则 $2r\d r=\pdv{K}{\bar t}\d\bar t+\pdv{K}{\bar r}\d\bar r$，代入
 \begin{align*}
-    \d s^2&=\bar g_{00}\d\bar t^2+\bar g_{11}\left(\frac{2r\d r-\pdv{K}{\bar t}\d\bar t}{\pdv*{K}{\bar r}}\right)^2+2\bar g_{01}\d\bar t\left(\frac{2r\d r-\pdv{K}{\bar t}\d\bar t}{\pdv*{K}{\bar r}}\right)+r^2\d\Omega^2\\
+    \d s^2&=\bar g_{00}\d\bar t^2+\bar g_{11}\left(\frac{2r\d r-(\pdv*{K}{\bar t})\d\bar t}{\pdv*{K}{\bar r}}\right)^2+2\bar g_{01}\d\bar t\left(\frac{2r\d r-(\pdv*{K}{\bar t})\d\bar t}{\pdv*{K}{\bar r}}\right)+r^2\d\Omega^2\\
     &=\left(\bar g_{00}+\bar g_{11}\frac{(\pdv*{K}{\bar t})^2}{(\pdv*{K}{\bar r})^2}-2\bar g_{01}\frac{\pdv*{K}{\bar t}}{\pdv*{K}{\bar r}}\right)\d\bar t^2+\frac{4K\bar g_{11}}{(\pdv*{K}{\bar r})^2}\d r^2\\
-    &+\left(\frac{4r\bar g_{01}}{\pdv*{K}{\bar r}}-\frac{4r\bar g_{11}\pdv{K}{\bar t}}{(\pdv*{K}{\bar r})^2}\right)\d\bar t\,\d r+r^2\d\Omega^2\\
+    &+\left(\frac{4r\bar g_{01}}{\pdv*{K}{\bar r}}-\frac{4r\bar g_{11}\pdv*{K}{\bar t}}{(\pdv*{K}{\bar r})^2}\right)\d\bar t\,\d r+r^2\d\Omega^2\\
     &=\tilde g_{00}\d\bar t^2+\tilde g_{11}\d r^2+2\tilde g_{01}\d\bar t\,\d r+r^2\d\Omega^2.
 \end{align*}
 这还不是遥远观者对钟出的坐标系，因为 $\tilde g_{01}\ne 0$。为此设 $C(\bar t,r)$ 使得 $\d\hat t=C(\tilde g_{00}\d\bar t+\tilde g_{01}\d r)$。这等价于 $\pdv{r}(C\tilde g_{00})=\pdv{\bar t}(C\tilde g_{01})$，或者
@@ -50,13 +46,13 @@ Newton 引力下，Michell 和 Laplace 曾设想逃逸速度大于光速的“�
 \end{align*}
 其中 $\mu(\hat t,r),\nu(\hat t,r)$ 可以是复函数。
 
-再利用真空方程确定分量。
-使用 $\Gamma^\lambda_{\mu\nu}\d x^\mu\d x^\nu$ 或对 $L=\e^{2\nu}(\dv{\hat t}{\tau})^2-\e^{2\mu}(\dv{r}{\tau})^2-r^2(\dv{\Omega}{\tau})^2$ 变分得
+以真空方程确定分量。
+采用 $\Gamma^\lambda_{\mu\nu}\d x^\mu\d x^\nu$ 或对 $L=\e^{2\nu}(\dv{\hat t}{\tau})^2-\e^{2\mu}(\dv{r}{\tau})^2-r^2(\dv{\Omega}{\tau})^2$ 变分得
 \begin{align*}
     & \Gamma_{00}^0=\dot{\nu}, \quad \Gamma_{01}^0=\nu^{\prime}, \quad \Gamma_{11}^0=\e^{2(\mu-\nu)} \dot{\mu}, \\& \Gamma_{00}^1=\e^{2(\nu-\mu)} \nu^{\prime}, \quad \Gamma_{01}^1=\dot{\mu}, \quad \Gamma_{11}^1=\mu^{\prime}, \quad \Gamma_{22}^1=-r \e^{-2 \mu}, \quad \Gamma_{33}^1=-r \e^{-2 \mu} \sin ^2 \theta, \\
     & \Gamma_{12}^2=\Gamma_{13}^3={1}/{r}, \quad \Gamma_{33}^2=-\sin \theta \cos \theta, \quad \Gamma_{23}^3=\cot \theta.
 \end{align*}
-其中点撇分别代表 $\p_{\hat t},\p_{r}$。
+其中点撇分别代表 $\pdv*{\hat t},\pdv*{r}$。
 对 Ricci 张量同样可置
 \[R_{\mu\nu}\d x^\mu\d x^\nu=\p_\sigma\Gamma^\sigma_{\mu\nu}\d x^\mu\d x^\nu-\d^2\ln\sqrt{-g}+(\ln\sqrt{-g})_{,\kappa}\Gamma^\kappa_{\mu\nu}\d x^\mu\d x^\nu-\Gamma^\kappa_{\sigma\mu}\Gamma^\sigma_{\kappa\nu}\d x^\mu\d x^\nu,\]
 其中 $\sqrt{-g}=\e^{\mu+\nu}r^2\sin\theta$。结果为
@@ -65,7 +61,7 @@ Newton 引力下，Michell 和 Laplace 曾设想逃逸速度大于光速的“�
     R_{11} &= \e^{2(\mu-\nu)} \left(\ddot\mu+\dot\mu(\dot\mu-\dot\nu)\right)-\nu''+2\mu'/r-\nu'(\nu'-\mu'), \\
     R_{22} &= \e^{-2\mu} \left(\e^{2\mu}-1+r(\mu'-\nu')\right), \quad R_{33} = R_{22} \sin ^2 \theta,\quad R_{01} = 2\dot\mu/r.
 \end{align*}
-施以真空方程：$R_{01}=0$ 给出 $\dot\mu=0$，从而
+$R_{01}=0$ 给出 $\dot\mu=0$，从而
 $\nu''+2\nu'/r+\nu'(\nu'-\mu')=0, 
 -\nu''+2\mu'/r-\nu'(\nu'-\mu')=0, 
 \e^{2\mu}-1+r(\mu'-\nu')=0$。
@@ -73,33 +69,32 @@ $\nu''+2\nu'/r+\nu'(\nu'-\mu')=0,
 \[\e^{-2\mu}=1-{2M}/{r},\quad \e^{2\nu}=\e^{f(\hat t)}(1-{2M}/{r}).\]
 其中 $M$ 是常数，$f(\hat t)$ 关于 $r$ 为常数。只需取 $\d t=\e^{f(\hat t)}\d\hat t$ 即有 Schwarzschild 解
 \[\d s^2=-\left(1-\frac{2M}{r}\right)\d t^2+\left(1-\frac{2M}{r}\right)^{-1}\d r^2+r^2\d\Omega^2.\]
-在 $r>2M$ 处，静止观者的 4-速度为 $u=(1-2M/r)^{-1/2}\p_t$。由 $a^\mu=u^\nu\cd_\nu u^\mu$ 得 $a^r=M/r^2$，其固有加速度为 $a=M/[r^2\sqrt{1-2M/r}]$；保持静止所需的加速度在视界处发散。
-现列举分量如下以供查阅：
+$r>2M$ 处静止观者 4-速为 $U=(1-2M/r)^{-1/2}\p_t$。由 $A= \cd_U U$ 得 $A^1=M/r^2$，固有加速度为 $|A|=M/(r^2\sqrt{1-2M/r})$；保持静止所需加速度在视界处发散。
+现列举分量供查阅：
 \begin{align*}
     \Gamma_{01}^0&=\frac{M}{r^2}\left(1-\frac{2M}{r}\right)^{-1}, \quad \Gamma_{00}^1=\frac{M}{r^2}\left(1-\frac{2M}{r}\right), \\
     \Gamma_{11}^1&=-\Gamma_{01}^0,\quad\Gamma_{22}^1=-r(1-{2M}/{r}),\quad\Gamma_{33}^1=\Gamma_{22}^1\sin ^2 \theta, \\
     \Gamma_{12}^2&=1 / r,\quad\Gamma_{33}^2=-\sin \theta \cos \theta,\quad\Gamma_{13}^3=1 / r,\quad\Gamma_{23}^3=\cot \theta,
 \end{align*}
-以及
 \begin{align*}
     R_{0101}&=-\frac{2 M}{r^3}, \quad R_{0202}=\frac{M}{r}\left(1-\frac{2M}{r}\right), \quad R_{1212}=-\frac{M}{r}\left(1-\frac{2M}{r}\right)^{-1}, \\
     R_{0303}&=R_{0202} \sin ^2 \theta, \quad R_{1313}=R_{1212} \sin ^2 \theta, \quad R_{2323}=2 M r \sin ^2 \theta.
 \end{align*}
 
-Schwarzschild 最初除了真空、球对称假设外还引入了静态条件\footnote{1915 年 11 月 18 日，Schwarzschild 趁着假期出席了 Einstein 于普鲁士科学院所作关于场方程的首次演讲，随后于一战德国战场上给出该解——这是场方程第一个引力解析解。他于数月后病逝。}，但上述讨论表明真空球对称解必是 Schwarzschild 解，这也称为\textbf{Birkhoff 定理}。
-Schwarzschild 解的静态写法还有很多。\textbf{各向同性坐标系}就是指度规在其中形如 $\d s^2=g_{00}(\rho)\d t^2+K(\rho)\delta_{ij}\d x^i\d x^j$，其中 $\rho=\sqrt{x^2+y^2+z^2}$。只需取 $r=\rho(1+\frac{M}{2\rho})^2$ 有
+Schwarzschild 最初除了真空、球对称假设外还引入了静态条件\footnote{1915 年 11 月 18 日，Schwarzschild 趁着假期出席了 Einstein 于普鲁士科学院所作关于场方程的首次演讲，随后于一战德国战场上给出该解——这是场方程第一个引力解析解。他于数月后病逝。}，但上述讨论表明真空球对称解必是上述静态解，这也称\textbf{Birkhoff 定理}。
+解的静态写法还有很多。\textbf{各向同性坐标系}是指度规在其中形如 $\d s^2=F(\rho)\d t^2+K(\rho)\delta_{ij}\d x^i\d x^j$，其中 $\rho=\sqrt{x^2+y^2+z^2}$。只需取 $r=\rho(1+\frac{M}{2\rho})^2$ 有
 \eq{
     \d s^2=-\left(\frac{1-M/2\rho}{1+M/2\rho}\right)^2\d t^2+\left(1+\frac{M}{2\rho}\right)^4(\d x^2+\d y^2+\d z^2).
 }
 注意，$\rho$ 是各向同性径向坐标，并非面积半径 $r$；事件视界 $r=2M$ 对应 $\rho=M/2$，静态外部区域对应 $\rho>M/2$。
 
-考虑球对称带电体。在源外 $r\ne0$ 处，方程为无源 Einstein--Maxwell 方程
+考虑球对称带电体。在 $r\ne0$ 处，方程为真空 Einstein--Maxwell 方程
 \[
     \cd_\mu F^{\mu\nu}=0,\quad R_{\mu\nu}=8\pi T_{\mu\nu},\quad
     T_{\mu\nu}=\frac{1}{4\pi}\left(F_{\mu\sigma}F_\nu{}^\sigma-\frac14g_{\mu\nu}F_{\sigma\lambda}F^{\sigma\lambda}\right).
 \]
-其中第二式利用了 $T^\mu{}_\mu=0$。沿用上节的球对称度规 $\d s^2=-\e^{2\nu(\hat t,r)}\d\hat t^2+\e^{2\mu(\hat t,r)}\d r^2+r^2\d\Omega^2$，
-并且不考虑磁单极，则 $F_{01}$ 是电磁场唯一可能非零的独立分量。注意 $\sqrt{-g}=\e^{\mu+\nu}r^2\sin\theta$，Maxwell 方程的 $\nu=0,1$ 分量分别给出
+其中第二式利用了 $T^\mu{}_\mu=0$。沿用球对称 $\d s^2=-\e^{2\nu(\hat t,r)}\d\hat t^2+\e^{2\mu(\hat t,r)}\d r^2+r^2\d\Omega^2$，
+不考虑磁单极，则 $F_{01}$ 是唯一非零独立分量。注意 $\sqrt{-g}=\e^{\mu+\nu}r^2\sin\theta$，Maxwell 方程的 $\nu=0,1$ 分量分别给出
 \[
     \p_r\left(r^2\e^{-\mu-\nu}F_{01}\right)=0,\quad
     \p_{\hat t}\left(r^2\e^{-\mu-\nu}F_{01}\right)=0\im
@@ -112,7 +107,7 @@ Schwarzschild 解的静态写法还有很多。\textbf{各向同性坐标系}就
     8\pi T_{22}=\frac{Q^2}{r^2},\quad
     T_{33}=T_{22}\sin^2\theta,\quad T_{01}=0.
 \]
-再利用上节算得的 Ricci 张量。$R_{01}=0$ 给出 $\dot\mu=0$，从而 $R_{00}=8\pi T_{00},R_{11}=8\pi T_{11},R_{22}=8\pi T_{22}$ 分别化为
+$R_{01}=0$ 给出 $\dot\mu=0$，从而 $R_{00}=8\pi T_{00},R_{11}=8\pi T_{11},R_{22}=8\pi T_{22}$ 分别化为
 \begin{align*}
     \nu''+2\nu'/r+\nu'(\nu'-\mu')&=\frac{Q^2}{r^4}\e^{2\mu},\\
     -\nu''+2\mu'/r-\nu'(\nu'-\mu')&=-\frac{Q^2}{r^4}\e^{2\mu},\\
@@ -124,7 +119,7 @@ Schwarzschild 解的静态写法还有很多。\textbf{各向同性坐标系}就
     \e^{-2\mu}=1-\frac{2M}{r}+\frac{Q^2}{r^2},
 \]
 其中将另一积分常数写作 $-2M$，代回前两式亦满足。取 $\d t=\e^{h(\hat t)}\d\hat t$ 消去 $h(\hat t)$，在新坐标下 $F_{01}=Q/r^2$。再取 $A_1=0$ 且令 $A_0$ 在无穷远为零，则 $F_{01}=-\p_rA_0$ 给出 $A_0=Q/r$，因而 $Q$ 解释为中心天体的电荷。
-于是得\textbf{Reissner-Nordström 解}
+于是得\textbf{Reissner-Nordstr\"om 解}
 \eq{
 \tcbhighmath{
     \d s^2=-\left(1-\frac{2M}{r}+\frac{Q^2}{r^2}\right)\d t^2+\left(1-\frac{2M}{r}+\frac{Q^2}{r^2}\right)^{-1}\d r^2+r^2\d\Omega^2,
@@ -132,13 +127,13 @@ Schwarzschild 解的静态写法还有很多。\textbf{各向同性坐标系}就
 }
 以描述球对称带电黑洞。
 
-\section{三大实验验证}
+\section{实验验证}
 
 自 Einstein 论文发表以来，对广义相对论的若干实验验证相继提出，其中最为著名的是引力红移、水星进动和星光偏折，它们都与 Schwarzschild 度规有关。
 
 \subsection{引力红移}
 
-回忆一下。设观者、光源各有 4-速 $U^\mu,V^\mu$。光源在发光时测得 $\omega=-k^\mu V_\mu$，观者在接收时测得 $\omega'=-k^\mu U_\mu$。记 $\gamma = - V^\mu U_\mu$，沿 $V^\mu$ 做 3+1 分解 $k^\mu=\omega V^\mu + \bm k^\mu,U^\mu = \gamma V^\mu + \gamma \bm u^\mu$。则
+回忆一下。设观者、光源各有 4-速 $U^\mu,V^\mu$。光源发光时测得 $\omega=-k^\mu V_\mu$，观者接收时测得 $\omega'=-k^\mu U_\mu$。记 $\gamma = - V^\mu U_\mu$，沿 $V^\mu$ 分解 $k^\mu=\omega V^\mu + \bm k^\mu,U^\mu = \gamma V^\mu + \gamma \bm u^\mu$。则
 \[\omega'=-\gamma (\omega V_\mu + \bm k_\mu) (V^\mu + \bm u^\mu) = \gamma (\omega - \bm k_\mu \bm u^\mu) = \gamma \omega (1 - u \cos \theta),\]
 其中 $u=|\bm u|$，$\theta$ 为（光源系中）$\bm k,\bm u$ 夹角。此即\textbf{相对论 Döppler 效应}，展开级数第一项 $\omega (1 - u \cos \theta)$ 是非相对论 D\"oppler 效应。
 
@@ -150,15 +145,13 @@ Schwarzschild 解的静态写法还有很多。\textbf{各向同性坐标系}就
     z:=\frac{\lambda_r}{\lambda_e}-1=\sqrt{\frac{\xi_\mu\xi^\mu |_r}{\xi_\mu\xi^\mu |_e}}-1 \xRightarrow{\text{Schwarzschild}} \sqrt{\frac{1-2M/r_r}{1-2M/r_e}}-1,
 }
 }
-这称为\textbf{红移量}。$\chi = \sqrt{-\xi_\mu\xi^\mu}$ 称为\textbf{红移因子}。
-若 $r_r>r_e$，则 $z>0$，光将红移，否则蓝移。但这并非因为光爬出引力势阱而消耗能量，只是因为引力钟慢效应。被高处静止观测者测得的频率更低。
-弱场近似时 $\phi=-M/r$，取 $\Delta\phi=\phi_r-\phi_e$，有 $z=(1+2\phi_r)^{1/2}(1+2\phi_e)^{-1/2}-1\approx\Delta\phi$，考察近地表处相隔 $\Delta h$ 的观者，则 $z=g\Delta h$。这一形式也可用等效原理得到：将引力场中的稳态观者近似为平直时空中的加速观者，在平直时空的惯性系下，设从静止向上加速 $g$ 高为 $\Delta h$ 的电梯，起初底部发射光并测得频率 $\omega_e$，光经 $\Delta t=\Delta h + 1/2 g\Delta t^2\approx \Delta h$ 时间到达顶部，顶部这时的速度为 $u=g\Delta t\approx g\Delta h$，则根据 D\"oppler 效应 $\omega_r/\omega_e = \gamma(1-u)$，考虑到 $u\ll 1$，即 $\gamma\approx 1$，因此 $z = \gamma(1+u) - 1 \approx u = g\Delta h$。
+此称\textbf{红移量}。$\chi = \sqrt{-\xi_\mu\xi^\mu}$ 称\textbf{红移因子}。
+若 $r_r>r_e$，则 $z>0$，光将红移，否则蓝移。但这并非因为光爬出引力势阱而消耗能量，只是因为引力钟慢效应。高处静止观者测得的频率更低。
+弱场近似下 $\phi=-M/r$，取 $\Delta\phi=\phi_r-\phi_e$，有 $z=(1+2\phi_r)^{1/2}(1+2\phi_e)^{-1/2}-1\approx\Delta\phi$，考察近地表处相隔 $\Delta h$ 的观者，则 $z=g\Delta h$。这一形式可直接用等效原理得到：将引力场中的稳态观者近似为平直时空中的加速观者，在平直时空的惯性系下，设从静止向上加速 $g$ 高为 $\Delta h$ 的电梯，起初底部发射光并测得频率 $\omega_e$，经 $\Delta t=\Delta h + 1/2 g\Delta t^2\approx \Delta h$ 时间光到达顶部，顶部此刻速度为 $u=g\Delta t\approx g\Delta h$，根据 D\"oppler 效应 $\omega_r/\omega_e = \gamma(1-u)$，考虑到 $u\ll 1$，即 $\gamma\approx 1$，因此 $z = \gamma(1+u) - 1 \approx u = g\Delta h$。
+稳态观者间的频率比只由收发事件的红移因子决定，与光线无关。太阳表面至地球的红移约为 $2\times10^{-6}$。Pound--Rebka 实验用相隔 $22.5\,\mathrm m$ 的 $^{57}\mathrm{Fe}$ 核共振 $\gamma$ 射线收发装置，以微小 Doppler 位移标定和抵消引力频移；单程预期量级为 $gh/c^2\simeq2.46\times10^{-15}$，1960 年实测精度约 $10\%$。
 
-稳态观者之间的频率比只由收发事件的红移因子决定，与连接两点的哪一条光线无关。太阳表面至地球的红移约为 $2\times10^{-6}$。Pound--Rebka 实验利用相隔约 $22.5\,\mathrm m$ 的 $^{57}\mathrm{Fe}$ 核共振 $\gamma$ 射线收发装置，以微小 Doppler 位移标定和抵消引力频移；单程预期量级为 $gh/c^2\simeq2.46\times10^{-15}$，1960 年的实测精度约为 $10\%$。
-
-在渐近平直平稳时空中，取平稳 Killing 矢量 $\xi=\p_t$，按 $\xi_\mu\xi^\mu\to-1$ 于无穷远归一化。由前式，当光源趋近 $\xi^\mu\xi_\mu|_e=0$（即适应平稳坐标系下 $g_{00}=0$）的曲面时，无穷远静止观者测得的红移趋于无穷，故称该曲面为\textbf{无限红移面}(infinite-redshift surface)。此处 $\xi^\mu$ 由类时变为类光，沿其静止的观者达到光速极限，故无限红移面就是静止极限面。静态时空中它常与事件视界重合，如 Schwarzschild 时空中它是 $r=2M$；旋转时空中一般不重合，见 \S\ref{sec:KN}。
-
-“无限红移面”须指定稳态观者族：若取刚性转动的 Killing 场 $\xi_\Omega=\p_t+\Omega\p_\phi$，则其红移因子是 $\chi_\Omega=\sqrt{1-2M/r-\Omega^2r^2\sin^2\theta}$，只在根号内为正的区域对应实际观者；$\chi_\Omega=0$ 的位置依赖 $\Omega$。Schwarzschild 的通常说法专指静态场 $\p_t$，其零范数面才是 $r=2M$。这里讨论光源\emph{趋近}视界的极限；视界上不存在静止光源，沿视界出射的类光线也不能到达外部接收者。
+渐近平直平稳时空中，取 $\xi=\p_t$，按 $\xi_\mu\xi^\mu\to-1$ 于无穷远归一化。由前式，当光源趋近 $\xi^\mu\xi_\mu|_e=0$（即适应平稳坐标系下 $g_{00}=0$）的曲面时，无穷远静止观者测得的红移趋于无穷，故称该曲面为\textbf{无限红移面}(infinite-redshift surface)。此处 $\xi^\mu$ 由类时变为类光，沿其静止的观者达到光速极限，故无限红移面就是静止极限面。静态时空中它常与视界重合，如 Schwarzschild 时空中它是 $r=2M$；旋转时空中一般不重合，见 \S\ref{sec:KN}。
+无限红移面须指定稳态观者族：若取刚性转动的 Killing 场 $\xi_\Omega=\p_t+\Omega\p_\phi$，红移因子是 $\chi_\Omega=\sqrt{1-2M/r-\Omega^2r^2\sin^2\theta}$，只在根号内为正的区域对应实际观者；$\chi_\Omega=0$ 的位置依赖 $\Omega$。Schwarzschild 下通常专指静态场 $\p_t$，其类光面才是 $r=2M$。这里讨论光源\emph{趋近}视界的极限，视界上不存在静止光源，沿视界出射的光线不可能到达外部观者。
 
 \subsection{水星进动}
 
@@ -183,13 +176,13 @@ Schwarzschild 解的静态写法还有很多。\textbf{各向同性坐标系}就
 \]
 只保留最低阶的 $n=0$ 并用$\d\theta_i$ 替换$\omega_i\d t$ 就可使引力势同时间无关，得到近似表达
 \eq{\bm F_p(r) = - \sum_i  \int_0^{2\pi }\frac{\d\theta}{2\pi}\frac{M_i}{R_i^2 + r^2 - 2{R_i}r\cos \theta  }\frac{\bm r-\bm R_i}{|\bm r-\bm R_i|},}
-引入线密度 $\lambda_i=M_i/(2\pi R_i)$，并沿水星初始方向为极轴，在黄道面上建立极坐标系 $(r,\theta)$，便发现上式表明，其余行星对水星的作用相当于 $M_i$ 均匀分布的一个圆环。这符合直觉，毕竟水星的进动极为缓慢，完整进动一周所需时间相较于其它行星周期很长，因此其它行星的作用的确和圆环类似。但对离水星较近的行星（比如金星），二者周期将在同一数量级，因此不便于近似为圆环。可见圆环模型成立条件是 $R_i\gg r$。幸好，除金星外其它行星都离得较远，将金星视作圆环的影响并不致命。问题现在相当于，在太阳引力基础上，计算附加这样一个微扰后行星的摄动。
+引入线密度 $\lambda_i=M_i/(2\pi R_i)$，沿水星初始方向为极轴，黄道面上建立极坐标系 $(r,\theta)$，便发现上式表明，其余行星对水星的作用相当于 $M_i$ 均匀分布的一个圆环。这符合直觉，毕竟水星的进动极为缓慢，完整进动一周所需时间相较于其它行星周期很长，因此其它行星的作用的确和圆环类似。但对离水星较近的行星（比如金星），二者周期将在同一数量级，因此不便于近似为圆环。可见圆环模型成立条件是 $R_i\gg r$。幸好，除金星外其它行星都离得较远，将金星视作圆环的影响并不致命。问题现在相当于，在太阳引力基础上，计算附加这样一个微扰后行星的摄动。
 由圆环对称性，可知作用力与 $\bm r$ 同向，即
 \[
 \bm F_p= \frac{\bm r}{r}\sum_i  \lambda_iR_i\int_0^{2\pi }\d{\theta}\frac{\cos\alpha}{ d_i^2},
 \]
 可见其他引力的作用可视作朝外的有心力，我们就可直接讨论分量 $F=F_\odot+F_p$。
-我们希望先计算出 $F_p$ 与 $r$ 的关系，虽无初等表达，但由于该式本身就具条件 $R_i\gg r$，故可近似计算。一个聪明的做法并非按 $r/R_i$ 展开，而是重构模型本身。将 $(r,\theta)$ 平移以使原点与水星重合，记新坐标 $(d,\alpha)$，则 $R_i^2=r^2+d_i^2+2rd_i\cos\alpha$，
+我们希望先计算出 $F_p$ 与 $r$ 的关系，虽无初等表达，但由于该式本身就具条件 $R_i\gg r$，故可近似计算。\emph{一个聪明的做法}并非按 $r/R_i$ 展开，而是重构模型本身。将 $(r,\theta)$ 平移以使原点与水星重合，记新坐标 $(d,\alpha)$，则 $R_i^2=r^2+d_i^2+2rd_i\cos\alpha$，
 由于 $\alpha=0$ 时 $d_i=R_i-r$，取解 $d_i=-r\cos\alpha+\sqrt{R_i^2-r^2\sin^2\alpha}$。
 由 $R_i\gg r$ 知圆环可近似看作按 $\alpha$ 均匀分布，故 $ R_i\d\theta\approx d_i\d\alpha$，于是
 \begin{align}
@@ -261,16 +254,15 @@ $\Delta \theta\approx 2\pi(1+9.884\times 10^{-7})$。于是 $\varpi\approx{\pi(1
 
 再考虑广义相对论效应。为此我们要讨论在球对称度规中的测地线。给定初始条件 $(p,Z^\mu)$。易知，总能找到\footnote{设 $p$ 任意位置。先将极点平移至 $p$，此时 $\theta=0$。由于稳态观者一定不是测地线，所以 $Z^i\ne 0$。若 $Z^i$ 垂直于球面，则一定有 $\dv{\theta}{\tau}=0$。否则可绕极轴旋转（经度平移）使本初子午线与 $Z^i$ 的球面投影相切，从而 $\dv{\theta}{\tau}=0$。再将本初子午线（绕经纬度原点）旋转为赤道使得 $\theta=\pi/2$。}球坐标系使 $p$ 处 $\theta=\pi/2$ 且 $\dv{\theta}{\tau}=0$。$x^\lambda = \theta$ 的测地线方程为 $\ddot\theta+\frac{2}{r}\dot r\dot\theta-\sin\theta\cos\theta\dot\phi^2=0$（这里求导是对任意参数），可见 $\theta\equiv\pi/2$ 满足该方程和初始条件，由解的唯一性知质点运动的 $\theta$ 恒定。
 
-记 $f(r)=1-2M/r$，并以点表示对固有时 $\tau$ 求导。稳态与轴对称 Killing 矢量分别给出单位质量能量、角动量守恒：$E=-\pdv*{x^\mu}{t}Z_\mu=f\dot t$，$L=\pdv*{x^\mu}{\phi}Z_\mu=r^2\dot\phi$。在赤道面上，四速度归一化条件为 $-1=-f\dot t^2+f^{-1}\dot r^2+r^2\dot\phi^2$，代入 $E,L$ 得径向方程 $\dot r^2=E^2-f(1+L^2/r^2)=:E^2-V_{\rm eff}(r)$，其中 $V_{\rm eff}=f(1+L^2/r^2)$ 是有效势。
-
-这里的 $E$ 是沿测地线守恒的单位质量 Killing 能量；半径 $r$ 处静止观者当时当地测得的单位质量能量则为 $E_{\rm loc}=E/\sqrt{f(r)}$，沿轨道一般不守恒。若轨道不延伸至无穷远，称 $E$ 为“无穷远观者测得的能量”并无直接测量意义。若质点质量为 $m_{\rm p}$，该观者正交标架中的切向动量为 $p_{\hat\phi}=m_{\rm p}r\dot\phi$，故 $|L|=r|p_{\hat\phi}|/m_{\rm p}$，即单位质量的局域三维角动量大小。
+记 $f(r)=1-2M/r$，并以点表示对固有时 $\tau$ 求导。稳态与轴对称 Killing 矢量分别给出单位质量能量、角动量守恒：$E=-Z_\mu\pdv*{x^\mu}{t}=f\dot t$，$L=Z_\mu\pdv*{x^\mu}{\phi}=r^2\dot\phi$。在赤道面上，四速度归一化条件为 $-1=-f\dot t^2+f^{-1}\dot r^2+r^2\dot\phi^2$，代入 $E,L$ 得径向方程 $\dot r^2=E^2-f(1+L^2/r^2)=E^2-V_{\rm eff}(r)$，其中 $V_{\rm eff}:=f(1+L^2/r^2)$ 是有效势。
+$r$ 处静止观者测得的单位质量能量则为 $E_{\rm loc}=E/\sqrt{f(r)}$，沿轨道一般不守恒。假若轨道延伸至无穷远， $E$ 可视为无穷远观者所测能量。若质点质量为 $m_{\rm p}$，该观者正交标架中的切向动量为 $p_{\hat\phi}=m_{\rm p}r\dot\phi$，故 $|L|=r|p_{\hat\phi}|/m_{\rm p}$，即单位质量的局域三维角动量大小。
 
 为研究轨道形状，改用 $\phi$ 参数。令 $u(\phi)=1/r(\phi)$，并以撇表示对 $\phi$ 求导；由 $\dot\phi=L/r^2$ 得 $\dot r=-Lu'$。代回径向方程有
-\eq{
+\[
 L^2(u')^2
 =E^2-\Bigl(1-2Mu\Bigr)\Bigl(1+L^2u^2\Bigr)
 = (E^2-1)+2Mu-L^2u^2+2ML^2u^3.
-}
+\]
 对 $\phi$ 求导并约去 $2L^2u'$，即得 Binet 方程 $u''+u=M/L^2+3Mu^2$。舍去相对论修正 $3Mu^2$ 就是 Newton 情形，其椭圆解为 $u_0=p^{-1}(1+e\cos\phi)$，其中 $p=L^2/M$ 是半通径，$|e|<1$ 是离心率。
 若 $\varepsilon_{\rm N}=v^2/2-M/r$ 为 Newton 单位质量机械能，椭圆的离心率还满足 $e^2=1+2\varepsilon_{\rm N}L^2/M^2$。
 
@@ -286,8 +278,7 @@ L^2(u')^2
 
 星体附近的光线因引力偏离直线，由此形成\textbf{引力透镜}(gravitational lensing)。现计算 Schwarzschild 时空中的弱场偏折角。
 
-仍记 $f(r)=1-2M/r$，取赤道面 $\theta=\pi/2$，并以点表示对仿射参数 $\lambda$ 求导。稳态与轴对称 Killing 矢量给出 $E=f\dot t$、$L=r^2\dot\phi$；零测地约束 $g_{\mu\nu}\dot x^\mu\dot x^\nu=0$ 则给出 $\dot r^2=E^2-fL^2/r^2$。定义碰撞参数 $b=L/E$，再令 $u(\phi)=1/r(\phi)$。由 $\dot\phi=L/r^2$ 仍有 $\dot r=-Lu'$，故 $(u')^2=b^{-2}-u^2+2Mu^3$。对 $\phi$ 求导即得光线的 Binet 方程 $u''+u=3Mu^2$。
-
+取赤道面 $\theta=\pi/2$，并以点表示对仿射参数 $\lambda$ 求导。稳态与轴对称 Killing 矢量给出 $E=f\dot t$、$L=r^2\dot\phi$；零测地约束 $g_{\mu\nu}\dot x^\mu\dot x^\nu=0$ 则给出 $\dot r^2=E^2-fL^2/r^2$。定义碰撞参数 $b=L/E$，再令 $u(\phi)=1/r(\phi)$。由 $\dot\phi=L/r^2$ 仍有 $\dot r=-Lu'$，故 $(u')^2=b^{-2}-u^2+2Mu^3$。对 $\phi$ 求导即得光线的 Binet 方程 $u''+u=3Mu^2$。
 径向类光测地线满足 $\d r/\d\lambda=\pm E$，可在有限仿射参数内越过 $r=2M$；仿射参数的归一化可由某处的实测频率固定。
 
 在弱场条件 $M/b\ll1$ 下，无引力轨道为 $u_0=b^{-1}\sin\phi$，表示一条在 $\phi=\pi/2$ 处与中心相距 $b$ 的直线。置 $u=u_0+\delta u$ 并保留 $M/b$ 首阶，得
@@ -296,7 +287,7 @@ L^2(u')^2
 \]
 取特解 $\delta u=3M/(2b^2)+M\cos2\phi/(2b^2)$，便有
 \[
-u(\phi)\simeq \frac{1}{b}\sin\phi+\frac{3M}{2b^2}+\frac{M}{2b^2}\cos2\phi
+u(\phi)\simeq \frac{1}{b}\sin\phi+\frac{3M}{2b^2}+\frac{M}{2b^2}\cos2\phi,
 \]
 其中齐次解只改变轨道的相位和 $b$，已由对称边界条件吸收。
 
@@ -318,7 +309,7 @@ u(\phi)\simeq \frac{1}{b}\sin\phi+\frac{3M}{2b^2}+\frac{M}{2b^2}\cos2\phi
 不妨令 $x=1/A$ 使渐近线穿过原点，即 $X=\frac 1A\cosh A\tau$，或者 $X^2-T^2=x^2$。
 由 $U^0=\gamma$ 可知快度为 $\theta=A\tau$。定义\textbf{Rindler 系} $\{t,x\}$ 满足
 \eq{\tcbhighmath{T=x\sinh At,\quad X=x\cosh At\im \d s^2=-\d T^2+\d X^2=-(Ax)^2\d t^2+\d x^2.}}
-这也给出 Rindler 时间平移的几何意义：$\p_t=A(X\p_T+T\p_X)$，它是 Minkowski 时空的 Lorentz boost Killing 场。
+这也给出 Rindler 时间平移的几何意义，$\p_t=A(X\p_T+T\p_X)$ 正是伪转动 Killing 场。
 坐标网格即双曲线族和过原点直线族。无交叉项说明 Rindler 系是正交系，故可认为 Rindler 系是按 $A=1/x$ 分布的一系列匀加速观者的共动系。
 
 \begin{figure}[ht!]
@@ -363,7 +354,7 @@ u(\phi)\simeq \frac{1}{b}\sin\phi+\frac{3M}{2b^2}+\frac{M}{2b^2}\cos2\phi
 
 每条 $x=\text{常数}$ 的世界线都是以 $T=\pm X$ 为渐近线的双曲线。这两条类光直线构成匀加速观者的因果边界，称为\textbf{Rindler 视界}。右楔区 $X>|T|$ 与左楔区 $X<-|T|$ 中的任意两点均类空分离，故其中的观者不能相互通信。
 
-Rindler 度规的行列式 $g=-A^2x^2$ 在 $x=0$ 处为零，但闵氏时空处处平直，并无曲率奇性。事实上，坐标变换的 Jacobi 行列式为 $\pdv{(T,X)}{(t,x)}=Ax$，恰在 $x=0$ 失去可逆性；奇性来自坐标系而非时空。Schwarzschild 坐标在 $r=2M$ 处也有类似问题，因而可先借 Rindler 系说明如何越过坐标边界。
+Rindler 度规的行列式 $g=-A^2x^2$ 在 $x=0$ 处为零，但闵氏时空处处平直，并无曲率奇性。事实上，Jacobi 行列式 $\pdv{(T,X)}{(t,x)}=Ax$ 恰在 $x=0$ 失去可逆性；奇性来自坐标系而非时空。Schwarzschild 坐标在 $r=2M$ 处也有类似问题，因而可先借 Rindler 系说明如何越过坐标边界。
 
 现以类光测地线作为坐标线。令 $\d s^2=0$，得 $\d t=\pm\d x/(Ax)$。相应地定义 Rindler 类光坐标 $u,v$ 及闵氏类光坐标 $U,V$：
 \begin{align*}
@@ -393,20 +384,18 @@ Rindler 图中，类光测地线趋近视界时有 $|t|\to\infty$，但其闵氏
 \[t=\sum_{i=0}^{t'-1} \frac{L}{v_1}\left(\frac{v_2}{v_1}\right)^{i}=\frac{L}{v_1-v_2}\bigg(1-\bigg(\frac{v_2}{v_1}\bigg)^{t'}\bigg)\im t'=\frac{1}{\ln(v_2/v_1)}\ln\left(1-\frac{v_2-v_1}{L}t\right),\]
 其中将 $t'\in\N$ 自然延拓至 $t'\in\R_+$。可见 $t'$ 在 $t=L/(v_2-v_1)$ 发散，因此按 $t'$ 衡量他永不超过乌龟。}。
 若需反解，取满足 $y\e^y=x$、$y\geqslant-1$ 的 Lambert 函数 $\operatorname W$，有 $r=2M[1+\operatorname W(\pm\e^{r_*/2M-1})]$，正、负号分别对应视界外、内。
-
 在 $(t,r_*)$ 中，度规虽可写成 $\d s^2=f(-\d t^2+\d r_*^2)+r^2\d\Omega^2$，但其行列式为 $g=-f^2r^4\sin^2\theta$，仍在视界处退化；$r_*$ 只是把视界移至坐标无穷远，并未完成延拓。为穿过视界，须保留有限的 $r$ 并同时改变时间坐标。
 
 先取\textbf{超前类光坐标} $v=t+r_*$，则 $\d t=\d v-\d r/f$，代回得
 \eq{
     \d s^2=-f\,\d v^2+2\d v\,\d r+r^2\d\Omega^2.
 }
-这称为\textbf{超前 Eddington--Finkelstein 系}。其度规分量在 $r=2M$ 处均有限，且 $g=-r^4\sin^2\theta$ 不退化，故可由外部自然延拓至 $0<r<2M$；$r=0$ 的曲率奇性则仍然存在。径向类光线中，内向族满足 $v=\text{常数}$，可直接穿过未来视界；外向族满足 $\d r/\d v=f/2$，在视界处与之相切。交叉项 $g_{vr}=1>0$ 因而对应黑洞的未来演化方向。
-
-同理，取\textbf{推迟类光坐标} $u=t-r_*$ 得
+此称\textbf{超前 Eddington--Finkelstein 系}。分量在 $r=2M$ 均有限，且 $g=-r^4\sin^2\theta$ 不退化，故可由外部自然延拓至 $0<r<2M$。径向类光线中，内向族满足 $v=\text{常数}$，可直接穿过未来视界；外向族满足 $\d r/\d v=f/2$，在视界处与之相切。交叉项 $g_{vr}=1>0$ 因而对应黑洞的未来演化方向。
+同理取\textbf{推迟类光坐标} $u=t-r_*$ 得
 \[
     \d s^2=-f\,\d u^2-2\d u\,\d r+r^2\d\Omega^2.
 \]
-此即推迟 Eddington--Finkelstein 系：外向光线满足 $u=\text{常数}$，坐标正则于过去视界，描述超前系的时间反演。可见两套坐标各自越过一支视界，而后文的 Kruskal 系将同时正则化两支视界。
+此即推迟 Eddington 系：外向光线满足 $u=\text{常数}$，坐标正则于过去视界，描述超前系的时间反演。可见两套坐标各自越过一支视界，而后文的 Kruskal 系将同时正则化两支视界。
 
 \subsection{Novikov 坐标*}
 
@@ -428,9 +417,8 @@ $r_m$ 称\textbf{Novikov 径向坐标}。可以看到的确 $\tilde g_{00}=-1,\t
     \d\tau &= \d t+\frac{\sqrt{2M/r}}{1-{2M}/{r}}\d r\im \tau = t+2 \sqrt{2Mr}+2M\ln\abs{\frac{\sqrt{r}-\sqrt{2M}}{\sqrt{r}+\sqrt{2M}}},\\
     \d R &= \d\tau+\sqrt{\frac{r}{2M}}\d r = \d t+\frac{\sqrt{r/2M}}{1-{2M}/{r}}\d r\im R=\tau+\frac 23(2M)^{-1/2}r^{3/2},
 \end{align}
-则
 \begin{align}
-    \d s^2 &= -\d\tau^2+\left(\sqrt{\frac{2M}{r}}\d\tau+\d r\right)^2+r^2\d\Omega^2\\
+    \implies\d s^2 &= -\d\tau^2+\left(\sqrt{\frac{2M}{r}}\d\tau+\d r\right)^2+r^2\d\Omega^2\\
     &= -\d\tau^2+\frac{2M}{r}\d R^2+r^2\d\Omega^2,\quad r=(2M)^{1/3}\left(\frac 32(R-\tau)\right)^{2/3}.
 \end{align}
 前者为\textbf{Gullstrand–Painlevé 系}，$r=2M$ 时分量收敛且 $g\ne 0$ 表明已消除奇性，但还不是测地固有系； 
@@ -438,9 +426,8 @@ $r_m$ 称\textbf{Novikov 径向坐标}。可以看到的确 $\tilde g_{00}=-1,\t
 
 \subsection{Kruskal 系}
 
-超前、推迟 Eddington--Finkelstein 系各自只正则化一支视界，并以时空交叉项换取消除坐标奇性。若要同时越过两支视界且保持径向度规对角，可仿照 Rindler 延拓，对两个类光坐标一齐作指数变换。
-
-先在外部区域 $r>2M$ 考虑 $v=t+r_*$、$u=t-r_*$。Schwarzschild 度规的径向部分为 $\d s_{(2)}^2=-f\,\d v\,\d u$。引入待定常数 $\beta>0$，令
+超前、推迟 Eddington 系各自只正则化一支视界，并以时空交叉项换取消除坐标奇性。若要同时越过两支视界且保持径向度规对角，可仿照 Rindler 延拓，对两个类光坐标一齐作指数变换。
+先在 $r>2M$ 考虑 $v=t+r_*$、$u=t-r_*$。Schwarzschild 度规的径向部分为 $\d s_{(2)}^2=-f\,\d v\,\d u$。引入待定常数 $\beta>0$，令
 \[
     V=\e^{\beta v}>0,\quad U=-\e^{-\beta u}<0,
 \]
@@ -457,9 +444,8 @@ $r_m$ 称\textbf{Novikov 径向坐标}。可以看到的确 $\tilde g_{00}=-1,\t
 \eq{
     \d s^2=\frac{32M^3}{r}\e^{-r/2M}(-\d T^2+\d X^2)+r^2\d\Omega^2.
 }
-其系数在 $r=2M$ 处有限且非零，故两支视界都不再是坐标奇点。
-
-在外部区域，变换还可写成
+系数在 $r=2M$ 有限且非零，故两支视界都不再是坐标奇点。
+在外部区域变换还可写成
 \[
     T=\e^{r/4M}\sqrt{\frac{r}{2M}-1}\sinh\frac{t}{4M},\quad
     X=\e^{r/4M}\sqrt{\frac{r}{2M}-1}\cosh\frac{t}{4M}.
@@ -469,42 +455,39 @@ $r_m$ 称\textbf{Novikov 径向坐标}。可以看到的确 $\tilde g_{00}=-1,\t
     X^2-T^2=-UV
     =\left(\frac{r}{2M}-1\right)\e^{r/2M}.
 }
-故 $r$ 是 $T,X$ 的函数；以 Lambert 函数反解即
-\eq{
-    r=2M\left[1+\operatorname W\left(\frac{X^2-T^2}{\e}\right)\right].
-}
-径向二维度规只是二维 Minkowski 度规乘上正函数，因而在 $T$--$X$ 图中类光线斜率仍为 $\pm1$。这里仅有径向二维部分共形平直，并不意味着完整四维 Schwarzschild 时空共形平直。
+故 $r$ 是 $T,X$ 的函数；以 Lambert 函数（$y=\operatorname W(x)$ 满足 $ye^y=x,y\geqslant-1$）反解即
+\[
+    r=2M\left(1+\operatorname W\left(\frac{X^2-T^2}{\e}\right)\right).
+\]
+径向二维度规只是闵氏度规乘上正函数，因而在 $T$-$X$ 图中类光线斜率仍为 $\pm1$。这里仅有径向二维部分共形平直，不意味着四维 Schwarzschild 时空共形平直。
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=.6\textwidth]{fig/chpt02/kruskal.pdf}
     \caption{Kruskal 延拓及其四个区域}
     \label{fig:kruskal}
 \end{figure}
-式 \eqref{eq:kruskal-r} 在视界内仍有光滑实解，因此可解除 $U<0,V>0$ 的限制。由 $r>0$ 得 Kruskal 坐标域 $X^2-T^2>-1$，它被 $U=0$ 与 $V=0$ 两条视界分成图 \ref{fig:kruskal} 所示四区：右侧 \textbf{A 区}满足 $U<0,V>0$，是原 Schwarzschild 外部；上方 \textbf{B 区}满足 $U>0,V>0$，是黑洞内部；左侧 \textbf{A$'$ 区}满足 $U>0,V<0$，是第二个渐近平直外部；下方 \textbf{W 区}满足 $U<0,V<0$，是白洞内部。
+\eqref{eq:kruskal-r} 在视界内仍有光滑实解，因此可解除 $U<0,V>0$ 的限制。由 $r>0$ 得 Kruskal 坐标域 $X^2-T^2>-1$，它被视界 $UV=0$ 分成图 \ref{fig:kruskal} 所示四区：右侧 \textbf{A 区}满足 $U<0,V>0$，是原 Schwarzschild 外部；上方 \textbf{B 区}满足 $U>0,V>0$，是黑洞内部；左侧 \textbf{A$'$ 区}满足 $U>0,V<0$，是第二个渐近平直外部；下方 \textbf{W 区}满足 $U<0,V<0$，是白洞内部。
 
-超前 Eddington--Finkelstein 系保持 $V>0$ 而允许 $U$ 变号，故覆盖 $\mathrm A\cup\mathcal H_V^+\cup\mathrm B$；其中可统一写成 $V=\e^{(t+r_*)/4M}$、$U=-\sgn(r-2M)\e^{(r_*-t)/4M}$。相反，推迟系保持 $U<0$ 而允许 $V$ 变号，覆盖 $\mathrm A\cup\mathcal H_U^-\cup\mathrm W$。Kruskal 系则令 $U,V$ 独立变化，从而同时包含四个区域及四支视界。离开视界后，Schwarzschild 时间可由 $t=2M\ln|V/U|$ 恢复。
+超前 Eddington 系保持 $V>0$ 而允许 $U$ 变号，故覆盖 $\mathrm A\cup\mathcal H_V^+\cup\mathrm B$；其中可统一写成 $V=\e^{(t+r_*)/4M}$、$U=-\sgn(r-2M)\e^{(r_*-t)/4M}$。相反，推迟系保持 $U<0$ 而允许 $V$ 变号，覆盖 $\mathrm A\cup\mathcal H_U^-\cup\mathrm W$。Kruskal 系则令 $U,V$ 独立变化，从而同时包含四个区域及四支视界。离开视界后，Schwarzschild 时间可由 $t=2M\ln|V/U|$ 恢复。
 
 B 区中所有指向未来的类时、类光曲线最终都到达 $r=0$；W 区是其时间反演，因果曲线只能从其中穿出。A 与 A$'$ 都渐近平直，却彼此无因果联系。在 $T=0$ 的空间切片上，两外部区域由 Einstein--Rosen 桥连接，其最小面积球面位于 $U=V=0$、$r=2M$，称为\textbf{喉}(throat)或\textbf{分叉球面}(bifurcation sphere)；该桥不可穿越。
 
-静态区域的时间平移 Killing 场可无奇地延拓为 $\p_t=(V\p_V-U\p_U)/(4M)$。它在 A、A$'$ 区为类时，在 B、W 区为类空，在两支视界上为类光，惟分叉球面 $U=V=0$ 处为零；因此 Birkhoff 定理保证额外 Killing 对称性，并不保证所覆盖的每一区域都静态。沿 $U=0$ 的视界生成线，$V$ 是仿射参数；沿 $V=0$ 的生成线则以 $U$ 为仿射参数。全 Kruskal 延拓的流形拓扑为 $\mathbb R^2\times S^2$。
+静态区域的时间平移 Killing 场可无奇地延拓为 $\p_t=(V\p_V-U\p_U)/(4M)$。它在 A、A$'$ 区为类时，在 B、W 区为类空，在两支视界上为类光，惟分叉球面 $U=V=0$ 处为零；因此 Birkhoff 定理保证额外 Killing 对称性，\emph{并不保证所覆盖的每一区域都静态}。沿 $U=0$ 的视界生成线，$V$ 是仿射参数；沿 $V=0$ 的生成线则以 $U$ 为仿射参数。全 Kruskal 延拓的流形拓扑为 $\mathbb R^2\times S^2$。
 
 边界 $r=0$ 对应 $T^2-X^2=1$。此处曲率不变量 $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=48M^2/r^6$ 发散，不能再以光滑坐标延拓。除此之外，区域 $X^2-T^2>-1$ 已无有限坐标边界，故所得时空称为 Schwarzschild 解的\textbf{最大解析延拓}，简称\textbf{Kruskal 延拓}。
 
-上述白洞、第二外部区域及 Einstein--Rosen 桥属于永恒真空 Schwarzschild 解的整体结构。由恒星坍缩形成的实际黑洞一般只包含一个外部区域与未来黑洞区域，并不产生完整的白洞和第二外部区域。
-
 \subsection{Penrose 图}\label{sec:penrose-diagram}
 
-Kruskal 坐标消除了视界的坐标奇性，却仍让无穷远位于无限坐标处。若只关心因果结构，可再作共形变换，将整个时空压缩到有限图形中。根据 \S\ref{sec:cosmic-censorship}，在物理时空 $(M,g)$ 上取正函数 $\Omega$，令 $\tilde g=\Omega^2g$；由于 $\tilde g_{\mu\nu}k^\mu k^\nu=\Omega^2g_{\mu\nu}k^\mu k^\nu$，类光方向及光锥均不改变。若 $\Omega$ 在扩大的流形边界上趋于零，而 $\tilde g$ 可光滑延伸至该边界，所得构造就是共形紧化，其有限图示称为\textbf{Penrose 图}。
+Kruskal 坐标消除了视界的坐标奇性，无穷远仍位于无限坐标处。若只关心因果结构，可再作共形变换，将整个时空压缩到有限图形中。根据 \S\ref{sec:cosmic-censorship}，在物理时空 $(M,g)$ 上取正函数 $\Omega$，令 $\tilde g=\Omega^2g$；由于 $\tilde g_{\mu\nu}k^\mu k^\nu=\Omega^2g_{\mu\nu}k^\mu k^\nu$，类光方向及光锥均不改变。若 $\Omega$ 在扩大的流形边界上趋于零，而 $\tilde g$ 可光滑延伸至该边界，所得构造就是共形紧化，其有限图示称为\textbf{Penrose 图}。
 
-球对称时空的 Penrose 图只画 $(t,r)$ 所张成的径向二维商空间，每个内部点实际代表一个对称 2-球。
-作为对照，Minkowski 时空的径向部分为 $-\d u\,\d v$，其中 $u=t-r,v=t+r$。令 $U=\arctan u,V=\arctan v$ 及 $T=(U+V)/2,X=(V-U)/2$，去掉正共形因子后即为 $-\d T^2+\d X^2$。物理区域 $r\geqslant0$ 压成 $X\geqslant0,\ |T|+X<\pi/2$ 的三角形；$X=0$ 是正则中心，两条斜边分别为 $\mathscr I^\pm$，顶点为 $i^0,i^\pm$。Schwarzschild 图多出视界和类空奇性边界。
+Penrose 图依然只画二维 $(t,r)$，每个点实际代表一个对称 2-球。
+作为对照，闵氏时空的径向部分为 $-\d u\,\d v$，其中 $u=t-r,v=t+r$。令 $U=\arctan u,V=\arctan v$ 及 $T=(U+V)/2,X=(V-U)/2$，去掉正共形因子后即为 $-\d T^2+\d X^2$。物理区域 $r\geqslant0$ 压成 $X\geqslant0,\ |T|+X<\pi/2$ 的三角形；$X=0$ 是正则中心，两条斜边分别为 $\mathscr I^\pm$，顶点为 $i^0,i^\pm$。Schwarzschild 图多出视界和类空奇性边界。
 保留角方向时，同一变换给出四维度规
 \[
     \d s^2=\frac{-\d T^2+\d X^2+\tfrac14\sin^2(2X)\d\Omega^2}
       {\cos^2(T-X)\cos^2(T+X)}.
 \]
-再令 $\mathcal T=2T,\chi=2X$，去掉共形因子后即为 Einstein 静态圆柱的 $-\d\mathcal T^2+\d\chi^2+\sin^2\chi\d\Omega^2$；Minkowski 时空只占其中 $0\leqslant\chi<\pi-|\mathcal T|$ 的区域。
-
+再令 $\mathcal T=2T,\chi=2X$，去掉共形因子后即为 Einstein 静态圆柱的 $-\d\mathcal T^2+\d\chi^2+\sin^2\chi\d\Omega^2$；闵氏时空只占其中 $0\leqslant\chi<\pi-|\mathcal T|$ 的区域。
 对 Kruskal 类光坐标作
 \[
     \hat U=\arctan U,\quad \hat V=\arctan V,\quad
@@ -529,24 +512,19 @@ Penrose 图使事件视界的整体性质尤为清楚：相对于某一外部区
 
 共形紧化保留的是光锥、因果先后和边界类型，并不保留距离、固有时或曲率大小。图上有限的线段完全可能代表无限仿射距离。对于由坍缩形成的黑洞，W 区与 A$'$ 区不再出现；其 Penrose 图将在未来视界左侧以星体内部取代，这也说明永恒 Schwarzschild 图描述的是理想化的整体真空解。
 
-\subsection{嵌入图与虫洞}
+\subsection{嵌入图与虫洞*}
 
 Penrose 图强调因果结构，另一种互补的图示则强调某个空间切片的内禀几何。固定 Schwarzschild 时间，并在球对称空间中取赤道面 $\theta=\pi/2$，其诱导度规为
 \[
     \d \ell^2=\frac{\d r^2}{1-2M/r}+r^2\d\varphi^2,
     \quad r\geqslant 2M.
 \]
-为了把这张弯曲的二维曲面画出来，设它等距嵌入 Euclidean 三维空间。以 $(r,\varphi,z)$ 为柱坐标，并令曲面由 $z=z(r)$ 给出，则曲面上的线元是
+为了把这张弯曲的二维曲面画出来，设它等距嵌入三维欧氏空间。以 $(r,\varphi,z)$ 为柱坐标，并令曲面 $z=z(r)$，则将曲面线元与上式逐项比较得
 \[
-    \d \ell_E^2=\left[1+\left(\dv{z}{r}\right)^2\right]\d r^2+r^2\d\varphi^2.
-\]
-逐项比较两式可得
-\[
-    \dv{z}{r}=\pm\sqrt{\frac{2M}{r-2M}},\quad
+    \d \ell_E^2=\left[1+\left(\dv{z}{r}\right)^2\right]\d r^2+r^2\d\varphi^2 \implies \dv{z}{r}=\pm\sqrt{\frac{2M}{r-2M}},\quad
     z=\pm2\sqrt{2M(r-2M)},
 \]
-其中已选择 $z=0$ 对应 $r=2M$。等价地，$r=2M+z^2/(8M)$；这张旋转曲面称为\textbf{Flamm 抛物面}(Flamm paraboloid)。远处 $\dv*{z}{r}\to0$，曲面渐近平坦；在 $r=2M$ 处斜率发散，形成最窄的圆周。
-同一画法也适用于静态恒星的等时赤道面：若星内 $m(r)=4\pi\int_0^r\rho(\bar r)\bar r^2\d\bar r$，其诱导度规为 $\d\ell^2=[1-2m(r)/r]^{-1}\d r^2+r^2\d\phi^2$，故在 Euclidean 三维空间中的嵌入满足 $\d z/\d r=\pm\sqrt{2m(r)/[r-2m(r)]}$。在星体表面 $m(R)=M$ 后，便接上外部的 Flamm 抛物面。普通静态恒星的空间截面具有正则中心和一个外端；双外端的图像来自全真空 Kruskal 的 $T=0$ 切片。
+其中已选择 $z=0$ 对应 $r=2M$。等价地，$r=2M+z^2/(8M)$；这张旋转曲面称为\textbf{Flamm 抛物面}(paraboloid)。远处 $\dv*{z}{r}\to0$，曲面渐近平坦；在 $r=2M$ 斜率发散，形成最窄圆周。
 
 \begin{figure}[htbp]
     \centering
@@ -581,25 +559,49 @@ Penrose 图强调因果结构，另一种互补的图示则强调某个空间切
 \]
 取正、负号分别得到 A 与 A$'$ 两个外部区域。以 $l$ 为坐标时，完整等时空间的度规可写成 $\d\ell^2=\d l^2+r^2(l)\d\Omega^2$；$r(l)=r(-l)$ 在 $l=0$ 取得光滑最小值 $2M$，而 $l\to\pm\infty$ 给出两个渐近平直端。因此该空间切片的拓扑为 $\mathbb R\times S^2$，连接两端的部分称为\textbf{Einstein--Rosen 桥}，也是最早的\textbf{虫洞}(wormhole)实例。图 \ref{fig:flamm-paraboloid} 只嵌入了其中的赤道面；黑色圆周在完整三维切片中实际是面积为 $16\pi M^2$ 的喉球面。
 
-空间上连通并不意味着可以在时空中穿行。这里的喉球面正是未来、过去视界相交的分叉球面；由图 \ref{fig:sch-penrose} 可见，从 A 区出发的未来因果曲线若穿过未来视界，便进入 B 区并终止于 $r=0$，不可能到达 A$'$。故 Schwarzschild 的 Einstein--Rosen 桥是\textbf{不可穿越虫洞}(non-traversable wormhole)。嵌入图没有时间方向和光锥，单凭其漏斗形状无法判断这一因果性质。
-
+空间上连通并不意味着可以在时空中穿行。这里的喉球面正是未来、过去视界相交的分叉球面；由图 \ref{fig:sch-penrose} 可见，从 A 区出发的未来因果曲线若穿过未来视界，便进入 B 区并终止于 $r=0$，不可能到达 A$'$。故 Schwarzschild 的 Einstein--Rosen 桥是\textbf{不可穿越}(non-traversable)虫洞。嵌入图没有时间方向和光锥，单凭其漏斗形状无法判断这一因果性质。
 这一点也可由一般静态球对称虫洞的写法看出：
 \[
     \d s^2=-\e^{2\Phi(r)}\d t^2
     +\frac{\d r^2}{1-b(r)/r}+r^2\d\Omega^2.
 \]
 $b(r)$ 称为\textbf{形状函数}(shape function)，喉半径 $r_0$ 满足 $b(r_0)=r_0$；赤道面的嵌入方程为 $\dv*{z}{r}=\pm\sqrt{b/(r-b)}$。曲面在喉部向外张开还要求 $b'(r_0)<1$。若要可穿越，红移函数 $\Phi$ 必须处处有限，使 $\e^{2\Phi}$ 不出现视界。Schwarzschild 情形虽有 $b=2M$，却有 $\e^{2\Phi}=1-2M/r$，恰在喉部为零，因而不满足可穿越条件。
-
-在经典 Einstein 方程下，若 $\Phi$ 在喉部正则，场方程还给出
+若 $\Phi$ 在喉部正则，Einstein 方程还给出
 \[
     8\pi(\rho+p_r)\big|_{r_0}=\frac{b'(r_0)-1}{r_0^2}<0,
 \]
 其中 $\rho$ 与 $p_r$ 是静止观者测得的能量密度和径向压强。于是径向类光方向上的零能量条件在喉部遭到破坏；维持静态可穿越虫洞通常需要所谓的\textbf{奇异物质}(exotic matter)。这项结论涉及完整时空度规，而不仅是某张嵌入图。
 
-最后，嵌入图依赖空间切片的选择，并非时空本身唯一不变的画像。例如 Gullstrand--Painlevé 坐标的等时空间是平直的，便没有上述漏斗形状；但事件视界与因果关系并未因此消失。因此嵌入图适合展示指定切片上的距离和喉部几何，Penrose 图才负责展示虫洞能否穿越。
+最后，嵌入图依赖空间切片的选择，并非时空本身唯一不变的画像。例如 Painlevé 坐标的等时空间是平直的，便没有上述漏斗形状；但事件视界与因果关系并未因此消失。因此嵌入图适合展示指定切片上的距离和喉部几何，Penrose 图才负责展示虫洞能否穿越。
+
+\subsection{RN 黑洞的整体结构}
+
+RN 度规的静态函数可分解为 $f(r)=1-2M/r+Q^2/r^2=(r-r_+)(r-r_-)/r^2$，其中 $r_\pm=M\pm\sqrt{M^2-Q^2}$，且 $r_++r_-=2M$、$r_+r_-=Q^2$。
+当 $M>|Q|>0$ 时，$r_+$ 是外事件视界，$r_-$ 是内 Cauchy 视界；$M=|Q|>0$ 时两者合并成极端视界；$M<|Q|$ 时没有视界，$r=0$ 奇性裸露。非极端带电解在 $r_+<r$ 与 $0<r<r_-$ 两区的 $r=\text{常数}$ 面是类时的，在 $r_-<r<r_+$ 则是类空的。$r=0$ 奇性因此为类时，与 $Q=0$ 时 Schwarzschild 的类空奇性不同。理想亚极端解的最大解析延拓跨越内、外视界，因果块反复出现；极端解两视界合并，其 Penrose 图不是直接把两条视界重合画在亚极端图上。内视界附近的扰动无限蓝移，这一规则的延拓不能直接当作真实坍缩的内部。
+
+中性因果测地线的径向运动还显示带电奇性的特殊性。利用球对称性取赤道面，记 $E=f\dot t$、$L=r^2\dot\phi$，并令 $\epsilon=1,0$ 分别表示单位质量类时线和类光线，则 $\dot r^2=E^2-f(\epsilon+L^2/r^2)$。当 $Q\ne0$ 且 $r\to0$ 时，$f\sim Q^2/r^2$；类时线及 $L\ne0$ 的类光线均受有效势阻挡。只有 $L=0$ 的径向类光线可取 $\dot r=\pm E$，在有限仿射参数内抵达曲率奇性。因此，理想 RN 最大延拓类时测地完备，却类光测地不完备。加速的类时线虽可在数学上通向 $r=0$，沿这种线的累计固有加速度 $\int |a|\,\d\tau$ 必发散。
+
+理想最大延拓因此不整体双曲。内视界的蓝移还有更具体的后果：沿所选外部区域的晚时入射信号汇聚的那支未来内视界，趋近视界的观者可在有限固有时间内接收到外部任意晚时刻发出的信号；微弱的入射与出射辐射流相遇时，局域能量及有效质量参数可急剧增长，称为\textbf{质量暴涨}(mass inflation)。因此受扰动的内视界可演变为曲率奇性，理想图中反复出现的平直外部区不代表一般坍缩的真实后续。
+
+为看清两支视界的坐标性质，定义 $\d r_*/\d r=f^{-1}$。对 $0<|Q|<M$ 积分得
+\[
+    r_*=r+\frac{r_+^2}{r_+-r_-}\ln\left|\frac{r-r_+}{M}\right|
+       -\frac{r_-^2}{r_+-r_-}\ln\left|\frac{r-r_-}{M}\right|.
+\]
+取 $v=t+r_*$ 后，径向线元化为 $-f\d v^2+2\d v\,\d r$，在两根处均无发散；出射与入射两族再经不同坐标片拼接，才得到上述最大解析延拓。内视界是 Cauchy 视界，穿过它之后的区域不能由原外部初始资料唯一决定。
+
+若要同时展现两支类光视界，可设 $u=t-r_*$、$v=t+r_*$，并对每个根分别记 $k_\pm=f'(r_\pm)/2$。在相应坐标片取 $U_\pm=-\e^{-k_\pm u}$、$V_\pm=\e^{k_\pm v}$，则径向线元 $-f\,\d u\,\d v=f\,\d U_\pm\,\d V_\pm/(k_\pm^2U_\pm V_\pm)$；由于 $f\e^{-2k_\pm r_*}$ 在 $r=r_\pm$ 趋于有限非零值，该片消除了相应视界的坐标奇性。两种片在重叠区衔接，继续延拓才得到无限重复的因果块。
+
+恢复 SI 单位，RN 黑洞的条件为 $|q|\leqslant\sqrt{4\pi\epsilon_0G}\,m$。质子的 $e/(\sqrt{4\pi\epsilon_0G}\,m_p)\simeq1.11\times10^{18}$，远超此界；因此不能把质子当作经典 RN 黑洞，形式上代入其质量、电荷只会落入无视界的参数区。
 
 
-\section{星体内部结构}\label{sec:stellar-structure}
+\section{星体结构与引力坍缩}\label{sec:stellar-structure}
+
+静态 Schwarzschild 解说明真空黑洞可以存在，却没有说明它怎样从普通物质形成。恒星失去支撑后持续收缩，密度与时空曲率随之增大，这一动力学过程称为\textbf{引力坍缩}(gravitational collapse)。坍缩并不必然产生黑洞：质量较小的星体可以形成白矮星或中子星，外层物质也可能在爆发中被抛出。只有当剩余物质不能建立新的稳定平衡，并收缩到形成陷获区域时，黑洞才会出现。
+
+白洞、第二外部区域及 Einstein--Rosen 桥属于永恒真空 Schwarzschild 解的整体结构。由恒星坍缩形成的实际黑洞一般只包含一个外部区域与未来黑洞区域，并不产生完整的白洞和第二外部区域。
+
+嵌入图画法也适用于静态恒星的等时赤道面：若星内 $m(r)=4\pi\int_0^r\rho(\bar r)\bar r^2\d\bar r$，其诱导度规为 $\d\ell^2=[1-2m(r)/r]^{-1}\d r^2+r^2\d\phi^2$，故在三维欧氏空间中的嵌入满足 $\d z/\d r=\pm\sqrt{2m(r)/[r-2m(r)]}$。在星体表面 $m(R)=M$ 后，便接上外部的 Flamm 抛物面。普通静态恒星的空间截面具有正则中心和一个外端；双外端的图像来自全真空 Kruskal 的 $T=0$ 切片。
 
 黑洞形成以前，星体是否继续坍缩取决于物质能否建立静力平衡。先研究球对称理想流体，其能量密度、压强分别记为 $\rho(r),p(r)$，星体表面 $r=R$ 满足 $p(R)=0$。本节沿用 $G=c=1$；讨论费米气体时保留 $\hbar$。
 
@@ -615,12 +617,10 @@ $b(r)$ 称为\textbf{形状函数}(shape function)，喉半径 $r_0$ 满足 $b(r
     W=-\int_0^R\frac{m}{r}\,\d m=-4\pi\int_0^R m\rho r\,\d r,\qquad
     U=4\pi\int_0^R(\rho-m_Nn)r^2\,\d r,
 \]
-其中 $m_N,n$ 是核子静质量和数密度，后一式采用非相对论近似，并将粒子静能从 $\rho$ 中扣除。
-
-在广义相对论中，写静态球对称线元为
+其中 $m_N,n$ 是核子静质量和数密度，后一式采用非相对论近似，并将粒子静能从 $\rho$ 中扣除。静态球对称线元为
 \[
     \d s^2=-\e^{2\nu(r)}\d t^2+\e^{2\lambda(r)}\d r^2+r^2\d\Omega^2,
-    \qquad T_{\mu\nu}=(\rho+p)u_\mu u_\nu+pg_{\mu\nu},\quad u=\e^{-\nu}\p_t.
+    \quad T_{\mu\nu}=(\rho+p)u_\mu u_\nu+pg_{\mu\nu},\quad u=\e^{-\nu}\p_t.
 \]
 定义 $\e^{-2\lambda}=1-2m(r)/r$。Einstein 方程的 $tt$、$rr$ 分量与 $\nabla_\mu T^{\mu r}=0$ 依次给出
 \[
@@ -702,7 +702,7 @@ $b(r)$ 称为\textbf{形状函数}(shape function)，喉半径 $r_0$ 满足 $b(r
 若把内解形式延至 $2M<R<9M/4$，压强的分母会在 $r_\infty^2=9R^2-4R^3/M$ 处为零，故不能得到正则静态星。均匀密度解是不可压缩的理想化模型；真实物态还须满足声速 $c_s^2=(\partial p/\partial\rho)_s\leqslant1$。因果性可进一步约束紧致度，但具体数值界还涉及物态、匹配条件及稳定性，不能从这个不可压缩解直接推出。
 Newton 均匀球的引力势能为 $W=-3M^2/(5R)$；这一结果稍后也可作为多方球 $n_*\to0$ 极限的核对。
 
-\subsection{多方球与稳定性}
+\subsection{多方球与稳定性*}
 
 白矮星和低密度中子星的极限物态常近似为 $p=K\rho^\gamma$。记多方指标 $n_*=1/(\gamma-1)$，令
 \[
@@ -731,7 +731,7 @@ Newton 均匀球的引力势能为 $W=-3M^2/(5R)$；这一结果稍后也可作�
 \]
 固定质量作整体径向伸缩时，$U\propto R^{-3(\gamma-1)}$ 而 $W\propto-R^{-1}$；平衡点的二阶变分表明 $\gamma>4/3$ 稳定、$6/5<\gamma<4/3$ 不稳定，$\gamma=4/3$ 是临界值。均匀密度星的 $\rho=\text{常数}$ 与有限 $\gamma$ 的多方物态在全星范围并不相容，不能把上述多方球势能式直接套入该解。
 
-\subsection{白矮星的电子简并压}
+\subsection{白矮星的电子简并压*}
 
 Chandrasekhar 质量的存在还可由 Pauli 原理作量纲估计。设白矮星有 $N$ 个电子，每个核含 $Z$ 个质子、$A$ 个核子，则 $p_F\sim\hbar N^{1/3}/R$；令 $\mu_e=A/Z$，忽略数值形状因子时，电子总能量与引力能之和近似为 $E_0(p)\simeq N\sqrt{p^2+m_e^2}-\mu_e^2m_N^2N^{5/3}p/(2\hbar)$。写 $q=(N/N_f)^{2/3}$、$N_f=(2\hbar/\mu_e^2m_N^2)^{3/2}$，则 $N<N_f$ 时有有限极小值 $p_0=m_eq/\sqrt{1-q^2}$、$E_0(p_0)=Nm_e\sqrt{1-q^2}$；$N>N_f$ 时该近似在 $p\to\infty$ 不再有下界。相应质量尺度 $\mu_e m_NN_f=2^{3/2}M_{\rm Pl}^3/(\mu_e^2m_N^2)$，其中 $M_{\rm Pl}=\sqrt\hbar$；前面的 $2^{3/2}$ 只属此量纲估计，严格多方球解给出 $\sqrt{3\pi}\,\omega_3/2\simeq3.10$。历史上 Fowler 于 1926 年先建立非相对论简并模型，随后对电子相对论运动的处理才揭示质量上限。
 
@@ -793,7 +793,7 @@ $n_*=3$，于是 $M$ 不再随 $\rho_c$ 增加。这给出\textbf{Chandrasekhar 
 \end{equation}
 这里 $\kappa_{\rm TF}^{-1}\simeq7.8\times10^3\mu_e^{-1}\,\mathrm{km}$，长度尺度已与地球半径同量级。数值解中 $M$ 随 $z_c$ 单调增加；$z_c\to\infty$ 时式 \eqref{eq:white-dwarf-chandrasekhar-ode} 化为前述 $n_*=3$ Lane--Emden 方程，$\xi_1^2|\varphi'(\xi_1)|\to\omega_3$，因而回到 $M_{\rm Ch}$。较精细的白矮星物态还会受库仑修正、电子俘获、离子晶格化、早期等离激元中微子散热及高密度低温核反应影响；这些不改变理想模型给出的主导质量尺度。
 
-\subsection{中子星的物态}
+\subsection{中子星的物态*}
 
 若电子被质子俘获，物质趋于中子化。先把中子视为零温、无相互作用的费米气体，仍有 $n_n=p_F^3/(3\pi^2\hbar^3)$，但中子的静能与动能都必须计入能量密度：
 \eq{
@@ -829,7 +829,7 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
 
 热辐射测半径时须区分表面半径 $R$ 与远处推得的表观半径 $R_\infty=R/\sqrt{1-2M/R}$。若远处测得温度 $T_\infty$、热流量 $F_\infty$，理想黑体关系是 $F_\infty=\sigma_{\rm SB}T_\infty^4(R_\infty/D)^2$；距离、光谱大气和发射区域的模型都会影响由此反推的 $R$。RX~J1856.5--3754 的早期分析以视差距离 $D\simeq117\pm12\,\mathrm{pc}$、假定质量 $1.4M_\odot$ 推得 $R_\infty\simeq15\,\mathrm{km}$；另一次当时的拟合给出 $R\simeq14\,\mathrm{km}$，均须附带相应光谱模型。近乎侧视的脉冲双星则可利用 Shapiro 时间延迟测伴星质量与轨道倾角，再结合 Kepler 轨道参数求出脉冲星质量。J1614--2230 的早期计时结果约为 $1.97\pm0.04M_\odot$；它作为当时近 $2M_\odot$ 的实例，说明高密度物态不能过软。
 
-\subsection{非转动中子星的质量界}
+\subsection{非转动中子星的质量界*}
 
 高密度核物态尚有不确定性，因此质量上界必须附带物态假设。以下先要求静态球星为各向同性理想流体，$\rho\geqslant0$、$p\geqslant0$、$\d p/\d\rho\geqslant0$，并假设低于匹配密度 $\rho_t$ 的包层物态已知；因 TOV 方程给出 $p'<0$，密度随半径不增。令 $\rho(r_t)=\rho_t$、$p_t=p(r_t)$、$m_t=m(r_t)$。正则静态解在星内须有 $2m(r)<r$，所以单用平均密度便得 $4\pi\rho_t r_t^3/3\leqslant m_t<r_t/2$；这已使核的质量与半径有界，但尚非最紧界。
 
@@ -855,7 +855,7 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
 
 铁核坍缩到核密度附近时，核子短程排斥会使物态突然变硬，原中子星核心的反弹形成向外冲击波；冲击波能否驱走外层还取决于中微子输运与能量沉积。有些核心先形成原中子星，随后因回落吸积超过稳定质量而坍缩成黑洞。初生原中子星经数秒至数十秒的中微子冷却和失轻子过程，才趋向以下冷的 $\beta$ 平衡模型；释放的结合能可达重子静质量的约一成。超新星 1987A 的数秒中微子脉冲为此冷却过程提供了早期观测检验。
 
-\subsection{中子星的转动与冷却}
+\subsection{中子星的转动与冷却*}
 
 转动到赤道物质将要脱离星体时，Newton 量级条件为 $\Omega\lesssim\Omega_K\sim(GM/R^3)^{1/2}$，或 $P\gtrsim2\pi(R^3/GM)^{1/2}$；形变和广义相对论会改变准确极限。对 $M=1.4M_\odot$、$R\sim13\,\mathrm{km}$，$\Omega_K$ 约为 $0.9\times10^4\,\mathrm{s^{-1}}$。早期发现的 PSR B1937+21 自转周期为 $1.558\,\mathrm{ms}$，其角速度仍低于上述质量抛射尺度，非转动模型尚可作初步估计；更短的周期连同质量测量才会对物态方程提出更强约束，精确判断仍须转动星模型。
 
@@ -872,7 +872,7 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
 
 简并核物质的基本中微子反应有直接 Urca 过程 $n\to p+e^-+\bar\nu_e$ 与 $p+e^-\to n+\nu_e$。各费米子只能在费米面附近参与，故动量守恒要求 $p_{F,n}\leqslant p_{F,p}+p_{F,e}$。只含 $n,p,e$ 且电中性的近似给质子分数门槛 $x_p\geqslant1/9$；加入介子、超子或缪子时门槛会改变。在直接过程被禁戒的物态中，另一个核子 $N=n$ 或 $p$ 可分担动量，允许修正 Urca 过程 $N+n\to N+p+e^-+\bar\nu_e$ 与 $N+p+e^-\to N+n+\nu_e$；它们较慢，却可主导常规中微子冷却。核子超流改变热容量和反应率；若出现介子凝聚或夸克相，冷却曲线又可能显著改变。早期少量热辐射孤立星的温度测量，是支持超流模型的历史性证据，并不单独确定核芯物态。
 
-\subsection{双星中的中子星与 X 射线源}
+\subsection{双星中的中子星与 X 射线源*}
 
 双星中较重成员先膨胀并传质，随后可能坍缩为中子星；原本较轻的伴星再演化、向致密星回传物质，便产生吸积驱动的 X 射线源。若第二颗星也坍缩，系统可成为双致密星。是否仍束缚取决于超新星质量损失与踢速，因而这是一族可能的演化路径，不是每个双星的固定次序。
 
@@ -882,7 +882,7 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
       -\frac12|\bm\Omega_b\times\bm x|^2,
     \qquad \frac12v^2+\Psi=C_J,
 \end{equation}
-而运动方程多出 Coriolis 项 $-2\bm\Omega_b\times\bm v$。静止流体满足 $\bm\nabla p=-\rho_m\bm\nabla\Psi$，其中 $\rho_m$ 是质量密度；所以星面是等势面。五个平衡点中，三个共线点为不稳定点；经过内拉格朗日点 $L_1$ 的临界等势面界定洛希瓣，星体充满它后物质可沿 $L_1$ 外溢。另两个等边点的线性化在较小质量占比 $\mu<(9-\sqrt{69})/18\simeq0.03852$ 时为椭圆型；这项线性判据本身不证明非线性稳定。
+而运动方程多出 Coriolis 项 $-2\bm\Omega_b\times\bm v$。静止流体满足 $\bm\nabla p=-\rho_m\bm\nabla\Psi$，其中 $\rho_m$ 是质量密度；所以星面是等势面。五个平衡点中，三个共线点为不稳定点；经过内 Lagrange 点 $L_1$ 的临界等势面界定 Roche 瓣，星体充满它后物质可沿 $L_1$ 外溢。另两个等边点的线性化在较小质量占比 $\mu<(9-\sqrt{69})/18\simeq0.03852$ 时为椭圆型；这项线性判据本身不证明非线性稳定。
 
 X 射线天文学原先曾以寻找冷却中子星为目标。1962 年发现的 Sco X-1 却远比单纯冷却面明亮，后来识别为吸积双星；1970 年发射的 Uhuru 发现大量 X 射线源，包括有 $1.24\,\mathrm s$ 自转调制且有 $1.70017\,\mathrm d$ 轨道调制的 Her X-1，以及后来成为黑洞候选的天鹅座 X-1。1970 年代中期发现的分钟量级 X 射线暴，又表明吸积中子星的表层可发生与持续吸积不同的暂现过程。Uhuru 还揭示星系团中约 $10^7$--$10^8\,\mathrm K$ 的热气体；1978 年发射的 Einstein 天文台则大幅提高 X 射线成像的角分辨。这些名称、计数和仪器性能均作观测史示例。
 
@@ -895,9 +895,9 @@ X 射线天文学原先曾以寻找冷却中子星为目标。1962 年发现的 
 \end{equation}
 取 $B_*\sim10^{12}\,\mathrm G$、$R\sim10\,\mathrm{km}$、$\dot M\sim10^{17}\,\mathrm{g\,s^{-1}}$，有 $r_A$ 为数千公里量级。偶极磁力线满足 $\sin^2\theta/r=\text{常数}$，故 $\sin^2\theta_0\simeq R/r_A$，一处极冠的面积 $A\simeq\pi R^3/r_A\sim1\,\mathrm{km^2}$。这些估计假设近球形自由落流；吸积盘会改变系数及内缘位置。
 
-供质的途径包括强星风、伴星越过洛希瓣，以及 X 射线照热伴星表面后诱发的外流。按典型量级，O/B 超巨星风的失质量率约 $10^{-7}$--$10^{-6}M_\odot/\mathrm{yr}$，被致密星捕获约 $10^{-9}M_\odot/\mathrm{yr}$ 即足以产生明亮 X 射线；洛希瓣溢流可达 $10^{-8}$--$10^{-3}M_\odot/\mathrm{yr}$，却也可能因柱密度超过约 $1\,\mathrm{g\,cm^{-2}}$ 而遮蔽 keV 光子。持续且近球对称的氢等离子体辐射还受后文 \S\ref{sec:eddington-limit} 的 Eddington 光度限制；盘、束射及暂现过程不满足该简单球对称假设。
+供质的途径包括强星风、伴星越过 Roche 瓣，以及 X 射线照热伴星表面后诱发的外流。按典型量级，O/B 超巨星风的失质量率约 $10^{-7}$--$10^{-6}M_\odot/\mathrm{yr}$，被致密星捕获约 $10^{-9}M_\odot/\mathrm{yr}$ 即足以产生明亮 X 射线；Roche 瓣溢流可达 $10^{-8}$--$10^{-3}M_\odot/\mathrm{yr}$，却也可能因柱密度超过约 $1\,\mathrm{g\,cm^{-2}}$ 而遮蔽 keV 光子。持续且近球对称的氢等离子体辐射还受后文 \S\ref{sec:eddington-limit} 的 Eddington 光度限制；盘、束射及暂现过程不满足该简单球对称假设。
 
-低质量 X 射线双星可由约 $0.5$--$1M_\odot$ 的伴星在数小时轨道中越过洛希瓣而供质。以供质星质量 $M_1$、伴星质量 $M_2$ 记其近似洛希半径，则在 $0<M_1/M_2<0.8$ 时，$R_{\rm L}\simeq0.46a[M_1/(M_1+M_2)]^{1/3}$。外流保有角动量，通常先形成吸积盘；盘的光学发射可盖过暗伴星，静息期才较容易看到后者的吸收谱线。没有明显脉冲可由较弱磁场、磁轴近乎对准自转轴或热斑不明显解释，不能单凭此断定中心没有中子星。
+低质量 X 射线双星可由约 $0.5$--$1M_\odot$ 的伴星在数小时轨道中越过 Roche 瓣而供质。以供质星质量 $M_1$、伴星质量 $M_2$ 记其近似 Roche 半径，则在 $0<M_1/M_2<0.8$ 时，$R_{\rm L}\simeq0.46a[M_1/(M_1+M_2)]^{1/3}$。外流保有角动量，通常先形成吸积盘；盘的光学发射可盖过暗伴星，静息期才较容易看到后者的吸收谱线。没有明显脉冲可由较弱磁场、磁轴近乎对准自转轴或热斑不明显解释，不能单凭此断定中心没有中子星。
 
 吸积来的氢、氦在星面堆积。简单表层模型在约米深处形成密度约 $10^4$--$10^6\,\mathrm{g\,cm^{-3}}$ 的氢、氦燃烧层。较深的氦层因反应率对温度敏感、部分简并物质难以随升温膨胀，容易热失控；常规 p--p 链不够敏感，热 CNO 循环在很高反应率时又受约 $10^2\,\mathrm s$ 的 $\beta$ 衰变寿命限制。约 $10^{21}\,\mathrm g$ 的可燃物积累后，氦闪可放出约 $10^{39}\,\mathrm{erg}$，若 $\dot M\sim10^{17}\,\mathrm{g\,s^{-1}}$，重现时间为数小时。氦聚变每核子仅释放约 $1\,\mathrm{MeV}$，远低于吸积释放的约百 MeV，故暴发的长期平均能量约为持续吸积辐射的百分之一。暴发通常几秒内升起、约一分钟衰退；其后黑体谱冷却可由 $L=4\pi R_{\rm bb}^2\sigma T_{\rm eff}^4$ 估发射半径。在早期观测例中，初期的光球膨胀可使拟合半径达约 $100\,\mathrm{km}$，约十五秒后回到中子星尺度 $10\,\mathrm{km}$；晚几秒出现的光学增强则可由盘的重处理解释，对应盘的尺度约为 $10^6\,\mathrm{km}$。例如 Rapid Burster 除每隔约 $3$--$4\,\mathrm h$ 的热核暴外，还可在活跃期一日内出现数千次更短的吸积流失稳型暴发。
 
@@ -912,10 +912,6 @@ X 射线天文学原先曾以寻找冷却中子星为目标。1962 年发现的 
       \left(\frac{\dot M}{\dot M_{\rm Edd}}\right)^{-3/7}.
 \end{equation}
 这给出理想化的自转加速线，准确系数受盘磁场耦合影响。B1937+21 的早期推算偶极场比常见射电脉冲星小约 $10^4$ 倍；有约 $10^{-2}M_\odot$ 伴星的遮食脉冲星 B1957+20 则说明伴星还可能受脉冲星风剥蚀。这些都是回收演化的历史例子；有关自转能损耗的计时公式见第四章 \S\ref{sec:gw-cstars}。
-
-\section{引力坍缩}
-
-静态 Schwarzschild 解说明真空黑洞可以存在，却没有说明它怎样从普通物质形成。恒星失去支撑后持续收缩，密度与时空曲率随之增大，这一动力学过程称为\textbf{引力坍缩}(gravitational collapse)。坍缩并不必然产生黑洞：质量较小的星体可以形成白矮星或中子星，外层物质也可能在爆发中被抛出。只有当剩余物质不能建立新的稳定平衡，并收缩到形成陷获区域时，黑洞才会出现。
 
 \subsection{从静力平衡到持续坍缩}
 
@@ -1060,29 +1056,9 @@ $\chi=\chi_b$ 是星体表面，面积半径为 $R(\tau)=a(\tau)\sin\chi_b$。�
 
 真实坍缩还伴随压强、激波、磁场、自转、物质抛射和引力辐射。若坍缩后形成孤立的旋转黑洞，外部扰动通常向无穷远辐射或落入视界，几何趋向由质量和角动量描述的 Kerr 黑洞。尽管内部结构远比尘埃模型复杂，陷获面的形成、事件视界的整体定义以及测地线不完备，仍构成理解黑洞产生的基本框架。
 
-\section{RN 黑洞的整体结构}
-
-前文已由 Einstein--Maxwell 方程得到 RN 度规。其静态函数可分解为 $f(r)=1-2M/r+Q^2/r^2=(r-r_+)(r-r_-)/r^2$，其中 $r_\pm=M\pm\sqrt{M^2-Q^2}$，且 $r_++r_-=2M$、$r_+r_-=Q^2$。
-当 $M>|Q|>0$ 时，$r_+$ 是外事件视界，$r_-$ 是内 Cauchy 视界；$M=|Q|>0$ 时两者合并成极端视界；$M<|Q|$ 时没有视界，$r=0$ 奇性裸露。非极端带电解在 $r_+<r$ 与 $0<r<r_-$ 两区的 $r=\text{常数}$ 面是类时的，在 $r_-<r<r_+$ 则是类空的。$r=0$ 奇性因此为类时，与 $Q=0$ 时 Schwarzschild 的类空奇性不同。理想亚极端解的最大解析延拓跨越内、外视界，因果块反复出现；极端解两视界合并，其 Penrose 图不是直接把两条视界重合画在亚极端图上。内视界附近的扰动无限蓝移，这一规则的延拓不能直接当作真实坍缩的内部。
-
-中性因果测地线的径向运动还显示带电奇性的特殊性。利用球对称性取赤道面，记 $E=f\dot t$、$L=r^2\dot\phi$，并令 $\epsilon=1,0$ 分别表示单位质量类时线和类光线，则 $\dot r^2=E^2-f(\epsilon+L^2/r^2)$。当 $Q\ne0$ 且 $r\to0$ 时，$f\sim Q^2/r^2$；类时线及 $L\ne0$ 的类光线均受有效势阻挡。只有 $L=0$ 的径向类光线可取 $\dot r=\pm E$，在有限仿射参数内抵达曲率奇性。因此，理想 RN 最大延拓类时测地完备，却类光测地不完备。加速的类时线虽可在数学上通向 $r=0$，沿这种线的累计固有加速度 $\int |a|\,\d\tau$ 必发散。
-
-理想最大延拓因此不整体双曲。内视界的蓝移还有更具体的后果：沿所选外部区域的晚时入射信号汇聚的那支未来内视界，趋近视界的观者可在有限固有时间内接收到外部任意晚时刻发出的信号；微弱的入射与出射辐射流相遇时，局域能量及有效质量参数可急剧增长，称为\textbf{质量暴涨}(mass inflation)。因此受扰动的内视界可演变为曲率奇性，理想图中反复出现的平直外部区不代表一般坍缩的真实后续。
-
-为看清两支视界的坐标性质，定义 $\d r_*/\d r=f^{-1}$。对 $0<|Q|<M$ 积分得
-\[
-    r_*=r+\frac{r_+^2}{r_+-r_-}\ln\left|\frac{r-r_+}{M}\right|
-       -\frac{r_-^2}{r_+-r_-}\ln\left|\frac{r-r_-}{M}\right|.
-\]
-取 $v=t+r_*$ 后，径向线元化为 $-f\d v^2+2\d v\,\d r$，在两根处均无发散；出射与入射两族再经不同坐标片拼接，才得到上述最大解析延拓。内视界是 Cauchy 视界，穿过它之后的区域不能由原外部初始资料唯一决定。
-
-若要同时展现两支类光视界，可设 $u=t-r_*$、$v=t+r_*$，并对每个根分别记 $k_\pm=f'(r_\pm)/2$。在相应坐标片取 $U_\pm=-\e^{-k_\pm u}$、$V_\pm=\e^{k_\pm v}$，则径向线元 $-f\,\d u\,\d v=f\,\d U_\pm\,\d V_\pm/(k_\pm^2U_\pm V_\pm)$；由于 $f\e^{-2k_\pm r_*}$ 在 $r=r_\pm$ 趋于有限非零值，该片消除了相应视界的坐标奇性。两种片在重叠区衔接，继续延拓才得到无限重复的因果块。
-
-恢复 SI 单位，RN 黑洞的条件为 $|q|\leqslant\sqrt{4\pi\epsilon_0G}\,m$。质子的 $e/(\sqrt{4\pi\epsilon_0G}\,m_p)\simeq1.11\times10^{18}$，远超此界；因此不能把质子当作经典 RN 黑洞，形式上代入其质量、电荷只会落入无视界的参数区。
-
 \section{KN 黑洞}\label{sec:KN}
 
-前述 Schwarzschild 与 Reissner--Nordstr\"om 解都是非旋转的，后者只是在前者的基础上加入电荷，而实际天体还可具有角动量。在四维、渐近平直的 Einstein--Maxwell 理论中，描述稳态旋转带电黑洞的精确解是 \textbf{Kerr--Newman 解}，简称 KN 解。本节继续采用 $G=c=1$，不考虑磁单极；其三个参量将分别解释为质量 $M$、角动量 $J$ 和电荷 $Q$。
+前述 Schwarzschild 与 RN 解都是非旋转的，后者只是在前者的基础上加入电荷，而实际天体还可具有角动量。在四维、渐近平直的 Einstein--Maxwell 理论中，描述稳态旋转带电黑洞的精确解是 \textbf{Kerr-Newman 解}，简称 KN 解。本节采用 $G=c=1$，不考虑磁单极；其三个参量将分别解释为质量 $M$、角动量 $J$ 和电荷 $Q$。
 
 \subsection{轴对称度规}
 
@@ -1098,7 +1074,7 @@ $\chi=\chi_b$ 是星体表面，面积半径为 $R(\tau)=a(\tau)\sin\chi_b$。�
 \]
 所有系数只依赖 $x^1,x^2$。进一步可在二维轨道空间中选取正交坐标，将 $h_{AB}$ 对角化。这里的 $g_{t\phi}$ 是旋转的关键：它使局域惯性系相对于无穷远发生拖曳。一般含任意物质的轴对称度规未必满足圆性条件，故不能仅凭对称性就删去所有 $t,x^A$ 与 $\phi,x^A$ 交叉项。
 
-Kerr--Newman 时空在 $a\ne0$ 时是稳态而非静态。试令 $\phi'=\phi-\omega(r,\theta)t$，其中 $\omega=-g_{t\phi}/g_{\phi\phi}$；虽可在给定点消去 $\d t\,\d\phi'$ 交叉项，但 $\d\phi-\omega\d t=\d\phi'+t\,\d\omega$。由于 $\omega$ 随 $r,\theta$ 变化，新度规显含 $t$，不能靠这一变换同时保持显式稳态性和对角形式。自旋带来的拖曳因此不是一项可在全域消去的坐标效应。
+KN 时空在 $a\ne0$ 时是稳态而非静态。试令 $\phi'=\phi-\omega(r,\theta)t$，其中 $\omega=-g_{t\phi}/g_{\phi\phi}$；虽可在给定点消去 $\d t\,\d\phi'$ 交叉项，但 $\d\phi-\omega\d t=\d\phi'+t\,\d\omega$。由于 $\omega$ 随 $r,\theta$ 变化，新度规显含 $t$，不能靠这一变换同时保持显式稳态性和对角形式。自旋带来的拖曳因此不是一项可在全域消去的坐标效应。
 
 保持 $x^A$ 不变、以角速度 $\Omega=\d\phi/\d t$ 运动的稳态观者具有 4-速度 $u=u^t(\xi+\Omega\psi)$。其类时条件为
 \[
@@ -1106,9 +1082,7 @@ Kerr--Newman 时空在 $a\ne0$ 时是稳态而非静态。试令 $\phi'=\phi-\om
 \]
 这将在下文同时刻画能层中的拖曳和视界上的共同角速度。
 
-\paragraph{圆性与弱刚性}
-上述圆性还有一个直接结果。记 $X=g_{\phi\phi}$、$W=g_{t\phi}$、$V=-g_{tt}$，并令 $\mathcal D=VX+W^2$、$\omega=-W/X$。则 $\zeta=\xi+\omega\psi$ 满足 $\zeta\cdot\psi=0$、$\zeta^2=-\mathcal D/X$。在离开旋转轴、$X>0$ 的规则区域，若 $\mathcal D=0$ 构成规则超曲面，它就是类光面，而且 $\omega$ 在其每个连通分支上为常数 $\Omega_H$；因此它是 $\chi=\xi+\Omega_H\psi$ 的 Killing 视界。这称为\textbf{弱刚性定理}；它以圆性为前提，并不代替由稳态性推出轴对称性的强刚性定理。
-
+上述圆性还有一个直接结果。记 $X=g_{\phi\phi}$、$W=g_{t\phi}$、$V=-g_{tt}$，并令 $\mathcal D=VX+W^2$、$\omega=-W/X$。则 $\zeta=\xi+\omega\psi$ 满足 $\zeta\cdot\psi=0$、$\zeta^2=-\mathcal D/X$。在离开旋转轴、$X>0$ 的规则区域，若 $\mathcal D=0$ 构成规则超曲面，它就是类光面，而且 $\omega$ 在其每个连通分支上为常数 $\Omega_H$；因此它是 $\chi=\xi+\Omega_H\psi$ 的 Killing 视界。此称\textbf{弱刚性定理}；它以圆性为前提，并不代替由稳态性推出轴对称性的强刚性定理。
 为看清关键一步，以 $k=g_{t\mu}\d x^\mu$、$m=g_{\phi\mu}\d x^\mu$ 表示两 Killing 场对应的微分式。圆性等价于 $k\wedge m\wedge\d k=k\wedge m\wedge\d m=0$。利用 Killing 对称性展开外微分，可得
 \[
     \d\mathcal D\wedge k\wedge m=\mathcal D\,\d(k\wedge m),
@@ -1117,14 +1091,14 @@ Kerr--Newman 时空在 $a\ne0$ 时是稳态而非静态。试令 $\phi'=\phi-\om
 \]
 在 $\mathcal D=0$ 上，两式右端均为零，故 $\nabla\mathcal D$、$\nabla\omega$ 都在 $\xi,\psi$ 张成的平面内；它们又因稳态轴对称性而垂直于该平面。该处二者的交集只有 $\zeta$ 这个类光方向，所以超曲面的法矢类光，而 $\omega$ 沿其所有切向不变。退化视界须另用正则坐标取极限，不能在 $\d\mathcal D=0$ 时直接沿用这一坐标证明。
 
-\subsection{Kerr--Newman 度规}
+\subsection{KN 度规}
 
 取 Boyer--Lindquist 坐标 $(t,r,\theta,\phi)$，定义
 \begin{equation}
     \Sigma=r^2+a^2\cos^2\theta,\quad
     \Delta=r^2-2Mr+a^2+Q^2,
 \end{equation}
-则 Kerr--Newman 度规为（证明从略）
+则 KN 度规为（证明从略）
 \begin{equation}\label{eq:kn-metric}
 \begin{split}
     \d s^2={}&-\frac{\Delta}{\Sigma}
@@ -1168,9 +1142,9 @@ g^{rr}=\frac\Delta\Sigma,\quad g^{\theta\theta}=\frac1\Sigma.
 也可直接用远处球面的通量识别这些参量。设 $u^\mu$ 为该球面所在空间切片的未来单位法向，$s^\mu$ 为切片内的外向单位法向，定向面元取 $\d S_{\mu\nu}=(s_\mu u_\nu-u_\mu s_\nu)\d^2V$。Maxwell 与 Komar 积分分别给出
 \[
 \begin{gathered}
- Q=-\frac1{8\pi}\lim_{S\to\infty}\oint_S F^{\mu\nu}\,\d S_{\mu\nu},\qquad
- M=-\frac1{8\pi}\lim_{S\to\infty}\oint_S\nabla^\mu\xi^\nu\,\d S_{\mu\nu},\\
- J=\frac1{16\pi}\lim_{S\to\infty}\oint_S\nabla^\mu\psi^\nu\,\d S_{\mu\nu}=Ma.
+ Q=-\frac1{8\pi}\lim_{S\to\infty}\int_S F^{\mu\nu}\,\d S_{\mu\nu},\qquad
+ M=-\frac1{8\pi}\lim_{S\to\infty}\int_S\nabla^\mu\xi^\nu\,\d S_{\mu\nu},\\
+ J=\frac1{16\pi}\lim_{S\to\infty}\int_S\nabla^\mu\psi^\nu\,\d S_{\mu\nu}=Ma.
 \end{gathered}
 \]
 电荷式的符号与本书 $A_t\sim Q/r$ 及上述面元方向相配；电真空中质量和角动量的纯 Komar 积分一般须取无穷远极限，有限球面之间还含电磁场贡献。
@@ -1183,9 +1157,9 @@ g^{rr}=\frac\Delta\Sigma,\quad g^{\theta\theta}=\frac1\Sigma.
 \end{equation}
 另外 $E_{\hat\theta}=O(r^{-4})$，$E_{\hat\phi}=B_{\hat\phi}=0$。磁场的偶极矩为 $\mu=Qa=(Q/M)J$。按 $\mu=g_{\rm gyro}QJ/(2M)$ 定义回转磁因子，得到 $g_{\rm gyro}=2$。这个结果只涉及远场多极矩，与电子的同一数值并不意味着黑洞有电子的微观结构。
 
-$a$ 因而是单位质量角动量。置 $Q=0$ 得 Kerr 解，置 $a=0$ 得 Reissner--Nordstr\"om 解，再置 $a=Q=0$ 便退化为 Schwarzschild 解。Boyer--Lindquist 坐标中的 $r$ 不是面积半径；$r=\text{常数}$ 的二维曲面一般也不是圆球。
+$a$ 因而是单位质量角动量。置 $Q=0$ 得 Kerr 解，置 $a=0$ 得 RN 解，再置 $a=Q=0$ 便退化为 Schwarzschild 解。Boyer--Lindquist 坐标中的 $r$ 不是面积半径；$r=\text{常数}$ 的二维曲面一般也不是圆球。
 
-另一种写法更便于辨认平直背景和环。用式 \eqref{eq:kn-ingoing} 的 $v,\tilde\phi$ 置 $T=v-r$、$x+\mathrm{i}y=(r+\mathrm{i}a)\e^{\mathrm{i}\tilde\phi}\sin\theta$、$z=r\cos\theta$，则\textbf{Kerr--Schild 坐标}下
+另一种写法更便于辨认平直背景和环。用式 \eqref{eq:kn-ingoing} 的 $v,\tilde\phi$ 置 $T=v-r$、$x+\i y=(r+\i a)\e^{\i \tilde\phi}\sin\theta$、$z=r\cos\theta$，则\textbf{Kerr--Schild 坐标}下
 \begin{equation}\label{eq:kn-kerr-schild}
     g=\eta+\frac{2Mr-Q^2}{\Sigma}\,k\otimes k,
     \quad \eta=-\d T^2+\d x^2+\d y^2+\d z^2,
@@ -1196,7 +1170,7 @@ $a$ 因而是单位质量角动量。置 $Q=0$ 得 Kerr 解，置 $a=0$ 得 Reis
       +\frac{ry-ax}{r^2+a^2}\d y+\frac zr\d z,
     \quad \frac{x^2+y^2}{r^2+a^2}+\frac{z^2}{r^2}=1.
 \]
-$k$ 对 $\eta$ 和 $g$ 都是类光的。取 $M,Q\to0$ 即得 Minkowski 度规。旋转情形 $a\ne0$ 下，$r=0$ 对应 $z=0,\ x^2+y^2\leqslant a^2$ 的圆盘，其边界 $x^2+y^2=a^2$ 才是 $\Sigma=0$ 的环奇性。圆盘内部允许向负 $r$ 的解析延拓。
+$k$ 对 $\eta$ 和 $g$ 都是类光的。取 $M,Q\to0$ 即得闵氏度规。旋转情形 $a\ne0$ 下，$r=0$ 对应 $z=0,\ x^2+y^2\leqslant a^2$ 的圆盘，其边界 $x^2+y^2=a^2$ 才是 $\Sigma=0$ 的环奇性。圆盘内部允许向负 $r$ 的解析延拓。
 
 上式的 $r=\text{常数}$ 面在平直空间坐标中是扁椭球；一般的 $\theta=\text{常数}$ 面则为共焦双曲面。要使度规光滑穿过圆盘内部，$r$ 必须随穿盘而变号，可把正、负 $r$ 两侧想成沿盘交叉接合的两层；奇环被剔除后，绕环的闭路不能连续缩为一点。在 $r\to-\infty$ 的另一渐近端，$M>0$ 的解表现为质量参数 $-M$ 的外场。
 
@@ -1204,7 +1178,7 @@ $k$ 对 $\eta$ 和 $g$ 都是类光的。取 $M,Q\to0$ 即得 Minkowski 度规�
 \begin{equation}
     r_\pm=M\pm\sqrt{M^2-a^2-Q^2}.
 \end{equation}
-当 $M^2>a^2+Q^2$ 时有两支不同的根，$r_+$ 是外事件视界，$r_-$ 是内 Cauchy 视界；这称为\textbf{亚极端}情形，其中 $a=Q=0$ 时的 $r_-=0$ 是奇性而非内视界。当 $M^2=a^2+Q^2$ 时两根合并为 $r=M$，得到\textbf{极端}黑洞，其视界退化且外部空间切片具有无限长的喉。当 $M^2<a^2+Q^2$ 时 $\Delta$ 无实根，曲率奇性裸露，所得超极端解不是黑洞；旋转时为环奇性，$a=0$ 时则为 RN 的 $r=0$ 奇性。
+当 $M^2>a^2+Q^2$ 时有两支不同的根，$r_+$ 是外事件视界，$r_-$ 是内 Cauchy 视界；此称\textbf{亚极端}情形，其中 $a=Q=0$ 时的 $r_-=0$ 是奇性而非内视界。当 $M^2=a^2+Q^2$ 时两根合并为 $r=M$，得到\textbf{极端}黑洞，其视界退化且外部空间切片具有无限长的喉。当 $M^2<a^2+Q^2$ 时 $\Delta$ 无实根，曲率奇性裸露，所得超极端解不是黑洞；旋转时为环奇性，$a=0$ 时则为 RN 的 $r=0$ 奇性。
 
 $\Sigma/\Delta$ 在 $r=r_\pm$ 发散只是 Boyer--Lindquist 坐标奇性。引入内落坐标
 \begin{equation}\label{eq:kn-ingoing}
@@ -1212,7 +1186,7 @@ $\Sigma/\Delta$ 在 $r=r_\pm$ 发散只是 Boyer--Lindquist 坐标奇性。引�
     \quad
     \d\tilde\phi=\d\phi+\frac{a}{\Delta}\d r,
 \end{equation}
-度规便可光滑穿过未来外视界；电磁势中出现的纯 $r$ 项也可由规范变换消去。对亚极端精确解继续作解析延拓，可依次穿过外视界与内视界，并在避开 $\Sigma=0$ 时穿过 $r=0$ 圆盘进入 $r<0$ 区域，继而出现更多渐近平直区域。其径向因果块与亚极端 Reissner--Nordstr\"om 时空同样形成无限链，但 KN 时空不是球对称的：把角方向全部压掉的二维 Penrose 图只能表示这一块结构，不能显示环奇性和穿过圆盘时对 $\theta$ 的依赖。
+度规便可光滑穿过未来外视界；电磁势中出现的纯 $r$ 项也可由规范变换消去。对亚极端精确解继续作解析延拓，可依次穿过外视界与内视界，并在避开 $\Sigma=0$ 时穿过 $r=0$ 圆盘进入 $r<0$ 区域，继而出现更多渐近平直区域。其径向因果块与亚极端 RN 时空同样形成无限链，但 KN 时空不是球对称的：把角方向全部压掉的二维 Penrose 图只能表示这一块结构，不能显示环奇性和穿过圆盘时对 $\theta$ 的依赖。
 
 同 RN 情形一样，内 Cauchy 视界外的初始资料不能唯一决定越过它后的场；蓝移与质量暴涨又限制了这一规则延拓对真实坍缩内部的适用性。
 
@@ -1415,7 +1389,7 @@ $\chi$ 在 $r=r_+$ 上为类光，故外视界是 Killing 视界；$\Omega_H$ �
       =-\frac{g_{t\phi}}{g_{\phi\phi}}
       =\frac{a(2Mr-Q^2)}{\mathcal A}.
 \end{equation}
-这种观者称为\textbf{零角动量观者}(zero-angular-momentum observer, ZAMO)，也称为\textbf{局域非转动观者}。这一名称可由下面的光学实验说明；它不要求观者的标架沿世界线作 Fermi--Walker 输运。
+这种观者称为\textbf{零角动量观者}(zero-angular-momentum observer, ZAMO)，也称为\textbf{局域非转动观者}。这一名称可由下面的光学实验说明；它不要求观者的标架沿世界线费移。
 
 归一化后，ZAMO 的 4-速度为
 \begin{equation}
@@ -1473,24 +1447,22 @@ $\alpha$ 是 Boyer--Lindquist 时间切片的时移。远处 $\omega\sim2J/r^3$�
     M_{{\rm irr},f}^2\geqslant M_{{\rm irr},1}^2+M_{{\rm irr},2}^2.
 \]
 若初态两个 Kerr 黑洞相距充分远、质量均为 $M$、自旋为 $a,-a$，并合末态为 Schwarzschild 黑洞，则 $M_f\geqslant\sqrt{M^2+M\sqrt{M^2-a^2}}$。以初始总质量 $2M$ 定义辐射效率，有 $\eta\leqslant1-\tfrac12\sqrt{1+\sqrt{1-a^2/M^2}}$；初态无自旋时上界约为 $29\%$，极端反向自旋时为 $50\%$。这只是面积定理允许的上界，不表示真实并合能够达到。
-例如 GW150914 的初态质量约为 $36M_\odot,29M_\odot$，末态约为 $62M_\odot$；结合所测自旋，三者的 $A_H/(16\pi)$ 约为 $1264,794,3349$ 个 $M_\odot^2$，符合面积不减。将入射粒子换成满足 $0<\omega<m\Omega_H$ 的波，散射后的能流也可超过入射能流，这称为 Misner 超辐射；其额外能量同样来自转动，而非面积的减少。
+例如 GW150914 的初态质量约为 $36M_\odot,29M_\odot$，末态约为 $62M_\odot$；结合所测自旋，三者的 $A_H/(16\pi)$ 约为 $1264,794,3349$ 个 $M_\odot^2$，符合面积不减。将入射粒子换成满足 $0<\omega<m\Omega_H$ 的波，散射后的能流也可超过入射能流，此称 Misner 超辐射；其额外能量同样来自转动，而非面积的减少。
 
 \subsection{黑洞无毛}
 
-“黑洞无毛”是若干唯一性定理的概括，而不是单独一条不附条件的定理。在四维 Einstein--Maxwell 理论中，若时空渐近平直、稳态，域外区规则且具有适当的全局条件，并假定连通的非退化事件视界以及定理所需的解析性或相应正则性，则黑洞外部由 $M,J,Q$ 唯一确定，即与某个 Kerr--Newman 解等距。若允许磁单极，还须再加入磁荷 $P$，并将许多公式中的 $Q^2$ 换成 $Q^2+P^2$。
+“黑洞无毛”是若干唯一性定理的概括，而不是单独一条不附条件的定理。在四维 Einstein--Maxwell 理论中，若时空渐近平直、稳态，域外区规则且具有适当的全局条件，并假定连通的非退化事件视界以及定理所需的解析性或相应正则性，则黑洞外部由 $M,J,Q$ 唯一确定，即与某个 KN 解等距。若允许磁单极，还须再加入磁荷 $P$，并将许多公式中的 $Q^2$ 换成 $Q^2+P^2$。
 
 这里的“稳态”只要求时间平移 Killing 场在渐近平直端为类时。唯一性证明分若干步：静态真空黑洞对应 Schwarzschild 解，静态 Einstein--Maxwell 黑洞对应 RN 解，再结合稳态轴对称性和相应正则性条件得到 KN 解。$M,J,Q$ 可由无穷远的相应积分确定；坍缩星体外场原有的独立高阶多极矩须在晚时稳态中衰减为以下形式。
 
 “无毛”并不是说外场没有高阶多极矩，而是说这些多极矩不是独立参量。以适当的质量多极矩 $M_\ell$、流多极矩 $S_\ell$ 以及电、磁多极矩 $Q_\ell,P_\ell$ 表示，KN 解满足
 \begin{equation}
-    M_\ell+\mathrm{i}S_\ell=M(\mathrm{i}a)^\ell,
+    M_\ell+\i S_\ell=M(\i a)^\ell,
     \quad
-    Q_\ell+\mathrm{i}P_\ell=(Q+\mathrm{i}P)(\mathrm{i}a)^\ell .
+    Q_\ell+\i P_\ell=(Q+\i P)(\i a)^\ell .
 \end{equation}
-例如 $M_0=M$、$S_1=J$、$M_2=-Ma^2$；一旦测得 $M,J,Q$（允许磁单极时再测得 $P$），所有更高矩都已固定。这使观测黑洞四极矩成为检验 Kerr--Newman 几何的重要思路。
-
+例如 $M_0=M$、$S_1=J$、$M_2=-Ma^2$；一旦测得 $M,J,Q$（允许磁单极时再测得 $P$），所有更高矩都已固定。这使观测黑洞四极矩成为检验 KN 几何的重要思路。
 唯一性定理也不自动证明任意坍缩解必在晚时趋于 KN 解。后者还涉及辐射衰减、视界稳定性和物质清空等动力学问题。
-
 微扰计算给新生黑洞趋于稳态的粗略时间 $t_{\rm relax}\sim10^{-3}(M/M_\odot)\,\mathrm s$，系数随扰动和自旋而变。若改变渐近条件、加入外部物质，或改用含额外标量场、非 Abel 规范场及高曲率项的引力理论，黑洞可以具有额外参量甚至真正的“毛”。因此无毛结论必须连同其理论、边界条件和正则性假设一起使用。
 
 \subsection{静态黑洞的唯一性}
@@ -1518,22 +1490,22 @@ $\alpha$ 是 Boyer--Lindquist 时间切片的时移。远处 $\omega\sim2J/r^3$�
 
 证明的核心是把其余真空方程组合成两个非负积分。令
 \[
-    F(s)=-\oint\frac{k}{s\sqrt\varpi}\,\d A,
-    \qquad G(s)=\oint\frac{-sk+4/\varpi}{\varpi}\,\d A.
+    F(s)=-\int\frac{k}{s\sqrt\varpi}\,\d A,
+    \qquad G(s)=\int\frac{-sk+4/\varpi}{\varpi}\,\d A.
 \]
-各等值面上的散度积分为零，而 Gauss--Bonnet 公式给出 $\oint{}^{(2)}R\,\d A=8\pi$，于是
+各等值面上的散度积分为零，而 Gauss--Bonnet 公式给出 $\int{}^{(2)}R\,\d A=8\pi$，于是
 \begin{align}
-    F'(s)&=-\oint\frac{\sqrt\varpi}{s}
+    F'(s)&=-\int\frac{\sqrt\varpi}{s}
        \left(\bar k_{AB}\bar k^{AB}
        +\frac{\mathcal D_A\varpi\mathcal D^A\varpi}{2\varpi^2}\right)\d A\leqslant0,\\
-    G'(s)&=-8\pi s-s\oint
+    G'(s)&=-8\pi s-s\int
        \left(2\bar k_{AB}\bar k^{AB}
        +\frac{\mathcal D_A\varpi\mathcal D^A\varpi}{\varpi^2}\right)\d A
        \leqslant-8\pi s.
 \end{align}
 代入端点值 $F(1)=8\pi\sqrt M$、$F(0)=4\pi\sqrt{\varpi_H}$、$G(1)=0$、$G(0)=4A_H/\varpi_H^2$，便得 $M\leqslant\varpi_H/4$ 和 $A_H\geqslant\pi\varpi_H^2$。另一方面，$D^2s=0$ 的通量守恒给出
 \[
-    4\pi M=\oint_{s=\mathrm{const.}}\frac{\d A}{\varpi}
+    4\pi M=\int_{s=\mathrm{const.}}\frac{\d A}{\varpi}
           =\frac{A_H}{\varpi_H}.
 \]
 三式只能同时取等号，故整个外部都有 $\bar k_{AB}=0$、$\mathcal D_A\varpi=0$。于是 $\varpi,k$ 只依赖 $s$，各二球面的曲率为常数，且 $\partial_sq_{AB}=-\varpi kq_{AB}$ 只改变其尺度。度规因此球对称，再由 Birkhoff 定理得到 Schwarzschild 解。这也给出 $\varpi_H=4M$、$A_H=16\pi M^2$，以及下文的 $\kappa=1/\varpi_H$。
@@ -1544,7 +1516,7 @@ $\alpha$ 是 Boyer--Lindquist 时间切片的时移。远处 $\omega\sim2J/r^3$�
 
 \subsection{传统框架及其局限}
 
-传统讨论以渐近平直的稳态时空和事件视界为核心：Killing 对称性给出质量、角动量、表面引力等守恒量，Raychaudhuri 方程导出面积不减定理，而相邻稳态解之间满足第一定律。这一框架最适合 Kerr--Newman 黑洞及其微扰，并自然导向“面积像熵、表面引力像温度”的四定律。Hawking 辐射进一步赋予二者真实的温度与熵，使经典黑洞力学成为半经典黑洞热力学。
+传统讨论以渐近平直的稳态时空和事件视界为核心：Killing 对称性给出质量、角动量、表面引力等守恒量，Raychaudhuri 方程导出面积不减定理，而相邻稳态解之间满足第一定律。这一框架最适合 KN 黑洞及其微扰，并自然导向“面积像熵、表面引力像温度”的四定律。Hawking 辐射进一步赋予二者真实的温度与熵，使经典黑洞力学成为半经典黑洞热力学。
 
 不过，事件视界 $\mathcal H^+=\partial J^-(\mathscr I^+)$ 是\textbf{遥感的}(teleological)：必须知道时空的完整未来才能判定它的位置。它可以为响应将来才落入的物质而在局部真空甚至平直区域中提前扩张，因此面积增量不能普遍解释为当时穿过事件视界的局域能流。它还依赖未来类光无穷远，在空间紧致时空中不能照搬；在数值演化中，也无法只由一个时刻的初始数据立即找到。
 
@@ -1554,14 +1526,14 @@ $\alpha$ 是 Boyer--Lindquist 时间切片的时移。远处 $\omega\sim2J/r^3$�
 
 \subsection{Killing 视界与表面引力}
 
-对稳态黑洞，事件视界通常同时是某个 Killing 矢量 $\chi^\mu$ 的 Killing 视界。也就是说，$\chi^\mu$ 在视界上既与视界相切又为类光，并生成其类光母线。对 Kerr--Newman 黑洞，式 \eqref{eq:kn-generator} 已给出 $\chi=\xi+\Omega_H\psi$。沿视界生成元的参数一般不是仿射参数，而满足
+对稳态黑洞，事件视界通常同时是某个 Killing 矢量 $\chi^\mu$ 的 Killing 视界。也就是说，$\chi^\mu$ 在视界上既与视界相切又为类光，并生成其类光母线。对 KN 黑洞，式 \eqref{eq:kn-generator} 已给出 $\chi=\xi+\Omega_H\psi$。沿视界生成元的参数一般不是仿射参数，而满足
 \begin{equation}
     \chi^\nu\nabla_\nu\chi^\mu=\kappa\chi^\mu,
     \quad
     \partial_\mu(\chi^\nu\chi_\nu)=-2\kappa\chi_\mu
     \quad\text{于 }\mathcal H^+ .
 \end{equation}
-比例系数 $\kappa$ 称为\textbf{表面引力}(surface gravity)。在渐近平直时空中，把 $\xi$ 归一化为无穷远处的单位时间平移便固定了 $\chi$ 的尺度，因而也固定了 $\kappa$。对亚极端 Kerr--Newman 黑洞，
+比例系数 $\kappa$ 称为\textbf{表面引力}(surface gravity)。在渐近平直时空中，把 $\xi$ 归一化为无穷远处的单位时间平移便固定了 $\chi$ 的尺度，因而也固定了 $\kappa$。对亚极端 KN 黑洞，
 \begin{equation}
     \kappa=\frac{r_+-r_-}{2(r_+^2+a^2)},\quad
     \Omega_H=\frac{a}{r_+^2+a^2},\quad
@@ -1581,7 +1553,7 @@ $\alpha$ 是 Boyer--Lindquist 时间切片的时移。远处 $\omega\sim2J/r^3$�
 
 \subsection{黑洞力学四定律}
 
-对相邻的稳态 Kerr--Newman 解作变分，可得黑洞力学\textbf{第一定律}
+对相邻的稳态 KN 解作变分，可得黑洞力学\textbf{第一定律}
 \begin{equation}\label{eq:bh-first-law}
     \delta M=\frac{\kappa}{8\pi}\,\delta A_H
        +\Omega_H\,\delta J+\Phi_H\,\delta Q .
@@ -1594,7 +1566,7 @@ $\Omega_H$ 和 $\Phi_H$ 分别是角动量与电荷的化学势。该式既可�
 
 上述关系也可直接核验。记 $D=r_+^2+a^2$，视界方程给出 $2Mr_+=D+Q^2$、$r_+r_-=a^2+Q^2$，再代入 $A_H=4\pi D$、$\kappa=(r_+-r_-)/(2D)$、$\Omega_H=a/D$ 与 $\Phi_H=Qr_+/D$，便得 Smarr 公式。对 $a=0$ 的 RN 解，$A_H=4\pi r_+^2$，由 $M=(r_+^2+Q^2)/(2r_+)$ 可直接微分为 $\d M=\kappa\d A_H/(8\pi)+\Phi_H\d Q$，其中 $\kappa=(r_+-r_-)/(2r_+^2)$、$\Phi_H=Q/r_+$。旋转情形也可对式 \eqref{eq:kn-cr-formula} 微分得到第一定律。
 
-式 \eqref{eq:bh-first-law} 适用于相邻的 Kerr--Newman 解；若视界外还有稳态物质，须把其能量与角动量纳入。对渐近平直、圆性、稳态轴对称的相邻解，令类空切片 $\Sigma_3$ 从视界截面延至空间无穷远，并取它适配轴对称，使 $\psi=\partial_\phi$ 切于切片；$u^\mu$ 为切片的未来单位法矢，$\xi=\partial_t$、$\psi$ 的无穷远归一化保持固定，$J_H$ 为视界截面的 Komar 角动量。Stokes 定理与 Einstein 方程先给出质量式
+式 \eqref{eq:bh-first-law} 适用于相邻的 KN 解；若视界外还有稳态物质，须把其能量与角动量纳入。对渐近平直、圆性、稳态轴对称的相邻解，令类空切片 $\Sigma_3$ 从视界截面延至空间无穷远，并取它适配轴对称，使 $\psi=\partial_\phi$ 切于切片；$u^\mu$ 为切片的未来单位法矢，$\xi=\partial_t$、$\psi$ 的无穷远归一化保持固定，$J_H$ 为视界截面的 Komar 角动量。Stokes 定理与 Einstein 方程先给出质量式
 \begin{equation}
     M=\frac{\kappa A_H}{4\pi}+2\Omega_HJ_H
        +2\int_{\Sigma_3}
@@ -1610,7 +1582,7 @@ $\Omega_H$ 和 $\Phi_H$ 分别是角动量与电荷的化学势。该式既可�
       +\delta\!\int_{\Sigma_3}T_{\mu\nu}u^\mu\xi^\nu\,\d V
       +\frac12\int_{\Sigma_3}N T^{\mu\nu}h_{\mu\nu}\,\d V.
 \end{equation}
-最后两项分别含外部物质的 Killing 能量变化与度规变化引起的功；$J_H$ 一般不同于无穷远的总角动量。若视界外为真空，它们消失且 $J_H=J$，还原 Kerr 第一定律；若存在电磁场，不能直接删去体积分，须结合 Maxwell 方程和电磁边界项，才化为 Kerr--Newman 式中的 $\Phi_H\delta Q$。这仍是相邻平衡解的变分关系，与下文动力学视界有限时间内的通量律不同。
+最后两项分别含外部物质的 Killing 能量变化与度规变化引起的功；$J_H$ 一般不同于无穷远的总角动量。若视界外为真空，它们消失且 $J_H=J$，还原 Kerr 第一定律；若存在电磁场，不能直接删去体积分，须结合 Maxwell 方程和电磁边界项，才化为 KN 式中的 $\Phi_H\delta Q$。这仍是相邻平衡解的变分关系，与下文动力学视界有限时间内的通量律不同。
 
 四条定律可概括如下。第零定律说平衡视界上的 $\kappa$ 为常数；第一定律是式 \eqref{eq:bh-first-law}；第二定律即经典面积不减定理；第三定律的不可达表述则说，不能用满足适当正则性和能量条件的有限物理过程把非极端黑洞降到 $\kappa=0$。最后一条必须连同其过程假设理解，不能仅凭极端 KN 解本身存在就判为错误。
 
@@ -1653,9 +1625,9 @@ Ricci 曲率直接造成会聚，Weyl 曲率激发剪切；剪切又通过 Raych
 \begin{equation}\label{eq:hawking-temperature}
     T_H=\frac{\hbar\kappa}{2\pi}.
 \end{equation}
-同一结果也可由 Euclidean 方法看出：视界附近的二维度规具有 Rindler 形式，令 $t=-\mathrm{i}\tau$ 后，要消除 Euclidean 截面原点处的锥形奇性，必须令 $\tau$ 具有周期 $2\pi/\kappa$；这正对应逆温度 $\beta=\hbar/T_H$。
+同一结果也可由欧氏方法看出：视界附近的二维度规具有 Rindler 形式，令 $t=-\i \tau$ 后，要消除欧氏截面原点处的锥形奇性，必须令 $\tau$ 具有周期 $2\pi/\kappa$；这正对应逆温度 $\beta=\hbar/T_H$。
 
-对 Schwarzschild 解作 $t=-\mathrm i\tau$，并在 $r=2M$ 附近取 $\rho^2=8M(r-2M)$，Euclidean 度规的径向部分成为 $\d\rho^2+\rho^2\d\tau^2/(16M^2)$。要使 $\rho=0$ 不出现锥角缺陷，$\tau$ 须以 $8\pi M$ 为周期，于是 $T_H=\hbar/(8\pi M)$。还原单位得到 $T_H=\hbar c^3/(8\pi Gk_BM)$ 与 $S_{\rm BH}=k_Bc^3A_H/(4G\hbar)$。太阳质量黑洞的温度约为 $6\times10^{-8}\,\mathrm K$，而熵约为 $10^{77}k_B$；其巨大的面积熵也是全息思想的起点。
+对 Schwarzschild 解作 $t=-\mathrm i\tau$，并在 $r=2M$ 附近取 $\rho^2=8M(r-2M)$，欧氏度规的径向部分成为 $\d\rho^2+\rho^2\d\tau^2/(16M^2)$。要使 $\rho=0$ 不出现锥角缺陷，$\tau$ 须以 $8\pi M$ 为周期，于是 $T_H=\hbar/(8\pi M)$。还原单位得到 $T_H=\hbar c^3/(8\pi Gk_BM)$ 与 $S_{\rm BH}=k_Bc^3A_H/(4G\hbar)$。太阳质量黑洞的温度约为 $6\times10^{-8}\,\mathrm K$，而熵约为 $10^{77}k_B$；其巨大的面积熵也是全息思想的起点。
 
 无穷远处的谱并非理想黑体谱，因为波在离开黑洞时还要穿过由时空曲率产生的有效势垒。各角动量模的透射率称为\textbf{灰体因子}(greybody factor)。旋转或带电黑洞的辐射还含有化学势 $\Omega_H$ 和 $\Phi_H$；正频玻色模在 $0<\omega<m\Omega_H+q\Phi_H/\hbar$ 的范围内表现出超辐射放大。温度为零的极端极限需要单独处理，不能把非极端态的晚时推导不加分析地直接取极限。
 
@@ -1736,17 +1708,17 @@ I、II、III 型按视界全部数据的横向对称性分别为球对称、轴�
 视界能量须和角动量一同定义。对球面截面 $S$，取 $\ell\cdot n=-1$，Hawking 质量可写作
 \[
     m_{\rm H}(S)=\sqrt{\frac{A}{16\pi}}
-       \left(1+\frac1{8\pi}\oint_S
+       \left(1+\frac1{8\pi}\int_S
        \theta_{(\ell)}\theta_{(n)}\,\d^2V\right).
 \]
 在边缘外陷获截面上，$m_{\rm H}=R/2$。Schwarzschild 视界的这一值等于质量 $M$；Kerr 视界上却只等于不可约质量 $M_{\rm irr}$，并未计入转动能量。因此选择准局域视界能量时还须包含角动量。
 
 先限于真空情形。若 WIH 为 II 型，取视界上的轴对称坐标向量 $\varphi=\partial_\phi$，其轨道周期为 $2\pi$，则
 \[
-    J_\Delta^{(\varphi)}=-\frac1{8\pi}\oint_S
+    J_\Delta^{(\varphi)}=-\frac1{8\pi}\int_S
        \omega_A\varphi^A\,\d^2V.
 \]
-该值与截面选取无关，也无须全时空存在轴对称 Killing 场。法向重标度 $\ell\mapsto f\ell$ 使 $\omega_A\mapsto\omega_A+\partial_A\ln f$；轴向场保持面积元，所以新增项在闭合球面上的积分为零。球面上存在函数 $U$ 满足 $\partial_BU=\varepsilon_{AB}\varphi^A$；结合上述联络曲率式和 Stokes 定理，角动量又成为 $J_\Delta^{(\varphi)}=(4\pi)^{-1}\oint_S U\operatorname{Im}(\Psi_2)\,\d^2V$。若 $\varphi$ 可延拓为邻域中的轴对称 Killing 场，它还等于 Komar 积分 $J_\Delta^{(\varphi)}=(16\pi)^{-1}\oint_S\nabla^\mu\varphi^\nu\,\d S_{\mu\nu}$，这里取定向面元 $\d S_{\mu\nu}=(\ell_\mu n_\nu-n_\mu\ell_\nu)\d^2V$。渐近总角动量可分配给视界与外区场；若全局轴对称且外区真空，两者的角动量积分相等。
+该值与截面选取无关，也无须全时空存在轴对称 Killing 场。法向重标度 $\ell\mapsto f\ell$ 使 $\omega_A\mapsto\omega_A+\partial_A\ln f$；轴向场保持面积元，所以新增项在闭合球面上的积分为零。球面上存在函数 $U$ 满足 $\partial_BU=\varepsilon_{AB}\varphi^A$；结合上述联络曲率式和 Stokes 定理，角动量又成为 $J_\Delta^{(\varphi)}=(4\pi)^{-1}\int_S U\operatorname{Im}(\Psi_2)\,\d^2V$。若 $\varphi$ 可延拓为邻域中的轴对称 Killing 场，它还等于 Komar 积分 $J_\Delta^{(\varphi)}=(16\pi)^{-1}\int_S\nabla^\mu\varphi^\nu\,\d S_{\mu\nu}$，这里取定向面元 $\d S_{\mu\nu}=(\ell_\mu n_\nu-n_\mu\ell_\nu)\d^2V$。渐近总角动量可分配给视界与外区场；若全局轴对称且外区真空，两者的角动量积分相等。
 
 在 Hamilton 描述中，选择视界时间演化 $t^\mu=b\ell^\mu-\Omega_\Delta\varphi^\mu$，其中 $b,\Omega_\Delta$ 在每个视界上为常数，并记 $\kappa_\Delta=b\kappa_{(\ell)}$。真空时只含面积与角动量项；允许带电时，$J_\Delta$ 还须计入电磁边界项，并取沿视界定常的电势规范，以 $\Phi_\Delta$ 表示所选时间演化对应的视界电势。相应能量生成元的边界变分须满足
 \begin{equation}\label{eq:wih-first-law}
@@ -1797,7 +1769,7 @@ $D_i$ 表示用 $h_{ij}$ 的 Christoffel 符号计算的三维协变导数。截
       ={}^{(2)}R-\sigma^{(\ell)}_{AB}\sigma_{(\ell)}^{AB}
         -2\zeta_A\zeta^A+2\widetilde D_A\zeta^A,
 \]
-其中 $\widetilde D_A$ 是截面度规的二维协变导数，剪切和 $\zeta_A$ 定义如下。闭截面的散度项积分为零，Gauss--Bonnet 公式给出 $\oint_S{}^{(2)}R\,\d^2V=8\pi(1-g)$，其中亏格 $g$ 是曲面把手的个数。约束于是把 $(1-g)(R_2-R_1)/2$ 等同于下式的两项通量。在主导能量条件下通量非负，故排除 $g>1$；$g=1$ 只可能在两项通量全为零的退化情形出现。通常情形的 $g=0$ 正是球面截面。
+其中 $\widetilde D_A$ 是截面度规的二维协变导数，剪切和 $\zeta_A$ 定义如下。闭截面的散度项积分为零，Gauss--Bonnet 公式给出 $\int_S{}^{(2)}R\,\d^2V=8\pi(1-g)$，其中亏格 $g$ 是曲面把手的个数。约束于是把 $(1-g)(R_2-R_1)/2$ 等同于下式的两项通量。在主导能量条件下通量非负，故排除 $g>1$；$g=1$ 只可能在两项通量全为零的退化情形出现。通常情形的 $g=0$ 正是球面截面。
 
 
 以下取球面截面，并记 $\xi_{(R)}^\mu=N_R\ell^\mu$。截面上的剪切和法向变化分别为
@@ -1832,7 +1804,7 @@ $D_i$ 表示用 $h_{ij}$ 的 Christoffel 符号计算的三维协变导数。截
 
 若各截面具有轨道周期为 $2\pi$ 的轴向向量 $\varphi^A$，令 $\varphi^i=E_A^i\varphi^A$、$\varphi^\mu=e_i^\mu\varphi^i$，定义准局域角动量
 \begin{equation}\label{eq:dh-angular-momentum}
-    J_S^{(\varphi)}=-\frac1{8\pi}\oint_S K_{ij}\varphi^i\hat r^j\,\d^2V.
+    J_S^{(\varphi)}=-\frac1{8\pi}\int_S K_{ij}\varphi^i\hat r^j\,\d^2V.
 \end{equation}
 记 $P^{ij}=K^{ij}-Kh^{ij}$，动量约束给出\textbf{角动量平衡方程}
 \begin{equation}\label{eq:dh-angular-balance}
@@ -1891,13 +1863,13 @@ Hawking 的原始半经典计算给出的晚时辐射近似热化；每个外部
 
 \subsection{形成途径}
 
-除前述恒星演化中的坍缩外，双星中普通恒星充满洛希瓣时，物质经内拉格朗日点流向致密伴星，吸积也可促成坍缩。中子星或黑洞的并合是另一途径。星团中恒星的反复碰撞、核心坍缩及随后吸积，可产生中等质量乃至星系中心的超大质量黑洞；早期宇宙的足够大密度扰动则可能不经恒星阶段而形成原初黑洞。按量级常将几至约百个太阳质量的黑洞称为恒星级，约 $10^2$--$10^5M_\odot$ 称为中等质量，$10^5M_\odot$ 以上称为超大质量；这些分界并非形成机制的严格界线。标准 Hawking 蒸发估算表明，初始质量低于约 $10^{11}$--$10^{12}\,\mathrm{kg}$ 的原初黑洞难以存活至今。
+除前述恒星演化中的坍缩外，双星中普通恒星充满 Roche 瓣时，物质经内 Lagrange 点流向致密伴星，吸积也可促成坍缩。中子星或黑洞的并合是另一途径。星团中恒星的反复碰撞、核心坍缩及随后吸积，可产生中等质量乃至星系中心的超大质量黑洞；早期宇宙的足够大密度扰动则可能不经恒星阶段而形成原初黑洞。按量级常将几至约百个太阳质量的黑洞称为恒星级，约 $10^2$--$10^5M_\odot$ 称为中等质量，$10^5M_\odot$ 以上称为超大质量；这些分界并非形成机制的严格界线。标准 Hawking 蒸发估算表明，初始质量低于约 $10^{11}$--$10^{12}\,\mathrm{kg}$ 的原初黑洞难以存活至今。
 
 恒星初始质量与最终黑洞质量并不相同；风、爆发和脉动可大量抛失物质。很重的恒星还可能因电子对产生而软化物态，经历脉动或完全瓦解，故初始质量越大并不保证遗留黑洞越重。转动可增加支撑，但足够快时还受质量抛射与引力辐射失角动量的限制。大质量恒星寿命远短于星系年龄，因而其坍缩可在星系演化中反复产生黑洞。
 
 星团核心的收缩则与能量交换有关：引力遭遇可使少数恒星获得能量并逃逸，留下的系统更紧束缚，核心密度上升，促进碰撞、并合与后续吸积。中等质量黑洞还可能由恒星级黑洞反复并合、吸积，或由原初黑洞演化而来。
 
-对非球形坍缩，Thorne 的\textbf{箍猜想}(hoop conjecture)把质量 $M$ 在所有方向上都被压到周长 $C\lesssim4\pi GM/c^2$ 作为黑洞形成的启发判据。它强调仅沿一个方向压缩未必足够；在一般弯曲时空中怎样定义这里的质量与周长仍须说明，故不能把它当作已证明的普遍定理。
+对非球形坍缩，\textbf{Thorne 箍猜想}(hoop conjecture)把质量 $M$ 在所有方向上都被压到周长 $C\lesssim4\pi GM/c^2$ 作为黑洞形成的启发判据。它强调仅沿一个方向压缩未必足够；在一般弯曲时空中怎样定义这里的质量与周长仍须说明，故不能把它当作已证明的普遍定理。
 
 黑洞的视界之内未必充满物质，故所谓“平均密度”仅是将质量除以 Schwarzschild 半径 $r_s=2GM/c^2$ 所围的欧氏球体积。所得 $\bar\rho=3c^6/(32\pi G^3M^2)$ 随 $M^{-2}$ 下降：超大质量黑洞可有很低的这一平均值，而局域曲率与视界尺度仍由其时空几何决定。
 
@@ -1980,7 +1952,7 @@ Hawking 的原始半经典计算给出的晚时辐射近似热化；每个外部
 \]
 这些不变量处处有限，故 dS、AdS 的坐标边界都不能仅凭曲率发散判作奇性。
 
-四维最大对称时空具有 $4\times5/2=10$ 个独立 Killing 矢量。Minkowski、dS 与 AdS 分别是零、正、负常曲率的 Lorentz 时空；忽略离散分支与万有覆盖的差别，其等距群分别为 Poincar\'e 群 $ISO(1,3)$、$SO(1,4)$ 与 $SO(2,3)$。若把宇宙学常数移到方程右侧，它等效于
+四维最大对称时空具有 $4\times5/2=10$ 个独立 Killing 矢量。闵氏、dS 与 AdS 分别是零、正、负常曲率的 Lorentz 时空；忽略离散分支与万有覆盖的差别，其等距群分别为 Poincar\'e 群 $ISO(1,3)$、$SO(1,4)$ 与 $SO(2,3)$。若把宇宙学常数移到方程右侧，它等效于
 \[
     T^{(\Lambda)}_{\mu\nu}=-\frac{\Lambda}{8\pi}g_{\mu\nu},
     \quad
@@ -2003,7 +1975,7 @@ Hawking 的原始半经典计算给出的晚时辐射近似热化；每个外部
 \end{equation}
 其中 $a,b_\mu,c$ 为常数。取 $b_\mu=0$、$c=1$、$a=K/2$ 即得式 \eqref{eq:constant-curvature-conformal-chart}。
 
-特别地，$K=0$ 并不要求 $\omega$ 是常数。式 \eqref{eq:constant-curvature-conformal-factor} 给出全部局部可能性：除常数外，$\omega$ 可正比于 $-(t+p^0)^2+\sum_{i=1}^3(x^i+p^i)^2$，或正比于 $t+\sum_{i=1}^3n_i x^i+d$，其中 $\sum_i n_i^2=1$；均只在 $\omega\ne0$ 的区域取用。这些形式虽有非平凡共形因子，所表示的仍是局部 Minkowski 时空。
+特别地，$K=0$ 并不要求 $\omega$ 是常数。式 \eqref{eq:constant-curvature-conformal-factor} 给出全部局部可能性：除常数外，$\omega$ 可正比于 $-(t+p^0)^2+\sum_{i=1}^3(x^i+p^i)^2$，或正比于 $t+\sum_{i=1}^3n_i x^i+d$，其中 $\sum_i n_i^2=1$；均只在 $\omega\ne0$ 的区域取用。这些形式虽有非平凡共形因子，所表示的仍是局部闵氏时空。
 
 \subsection{dS 时空}
 
@@ -2192,7 +2164,7 @@ dS 还可写成空间平直的膨胀坐标
       =\left|\frac{M}{r_h^2}-\frac{r_h}{L^2}\right|,
     \quad T_h=\frac{\hbar\kappa_h}{2\pi}.
 \end{equation}
-一般有 $\kappa_b\ne\kappa_c$，所以同一静态区域的两个视界具有不同温度，不能用一个 Euclidean 时间周期同时消除两端的锥形奇性。又因该时空没有渐近平直无穷远，$\partial_t$ 缺少由无穷远单位观者给出的唯一归一化；讨论绝对温度时必须明确所用的静态观者或归一化约定。
+一般有 $\kappa_b\ne\kappa_c$，所以同一静态区域的两个视界具有不同温度，不能用一个欧氏时间周期同时消除两端的锥形奇性。又因该时空没有渐近平直无穷远，$\partial_t$ 缺少由无穷远单位观者给出的唯一归一化；讨论绝对温度时必须明确所用的静态观者或归一化约定。
 
 $M$ 所产生的 Weyl 曲率使
 \begin{equation}
@@ -2329,7 +2301,7 @@ $M$ 所产生的 Weyl 曲率使
       \left(\d z^2-\d t^2+\d x^2+\d y^2\right),
     \quad z>0.
 \end{equation}
-$z=0$ 是共形边界的一部分，其代表度规为三维 Minkowski 度规；$z\to\infty$ 是 Poincar\'e 视界。两者都不是曲率奇性，这套坐标只覆盖全局 AdS 的一个区域。AdS 等距群 $SO(2,3)$ 在边界上恰表现为三维时空的共形群，这是 AdS/CFT 对应的几何起点。
+$z=0$ 是共形边界的一部分，其代表度规为三维闵氏度规；$z\to\infty$ 是 Poincar\'e 视界。两者都不是曲率奇性，这套坐标只覆盖全局 AdS 的一个区域。AdS 等距群 $SO(2,3)$ 在边界上恰表现为三维时空的共形群，这是 AdS/CFT 对应的几何起点。
 
 \subsection{渐近 AdS 与边界荷}
 
@@ -2343,7 +2315,7 @@ $z=0$ 是共形边界的一部分，其代表度规为三维 Minkowski 度规；
 \end{equation}
 其中 $i,j$ 只沿边界方向取值。若 $\xi^i$ 是所选的边界共形 Killing 矢量，即渐近对称生成元，$u^j$ 是截面 $C$ 在类时边界内的未来单位法矢，则其荷为
 \begin{equation}
-    Q_\xi[C]=-\frac{L}{8\pi}\oint_C
+    Q_\xi[C]=-\frac{L}{8\pi}\int_C
       \mathcal E_{ij}\xi^i u^j\,\d A.
 \end{equation}
 例如取 Schwarzschild--AdS 的 $\Omega=L/r$ 及 $\xi=\partial_t$，有 $\mathcal E_{tt}=-2M/L^3$，边界代表度规为 $-\d t^2+L^2\d\omega_2^2$，从而 $Q_{\partial_t}=M$。若 $C_1,C_2$ 围成边界段 $\Delta\mathscr I$，场方程给出通量平衡式

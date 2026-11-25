@@ -7,7 +7,7 @@
 
 \section{波长、曲率半径与传播}\label{sec:gw-a-optics}
 
-在平直背景上，探测器所测潮汐和远区的平均能流已由第一章给出，见式 \eqref{eq:gw-effective-stress}。若让波从一颗星传到另一颗星，两地各可选局域惯性系，但不能以同一 Minkowski 度规代替中间整段时空。沿途哪些量可认作同一列波的性质？若波本身的能量也使时空弯曲，背景又应怎样选取？
+在平直背景上，探测器所测潮汐和远区的平均能流已由第一章给出，见式 \eqref{eq:gw-effective-stress}。若让波从一颗星传到另一颗星，两地各可选局域惯性系，但不能以同一闵氏度规代替中间整段时空。沿途哪些量可认作同一列波的性质？若波本身的能量也使时空弯曲，背景又应怎样选取？
 
 \subsection{两种长度和两套场方程}
 
@@ -643,7 +643,7 @@ $X_n,Y_n,Z_n$ 是有符号系数。对给定的观测方向先把这些系数作
 
 \subsection{外部真空解的逐阶构造}
 
-\S\ref{sec:pn-matching} 已把近区和远区的展开域区分开来，\S\ref{sec:exp-pn} 给出保守轨道所需的近区势。现固定一种匹配算法，以确定远处波形上的系数。取谐和坐标，设 $\mathfrak h^{\mu\nu}=\sqrt{-g}g^{\mu\nu}-\eta^{\mu\nu}$（其线性项为负的迹反转扰动），满足 $\partial_\nu\mathfrak h^{\mu\nu}=0$。在物质以外作后 Minkowski 展开 $\mathfrak h=\sum_{n\ge1}G^n h_n$。不先展开 $u=t-r/c$，逐阶方程具有三角结构
+\S\ref{sec:pn-matching} 已把近区和远区的展开域区分开来，\S\ref{sec:exp-pn} 给出保守轨道所需的近区势。现固定一种匹配算法，以确定远处波形上的系数。取谐和坐标，设 $\mathfrak h^{\mu\nu}=\sqrt{-g}g^{\mu\nu}-\eta^{\mu\nu}$（其线性项为负的迹反转扰动），满足 $\partial_\nu\mathfrak h^{\mu\nu}=0$。在物质以外作后闵氏 展开 $\mathfrak h=\sum_{n\ge1}G^n h_n$。不先展开 $u=t-r/c$，逐阶方程具有三角结构
 \[
  \square h_1^{\mu\nu}=0,\qquad
  \square h_n^{\mu\nu}=\Lambda_n^{\mu\nu}[h_1,\ldots,h_{n-1}],\qquad
@@ -1928,7 +1928,7 @@ Kerr 准正规模的缩放仍写作 $\omega_{\ell mn}=M^{-1}\hat\omega_{\ell mn}
 \end{align*}
 轴上的角坐标奇性与这种明确的标架选择有关。用它投影曲率，可分别构成 $C_{lmlm}$、$C_{lnlm}$、$C_{lm\bar mn}$、$C_{ln\bar mn}$、$C_{n\bar mn\bar m}$ 类型的分量，取一致曲率号数的五个 Newman--Penrose 标量。在主标架中 $\Psi_2$ 描述平稳背景的库仑曲率；$a=0$ 时其量级为 $M/r^3$，远离源即迅速衰减。出射辐射只按 $1/r$ 衰减，尽管在近区比背景小，在渐近区反而是主导的偏离。标架作绕 $l$ 的无穷小零旋转时，$\Psi_4$ 的一阶变化中会混入原有 $\Psi_3$；在背景 $\Psi_3=0$，来自 $\Psi_2$ 的混入须二阶小转角。因此围绕主标架的小旋转不会在一阶把强静态库仑场误当作向外辐射。有限半径、较大的标架失配仍可产生混合。
 
-为何在 \eqref{eq:gw-cpsi} 之前规定无穷远归一？在渐近 Minkowski 空间以一组正交观者基 $e_{(0)},e_{(r)},e_{(\theta)},e_{(\phi)}$，辐射抽取常选 $l=(e_{(0)}+e_{(r)})/\sqrt2$、$n=(e_{(0)}-e_{(r)})/\sqrt2$、$m=(e_{(\theta)}+\mathrm i e_{(\phi)})/\sqrt2$。纯出射量依 $t-r$，故 $(\nabla_{e_{(0)}}-\nabla_{e_{(r)}})h=2\dot h$，两次作用给 $4\ddot h$，与线性曲率的 $1/2$ 和两个零矢的归一配合，得到所写的二阶时间导数。上列 Kinnersley 标架却在远处给 $l\sim e_{(0)}+e_{(r)}$，$n\sim(e_{(0)}-e_{(r)})/2$，相对这一数值抽取标架有一次常数 boost。$\Psi_4$ 因而还差一个常数；将 Teukolsky 的径向解化为实际能流前，必须和用于提波的标架配准。否则所有模的频率虽正确，能量可错一个固定因子。
+为何在 \eqref{eq:gw-cpsi} 之前规定无穷远归一？在渐近闵氏空间以一组正交观者基 $e_{(0)},e_{(r)},e_{(\theta)},e_{(\phi)}$，辐射抽取常选 $l=(e_{(0)}+e_{(r)})/\sqrt2$、$n=(e_{(0)}-e_{(r)})/\sqrt2$、$m=(e_{(\theta)}+\mathrm i e_{(\phi)})/\sqrt2$。纯出射量依 $t-r$，故 $(\nabla_{e_{(0)}}-\nabla_{e_{(r)}})h=2\dot h$，两次作用给 $4\ddot h$，与线性曲率的 $1/2$ 和两个零矢的归一配合，得到所写的二阶时间导数。上列 Kinnersley 标架却在远处给 $l\sim e_{(0)}+e_{(r)}$，$n\sim(e_{(0)}-e_{(r)})/2$，相对这一数值抽取标架有一次常数 boost。$\Psi_4$ 因而还差一个常数；将 Teukolsky 的径向解化为实际能流前，必须和用于提波的标架配准。否则所有模的频率虽正确，能量可错一个固定因子。
 
 角向分离也可用微扰检验。令 $q_a=a\omega$ 很小，球谐按自旋权正交归一，将 $S_s={}_sY_{\ell m}+q_a\sum_{\ell'\ne\ell}c_{\ell'}\,{}_sY_{\ell'm}+\cdots$ 代进角方程。线性算符的扰动为 $-2q_a s\cos\theta$，令 $A_s=A_s^{(0)}+q_a A_s^{(1)}$。乘未扰动球谐的共轭并积分，得 $A_s^{(1)}=2s\langle\cos\theta\rangle$。用球面对称性整理乘 $\cos\theta$ 的递推关系，
 \[
@@ -2075,7 +2075,7 @@ Kerr 准正规模的缩放仍写作 $\omega_{\ell mn}=M^{-1}\hat\omega_{\ell mn}
 \]
 这里先取光滑的非零边界，或固定各段相遇角的正交外壁。由 $\delta R_{\mu\nu}$ 的体积分变成的散度含法向导数 $\nabla_n\delta q$，因此只固定诱导度规不会使原 Hilbert 项的边变分消失。可是适配法向高斯坐标中 $\Theta_{ab}=\tfrac12{\cal L}_nq_{ab}$，变分 $\sqrt{|q|}\Theta$ 恰有含相同导数的项。二者相加后，剩下的边变分只正比于 $(\Theta_{ab}-\Theta q_{ab})\delta q^{ab}$，故固定 $q_{ab}$ 足够。可以另外加任何仅依赖固定边界资料的参考泛函来选能量零点；在渐近平直问题中取平直背景的那一份使空时能量为零。
 
-在一个静态片令 shift 为零，选边上正交静止观者的固有时为演化时间。球面上定义 $k=D_i s^i$，以相同内禀二面几何嵌入平直三空间给参考 $k_0$。由边界 Hamilton 项得到此类观者的准局域能量 $E_{\rm BY}=(8\pi)^{-1}\oint(k_0-k)\,\d A$。以 Schwarzschild 面积半径 $R$ 的球作算例。空间径向度规为 $\gamma_{RR}=1/F$，故 $s^R=\sqrt F$，$k=2\sqrt F/R$，而参考球为 $2/R$。于是 $E_{\rm BY}(R)=R\big(1-\sqrt{1-2M/R}\big) =M+\frac{M^2}{2R}+O(R^{-2})$。这里每个有限球面的边界观者不同，不能据此断言静态外部有实际能量向外流过。取 $R\to\infty$ 时才与渐近时间平移的 Hamilton 量一样得到 $M$。若未作参考扣除，单个 $k$ 积分会按 $R$ 发散，连 Minkowski 空间也有同样的问题。对一般非凸二面如何选参考较细致，这个球对称例子没有相关歧义。
+在一个静态片令 shift 为零，选边上正交静止观者的固有时为演化时间。球面上定义 $k=D_i s^i$，以相同内禀二面几何嵌入平直三空间给参考 $k_0$。由边界 Hamilton 项得到此类观者的准局域能量 $E_{\rm BY}=(8\pi)^{-1}\oint(k_0-k)\,\d A$。以 Schwarzschild 面积半径 $R$ 的球作算例。空间径向度规为 $\gamma_{RR}=1/F$，故 $s^R=\sqrt F$，$k=2\sqrt F/R$，而参考球为 $2/R$。于是 $E_{\rm BY}(R)=R\big(1-\sqrt{1-2M/R}\big) =M+\frac{M^2}{2R}+O(R^{-2})$。这里每个有限球面的边界观者不同，不能据此断言静态外部有实际能量向外流过。取 $R\to\infty$ 时才与渐近时间平移的 Hamilton 量一样得到 $M$。若未作参考扣除，单个 $k$ 积分会按 $R$ 发散，连闵氏空间也有同样的问题。对一般非凸二面如何选参考较细致，这个球对称例子没有相关歧义。
 
 对没有波向外流的平稳时空，令 $\xi^\mu$ 为无穷远归一的时间 Killing 矢。用 $\nabla_\mu\nabla^\mu\xi^\nu=-R^\nu{}_\lambda\xi^\lambda$ 及 Stokes 定理，可将两个二面的 Komar 质量差化为中间区域的 Ricci 曲率积分。真空中两者相等，故 Schwarzschild 取半径 $R$ 可直接用 $M_K=R^2 F'(R)/2=M$。与刚才的 $E_{\rm BY}(R)$ 比较，即使对完全相同的二面，不同定义也可给不同的有限半径值；前者明确用了延伸到整个外区的 Killing 矢，后者用了边界静止观者和参考嵌入。数值并合一般无全局类时 Killing 矢，故不能把这个简单真空等式用于一串演化中的球面。可操作的能量核对是初片 ADM、遗留视界及零无穷远辐射三方的比较。
 
@@ -3457,7 +3457,7 @@ $u_-''/u_-=9-12\operatorname{sech}^2x$ 立即得 $\mathcal M u_-=-(5\omega^2/4)u
 
 \subsection{两列纵向声波也能产生横向引力波}
 
-还可把温度势、壁摩擦和波源放进同一守恒记帐。为看清力的方向，先把温度无关的部分 $V_0(\phi)$ 计入标量场的能动张量，把热浴的自由能和压强计入流体。局域近 Minkowski 度规上有 $\partial_\mu T_\phi^{\mu\nu}=(\Box\phi-V_{0,\phi})\partial^\nu\phi$。若将摩擦对场的作用记 $J^\nu=\eta_w(u\cdot\partial\phi)\partial^\nu\phi$，同一项须以负号出现在流体方程 $\partial_\mu T_{\rm fl}^{\mu\nu}=-J^\nu$ 中（由各相自由能分配产生的可逆项另以相反号成对计入）。与 $u_\nu$ 缩并，摩擦给流体静系的热化功率 $u_\nu J^\nu=\eta_w(u\cdot\partial\phi)^2\ge0$。故一方损失的机械能在另一方中有明确去向。数值演化场与热浴时应使用同一能量交换项；若只给场加阻尼、再让独立流体无源自由膨胀，就会丢失本应激起声波的热量与动量。
+还可把温度势、壁摩擦和波源放进同一守恒记帐。为看清力的方向，先把温度无关的部分 $V_0(\phi)$ 计入标量场的能动张量，把热浴的自由能和压强计入流体。局域近闵氏度规上有 $\partial_\mu T_\phi^{\mu\nu}=(\Box\phi-V_{0,\phi})\partial^\nu\phi$。若将摩擦对场的作用记 $J^\nu=\eta_w(u\cdot\partial\phi)\partial^\nu\phi$，同一项须以负号出现在流体方程 $\partial_\mu T_{\rm fl}^{\mu\nu}=-J^\nu$ 中（由各相自由能分配产生的可逆项另以相反号成对计入）。与 $u_\nu$ 缩并，摩擦给流体静系的热化功率 $u_\nu J^\nu=\eta_w(u\cdot\partial\phi)^2\ge0$。故一方损失的机械能在另一方中有明确去向。数值演化场与热浴时应使用同一能量交换项；若只给场加阻尼、再让独立流体无源自由膨胀，就会丢失本应激起声波的热量与动量。
 
 总应力在局部正交标架中的 TT 源只需
 \[
@@ -3507,7 +3507,7 @@ $u_-''/u_-=9-12\operatorname{sech}^2x$ 立即得 $\mathcal M u_-=-(5\omega^2/4)u
  (\sqrt{-\gamma}\gamma^{ab}\partial_bX^\mu)
  +\Gamma^\mu{}_{\nu\rho}\gamma^{ab}\partial_a X^\nu\partial_bX^\rho=0.
 \]
-世界面张力试图使面积驻定。一个远小于 Hubble 半径的弦圈在一周期内可用 Minkowski 背景。取时间规范 $X^0=t$，并在世界面选正交、等共形长度标记，使
+世界面张力试图使面积驻定。一个远小于 Hubble 半径的弦圈在一周期内可用闵氏背景。取时间规范 $X^0=t$，并在世界面选正交、等共形长度标记，使
 \[
  \dot{\bm X}\cdot\bm X'=0,\qquad
  \dot{\bm X}^{\,2}+\bm X'^{\,2}=1,\qquad
