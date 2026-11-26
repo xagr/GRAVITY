@@ -1283,22 +1283,23 @@ $h^\mu{}_\lambda Z^\nu\cd_\nu (h^\lambda{}_\sigma Z^\kappa\cd_\kappa \eta^\sigma
 取 Newton 极限，则引力势 $\phi=-\frac 12(1+g_{00})=-M/r$ 还原回 Newton 引力定律，因而 $M$ 解释为场源质量。
 
 若存在类时 Killing 矢量场（即存在坐标系使 $g_{\mu\nu,0}=0$），则称引力场恒稳或度规\textbf{稳态}(stationary)，适配系称稳态系。
-这只是考虑时间平移。考虑时间反演不变性，则需要稳态系且 $g_{0i}=0$，因为 $\d t^2$ 不受 $t\to -t$ 影响，但 $\d t\d x^i$ 会反号。存在坐标系使 $g_{\mu\nu,0}=0,g_{0i}=0$ 就称\textbf{静态}(static)。$g_{0i}=0$ 意味着 $\pdv*{t},\pdv*{x^i}$ 正交，因此对任意时空点 $p$ 显然存在过 $p$ 的同时面处处与 $\pdv*{t}$ 正交；反之，以某个超曲面为同时面，建立坐标系 $\{x^i\}$，取 $\xi$ 的适配系（流线为等 $x^i$ 线，参数为 $x^0$）就使 $g_{0i}=0$。
+这只是考虑时间平移。考虑时间反演不变性，则需要稳态系且 $g_{0i}=0$，因为 $\d t^2$ 不受 $t\to -t$ 影响，但 $\d t\d x^i$ 会反号。存在坐标系使 $g_{\mu\nu,0}=0,g_{0i}=0$ 就称\textbf{静态}(static)。$g_{0i}=0$ 意味着 $\pdv*{t},\pdv*{x^i}$ 正交，因此对任意时空点 $p$ 显然存在过 $p$ 的同时面处处与 $\p_{t}$ 正交；反之，以某个超曲面为同时面，建立坐标系 $\{x^i\}$，取 $\xi$ 的适配系（流线为等 $x^i$ 线，参数为 $x^0$）就使 $g_{0i}=0$。
 故等价说法是存在\textbf{超曲面正交}类时 Killing 矢量场。
-Schwarzschild 度规显然静态，取 $\xi = \pdv*{t}$ 即可。
+Schwarzschild 度规显然静态，取 $\xi = \p_{t}$ 即可。
 
-此解一经提出，人们立即发现其\textbf{奇异性}或\textbf{奇性}(singularity)。奇性通常指一些数值的发散，比如度规分量，包括度规逆分量的发散，即行列式 $g$ 为零。奇性发生的时空区域称为\textbf{奇异处}，俗称\textbf{奇点}\footnote{英文亦是 singularity。为表述性质和地点两种概念，中文语境里可区分使用。但注意奇点不一定仅位于空间点。}。详细定义在 \S\ref{sec:causal} 讨论。该度规显然在 $r=0,2M$ 都存在奇性，我们依次研究。
+此解一经提出，人们立即发现其\textbf{奇异性}或\textbf{奇性}(singularity)。奇性通常指数值发散，比如度规分量、逆分量的发散（行列式 $g=0$）。奇性发生的时空区域称为\textbf{奇异处}，俗称\textbf{奇点}，英文亦是 singularity。详细定义在 \S\ref{sec:causal} 讨论。该度规显然在 $r=0,2M$ 都存在奇性，我们依次研究。
 观测结果建议自由落体\textbf{内向}(incoming)而非\textbf{外向}(outgoing)。
 假设某观者能静止于 $r=r_0$。其 4-速为 $U^\mu=(-g_{00}|_{r_0})^{-1/2}\delta^\mu_0=(1-2M/r_0)^{-1/2}\delta^\mu_0$，类时条件是 $r_0>2 M$。
 或者，它也可视作等 $r$ 面 $r=r_0$ 的其中一条母线，法余矢\footnote{超曲面总有法矢场。类空超曲面的法矢类时，类时超曲面的法矢类空。对于 $\Sigma:\hat t=C$，对偶坐标基 $\d\hat t$ 就是\textbf{法余矢}，因为其坐标表达为梯度 $\p_\mu \hat t = \pdv*{\hat t}{x^\mu}$，任意切矢 $w^\mu$ 总可在 $\Sigma$ 上找到 $x^\mu(\lambda)$ 使 $w^\mu=\dv*{x^\mu}{\lambda}$，进而 $w^\mu\p_\mu\hat t=\dv*{\hat t}{\lambda}=0$。}为 $n_\mu=\p_\mu r=\delta^1_\mu$。模方为 $n^\mu n_\mu=g^{11}=1-2M/r_0$，可见 $r_0>2M$ 时 $n^\mu$ 类空，$r=r_0$ 类时。但 $r=2M$ 类光。
 说明光只能在 $r>2M$ 自由穿梭，一旦进入 $r<2M$ 便不能逃脱。光至多只能沿 $r=2M$ 传播。观者只可静止于 $r>2M$。这种曲面称\textbf{静界}(static surface)或\textbf{静止极限面}(stationary-limit surface)。
-$r=2M$ 也是\textbf{事件视界}(event horizon)或简称\textbf{视界}，详细定义见 \S\ref{sec:causal}。
+由于外部观者看不到内部的事件，$r=2M$ 也是\textbf{事件视界}(event horizon)或简称\textbf{视界}，详细定义见 \S\ref{sec:causal}。
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=.6\textwidth]{fig/chpt01/blackhole.jpg}
     \caption{\small 电影 \textit{Interstellar} 中黑洞 Gargantua 设定为一颗古老的巨型旋转黑洞，周围绕有的星尘称为\textbf{吸积盘}(accretion disk)。受引力作用，其间有高温物化反应，大量射线放出，包括可见光。观众看来，视界遮挡了部分光源，但光线仍可绕过视界，故视觉上吸积盘仿佛包裹了视界。}
 \end{figure}
-Wheeler 将视界半径超过其自身半径的星体称为\textbf{黑洞}(black hole)。目前已观测到这种星体。若星体斥力不能与引力抗衡，则质量将无限坍缩至 $r=0$，因而视界内极为空旷。
+Wheeler 将视界半径超过其自身半径的星体称为\textbf{黑洞}(black hole)\footnote{Michell 和 Laplace 曾设想逃逸速度大于光速的“暗星”：$v_{\rm esc}^2=2GM/R$ 得临界半径 $R=2GM/c^2$。它与 Schwarzschild 半径数值相同，但 Newton 引力理论毕竟没有相对论的几何因果性质，含义当然不同。}。
+目前已观测到这种星体。若星体斥力不能与引力抗衡，则质量将无限坍缩至 $r=0$，因而视界内极为空旷。
 计算得 $R_{\mu\nu\sigma\lambda}R^{\mu\nu\sigma\lambda} = {48 M^2}/{r^6}$，在 $r=2M$ 有意义，在 $r=0$ 发散，故两奇点有区别。
 既然曲率在 $r=2M$ 处并不奇异，就有可能找到坐标系使度规分量不发散。这种奇点称为\textbf{坐标奇点}或\textbf{假奇点}，可尝试消除。
 $r=0$ 的奇点称\textbf{时空奇点}或\textbf{真奇点}，因为曲率发散与坐标系无关。
@@ -1306,7 +1307,7 @@ $r=0$ 的奇点称\textbf{时空奇点}或\textbf{真奇点}，因为曲率发�
 
 由球对称性，只需研究 2 维 $\d s^2=-\left(1-{2M}/{r}\right)\,\text d t^2+\left(1-{2M}/{r}\right)^{-1}\text d r^2$。
 于 $(0,r_0)$ 释放自由落体质点 $Z^\mu$，初态 $Z^\mu(r_0)=(1-2M/r_0)^{-1/2}\delta^\mu_0$。
-取 Killing 矢量 $\xi = \pdv*{t}$，$Z^\mu$ 为测地线，故有单位质量的能量守恒 $E = -Z^\mu \xi_\mu$，在 Schwarzschild 系下有
+取 $\xi = \p_{t}$，$Z^\mu$ 为测地线，故有单位质量的能量守恒 $E = -Z^\mu \xi_\mu$，在 Schwarzschild 系下有
 \eq{E = - g_{0\nu} Z^\nu = - g_{00} Z^0 = \left(1-\frac{2M}{r}\right)\dv{t}{\tau} = \sqrt{1-\frac{2M}{r_0}}.}
 故 $Z^0(r)=\sqrt{1-2M/r_0}/(1-{2M}/{r})$。
 由模长归一性并取负有 $Z^1=-\sqrt{2M/{r}-2M/{r_0}}$。
@@ -3033,7 +3034,7 @@ $D^+(A)$ 只包含由 $A$ 上初值决定的未来区域，其可预言性的未
     E_{\rm ADM}&:=\frac{1}{16\pi}\lim_{r\to\infty}\int_{S_r}(\p_jh_{ij}-\p_ih_{jj})s^i\d S_0,\\
     P_i^{\rm ADM}&:=\frac{1}{8\pi}\lim_{r\to\infty}\int_{S_r}(Kh_{ij}-K_{ij})s^j\d S_0,\qquad K:=h^{ij}K_{ij}.
 \end{align*}
-正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自 Minkowski 时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
+正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自闵氏时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
 
 这一定理是整体结论：ADM 能量由无穷远的边界项给出，并非局域物质能量密度的简单积分。负质量 Schwarzschild 度规仍然渐近平直，且其 ADM 能量确为参数 $M<0$；它不与定理矛盾，因为裸露的 $r=0$ 类时奇性使相应空间切片不完备，也不存在满足上述条件的正则 Cauchy 初值面。故它不能由满足主能量条件的完整、正则渐近平直初始资料演化而来。
 

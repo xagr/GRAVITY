@@ -1,9 +1,1815 @@
-\chapter{相对论动理学}
+\chapter{相对论动理学}\label{chpt:kinetic}
 
-\section{统计力学回顾}
+可曾想过，我们喝下的一杯水中，分子始终在运动，而温度计的读数却相当稳定。气体冲击器壁的每次碰撞各不相同，器壁承受的平均推力仍能由少数宏观量确定。统计力学的目的，便是要研究这种联系：大量微观自由度如何形成稳定的宏观性质，又在何等条件下出现可测的波动。再进一步描述这些宏观量随位置和时间的变化，我们便得到宏观的流体力学。% 第1章简单提过流体方程，第5章用平衡分布和碰撞积分研究热史。
 
-\section{相对论性分布}
-在 Jüttner 分布下\emph{在共动系表为}：
-\eq{
-    \frac{1}{\sum_n\ev{\delta(\bm x-\bm x_n(t))}}\sum_n\ev{\frac{\bm p_n^2}{E_n}\delta(\bm x-\bm x_n(t))}=3k_BT(x),
-}
+\section{统计力学回顾}\label{sec:kin-ensemble}
+
+我们先从一盒气体出发，回顾大量粒子共同遵循的统计规律，再考察气体各处的变化如何引起物质与能量的流动。将这些讨论放到相对论时空中，还须说明观者怎样测量粒子的能量，以及引力怎样影响粒子的运动。
+分子不停运动，宏观读数为何仍能稳定？先区分单个粒子的信息与整盒物质的描述，再考察同样的制备条件下会出现哪些结果。这样便能逐步说明，实验中少数几个读数与大量粒子的运动有什么联系。
+
+\subsection{微观态与宏观态}
+
+若想按力学精确预言以后每个粒子的位置，需要知道某时刻所有粒子的位置和动量。这组数据称为\textbf{微观态}。对 $N$ 个无内部自由度的经典质点，它包含 $6N$ 个数。实验中通常只给出粒子数 $N$、容积 $V$、容器静止系中的能量 $\mathcal E$ 等少量条件；满足这些条件的整体描述称为\textbf{宏观态}。宏观视角无法分辨其具体的微观组成，换言之，同一宏观态包含极多微观态。交换两个粒子的动量，宏观读数未必改变，但微观数据已经不同。
+宏观描述舍去了信息，却保留了所问问题需要的量。单位面积器壁所受的平均法向力称为\textbf{压强} $p$。压强计测的是一段时间和一小块面积上的平均动量流，通常不分辨每次分子撞击。我们先求宏观条件固定时的平均值及其波动，再研究这些平均值随位置和时间的缓慢变化。统计规律须说明适用的观察尺度，零星几个粒子的瞬时运动不能当作光滑流体。
+
+以相同宏观条件反复制备系统，研究\textbf{频率}以逼近\textbf{概率}。设微观态（样本）$a\in\Omega$ 出现概率为 $w_a$，满足 $w_a\geq0$、$\sum_a w_a=1$。随机事件就是可算概率的样本空间子集。全体随机事件构成的集合 $\mathcal F$ 称为 $\sigma$-代数，如果这里 $\Omega$ 是离散的，则微观态的任意并集都可以是随机事件。如此，便建立了一个概率测度 $\Pr:\mathcal F\to[0,1]$。概率空间 $(\Omega,\mathcal F,\Pr)$ 在物理上称为\textbf{系综}。若 $A_a$ 是微观态中的一个测量值，\textbf{系综平均}为数学期望 $\langle A\rangle=\sum_a w_aA_a$。单次结果相对平均值的偏离 $\delta A=A-\langle A\rangle$ 称为\textbf{涨落}，其平方的平均 $\langle(\delta A)^2\rangle=\langle A^2\rangle-\langle A\rangle^2$ 称为方差。方差小，才有理由用一个平均数代替反复制备的结果。对单个样品作长时间测量还涉及动力学，测量期间系统是否能探索有关状态，无法由概率保证。
+
+最简单的问题是，气体粒子位于盒子的哪一半。假定位置彼此独立、两边体积相等，$N_L$ 个粒子在左半边的概率是 $\Pr(N_L)=2^{-N}\binom{N}{N_L}$。将每个粒子是否在左边记作取值为 $0,1$ 的变量 $X_i$，便有 $N_L=\sum_iX_i$、$\langle X_i\rangle=1/2$、$\operatorname{var}X_i=1/4$。独立性使 $i\ne j$ 时 $\langle(X_i-1/2)(X_j-1/2)\rangle=0$，故 $\langle N_L\rangle=N/2$、$\operatorname{var}N_L=N/4$。粒子数的绝对波动随 $\sqrt N$ 增长，相对波动却按 $N^{-1/2}$ 缩小。
+概率不只在均值附近有峰，远离均值还会受到指数压低。令 $x=N_L/N$，用 $\ln N!=N\ln N-N+O(\ln N)$，得到
+\begin{equation}\label{eq:stat-binomial}
+ \ln\Pr(N_L)=-N\left[x\ln(2x)+(1-x)\ln\bigl(2(1-x)\bigr)\right]+O(\ln N).
+\end{equation}
+在 $x=1/2+\delta x$ 附近，方括号为 $2(\delta x)^2+O((\delta x)^4)$，因此 $\Pr(N_L)$ 的峰近似为宽度 $\sqrt N/2$ 的 Gauss 峰。所有粒子恰好在左边的概率更只有 $2^{-N}$。气体均匀分布的宏观结果很稳定，不要求每个粒子稳定地停在某处。
+通常取 $N,V\to\infty$ 而 $N/V$ 有限，称为\textbf{热力学极限}。实际样品并不需要无穷大，只需其边界效应和相对涨落已小到符合所需精度。短程相互作用允许将大样品分成许多近乎独立的区域，因而仍有类似的概率集中；若相隔很远的区域仍显著影响彼此，这种近乎独立的估算便未必成立。整个自引力体系的各部分有长程耦合，也不能不加检查地套用这一极限。
+
+位置空间只记录粒子在哪里；若要继续演化，还需动量。因此将所有 $(\bm q_i,\bm p_i)$ 合在一起，称为\textbf{相空间}，一个微观态就是其中一点。小体元为 $\mathrm d\Gamma_N=\prod_i\mathrm d^3q_i\mathrm d^3p_i$。连续空间中的单点概率为零，概率密度 $F_N$ 的含义是 $\Pr(\Gamma_N\in A)=\int_A F_N\,\mathrm d\Gamma_N$，且在整个相空间上有 $\int F_N\,\mathrm d\Gamma_N=1$。改变坐标时，密度和体元必须一起变换，才能保持同一区域的概率不变。
+Hamilton 方程保持这个相体积。对 Hamilton 函数 $H$，相流的散度为 $\sum_i[\p_{q_i}\p_{p_i}H-\p_{p_i}\p_{q_i}H]=0$，所以随流移动的相空间区域体积不变。这正是\textbf{Liouville 定理}。它提供自然的不变体积，却并没有单独证明所有能量相同的状态都等可能。额外守恒量、彼此不连通的可达区域，或过慢的演化，都可能使实际系统无法在观察时间内遍历这些状态。
+
+\subsection{平衡态热力学}
+
+一杯热水放在室内，起初水面可能流动，各处的测量结果也可能不同；过一段时间，这些可见的变化逐渐消失。宏观性质不再随时间改变、没有持续的物质或能量流动的状态，称为\textbf{平衡态}。热力学首先描述这种状态，用少数可重复测量的量刻画它。
+
+怎样判断两个物体能否彼此平衡？让它们隔着固定的壁接触，壁允许交换能量，却不允许交换物质；若接触后没有持续的净能量交换，就称两者处于\textbf{热平衡}。热平衡具有传递性：若 $A,B$ 各自与 $C$ 平衡，则 $A,B$ 彼此也平衡。这是\textbf{热力学第零定律}。因此可以用一个共同的数值标记彼此热平衡的物体，这个量就是\textbf{温度}。同一支温度计能比较不同物体，正依赖这种传递性；此时刻度尚可任意选择。
+
+物体内部无规则运动和相互作用所具有的能量称为\textbf{内能} $\mathcal E$，它不包括整个物体作为一整体的运动能。把装有气体的容器放在匀速行驶的车上，不会仅因车速改变就使温度升高。对于组分固定、没有电磁等额外自由度的均匀流体，$V,N,\mathcal E$ 可以作为独立状态变量。温度、压强则由物质性质及这些变量决定，不能将它们全部任意指定。
+
+实验环境决定哪些量受到控制。足够大的环境在交换少量能量后温度几乎不变，可作为\textbf{热浴}；物体与它达到热平衡后，温度便受到外界控制。系统不能交换物质，称为\textbf{封闭系统}；能量与物质都不能交换，称为\textbf{孤立系统}；两者都可交换，则是\textbf{开放系统}。固定粒子数并不表示能量固定，例如密闭容器仍可通过移动活塞改变气体能量。
+
+能量穿过系统边界，可以有不同方式。由外力推动活塞等宏观机械运动传递的能量，称为\textbf{功}；由温度差引起的能量传递，称为\textbf{热}。两者描述的是交换过程。\textbf{状态函数}的值则由当前状态决定，它的变化只依赖起点和终点。例如让气体从热源吸收能量，或用活塞压缩气体，只要最后达到同一平衡态，内能就相同，途中交换的热量和功却可不同。为显示这个区别，把内能的微分写成 $\mathrm d\mathcal E$，热和功写成 $\delta Q,\delta W$；这个 $\delta$ 提醒它们是沿过程的交换量，并不表示系统储有两种独立的“热量”和“功”。
+
+取流入系统的热量、外界对系统作的功为正，能量守恒便给出封闭系统的\textbf{热力学第一定律}：$\mathrm d\mathcal E=\delta Q+\delta W$。只作体积功时，$\delta W=-p_{\rm ext}\mathrm dV$；压缩有 $\mathrm dV<0$，于是外界增加其内能。
+
+过程很慢、系统始终接近一列平衡态，称为\textbf{准静态过程}。若还没有摩擦或有限温差传热，且系统连同环境都能沿原路复原，才称为\textbf{可逆过程}。活塞即使移动得很慢，若存在摩擦，也会把机械能变成内能；因此准静态不自动等于可逆。可逆体积功使用系统自身的压强，$\delta W_{\rm rev}=-p\mathrm dV$。\textbf{绝热}则表示没有热量穿过边界，$\delta Q=0$；绝热壁内的快速压缩仍可改变温度，也未必可逆。
+
+第一定律只能记清能量去向，还不能说明过程的方向。两个等大的物体，一个热、一个冷，接触后通常趋于共同温度；能量守恒本身却同样允许热物体更热、冷物体更冷。因此还需要决定过程方向的规律。为将这种限制写得精确，先考虑循环吸放热并对外作功的装置，称为\textbf{热机}。
+
+热机循环结束后回到原来的状态，因而净内能变化为零。若它从高温热源吸热 $Q_h>0$，向低温热源放热 $Q_c>0$，则输出功为 $W=Q_h-Q_c$，效率 $\eta=W/Q_h=1-Q_c/Q_h$。\textbf{热力学第二定律}的热机表述禁止循环装置只从单一热源吸热并将其全部变成功。若同一对热源之间，一台热机比可逆机效率更高，就可让前者驱动后者倒转；适当匹配交换量后，它们的组合将违反这一禁令。这个反证可直接算出：让两台机器在高温端交换同样的 $Q_h$，假设某机向冷源放热 $Q_c$，可逆机向冷源放热 $Q_c^{\rm rev}>Q_c$。后者倒转后，组合在高温端没有净吸热，却从冷源净吸收 $Q_c^{\rm rev}-Q_c$ 并全部输出为功，正好违反第二定律。因此同一对热源间所有可逆机效率相同，而且不低于其它热机。
+
+将两个温区的可逆机串联，中间热源的吸放热可互相抵消；热量比因此具有乘法性质。这使我们可以定义\textbf{绝对温度} $T$，使可逆机满足 $Q_c/Q_h=T_c/T_h$，从而 $\eta_{\rm rev}=1-T_c/T_h$。把低温热源所吸收的热记为工作物质的负热量，可逆循环便满足 $\sum_iQ_i/T_i=0$。再把一般可逆循环分成许多微小的可逆热机循环，内部热交换相消，得到 $\oint\delta Q_{\rm rev}/T=0$。闭路积分为零意味着这个比值是状态函数的全微分；这定义了\textbf{熵}：$\mathrm dS=\delta Q_{\rm rev}/T$。温度与熵的总体单位可同时调整，而乘积 $T\mathrm dS$ 仍有能量量纲。\textbf{Boltzmann 常数} $k_B$ 是温度与能量之间的换算常数：通常温度对应的能量尺度为 $k_BT$。以下把熵除以 $k_B$，把通常温度乘以 $k_B$，仍分别记作 $S,T$，即取 $k_B=1$。这样熵为无量纲量，温度以能量为单位；恢复通常单位时，能量公式中的 $T$ 应换成 $k_BT$，本章的熵则乘回 $k_B$。
+
+熵差可沿任意一条连接相同端点的可逆路径计算，即使实际过程不可逆。对一般循环，可为每个温度 $T_i$ 的热源配一台可逆辅助机，使它抵消原循环与该热源的交换 $Q_i$，另一端都接同一个参考热源 $T_0$。辅助机的可逆关系说明，组合从参考热源吸取的总热量为 $T_0\sum_iQ_i/T_i$。如果该量为正，组合就只从一个热源吸热并全部作功，所以必须有 $\sum_iQ_i/T_i\leq0$。取连续极限便得到 Clausius 不等式 $\oint\delta Q/T_b\leq0$，其中 $T_b$ 是相应外界热源的温度。将一段实际过程与可逆返回路径合成循环，就有
+\begin{equation}\label{eq:stat-entropy-balance}
+ S_2-S_1\geq\int_1^2\frac{\delta Q}{T_b},\qquad
+ \mathrm dS=\frac{\delta Q}{T_b}+\mathrm d_iS,\qquad \mathrm d_iS\geq0 .
+\end{equation}
+后一式中的 $\mathrm d_iS$ 称为\textbf{熵产生}，表示没有随热量进入系统、而是在过程中增加的熵；有限温差传热和摩擦都能使它为正。孤立系统没有熵随热量流入，故熵只能增加；可逆绝热过程则保持熵不变。对于给定总能量、体积、粒子数等约束的孤立体系，稳定平衡态的熵在允许的状态中取极大值，称为\textbf{熵极大原理}。否则便存在一个允许的变化能使熵增加，原状态就还不能作为稳定平衡态。实际过程能否达到这一极大值，还取决于各状态之间是否能在观察时间内相互转变。
+
+例如将少量热 $\delta Q$ 从温度 $T_h$ 的热源传给温度 $T_c<T_h$ 的热源，总熵变化为 $\delta S_{\rm tot}=\delta Q(1/T_c-1/T_h)>0$。热量本身没有消失，但两热源之间可用于作功的温差减小了。熵在这里衡量了能量交换的方向及可逆性；它不是仅靠“混乱程度”就能精确定义的量。
+
+对简单可压缩系统，在可逆路径上把第一定律与 $\delta Q_{\rm rev}=T\mathrm dS$ 合并，得 $\mathrm d\mathcal E=T\mathrm dS-p\mathrm dV$。若还允许粒子数变化，同一平衡态族中的全微分增加一项 $\mu\mathrm dN$，于是
+\begin{equation}\label{eq:stat-fundamental}
+ \begin{aligned}
+ &\mathrm d\mathcal E=T\mathrm dS-p\mathrm dV+\mu\mathrm dN,\\
+ &T=\left(\frac{\p\mathcal E}{\p S}\right)_{V,N},\quad
+ p=-\left(\frac{\p\mathcal E}{\p V}\right)_{S,N},\quad
+ \mu=\left(\frac{\p\mathcal E}{\p N}\right)_{S,V}.
+ \end{aligned}
+\end{equation}
+$\mu$ 称为\textbf{化学势}，它衡量在固定熵、体积时增加粒子所需的能量。它不是一个粒子的平均能量，因为增加粒子还会改变可用的状态和相互作用。对多种组分，将末项换成 $\sum_a\mu_a\mathrm dN_a$。式~\eqref{eq:stat-fundamental} 是邻近平衡态之间的恒等式；实际不可逆过程的热量仍须由式~\eqref{eq:stat-entropy-balance} 处理，不能把 $T\mathrm dS$ 一概当作它所吸收的热。
+
+熵表象把同一关系写成 $\mathrm dS=\mathrm d\mathcal E/T+p\mathrm dV/T-\mu\mathrm dN/T$。这立即解释三种平衡条件。两个弱耦合系统只交换能量时，$\delta S_{\rm tot}=(1/T_A-1/T_B)\delta\mathcal E_A$；总熵极大要求 $T_A=T_B$。若隔板还允许体积和粒子交换，利用总量固定，有
+\begin{equation}
+ \delta S_{\rm tot}=\left(\frac1{T_A}-\frac1{T_B}\right)\delta\mathcal E_A
+ +\left(\frac{p_A}{T_A}-\frac{p_B}{T_B}\right)\delta V_A
+ -\left(\frac{\mu_A}{T_A}-\frac{\mu_B}{T_B}\right)\delta N_A .
+\end{equation}
+三个交换量可以独立取正负，因此各系数分别为零；在温度相等后，便得到 $p_A=p_B$ 和 $\mu_A=\mu_B$。温度相等对应热平衡，压强相等对应没有净体积移动的\textbf{力学平衡}，化学势相等则对应没有净粒子交换的\textbf{扩散平衡}。
+
+对短程相互作用的均匀物质，把系统连同 $S,V,N$ 都扩大 $\lambda$ 倍，忽略表面效应后内能也扩大 $\lambda$ 倍。像内能、熵、体积和粒子数这样随系统大小同比增加的量，称为\textbf{广延量}，这种缩放性质称为\textbf{广延性}；温度、压强和化学势在复制相同物质时不变，称为\textbf{强度量}。对 $\mathcal E(\lambda S,\lambda V,\lambda N)=\lambda\mathcal E$ 求 $\lambda$ 导数，并令 $\lambda=1$，得 $\mathcal E=TS-pV+\mu N$，称为\textbf{Euler 关系}。再微分并减去基本关系，就得到
+\begin{equation}\label{eq:stat-euler-gibbs}
+ \varepsilon+p=Ts+\mu n,\qquad
+ S\mathrm dT-V\mathrm dp+N\mathrm d\mu=0,
+ \qquad \mathrm dp=s\mathrm dT+n\mathrm d\mu .
+\end{equation}
+这里 $\varepsilon=\mathcal E/V$、$s=S/V$、$n=N/V$。第二个式子是\textbf{Gibbs--Duhem 关系}，它说明三个强度量 $T,p,\mu$ 并非相互独立。对于自引力体系，总能量包含长程引力作用，未必广延；但足够小、仍含有许多粒子的局域物质元可以满足上述关系。使用上述关系时，所讨论的物质范围应满足这种可加性。
+
+基本关系以 $S,V,N$ 为自变量，但实验中往往更容易控制温度和压强。例如物体接触一个大热浴时，系统的熵会改变，外界固定的却是温度。希望直接用这些受控制的量作为自变量，同时仍能通过求导得到其余状态量。满足这一用途的状态函数称为\textbf{热力学势}；$\mathcal E(S,V,N)$ 本身就是一个例子。选择合适的势，还能把系统与环境的总熵极大条件改写成只涉及系统的条件，而不必每次重新计算整个环境。
+
+以温度代替熵，定义\textbf{Helmholtz 自由能} $\mathcal F=\mathcal E-TS$。对它微分，原来的 $T\mathrm dS$ 被消去，得到 $\mathrm d\mathcal F=-S\mathrm dT-p\mathrm dV+\mu\mathrm dN$。这样 $\mathcal F(T,V,N)$ 保留了基本关系的全部信息，同时使受控制的量直接成为自变量。这种将变量换成对应偏导数的操作称为\textbf{Legendre 变换}。它并非把 $S$ 简单删掉：须先由 $T=(\p\mathcal E/\p S)_{V,N}$ 解出 $S(T,V,N)$，再代入 $\mathcal E-TS$。几何上，相当于用曲线上切线的斜率及截距描述同一条曲线。这一步要求相应的导数关系能够局部反解；若不能，就须分别检查哪些状态满足给定的约束。同样可定义\textbf{焓} $\mathcal H$、\textbf{Gibbs 自由能} $G$ 和\textbf{巨势} $\mathcal J$：
+\begin{equation}\label{eq:stat-potentials}
+ \begin{aligned}
+ \mathcal H&=\mathcal E+pV,&\mathrm d\mathcal H&=T\mathrm dS+V\mathrm dp+\mu\mathrm dN,\\
+ G&=\mathcal E-TS+pV,&\mathrm dG&=-S\mathrm dT+V\mathrm dp+\mu\mathrm dN,\\
+ \mathcal J&=\mathcal E-TS-\mu N,&\mathrm d\mathcal J&=-S\mathrm dT-p\mathrm dV-N\mathrm d\mu .
+ \end{aligned}
+\end{equation}
+均匀广延系统还满足 $G=\mu N$、$\mathcal J=-pV$。焓在恒压加热中特别方便：若粒子数固定且只有体积功，$\delta Q=\mathrm d\mathcal E+p\mathrm dV=\mathrm d\mathcal H$。这并不表示焓本身就是热量，只是该过程中的能量交换恰由其差值给出。
+
+自由能的极小原理仍来自总熵极大。系统与固定温度 $T$ 的大热浴交换能量，在固定 $V,N$ 下，热浴熵变化为 $\delta S_B=-\delta\mathcal E/T$，故 $\delta S_{\rm tot}=\delta S-\delta\mathcal E/T=-\delta\mathcal F/T$。所以系统自发趋向较低的 $\mathcal F$，平衡时在允许的变化中取极小值。若外界还维持压强，其体积变化为 $-\delta V$，基本关系给出环境熵变化 $\delta S_B=-(\delta\mathcal E+p\delta V)/T$，因此 $\delta S_{\rm tot}=-\delta G/T$，得到固定 $T,p,N$ 时的 $G$ 极小。能交换粒子且交换后化学势几乎不变的大环境称为\textbf{粒子库}。允许与这样的环境交换粒子时，环境还满足 $\delta N_B=-\delta N$，同理得到固定 $T,V,\mu$ 下的 $\mathcal J$ 极小。选哪一个势，取决于环境固定了哪些量。
+
+一个热力学势的二阶混合导数相等，还会把不同实验响应联系起来。例如从 $S=-(\p\mathcal F/\p T)_{V,N}$、$p=-(\p\mathcal F/\p V)_{T,N}$，交换求导次序得到 $ (\p S/\p V)_{T,N}=(\p p/\p T)_{V,N}$。由其它势同样得到
+\begin{equation}\label{eq:stat-maxwell}
+ \begin{aligned}
+ \left(\frac{\p T}{\p V}\right)_{S,N}
+ &=-\left(\frac{\p p}{\p S}\right)_{V,N},\qquad
+ \left(\frac{\p T}{\p p}\right)_{S,N}
+ =\left(\frac{\p V}{\p S}\right)_{p,N},\\
+ \left(\frac{\p S}{\p p}\right)_{T,N}
+ &=-\left(\frac{\p V}{\p T}\right)_{p,N}.
+ \end{aligned}
+\end{equation}
+这些\textbf{Maxwell 关系}来自状态函数的存在。它们能将难以直接测量的熵导数换成温度、体积、压强的导数，连接压强、温度、密度等平衡态变量的关系称为\textbf{物态方程}；Maxwell 关系也用于检查它与给定的热力学势是否相容。
+
+\subsection{响应函数与稳定性}
+
+少量加热会让温度升高多少，略增外压又会让体积缩小多少，描述的是平衡态附近的响应。固定 $N$，定义\textbf{热容} $C_V=T(\p S/\p T)_V$、$C_p=T(\p S/\p T)_p$，\textbf{等温压缩率} $\kappa_T=-(\p V/\p p)_T/V$，\textbf{体膨胀系数} $\alpha_V=(\p V/\p T)_p/V$。这些量需要标明约束：恒压加热时系统还会膨胀作功，因此它的热容通常比恒容时大。
+
+这个差别可精确计算。把 $S$ 看成 $T,V$ 的函数，在恒压变化中应用链式法则，再用 Maxwell 关系，有
+\begin{equation}\label{eq:stat-heat-capacity}
+ \begin{aligned}
+ C_p-C_V
+ &=T\left(\frac{\p S}{\p V}\right)_T
+       \left(\frac{\p V}{\p T}\right)_p
+ =T\left(\frac{\p p}{\p T}\right)_V V\alpha_V
+ =\frac{TV\alpha_V^2}{\kappa_T} .
+ \end{aligned}
+\end{equation}
+最后一步来自 $\mathrm dV=V\alpha_V\mathrm dT-V\kappa_T\mathrm dp$：固定体积时，$ (\p p/\p T)_V=\alpha_V/\kappa_T$。
+
+同一套关系也能判断内能是否依赖体积。将 $\mathrm dS=(C_V/T)\mathrm dT+(\p p/\p T)_V\mathrm dV$ 代入基本关系，得到
+\begin{equation}\label{eq:stat-energy-temperature-volume}
+ \mathrm d\mathcal E=C_V\mathrm dT+
+ \left[T\left(\frac{\p p}{\p T}\right)_V-p\right]\mathrm dV .
+\end{equation}
+方括号一般不为零，因此即使温度不变，改变体积也可能改变内能；只有具体给出物态方程，才能判断这一项是否消失。
+
+在给定环境约束下，允许的微小变化仍使熵取极大或相应势取极小，这称为\textbf{热力学稳定性}。它为何要求普通物质满足 $C_V>0$、$\kappa_T>0$？将孤立体系分为两份，让小量能量从一份流向另一份。对两份相同的物质，在共同能量 $\mathcal E_0$ 附近展开，$S(\mathcal E_0+\delta\mathcal E)+S(\mathcal E_0-\delta\mathcal E)=2S(\mathcal E_0)+S_{\mathcal E\mathcal E}(\delta\mathcal E)^2+\cdots$。熵极大的条件要求 $S_{\mathcal E\mathcal E}<0$；由 $S_{\mathcal E}=1/T$ 再求一次导数，得 $S_{\mathcal E\mathcal E}=-1/(T^2C_V)$，故 $C_V>0$。在固定温度的环境中，自由能对体积应为凸函数；$\mathcal F_{VV}=-(\p p/\p V)_T=1/(V\kappa_T)>0$，便给出正压缩率。负压缩率意味着局部体积稍增，内部压强反而升高，推动它进一步膨胀，均匀态因而失稳。这些结论针对可加体系及相应环境；孤立的自引力系统可出现负热容，不能由此直接套用与大热浴接触时的稳定性判断。
+
+声波中的压缩若来不及交换热量，在忽略不可逆效应时，应使用\textbf{绝热压缩率} $\kappa_S=-(\p V/\p p)_S/V$。由 $\mathrm dS=(C_p/T)\mathrm dT-V\alpha_V\mathrm dp$，固定熵时 $\mathrm dT/\mathrm dp=TV\alpha_V/C_p$。代回体积全微分并利用式~\eqref{eq:stat-heat-capacity}，得到 $\kappa_S=\kappa_T-TV\alpha_V^2/C_p=\kappa_TC_V/C_p$。所以通常 $\kappa_S<\kappa_T$：绝热压缩同时升温，使物质更难压缩。
+
+\subsection{相共存与相变}
+
+同一种物质可以具有不同的均匀形态，如冰和液态水；每一种在组成和物理性质上均匀的形态称为一个\textbf{相}。两种相能在相同温度、压强下共同保持平衡，称为\textbf{相共存}。热平衡与力学平衡还不够，因为粒子仍可能从一种形态转变成另一种。设粒子从相 1 转到相 2，固定总粒子数时 $\delta G=(\mu_2-\mu_1)\delta N_2$。若两化学势不等，转移粒子便能降低 $G$；所以共存还要求 $\mu_1(T,p)=\mu_2(T,p)$。这条关系通常在温度与压强平面上给出一条曲线。
+
+以每粒子体积 $v=V/N$、每粒子熵，即\textbf{比熵} $\mathfrak s=S/N$ 表示 Gibbs--Duhem 关系，$\mathrm d\mu=-\mathfrak s\mathrm dT+v\mathrm dp$。沿共存曲线对两相化学势相等的条件微分，得到
+\begin{equation}\label{eq:stat-clapeyron}
+ \frac{\mathrm dp}{\mathrm dT}
+ =\frac{\mathfrak s_2-\mathfrak s_1}{v_2-v_1}
+ =\frac{\ell}{T(v_2-v_1)},\qquad
+ \ell=T(\mathfrak s_2-\mathfrak s_1).
+\end{equation}
+在固定温度、压强下完成单位粒子的相变所吸收的热量 $\ell$，称为每粒子\textbf{潜热}；等式说明共存曲线的斜率由潜热和体积跳跃决定。
+
+平衡自由能连续、其一阶导数所给的熵或体积却有跳跃的转变，称为\textbf{一阶相变}。若某个均匀物态模型出现不稳定区间，实际体系可能分成两相；给定平均密度后，两相比例由总粒子数和总体积共同确定，不能继续沿不稳定的均匀支演化。以相 2 的粒子比例 $x=N_2/N$ 表示，总的每粒子体积满足 $v=(1-x)v_1+xv_2$，故 $x=(v-v_1)/(v_2-v_1)$。共存时改变平均体积主要改变的是两相比例，压强保持在相应温度的共存值。如果相变没有潜热、熵等自由能一阶导数连续，而热容或压缩率等响应出现非解析变化，称为\textbf{连续相变}。液气共存曲线的末端则是一个具体的\textbf{临界点}：两相的密度等差别在此消失，压缩率等响应可变得很大，不能继续使用远离该点时的小变化估算。
+
+\subsection{微正则系综与统计熵}
+
+现在从微观态数重新理解前面的热力学熵。经典相空间是连续的，不能直接把其中无穷多个点逐一计数；要得到有物理意义的态数，须说明多大的相体积对应一个可区分的状态。量子力学给出了这个尺度。量子力学中由波函数描述的物理状态称为\textbf{量子态}，能量确定的态所允许的能量值称为\textbf{能级}。先只取它关于一个盒中自由粒子的结果：平面波为 $e^{ip_xx/\hbar}$，其中 $\hbar$ 是 Planck 常数除以 $2\pi$。长度 $L$ 上的周期边界条件要求 $p_x=2\pi\hbar n_x/L$，另外两个方向同理。因此一个动量格点占体积 $(2\pi\hbar)^3/V$，位置与动量合起来，每个态对应相体积 $(2\pi\hbar)^3$。这给出了经典连续积分与量子逐态计数之间的换算。
+
+对 $N$ 个相同粒子，仅交换标签不应重复计数。在每个这样的量子态平均远少于一个粒子、可以忽略多个粒子占据同一态的影响时，连续计数测度因而为 $\mathrm d\mu_N=\frac{\mathrm d\Gamma_N}{N!(2\pi\hbar)^{3N}}$；内部态还须另行求和。它是无量纲态数，不是归一化概率。从这里起采用本书的 $\hbar=1$ 单位，仍保留 $(2\pi)^{3N}$。相同粒子多次占据同一态时，除以 $N!$ 的简单规则不再足够，此处的计算限定在上述稀薄范围内。
+
+孤立盒子的能量没有热浴替它调节，合适的宏观约束是 $N,V,\mathcal E$ 固定。实际能量总有有限分辨率，取一个远大于微观能级间距、远小于宏观能量的薄层。\textbf{微正则系综}给可达能量层中的各态相同权重；若 $H$ 是微观态的能量，则层内的状态数及其统计熵为
+\begin{equation}\label{eq:stat-microcanonical}
+ \Omega_\Delta(\mathcal E,V,N)
+ =\int\mathrm d\mu_N\,
+ \mathbf1_{[\mathcal E,\mathcal E+\Delta\mathcal E]}(H),\qquad
+ S=\ln\Omega_\Delta .
+\end{equation}
+$\mathbf1$ 在指定能量层内为一，外面为零。这种等权分布适用于没有额外受限宏观量的平衡问题；若角动量等也被固定，计数时必须把相应限制一同放入。能量层宽度的不同合理选择，在通常热力学极限只改变次广延项，不能随意将它选成随 $N$ 指数变化的量。
+
+为什么对态数取对数？两块弱耦合物质独立选态时，联合态数相乘，热力学熵却应相加，因而对数正好把两者对应起来。更具体地，将总能量固定为 $\mathcal E_{\rm tot}$，第一块取能量 $\mathcal E_1$ 的概率正比于 $\Omega_1(\mathcal E_1)\Omega_2(\mathcal E_{\rm tot}-\mathcal E_1)$。最大概率处满足 $\p_{\mathcal E_1}\ln\Omega_1=\p_{\mathcal E_2}\ln\Omega_2$。这恰与热接触后的等温条件一致，故 $\p S/\p\mathcal E=1/T$。允许交换体积和粒子数时，同样从总态数的极大值分别得到 $p_1/T_1=p_2/T_2$、$\mu_1/T_1=\mu_2/T_2$。前面由热力学定义的温度、压强和化学势，都有了态计数的解释。
+
+粒子相互作用能可忽略、状态计数又满足上述稀薄条件的气体，称为\textbf{经典理想气体}。在非相对论极限，可以把这次计数真正做完。采用本书的 $c=1$ 单位，质量为 $m$ 的粒子具有静能 $m$；本章总内能包含静能，暂以 $\mathcal E_{\rm nr}=\mathcal E-Nm$ 记总动能。若一个能量值对应多个不同的内部态，称为\textbf{简并}，能量相同的内部态数记为 $g_{\rm s}$。能量不超过 $\mathcal E_{\rm nr}$ 的动量区域是 $3N$ 维球，半径为 $\sqrt{2m\mathcal E_{\rm nr}}$。记 Gamma 函数为 $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\mathrm dt$。$d$ 维 Gauss 积分一方面为 $\pi^{d/2}$，另一方面写成球坐标是 $A_{d-1}\Gamma(d/2)/2$，所以单位球面面积为 $A_{d-1}=2\pi^{d/2}/\Gamma(d/2)$，球体积为 $\pi^{d/2}R^d/\Gamma(d/2+1)$。位置积分再给 $V^N$，于是累积态数为
+\begin{equation}\label{eq:stat-microgas}
+ \mathcal W(\mathcal E_{\rm nr})
+ =\frac{g_{\rm s}^NV^N}{N!(2\pi)^{3N}}\,
+   \frac{(2\pi m\mathcal E_{\rm nr})^{3N/2}}{\Gamma(3N/2+1)} .
+\end{equation}
+取远大于能级间距但足够窄的能量层，$\Omega_\Delta\simeq\mathcal W'(\mathcal E_{\rm nr})\Delta\mathcal E$。固定层宽时，$S=N\ln V+(3N/2-1)\ln\mathcal E_{\rm nr}+\text{与 $V,\mathcal E_{\rm nr}$ 无关的项}$。故 $1/T=(3N/2-1)/\mathcal E_{\rm nr}$、$p/T=N/V$；在热力学极限恢复 $\mathcal E_{\rm nr}=3NT/2$、$pV=NT$。这里的相对 $1/N$ 修正与有限体系的壳计数约定有关，不影响广延主项。
+
+非等权分布也需要一个统计熵。把按 $w_a$ 制备的系统独立重复 $M$ 次，约有 $Mw_a$ 次落在态 $a$。这些结果的排列数为 $M!/\prod_a(Mw_a)!$，取对数、用 Stirling 公式并除以 $M$，便得到\textbf{Gibbs 统计熵} $S_G=-\sum_a w_a\ln w_a$。它在 $\Omega$ 个等权态上退为 $\ln\Omega$；在给定可达态数时，均匀权重使其最大。对连续分布，应写成 $S_G=-\int\rho_N\ln\rho_N\,\mathrm d\mu_N$，其中 $\rho_N$ 是相对上述无量纲计数测度的密度；密度和测度必须一起变换。
+
+这两种熵的使用对象略有区别：$\ln\Omega$ 描述一个宏观约束所容许的微观态数，$S_G$ 描述整个概率分布。保留概率分布全部微观细节的描述称为\textbf{细粒化}；将不可分辨的细节平均掉、只保留较大尺度的信息，称为\textbf{粗粒化}。精确 Hamilton 演化保持细粒化的 $S_G$，因为概率随保体积的流搬运；热力学熵增加则涉及宏观约束的解除和微观相关的舍弃。气体撤去内部隔板后占据更多位置，是宏观状态的变化。它不要求每条微观轨道本身失去可逆性。只有加入足够的动力学信息，才能进一步计算趋近平衡的速率。
+
+\subsection{正则系综与配分函数}
+
+实际气体往往与环境交换热量，而不是保持能量严格不变。设小系统处于一个大热浴中，总体系仍孤立。小系统处于能量 $E_a$ 的微观态时，热浴剩下 $\mathcal E_{\rm tot}-E_a$ 的能量，故该态的概率正比于热浴的态数。对热浴熵作展开，
+\begin{equation}\label{eq:stat-bath-expansion}
+ S_B(\mathcal E_{\rm tot}-E_a)
+ =S_B(\mathcal E_{\rm tot})-\beta E_a
+ -\frac{E_a^2}{2T^2C_B}+\cdots,\qquad \beta=1/T .
+\end{equation}
+$\beta$ 称为\textbf{逆温度}。此处能量零点可选在小系统平均能量附近；重要的是热浴热容 $C_B$ 足够大，交换能量不足以显著改变其温度。保留线性项，便得权重 $e^{-\beta E_a}$，称为\textbf{Boltzmann 因子}。归一化后的分布 $w_a=e^{-\beta E_a}/Z$ 构成固定 $T,V,N$ 的\textbf{正则系综}，归一化所需的和 $Z(T,V,N)=\sum_a e^{-\beta E_a}$ 称为\textbf{正则配分函数}。它把所有微观能级及其权重收集在一起，分布中的低能偏好和能级数增长共同决定实际的能量。
+
+对 $Z$ 求一次导数，$-\p_\beta\ln Z=\sum_a E_a e^{-\beta E_a}/Z=\langle H\rangle=\mathcal E$。代入统计熵得 $S=\ln Z+\beta\mathcal E$，所以 Helmholtz 自由能为 $\mathcal F=\mathcal E-TS=-T\ln Z$。于是 $p=-(\p\mathcal F/\p V)_{T,N}$、$S=-(\p\mathcal F/\p T)_{V,N}$。对于由外参量 $\lambda$ 改变的 Hamilton 函数，在积分域和计数测度固定时，求导还有 $\p_\lambda\mathcal F=\langle\p_\lambda H\rangle$。把 $\lambda$ 取为容器体积时，须将器壁作用写进 Hamilton 函数，或固定量子态标签，对随体积变化的能级 $E_a(V)$ 求导；不能忽略边界移动而只对自由粒子动能求导。这样由体积求导得到的结果才与压强一致。
+
+正则分布还可从熵极大原则得到。固定归一化和平均能量，用乘子构造 $\mathcal A=S-\lambda\sum_a w_a-\beta\sum_a w_aE_a$。对 $w_a$ 求导，得 $0=-\ln w_a-1-\lambda-\beta E_a$，于是 $w_a\propto e^{-\beta E_a}$。在约束面上的二阶变分为 $-\sum_a(\delta w_a)^2/w_a\leq0$，所以确为熵极大值。这里固定的是系综平均能量，允许每次制备的能量不同；微正则系综则把每次制备都限制在同一窄能量层中。
+
+一个最小算例是具有两条能级 $0,\Delta$ 的独立单元。它的 $Z_1=1+e^{-\Delta/T}$，对 $N$ 个可区分的固定单元有 $Z=Z_1^N$。于是
+\begin{equation}\label{eq:stat-two-level}
+ \mathcal E=\frac{N\Delta}{e^{\Delta/T}+1},\qquad
+ C_V=N\left(\frac{\Delta}{T}\right)^2
+       \frac{e^{\Delta/T}}{(1+e^{\Delta/T})^2} .
+\end{equation}
+最低能量的状态称为\textbf{基态}，能量更高的状态称为\textbf{激发态}。低温时激发态难以占据，热容受指数压低；高温时两态占据趋于相等，平均能量接近上限 $N\Delta/2$，再加热也难以改变它，热容又趋于零。
+
+\subsection{能量均分与热容}
+
+同样加热一小步，不同物质的温度变化为何不同？一个原因是吸收的能量可以分配到平动、转动和振动等不同运动中。正则分布能算出每种运动的贡献，但必须先检查经典连续状态的近似是否适用。
+
+设 $x_i$ 是正则相空间中的一个坐标或动量分量，$\p_j=\p/\p x_j$。对正则平均分部积分，
+\begin{equation}\label{eq:stat-equipartition}
+ \begin{aligned}
+ \langle x_i\p_jH\rangle
+ &=-\frac{T}{Z}\int x_i\p_j(e^{-\beta H})\,\mathrm d\mu_N
+ =\frac{T}{Z}\int(\p_jx_i)e^{-\beta H}\,\mathrm d\mu_N
+ =T\delta_{ij}.
+ \end{aligned}
+\end{equation}
+这里假定积分域与其它变量无关，且边界上的 $x_i e^{-\beta H}$ 消失，例如无穷远处 Boltzmann 权重衰减足够快。硬壁处的位置变量一般不满足这个条件，不能省略它的边界项；通常的动量积分则没有这一困难。
+
+若 $H$ 中有独立二次项 $a x_i^2/2$，且其余部分不依赖 $x_i$，便有 $\langle a x_i^2/2\rangle=T/2$，称为\textbf{能量均分}。三维非相对论单原子理想气体每粒子有三个动量二次项，故 $\mathcal E-Nm=3NT/2$、$C_V=3N/2$。一个谐振模式同时有动能和势能两个二次项，经典平均能量为 $T$，热容为一。这里应数独立二次项，而不是只数空间方向。
+
+二次型有交叉项时，可先对角化为独立模式，再按二次项计数。均分也不是说每个粒子在每一刻都有相同能量，而是各项在平衡分布上的平均相同。相对论粒子的能量 $\sqrt{\bm p^2+m^2}$ 不再是动量的二次函数，因此每粒子平动能为 $3T/2$ 只在非相对论极限成立。
+
+振动频率很高时，经典结论会失败：热浴未必有足够能量激发相邻能级。频率固定为 $\omega$ 的量子谐振子具有能级 $E_r=\omega(r+1/2)$，$r=0,1,\ldots$。配分函数是等比级数，因而
+\begin{equation}\label{eq:stat-oscillator-heat}
+ \begin{aligned}
+ Z_{\rm osc}
+ &=e^{-\beta\omega/2}\sum_{r=0}^{\infty}e^{-\beta\omega r}
+ =\frac{e^{-\beta\omega/2}}{1-e^{-\beta\omega}},\\
+ \langle E\rangle&=-\p_\beta\ln Z_{\rm osc}
+ =\frac{\omega}{2}+\frac{\omega}{e^{\omega/T}-1},\qquad
+ C_{\rm osc}=\frac{\p\langle E\rangle}{\p T}
+ =\left(\frac{\omega}{T}\right)^2
+   \frac{e^{\omega/T}}{(e^{\omega/T}-1)^2}.
+ \end{aligned}
+\end{equation}
+当 $T\gg\omega$ 时，能级间隔相对很小，$\langle E\rangle\simeq T$、$C_{\rm osc}\to1$，恢复均分。当 $T\ll\omega$ 时，系统主要处于基态，$C_{\rm osc}\simeq(\omega/T)^2e^{-\omega/T}$；基态仍有的能量 $\omega/2$ 称为\textbf{零点能}，它虽仍存在，却不随温度改变，因此不贡献热容。所谓模式的低温冻结，是激发及其热容受到压低，不能把这些模式仍按每个 $T$ 加到经典内能中。
+
+\subsection{经典理想气体与混合熵}
+
+对低速、无相互作用的单原子气体，暂从能量中扣去固定的静质量 $Nm$。Hamilton 函数是 $H_{\rm nr}=\sum_i\bm p_i^2/(2m)$，位置积分给 $V^N$，每个动量分量的 Gauss 积分为 $\int e^{-p_x^2/(2mT)}\mathrm dp_x=\sqrt{2\pi mT}$。若 $g_{\rm s}$ 个内部态具有相同能量，则
+\begin{equation}\label{eq:stat-ideal-Z}
+ Z_{N,{\rm nr}}=\frac1{N!}\left[\frac{g_{\rm s}V}{(2\pi)^3}
+                  \int e^{-\bm p^2/(2mT)}\mathrm d^3p\right]^N
+ =\frac1{N!}\left(\frac{g_{\rm s}V}{\lambda_T^3}\right)^N,
+ \qquad \lambda_T=\sqrt{\frac{2\pi}{mT}} .
+\end{equation}
+$\lambda_T$ 称为\textbf{热波长}，是由温度确定的典型动量所对应的量子长度尺度。用 Stirling 公式保留广延项，得 $\mathcal F_{\rm nr}=NT[\ln(n\lambda_T^3/g_{\rm s})-1]$。逐一求热力学导数，得到
+\begin{equation}\label{eq:stat-sackur-tetrode}
+ p=nT,\qquad \mathcal E_{\rm nr}=\frac32NT,\qquad
+ S=N\left[\frac52-\ln\frac{n\lambda_T^3}{g_{\rm s}}\right],\qquad
+ \mu_{\rm nr}=T\ln\frac{n\lambda_T^3}{g_{\rm s}} .
+\end{equation}
+恢复静质量时，$\mathcal E=Nm+\mathcal E_{\rm nr}$、$\mu=m+\mu_{\rm nr}$，熵和压强不变。Sackur--Tetrode 熵在 $N,V$ 同比放大时同比增长；这里 $N!$ 正是产生 $V/N$ 而不是单独 $V$ 的关键。低温或高密度下经典表达式可失效，不能把它外推到负的巨大熵，再据此判断热力学有矛盾。
+
+物态方程 $pV=NT$ 也把前面的响应公式具体化：有 $\alpha_V=1/T$、$\kappa_T=1/p$，代入式~\eqref{eq:stat-heat-capacity} 得 $C_p-C_V=N$。式~\eqref{eq:stat-energy-temperature-volume} 的方括号恰好为零，所以固定 $N$ 时内能只依赖温度。后一结论只用了 $pV=NT$，不需要预先知道每个粒子有多少运动自由度，也不依赖低速近似。
+
+把经典理想气体关在绝热刚性容器的一半，另一半是真空；抽去隔板后，气体自由膨胀。没有外界作功，也没有热交换，故总内能不变，初末平衡温度相同。但这个过程不可逆：气体不会自行全部退回原来的半边。熵差须沿假想的可逆等温路径计算，有 $\Delta S=\int_{V_1}^{V_2}(N/V)\mathrm dV=N\ln(V_2/V_1)>0$。实际过程虽然 $Q=0$，熵却增加，清楚地区分了熵变化与传热。这个例子也说明，热力学比较的是初末平衡态，并不要求自由膨胀中途每个时刻都有一个均匀的温度和压强。
+
+还可将这一物态方程用于蒸发。若气相近似理想、体积远大于液相，且每粒子潜热 $\ell$ 在小温区近似恒定，则式~\eqref{eq:stat-clapeyron} 中有 $v_2-v_1\simeq T/p$，于是 $\mathrm d\ln p/\mathrm dT=\ell/T^2$，积分得到 $\ln p=-\ell/T+\text{常数}$。这给出了饱和蒸气压随温度迅速变化的一个近似解释。
+
+同一计算也解释混合问题。两种不同气体原先分别占 $V_1,V_2$，撤去隔板后都能占总体积 $V$。理想气体在温度不变时有 $\Delta S=N_1\ln(V/V_1)+N_2\ln(V/V_2)$。若初始温度和压强相同，$V_i/V=N_i/N=x_i$，便得到 $\Delta S=-N\sum_i x_i\ln x_i$。这个熵与可区分组分的空间限制有关，可以用选择性透过的膜控制。
+
+若两边原本就是相同气体，且温度、密度相同，撤去隔板并没有产生新的组分混合熵。在计数中，原来的 $1/(N_1!N_2!)$ 要与最终的 $1/N!$ 一同处理，恰使广延的混合项消失。相同粒子的标签本身不是可操控的组分区别。由同一物质的计数却得到非零宏观混合熵，便是\textbf{Gibbs 佯谬}所指出的问题。
+
+\subsection{巨正则系综与化学势}
+
+若盒壁还有小孔，系统不仅交换热量，也交换粒子。热浴的剩余态数此时同时依赖能量和粒子数。用 $\mathrm dS_B=\beta\mathrm d\mathcal E_B-\beta\mu\mathrm dN_B$ 展开，系统态 $a$ 的权重为 $e^{-\beta E_a+\alpha N_a}$，其中 $\alpha=\mu/T$。归一化得到\textbf{巨正则系综}：
+\begin{equation}\label{eq:kin-gibbs}
+ w_a=\Xi^{-1}e^{-\beta E_a+\alpha N_a},\qquad
+ \Xi=\sum_{N=0}^\infty e^{\alpha N}Z_N,\qquad
+ S=\ln\Xi+\beta\mathcal E-\alpha\langle N\rangle .
+\end{equation}
+$\Xi$ 称为\textbf{巨配分函数}。这里 $a$ 已包含粒子数标签，热力学式中的 $N$ 指平均粒子数。$Z_N$ 使用含静质量的能量；对上面的低速气体，$Z_N=e^{-Nm/T}Z_{N,{\rm nr}}$，所以 $e^{\mu N/T}Z_N=e^{\mu_{\rm nr}N/T}Z_{N,{\rm nr}}$，两种能量零点给同一权重。巨势为 $\mathcal J=-T\ln\Xi=\mathcal E-TS-\mu N$；在均匀广延体系中，Euler 关系使 $\mathcal J=-pV$。于是 $N=T(\p\ln\Xi/\p\mu)_{T,V}$，其余状态量也都能由同一个函数求得。
+
+化学势的物理作用是控制粒子交换。两边温度相同时，让一粒子从 1 移到 2，总自由能改变约为 $\mu_2-\mu_1$；平衡要求两边化学势相同。它不是给粒子附加的机械势能，也不必等于单粒子的平均能量。经典理想气体的 $\mu_{\rm nr}$ 可以为负，表示从粒子库增加一粒子时，熵的增益对自由能有重要贡献。
+
+对允许反应的混合物，还须问哪些数目真正守恒。记一次反应对各物种数目的改变为 $\nu_a$，反应物取负、产物取正。用 $\mathrm dN_a=\nu_a\mathrm d\xi$ 定义\textbf{反应进度} $\xi$，它记录反应整体进行了多少。固定 $T,p$ 有 $\mathrm dG=\sum_a\mu_a\nu_a\mathrm d\xi$；没有净反应进度变化的\textbf{化学平衡}要求 $\sum_a\nu_a\mu_a=0$。因此不能给每一种能产生和湮灭的粒子都指定一个独立化学势。反应中保持不变的粒子数加权和称为\textbf{守恒荷}，如总电荷 $Q=\sum_a q_aN_a$。若反应网络允许所有不改变这些荷的组成变化，则平衡化学势只能写成相应荷的线性组合 $\mu_a=\sum_A q_a^A\mu_A$；在观察时间内近乎不变的粒子数，也可暂作独立约束。
+
+\subsection{热涨落与系综等价}
+
+配分函数不仅给平均值。将正则平均能量对 $\beta$ 再求导，归一化因子的导数恰好减去平均值的平方，故 $\p_\beta^2\ln Z=\langle H^2\rangle-\langle H\rangle^2$。由于 $\p\beta/\p T=-1/T^2$，有 $\langle(\delta E)^2\rangle=T^2C_V$。热容大的样品能容纳较大的绝对能量涨落；对广延气体 $C_V\propto N$，平均能量却正比于 $N$，所以相对涨落仍很小。
+
+巨正则系综中把 $\beta,\alpha$ 当作独立参数，一次导数为 $-\p_\beta\ln\Xi=\mathcal E$、$\p_\alpha\ln\Xi=\langle N\rangle$。两个量的涨落乘积的平均 $\langle\delta A\delta B\rangle$ 称为\textbf{协方差}，它刻画两者的偏离是否常有相同方向。再求导得到
+\begin{equation}\label{eq:kin-susceptibility}
+ \begin{pmatrix}
+ \p_\beta^2\ln\Xi&-\p_\beta\p_\alpha\ln\Xi\\
+ -\p_\alpha\p_\beta\ln\Xi&\p_\alpha^2\ln\Xi
+ \end{pmatrix}
+ =\begin{pmatrix}
+ \langle(\delta E)^2\rangle&\langle\delta E\delta N\rangle\\
+ \langle\delta E\delta N\rangle&\langle(\delta N)^2\rangle
+ \end{pmatrix}.
+\end{equation}
+因而 $\langle(\delta N)^2\rangle=VT(\p n/\p\mu)_T$。固定 $T$ 时 $\mathrm dp=n\mathrm d\mu$，而等温压缩率给 $(\p n/\p p)_T=n\kappa_T$，故粒子数方差也等于 $VTn^2\kappa_T$。易压缩的物质密度涨落更大，响应和涨落由同一个平衡分布决定。
+
+空间中相隔多远的涨落仍会相互影响，可以比较两点涨落的乘积。令瞬时微观数密度为 $\widehat n(\bm x)=\sum_i\delta^{(3)}(\bm x-\bm q_i)$，均值为 $n$，帽号在这里仅区分瞬时量与平均量。均匀体系的两点\textbf{关联函数}定义为 $C(\bm r)=\langle\delta\widehat n(\bm x)\delta\widehat n(\bm x+\bm r)\rangle$。由 $N=\int_V\widehat n\,\mathrm d^3x$ 直接得到
+\begin{equation}\label{eq:stat-density-correlation}
+ \langle(\delta N)^2\rangle
+ =\int_V\mathrm d^3x\int_V\mathrm d^3y\,C(\bm x-\bm y)
+ \simeq V\int\mathrm d^3r\,C(\bm r).
+\end{equation}
+最后一步要求容器尺度远大于关联显著的距离。若关联随距离约按 $e^{-r/\xi}$ 衰减，$\xi$ 称为\textbf{相关长度}；在积分有限时，方差通常正比于体积，开头的概率集中便有了更一般的解释。临界点附近，远处涨落也能协同，$\xi$ 及关联积分可能增大，相应的压缩率就会增强。若在正则系综固定整盒的 $N$，整盒涨落当然为零；这里的响应公式适用于巨正则体系，或大样品内可与周围交换粒子的子体积。
+
+系综边界条件不同，为何仍常给出相同的物态方程？把能量区间 $[E,E+\mathrm dE]$ 内的状态数记为 $\omega(E)\mathrm dE$，其中 $\omega(E)$ 称为能量的\textbf{态密度}。将正则配分函数按能量分组，便有 $Z=\int\mathrm dE\,\omega(E)e^{-\beta E}$。若态密度在能量上指数增长，积分主要来自 $S(E)-\beta E$ 的最大值处；驻点条件是 $\p S/\p E=\beta$，恰为微正则温度。其二次展开为 $S(E)-\beta E=\text{常数}-(E-\mathcal E)^2/(2T^2C_V)+\cdots$，又给出上述 Gauss 涨落。只要峰足够尖，依赖能量密度的光滑局域量便可在峰值计算。
+
+这种\textbf{系综等价}针对合适热力学极限下的宏观或局域平均，并不意味着涨落也相同。微正则能量按定义固定，正则能量则会涨落；粒子总数在正则系综固定，在巨正则系综涨落。相共存可出现多个峰，长程相互作用也可能使熵的凹性及峰的结构改变。选系综时仍应先说明系统实际允许交换什么。
+
+\subsection{密度算符与量子熵}\label{sec:statq-density}
+
+经典统计把不确定性放在微观态的概率上；量子力学还多一层：即使波函数已知，一次测量的结果也未必确定。要把这两层区分开，设实验每次以概率 $w_a$ 制备归一化态 $|\psi_a\rangle$。量子可观测量以满足 $\widehat A^\dagger=\widehat A$ 的\textbf{Hermitian 算符}表示；这里 $\dagger$ 表示共轭转置，此条件使测量可能得到的本征值为实数。它的平均为 $\sum_a w_a\langle\psi_a|\widehat A|\psi_a\rangle$。引入\textbf{密度算符} $\widehat\varrho=\sum_a w_a|\psi_a\rangle\langle\psi_a|$，便可把全部平均统一写成 $\langle A\rangle=\operatorname{Tr}(\widehat\varrho\widehat A)$。这里迹是任意一组正交完备基上的对角元之和。插入完备关系 $\sum_i|i\rangle\langle i|=1$，就有
+\begin{equation}\label{eq:statq-trace}
+ \operatorname{Tr}(\widehat\varrho\widehat A)
+ =\sum_{i,a}w_a\langle i|\psi_a\rangle
+   \langle\psi_a|\widehat A|i\rangle
+ =\sum_a w_a\langle\psi_a|\widehat A|\psi_a\rangle .
+\end{equation}
+所以引入算符并未改变概率规则，只是使表达不依赖于基的选择。它在选定基中的矩阵称为\textbf{密度矩阵}。$\widehat\varrho$ 是正算符，且 $\operatorname{Tr}\widehat\varrho=1$；其本征值 $r_i\geq0$ 满足 $\sum_i r_i=1$。
+
+若每次都制备同一个态，则 $\widehat\varrho=|\psi\rangle\langle\psi|$，称为\textbf{纯态}，有 $\widehat\varrho^2=\widehat\varrho$；不能写成单个态的投影算符的统计混合称为\textbf{混态}。两者不能由某一次测量的概率相同来判定。例如 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 与各以一半概率制备 $|0\rangle,|1\rangle$，只区分测量结果是 $0$ 还是 $1$ 时，两种制备给出的概率相同，但前者的密度矩阵含有非零非对角元。测量 $\widehat A=|0\rangle\langle1|+|1\rangle\langle0|$ 时，前者给 $\langle A\rangle=1$，后者给零。波函数的叠加保留了相对相位，统计混合没有这项信息。
+
+把经典概率熵应用于密度算符的本征值，就得到\textbf{von Neumann 熵} $S=-\operatorname{Tr}(\widehat\varrho\ln\widehat\varrho)=-\sum_i r_i\ln r_i$，约定 $0\ln0=0$。纯态的本征值为 $1,0,\ldots$，所以熵为零；这不表示所有可观测量都没有测量涨落，而表示制备态本身没有统计混合。两个算符的乘法次序未必能交换，其\textbf{对易子}定义为 $[\widehat A,\widehat B]=\widehat A\widehat B-\widehat B\widehat A$。热平衡中，若粒子数守恒且 $[\widehat H,\widehat N]=0$，能量与粒子数就可用共同本征态标记；在这个基上应用前面的最大熵推导，得到 $\widehat\varrho=\Xi^{-1}\exp[-\beta(\widehat H-\mu\widehat N)]$。代入对数即得 $S=\ln\Xi+\beta(\langle H\rangle-\mu\langle N\rangle)$。正则系综则在固定 $N$ 的子空间内取 $\widehat\varrho=Z^{-1}e^{-\beta\widehat H}$。
+
+密度算符也适合描述只观察系统一部分的情形。若系统 $A$ 与环境 $B$ 的总态为 $\widehat\varrho_{AB}$，只测量 $A$ 时，环境的各种结果都应求和；这定义\textbf{约化密度算符} $\widehat\varrho_A=\operatorname{Tr}_B\widehat\varrho_{AB}$，即 $\langle i|\widehat\varrho_A|j\rangle=\sum_b\langle i,b|\widehat\varrho_{AB}|j,b\rangle$。例如总态 $(|0,0\rangle+|1,1\rangle)/\sqrt2$ 是纯态，而 $A$ 的约化态是 $|0\rangle,|1\rangle$ 各占一半的混态，熵为 $\ln2$。因此子系统的混态未必来自制备者不知道整体波函数，也可能来自与环境的量子关联。
+
+孤立量子系统的精确演化为 $\widehat\varrho(t)=\widehat U(t)\widehat\varrho(0)\widehat U^\dagger(t)$，其中 $\widehat U^\dagger\widehat U=1$，满足此条件的算符称为\textbf{幺正算符}。这一演化不改变密度算符的本征值，故不改变这一熵。但子系统的约化密度算符并不单独按这种方式演化：它与环境的关联可以改变，子系统的熵也就可以改变。因此，讨论熵是否守恒，必须先说明记录的是整个系统的态，还是只记录其中一部分。
+
+\subsection{量子占据与统计涨落}\label{sec:statq-occupation}
+
+相同量子粒子不能靠编号区分。对于理想气体，最方便的计数方式是先列出一个粒子可以占据的量子态，称为\textbf{单粒子态}，再记录每个态放了多少粒子。指标 $j$ 包含动量及内部态，单粒子能量为 $E_j$；该态中的粒子数 $r_j$ 称为\textbf{占据数}。于是总能量为 $\mathcal E=\sum_j r_jE_j$，粒子数为 $N=\sum_j r_j$。\textbf{玻色子}的多粒子波函数在交换两个粒子后不变，允许 $r_j=0,1,2,\ldots$；\textbf{Fermi 子}的波函数在交换后变号，若两个粒子处于同一个单粒子态，交换又应使态不变，波函数便只能为零。因此 Fermi 子只能取 $r_j=0,1$，这就是\textbf{Pauli 不相容原理}，与粒子间有无排斥力无关。
+
+巨正则权重因而分解为 $e^{-(\mathcal E-\mu N)/T}=\prod_j q_j^{r_j}$，其中 $q_j=e^{-(E_j-\mu)/T}$。对每个占据数分别求和，得 $\Xi=\prod_j\Xi_j$，以及
+\begin{equation}\label{eq:statq-modepartition}
+ \Xi_j=\begin{cases}
+ \displaystyle\sum_{r=0}^{\infty}q_j^r=(1-q_j)^{-1},&\text{玻色子，}\ q_j<1,\\[3pt]
+ 1+q_j,&\text{Fermi 子。}
+ \end{cases}
+ \qquad
+ \ln\Xi_j=-\epsilon\ln(1-\epsilon q_j).
+\end{equation}
+这里 $\epsilon=+1,-1$ 分别表示玻色、 Fermi 统计。因 $q_j\p_{q_j}$ 作用于权重 $q_j^r$ 会带下占据数 $r$，平均占据及其方差为
+\begin{equation}\label{eq:statq-occupationvariance}
+ \begin{aligned}
+ f_j=\langle r_j\rangle
+ &=q_j\p_{q_j}\ln\Xi_j
+   =\frac{q_j}{1-\epsilon q_j}
+   =\frac{1}{e^{(E_j-\mu)/T}-\epsilon},\\
+ \langle(\delta r_j)^2\rangle
+ &=q_j\p_{q_j}\langle r_j\rangle
+   =\frac{q_j}{(1-\epsilon q_j)^2}
+   =f_j(1+\epsilon f_j).
+ \end{aligned}
+\end{equation}
+第一行在 $\epsilon=+1$ 时称为\textbf{Bose--Einstein 分布}，在 $\epsilon=-1$ 时称为\textbf{Fermi--Dirac 分布}。第二行也可直接核对：对 $\sum_r r q_j^r/\Xi_j$ 求导，分子给 $\langle r^2\rangle$，分母给 $-\langle r\rangle^2$。玻色占据的涨落比稀薄极限大， Fermi 占据的涨落则受 $r_j\leq1$ 压低。这项差别来自允许的占据数，不需要引入粒子间作用力。
+
+单态概率为 $w_r=q_j^r/\Xi_j$，故 $S_j=-\sum_r w_r\ln w_r=\ln\Xi_j-f_j\ln q_j$。由 $q_j=f_j/(1+\epsilon f_j)$ 消去 $q_j$，得到
+\begin{equation}\label{eq:statq-modeentropy}
+ S=\sum_j S_j
+ =\sum_j\left[\epsilon(1+\epsilon f_j)\ln(1+\epsilon f_j)-f_j\ln f_j\right].
+\end{equation}
+在 $f_j\ll1$ 时，$S_j=f_j(1-\ln f_j)+O(f_j^2)$，恢复经典气体的熵。这些单态乘积式要求能量可写成独立占据数之和；一般相互作用体系须对完整多体能级求和，不能直接沿用上述分解。
+
+\subsection{态密度与经典极限}\label{sec:statq-statedensity}
+
+前面的态密度计数整个体系的能量态；对理想气体，还可先计数单粒子态。给定很小的动量区间，其中所含的单粒子态数除以该区间的大小，便是相应动量变量下的态密度。有了它，就能把密集能级的逐态求和改写为积分。微正则计数已说明，容积 $V$ 中每个允许动量态占据动量体积 $(2\pi)^3/V$；再计入内部态，大体积极限中就有
+\begin{equation}\label{eq:statq-states}
+ \sum_j F(E_j)\ \longrightarrow\
+ \frac{g_{\rm s}V}{(2\pi)^3}\int\mathrm d^3p\,F(E_{\bm p})
+ =\frac{g_{\rm s}V}{2\pi^2}\int_0^\infty q^2\mathrm dq\,F(E_q).
+\end{equation}
+这里 $q=|\bm p|$，$g_{\rm s}$ 是能量相同的内部态数，而 $f$ 仍是\emph{每个内部态}的占据数；$f$ 不必积分为一，更不是整个多粒子系统的概率分布。边界条件改变有限体积的细节，但不改变这一体积主项。
+
+低速时 $E_q=m+q^2/(2m)$。令动能 $e=q^2/(2m)$，化学势 $\mu_{\rm nr}=\mu-m$，则 $E_q-\mu=e-\mu_{\rm nr}$。由 $q^2\mathrm dq=m\sqrt{2me}\,\mathrm de$，每单位体积、单位动能的态数为 $D(e)=g_{\rm s}(2m)^{3/2}\sqrt e/(4\pi^2)$。这说明即使平均占据相同，不同能量区间所含粒子数也不相同：还须乘上态密度。
+
+当相关能级上的占据都很小时，可忽略分布分母中的 $\epsilon$，得到 $f\simeq e^{\mu_{\rm nr}/T}e^{-q^2/(2mT)}$。用式~\eqref{eq:stat-ideal-Z} 已求出的动量积分，数密度为 $n=g_{\rm s}e^{\mu_{\rm nr}/T}/\lambda_T^3$，而零动量附近的最大占据约为 $e^{\mu_{\rm nr}/T}=n\lambda_T^3/g_{\rm s}$。因此稀薄经典条件是 $n\lambda_T^3/g_{\rm s}\ll1$，即每个内部态在一个热波长尺度的体积内平均远少于一个粒子。恢复单位后 $\lambda_T=\sqrt{2\pi\hbar^2/(mk_BT)}$。当热波长与平均间距可比时，相关单态的占据不再都远小于一，玻色、 Fermi 的占据规则便显著改变气体性质，称为\textbf{量子简并}。\emph{经典}与\emph{非相对论}是两项独立近似：前者限制占据数，后者限制典型动量与质量之比；高速气体也可以稀薄，低速气体也可以简并。
+
+\subsection{Fermi 简并气体}\label{sec:statq-fermigas}
+
+降温并不能让所有 Fermi 子都落到最低能级，因为每个内部态只能容纳一个。固定粒子数时，零温基态由低到高填满能级，最高占据态的动能称为\textbf{Fermi 能} $e_F$，对应的动量模称为\textbf{Fermi 动量} $p_F$。在动量空间中，占满的球与空态之间的球面称为\textbf{Fermi 面}。在热力学极限，$T\to0$ 给 $f(q)=\Theta(p_F-q)$，且 $\mu_{\rm nr}(0)=e_F=p_F^2/(2m)$。球内的态数直接确定
+\begin{equation}\label{eq:statq-fermisea}
+ n=\frac{g_{\rm s}}{2\pi^2}\int_0^{p_F}q^2\mathrm dq
+   =\frac{g_{\rm s}p_F^3}{6\pi^2},
+ \qquad p_F=\left(\frac{6\pi^2n}{g_{\rm s}}\right)^{1/3}.
+\end{equation}
+再对各态的动能求和，而不是把每个粒子的能量都取为 $e_F$，得到
+\begin{equation}\label{eq:statq-fermipressure}
+ \varepsilon_{\rm kin}
+ =\frac{g_{\rm s}}{2\pi^2}\int_0^{p_F}\frac{q^2}{2m}q^2\mathrm dq
+ =\frac{g_{\rm s}p_F^5}{20\pi^2m}
+ =\frac35ne_F,
+ \qquad p=\frac23\varepsilon_{\rm kin}=\frac25ne_F.
+\end{equation}
+压强也可由体积微分得到。固定 $N$ 时 $p_F\propto V^{-1/3}$，因而总动能 $\mathcal E_{\rm kin}=(3/5)Ne_F\propto V^{-2/3}$；用 $p=-(\p\mathcal E/\p V)_{S,N}$，便得 $p=2\mathcal E_{\rm kin}/(3V)$。静质量能 $mN$ 不依赖体积，不贡献这项压强。因此 $p=2\varepsilon_{\rm kin}/3$ 中必须是\emph{动能密度}，不能换成含静质量的 $\varepsilon=mn+\varepsilon_{\rm kin}$。
+
+这项压强在零温仍存在：压缩容器减少低动量态的可用空间，粒子数不变就必须填入更高动量态。它称为\textbf{简并压}，并不是粒子间排斥势的结果。把这一能量尺度写成温度，得到\textbf{Fermi 温度} $T_F=e_F$。$T\ll T_F$ 时，远低于 Fermi 面的态几乎全满，远高于 Fermi 面的态几乎全空，只有宽度约 $T$ 的能层能重新分配占据。参与激发的粒子数约为 $VD(e_F)T$，每次激发的能量约为 $T$，因此热激发能为 $O(T^2)$，热容为 $O(T)$。这一估算说明低温热容为何远小于经典的 $3N/2$。
+
+系数可由 Fermi 面附近的积分直接算出。设 $\phi(e)$ 在 $e_F$ 附近平滑，把积分减去零温阶跃，并在 Fermi 面两侧分别令 $e=\mu_{\rm nr}\pm Tx$，得
+\begin{equation}\label{eq:statq-sommerfeld}
+ \begin{aligned}
+ I_\phi&=\int_0^\infty\frac{\phi(e)\,\mathrm de}{e^{(e-\mu_{\rm nr})/T}+1}\\
+ &=\int_0^{\mu_{\rm nr}}\phi(e)\,\mathrm de
+   +T\int_0^\infty\frac{\phi(\mu_{\rm nr}+Tx)}{e^x+1}\,\mathrm dx
+   -T\int_0^{\mu_{\rm nr}/T}\frac{\phi(\mu_{\rm nr}-Tx)}{e^x+1}\,\mathrm dx\\
+ &=\int_0^{\mu_{\rm nr}}\phi(e)\,\mathrm de
+   +\frac{\pi^2T^2}{6}\phi'(\mu_{\rm nr})+O(T^4).
+ \end{aligned}
+\end{equation}
+两个热修正积分主要来自 $x$ 为一的区域。将分子在 Fermi 面附近展开，再把各多项式项的积分上限延至无穷，只引入指数小的尾项；差的首项是 $2Tx\phi'(\mu_{\rm nr})$。由 $\int_0^\infty x/(e^x+1)\,\mathrm dx=\sum_{\ell\geq1}(-1)^{\ell+1}/\ell^2=\pi^2/12$，便得到第三行。这称为\textbf{Sommerfeld 展开}。
+
+先取 $\phi=D$，并令固定密度下 $\mu_{\rm nr}=e_F+\delta\mu$，便有 $0=D(e_F)\delta\mu+\pi^2T^2D'(e_F)/6$。由于 $D'/D=1/(2e_F)$，$\delta\mu=-\pi^2T^2/(12e_F)$。再取 $\phi=eD(e)$，把化学势的修正一并代入，能量变化为 $\delta\varepsilon_{\rm kin}=e_FD(e_F)\delta\mu+\pi^2T^2[D(e_F)+e_FD'(e_F)]/6=\pi^2T^2D(e_F)/6$。利用 $D(e_F)=3n/(2e_F)$，最终有
+\begin{equation}\label{eq:statq-fermilowt}
+ \mu_{\rm nr}=e_F\left[1-\frac{\pi^2}{12}\left(\frac{T}{e_F}\right)^2+\cdots\right],
+ \qquad \varepsilon_{\rm kin}=\frac35ne_F+\frac{\pi^2nT^2}{4e_F}+\cdots,
+ \qquad C_V=\frac{\pi^2N}{2}\frac{T}{e_F}+\cdots .
+\end{equation}
+这里的积分用了 $p_F\ll m$；当 Fermi 动量与质量可比时，应保留 $E_q=\sqrt{m^2+q^2}$，态的填充规则本身不变。
+
+\subsection{玻色凝聚与低温熵}\label{sec:statq-bosegas}
+
+玻色子没有单态占据上限，低温行为因而完全不同。考虑三维均匀、粒子数守恒的非相对论理想玻色气体，以零动量态为动能零点。令 $z=e^{\mu_{\rm nr}/T}$；单态配分函数收敛要求 $z<1$，热力学极限允许 $z\to1$。把零动量态单列，其余激发态的数密度为
+\begin{equation}\label{eq:statq-boseexcited}
+ \begin{aligned}
+ n_{\rm ex}
+ &=\frac{g_{\rm s}}{(2\pi)^3}\int\frac{\mathrm d^3p}{z^{-1}e^{q^2/(2mT)}-1}
+ =\frac{g_{\rm s}}{(2\pi)^3}\sum_{\ell=1}^{\infty}z^\ell
+       \int\mathrm d^3p\,e^{-\ell q^2/(2mT)}\\
+ &=\frac{g_{\rm s}}{\lambda_T^3}
+       \sum_{\ell=1}^{\infty}\frac{z^\ell}{\ell^{3/2}}
+ \leq\frac{g_{\rm s}\zeta(3/2)}{\lambda_T^3}.
+ \end{aligned}
+\end{equation}
+第二步是几何级数展开，第三步仍是三维 Gauss 积分；$\zeta(s)=\sum_{\ell=1}^{\infty}\ell^{-s}$。不等式的物理内容是：给定温度时，激发态所能容纳的平衡粒子数有上限。继续降温或增加密度，多余粒子只能进入最低能态，使其占据达到与 $N$ 同阶，这就是\textbf{Bose--Einstein 凝聚}。
+
+记最低能态的粒子数密度为 $n_0$，凝聚开始的温度为 $T_c$。由饱和条件 $n=g_{\rm s}\zeta(3/2)/\lambda_{T_c}^3$，得到这一\textbf{临界温度}及凝聚比例
+\begin{equation}\label{eq:statq-condensation}
+ T_c=\frac{2\pi}{m}\left[\frac{n}{g_{\rm s}\zeta(3/2)}\right]^{2/3},
+ \qquad \frac{n_0}{n}=1-\left(\frac{T}{T_c}\right)^{3/2}
+ \quad (T<T_c).
+\end{equation}
+这里各内部态具有共同的化学势和最低能量；有额外组分守恒时应分别施加约束。有限体积的零动量态平均占据为 $N_0=g_{\rm s}z/(1-z)$。当 $N_0$ 与体积同阶时，$1-z$ 按 $V^{-1}$ 趋于零；因此应先保留离散的零动量态，再取连续态密度极限。直接把整个求和换成积分会丢掉这个测度为零、占据却宏观大的贡献。对于粒子数不守恒、化学势由反应平衡固定的气体，也不能直接套用固定 $n$ 的凝聚条件。
+
+低温熵可在同一计算中求得。把 $-\ln(1-ze^{-q^2/(2mT)})$ 展开成 $\sum_{\ell\geq1}z^\ell e^{-\ell q^2/(2mT)}/\ell$，积分后有 $\ln\Xi_{\rm ex}=g_{\rm s}V\lambda_T^{-3}\sum_{\ell\geq1}z^\ell/\ell^{5/2}$。在凝聚相 $z\to1$，压强为 $p=g_{\rm s}T\zeta(5/2)/\lambda_T^3$；动能密度仍为 $3p/2$，而 $\mu\to m$。故 Euler 关系中的静质量项相消，给
+\begin{equation}\label{eq:statq-boseentropy}
+ s=\frac{\varepsilon+p-\mu n}{T}
+   =\frac{5g_{\rm s}\zeta(5/2)}{2\lambda_T^3}
+   \propto T^{3/2}\ \longrightarrow\ 0.
+\end{equation}
+低温熵的极限有直接的量子解释。对能够达到平衡、具有唯一基态的有限体系，各激发态相对基态的权重随 $T\to0$ 而消失，体系只占据该基态，熵便趋于零。这是\textbf{热力学第三定律}的零熵表述。若有 $\mathcal G_0$ 重基态，零温平衡熵则为 $\ln\mathcal G_0$；它是否形成有限剩余熵密度，还取决于简并度随体积的增长。上式给出玻色气体的熵密度随降温趋于零的具体规律。经典理想气体的熵公式不能一直外推到零温：在其给出不合理的负熵之前，$n\lambda_T^3/g_{\rm s}\ll1$ 已经失效，必须回到量子态计数。
+
+\subsection{局域平衡与单粒子分布}\label{sec:stat-local}
+
+前面讨论的盒子在整体上处于平衡，温度、压强不随位置改变。实际流体可以一边流动，一边传热，整块物质并不处于这样的状态。不过，只要每一小块内部通过碰撞等过程恢复平衡的速度足够快，它仍可能近似具有平衡态的性质。这是从统计力学进入流体力学的关键假设。
+
+粒子在两次有效碰撞之间通常走过的距离称为\textbf{平均自由程}，一个受扰分布恢复到平衡形状的典型时间称为\textbf{弛豫时间}。粒子间的统计关联还可能延伸到两次碰撞之间的运动范围之外，因此取平均自由程与前面定义的相关长度中较大的尺度为 $\ell_{\rm mic}$，宏观量明显变化的尺度为 $L$。选取大小 $\ell$ 满足 $\ell_{\rm mic}\ll\ell\ll L$ 的小块，并要求其中仍含许多粒子。小块足够大，温度、密度的平均才稳定；又足够小，内部宏观量才近乎均匀。时间上也须使弛豫时间远短于宏观变化时间。将这样的小块作为\textbf{流体元}，可以在其静止系中沿用平衡态的状态方程，把 $T,\mu,n,\varepsilon$ 等改为随时空缓变的量，称为\textbf{局域平衡}。
+
+这里的“局域”并未取消热平衡要求。一个各方向相同、但能谱任意的分布未必有温度；只有碰撞等过程已把能谱调整为由能量、粒子数等约束确定的平衡形状，温度和化学势才有上述热力学含义。相邻小块的温度、速度不相同，来往的粒子便在两者之间交换能量和动量，使分布略微偏离各小块各自的平衡形状。
+
+为描述这种空间变化，将均匀气体的单态占据 $f_j$ 写成随位置变化的\textbf{单粒子分布函数} $f(t,\bm x,\bm p)$。用前面的相空间计数，空间小块 $\mathrm d^3x$、动量小块 $\mathrm d^3p$ 中的平均粒子数为 $\mathrm dN=g_{\rm s}f\,\mathrm d^3x\,\mathrm d^3p/(2\pi)^3$。这里假定各内部态的平均占据相同，共用一个 $f$；若占据不同，应分别求和。于是 $n=g_{\rm s}\int f\,\mathrm d^3p/(2\pi)^3$，积分给数密度，并不要求等于一。对一个给定空间小块中随机选出的粒子，其归一化动量概率密度才是 $g_{\rm s}f/[(2\pi)^3n]$。
+
+从多体分布到这里的单粒子占据，还包含一次信息压缩。积分掉其余粒子的变量，所得边缘分布只说明单个粒子出现在哪里；要计数全体粒子，需乘上相应粒子数，并换成每个量子态的占据。粒子之间的相关仍在更高阶分布中。因而 $f$、多体概率密度 $\rho_N$ 和量子密度算符 $\widehat\varrho$ 各有自己的归一化，不能混用。只知道 $f$，一般不足以确定粒子间的联合概率。因此，要单独求 $f$ 的演化，还须说明怎样近似处理这部分关联；若已发生宏观凝聚，也须另记离散凝聚态的占据。
+
+\subsection{相对论时空与质量壳}\label{sec:stat-rel-phase}
+
+把上述描述放到相对论中，首先要分清观者所测能量和粒子本身的动量。沿用本书号差 $(-+++)$。流体元的未来向单位 4-速为 $U^\mu$，满足 $U_\mu U^\mu=-1$；它所测粒子能量为 $E=-U_\mu P^\mu>0$。与 $U^\mu$ 正交的部分是当地空间动量，投影张量为 $h^{\mu\nu}=g^{\mu\nu}+U^\mu U^\nu$。因此 $P^\mu=EU^\mu+P_\perp^\mu$，其中 $U\cdot P_\perp=0$。
+
+固定静质量 $m$ 的粒子满足 $P_\mu P^\mu=-m^2$。代入分解，就有 $E^2=m^2+\bm p^2$；能量包含静质量，低速时才可近似为 $m+\bm p^2/(2m)$。所以化学势也继续采用含静质量的 $\mu$，只有明确转到非相对论动能时才用 $\mu_{\rm nr}=\mu-m$。这项约定使平衡权重中的 $E-\mu$ 在两种写法下相同。
+
+在每个时空点，满足 $P^2=-m^2$ 的动量集合称为\textbf{质量壳}。四个动量分量受这一个关系限制，只剩三个独立变量；选取未来分支，再连同四维时空点，便组成七维的\textbf{未来质量壳}。在选定的三维类空面 $\Sigma$ 上记录粒子，就回到三个位置加三个动量的六维单粒子相空间。相对论没有所有观者共同的同时面，因而“某时刻有多少粒子”必须说明在哪个 $\Sigma$ 上计数；曲率则使各点的当地动量空间由度规联系起来。
+
+为使动量积分与当地正交标架的选择无关，采用\textbf{不变动量测度}。在以 $U$ 为时间轴的标架中，它为 $\mathrm d\mathcal P=g_{\rm s}\mathrm d^3p/[(2\pi)^3E]$；换到其它正交标架，分子和分母都须使用该标架的动量分量，二者之比不变。$g_{\rm s}$ 就是第 5 章的内部简并度 $g$，这里加下标以免与度规行列式混淆。设 $\Sigma$ 的未来向单位法矢为 $n_\Sigma^\mu$，粒子计数须写成
+\begin{equation}\label{eq:stat-covariant-count}
+ \mathrm dN=(-n_\Sigma\cdot P)f(x,P)\,\mathrm d\Sigma\,\mathrm d\mathcal P,
+ \qquad
+ N_\Sigma=\int_\Sigma\mathrm d\Sigma\int\mathrm d\mathcal P\,
+                         (-n_\Sigma\cdot P)f .
+\end{equation}
+法矢与动量的收缩给穿过该面的粒子通量；负号使未来向粒子的贡献为正。若取当地共动等时面，$n_\Sigma=U$，通量因子恰好为 $E$，消去测度中的 $1/E$，便恢复上一小节的普通相空间计数。因此 $f$ 可以作为标量，仍保持每个内部态的无量纲占据意义；不能直接将 $\mathrm d\mathcal P$ 当成等时动量概率测度，也不能再额外乘一次简并度。
+
+粒子穿过一个面时，既带来一个粒子的计数，也带来它的能量和动量。因此分别定义\textbf{粒子数流} $N^\mu=\int P^\mu f\,\mathrm d\mathcal P$ 与\textbf{能动张量} $T^{\mu\nu}=\int P^\mu P^\nu f\,\mathrm d\mathcal P$。在当地正交标架中，$N^{\hat0}$ 是数密度，$N^{\hat i}$ 是单位面积、单位时间通过的粒子数；$T^{\hat0\hat0}$ 是能量密度，$T^{\hat i\hat0}$ 是能量通量，$T^{\hat i\hat j}$ 是第 $j$ 分量动量沿第 $i$ 方向的通量。多一个动量因子，就是给每个过面粒子加上它携带的相应动量作为权重。这些定义本身不要求平衡。
+
+平衡系综中的能量还隐含时间演化的选择。在平直时空的静止盒子里，它就是该静系的 Hamilton 能量；在一般弯曲时空中，各点可测当地能量，却未必存在供整个体系使用的守恒总能量。因此，分别指定各处的温度，并不保证这些小块合起来仍能保持平衡；还须检查粒子在它们之间运动时，统计权重是否相容。
+
+\section{相对论平衡分布}\label{sec:kin-equilibrium}
+
+统计力学已经说明，平衡占据由能量和守恒粒子数决定。进入相对论后，新的问题在于：能量由哪位观者测量，各处的温度又能否组成同一个平衡态。先在一个流体元的静止系求分布和物态方程，再比较不同流体元，就能把这两个问题分开处理。
+
+\subsection{四温度与平衡分布}
+
+一个静止均匀热浴给出经典权重 $e^{-(E-\mu)/T}$。其中 $E$ 是热浴静系测得的粒子能量，并不是任意坐标中的动量时间分量。用热浴的 4-速表示，$E=-U_\mu P^\mu$；因此 $-(E-\mu)/T=\alpha+\beta_\mu P^\mu$，其中 $\alpha=\mu/T$、$\beta^\mu=U^\mu/T$。将速度与逆温度放在一起，便得到\textbf{四温度矢量} $\beta^\mu$。它的方向给出热浴运动的方向，模长则给出逆温度。
+
+这样写的好处是，指数成为与坐标选择无关的标量。经典平衡分布为 $f_0=e^{\alpha+\beta\cdot P}$，量子情形为 $f_0=[e^{-\alpha-\beta\cdot P}-\epsilon]^{-1}$，其中 $\epsilon=+1,-1$ 仍分别表示玻色、 Fermi 统计。由 $U^2=-1$ 有 $\beta^2=-1/T^2$，所以 $T=(-\beta^2)^{-1/2}$。这里的 $T$ 始终是热浴静系温度。
+
+运动观者看见什么，可在平直时空中直接检验。若在该观者坐标中热浴以 $\bm v$ 运动，$U^\mu=\gamma(1,\bm v)$，则热浴所测能量为 $-U\cdot P=\gamma(E_{\rm obs}-\bm v\cdot\bm p_{\rm obs})$。于是占据数随观测动量的方向改变：迎着热浴运动方向和背着它的粒子，不再有相同能谱。这个分布仍代表同一平衡气体，却不能在运动系中简单换成一个具有“变换后的温度”的各向同性分布。
+
+粒子计数继续采用式~\eqref{eq:stat-covariant-count}。在共动等时面上，通量因子消去测度中的 $1/E$，数密度和能量密度便可按普通 $\mathrm d^3p$ 积分。压强则是动量的通量，积分中还须包含粒子速度。下面将这三种平均一起算出。
+
+\subsection{J\"uttner 气体的物态方程}
+
+低速经典气体的平衡分布指数含 $\bm p^2/(2m)$；将粒子能量完整地保留为 $E=\sqrt{m^2+\bm p^2}$，所得经典平衡分布称为\textbf{J\"uttner 分布}。“经典”只要求相关单态占据很小，并不要求粒子低速。以下取质量固定、无相互作用、内部简并度为 $g_{\rm s}$ 的气体。
+
+在共动系中，分布只依赖动量模。一个粒子沿第 $j$ 方向的速度为 $p_j/E$，它携带的第 $i$ 分量动量为 $p_i$，故其动量通量含 $p_ip_j/E$。各向同性使三个对角方向贡献相同，$\langle p_ip_j\rangle_{\rm angle}=\bm p^2\delta_{ij}/3$。这就是压强积分中 $1/3$ 的来由。对角度积分给 $4\pi$，数密度、能量密度和压强分别为
+\begin{equation}\label{eq:kin-juttner-integrals}
+ \begin{aligned}
+ n&=\frac{g_{\rm s}e^\alpha}{2\pi^2}\int_0^\infty p^2e^{-E/T}\mathrm dp,
+ &\varepsilon&=\frac{g_{\rm s}e^\alpha}{2\pi^2}\int_0^\infty p^2E e^{-E/T}\mathrm dp,\\
+ p_{\rm eq}&=\frac{g_{\rm s}e^\alpha}{6\pi^2}
+                 \int_0^\infty\frac{p^4}{E}e^{-E/T}\mathrm dp .
+ \end{aligned}
+\end{equation}
+此处暂用 $p_{\rm eq}$ 区分压强和积分中的动量模 $p$，之后恢复压强记号 $p$。三个积分的差别，只在每个粒子被赋予的权重：计数用一，能量用 $E$，平均压强用 $\bm p^2/(3E)$。
+
+不必先算出特殊函数，就能求出压强与数密度的关系。因为 $\mathrm dE/\mathrm dp=p/E$，有 $\mathrm d(e^{-E/T})/\mathrm dp=-p e^{-E/T}/(ET)$。于是
+\begin{equation}\label{eq:kin-pressure-parts}
+ \int_0^\infty\frac{p^4}{E}e^{-E/T}\mathrm dp
+ =-T\int_0^\infty p^3\,\mathrm d(e^{-E/T})
+ =-T[p^3e^{-E/T}]_0^\infty
+       +3T\int_0^\infty p^2e^{-E/T}\mathrm dp .
+\end{equation}
+零动量处的 $p^3$ 与无穷远处的指数衰减使边界项消失。比较式~\eqref{eq:kin-juttner-integrals}，立即得到 $p_{\rm eq}=nT$。
+也就是 $\langle\bm p^2/E\rangle=3T$。低速时 $E\simeq m$，这退为 $\langle\bm p^2/(2m)\rangle=3T/2$；超相对论时 $E\simeq p$，却给 $\langle E\rangle=3T$。同一个理想气体定律，并不意味着两种气体有相同的内能和热容。
+
+用第 1 章“流体力学”中质点气的系综平均，还可把这一结果写得更具体。以 $a$ 标记微观粒子，在所考察流体元的当地共动标架上取等时面，记 $\delta_a=\delta^{(3)}(\bm x-\bm x_a(t))$，并沿用 $\ev{}$ 表示系综平均。于是 $n(x)=\sum_a\ev{\delta_a}$；又因 $\bm p_a=E_a\dot{\bm x}_a$，第 1 章的压强公式给 $3p_{\rm eq}(x)=\sum_a\ev{(\bm p_a^2/E_a)\delta_a}$。在局域 J\"uttner 分布下，对 $n(x)>0$ 的位置，暂恢复 $k_B$（仍取 $c=1$），便有
+\begin{equation}\label{eq:kin-juttner-local-average}
+ \frac{\displaystyle\sum_a\ev{\frac{\bm p_a^2}{E_a}
+                  \delta_a}}
+      {\displaystyle\sum_a\ev{\delta_a}}
+ =\frac{3p_{\rm eq}(x)}{n(x)}=3k_BT(x).
+\end{equation}
+这是固定位置处、按粒子数归一化的平均，即两个系综平均之比。它与分布函数的对应为 $\sum_a\ev{A(P_a)\delta_a}=\int EA(P)f_0\,\d\mathcal P$；因子 $E$ 消去测度中的 $1/E$，内部态已由测度计数。共动只消去整体流动，并不令每个粒子的 $\bm p_a$ 为零；在曲时空的一般空间坐标中，空间 $\delta$ 应改为相对于固有体积归一的 $\delta_\Sigma$。
+
+为求任意温度下的能量，引入 $z=m/T$。积分的难处是指数中的平方根，令 $p=m\sinh y$ 后便有 $E=m\cosh y$，平方根消失。$y$ 只是辅助积分变量。用双曲函数恒等式，
+$p^2\mathrm dp=m^3\sinh^2y\cosh y\,\mathrm dy
+=m^3[\cosh(3y)-\cosh y]\,\mathrm dy/4$。
+这自然引出修正 Bessel 函数 $K_\nu(z)=\int_0^\infty e^{-z\cosh y}\cosh(\nu y)\mathrm dy$。
+
+这里需要的函数关系也可由该积分推得。对 $e^{-z\cosh y}\sinh(\nu y)$ 积分全导数，边界项为零，得到 $\nu K_\nu=z\int e^{-z\cosh y}\sinh y\sinh(\nu y)\mathrm dy$。再用 $2\sinh y\sinh(\nu y)=\cosh[(\nu+1)y]-\cosh[(\nu-1)y]$，即有 $K_{\nu+1}-K_{\nu-1}=2\nu K_\nu/z$。另一方面，直接对 $z$ 求导并展开两个 $\cosh$ 的乘积，得 $K_\nu'=-(K_{\nu-1}+K_{\nu+1})/2$。
+
+记没有额外能量权重的径向积分为 $I_0$，则 $I_0=m^3(K_3-K_1)/4=m^2TK_2(z)$。带一个 $E$ 的积分不用另作变量代换：在固定 $m$ 下，对 $\beta=1/T$ 求导就会带下 $-E$。因此每粒子平均能量为
+\begin{equation}\label{eq:kin-bessel-energy}
+ \frac{\varepsilon}{n}
+ =-\p_\beta\ln I_0
+ =\frac1\beta-m\frac{K_2'(m\beta)}{K_2(m\beta)}
+ =T+\frac{m(K_1+K_3)}{2K_2}
+ =3T+m\frac{K_1}{K_2}.
+\end{equation}
+这里固定 $\alpha$ 时，分布前面的 $e^\alpha$ 不参与能量权重的求导。综合这些结果，
+\begin{equation}\label{eq:kin-juttner-eos}
+ n=\frac{g_{\rm s}e^\alpha m^2T}{2\pi^2}K_2(z),\qquad
+ \frac{\varepsilon}{n}=m\frac{K_1(z)}{K_2(z)}+3T,\qquad
+ \frac{\varepsilon+p}{n}=m\frac{K_3(z)}{K_2(z)} .
+\end{equation}
+最后一式再用了一次递推关系；它给出\textbf{每粒子焓} $\mathfrak h=(\varepsilon+p)/n$，即总焓除以粒子数。由 Euler 关系还得 $s/n=zK_3/K_2-\alpha$。给定 $T,n$ 后，第一式先确定 $\alpha$，其余热力学量便随之确定，并没有额外独立的化学势可任意指定。
+
+低温极限可以看见静质量能与普通热运动怎样分开。当 $z\gg1$ 时，$K_\nu$ 的积分主要来自 $y=0$ 附近。令 $y=u/\sqrt z$，展开 $\cosh y$ 和 $\cosh(\nu y)$，得到
+\[
+ K_\nu(z)=\frac{e^{-z}}{\sqrt z}
+ \int_0^\infty e^{-u^2/2}
+ \left[1+\frac{\nu^2u^2/2-u^4/24}{z}+O(z^{-2})\right]\mathrm du .
+\]
+ Gauss 权重下 $\langle u^2\rangle=1$、$\langle u^4\rangle=3$，故 $K_\nu\simeq\sqrt{\pi/(2z)}e^{-z}[1+(4\nu^2-1)/(8z)+\cdots]$。代回物态关系，$n\simeq g_{\rm s}(mT/2\pi)^{3/2}e^{(\mu-m)/T}$、$\varepsilon/n=m+3T/2+\cdots$，与前一节的经典气体一致。
+
+高温时则可在领先阶直接令 $E=p$。径向积分变成 $\int_0^\infty p^k e^{-p/T}\mathrm dp=k!T^{k+1}$，所以 $n\simeq g_{\rm s}e^\alpha T^3/\pi^2$、$\varepsilon\simeq3nT$。这也给出 $K_2(z)\simeq2/z^2$；而在 $K_1$ 的定义中令 $u=z\sinh y$，有 $K_1=z^{-1}\int_0^\infty e^{-\sqrt{u^2+z^2}}\mathrm du\simeq1/z$。这些极限既检查积分的常数，也说明质量对热运动的影响随 $m/T$ 改变。
+
+物态方程还决定压强扰动的传播速度。小幅声波使流体元交替压缩、膨胀；若来不及与远处交换热量，且每个粒子所带的熵不变，传播速度称为\textbf{绝热声速} $c_s$。每粒子熵仍是前面定义的比熵 $\mathfrak s=s/n$，计算时便须沿固定 $\mathfrak s$ 的方向求导，而不是固定温度。设每粒子能量 $e(T)=\varepsilon/n$、每粒子热容 $c_v=\mathrm de/\mathrm dT$。将总量的第一定律除以粒子数，可写成 $\mathrm de=T\mathrm d\mathfrak s-p\,\mathrm d(1/n)$。固定 $\mathfrak s$ 并代入 $p=nT$，得 $c_v\mathrm dT=T\mathrm dn/n$。于是
+\begin{equation}\label{eq:kin-juttner-sound}
+ \mathrm dp=T(1+1/c_v)\mathrm dn,\qquad
+ \mathrm d\varepsilon=(e+T)\mathrm dn,\qquad
+ c_s^2=\left(\frac{\p p}{\p\varepsilon}\right)_{\mathfrak s}
+      =\frac{T(1+1/c_v)}{e+T}.
+\end{equation}
+第二式来自 $\mathrm d(ne)=e\,\mathrm dn+n c_v\mathrm dT$。低温时 $e\simeq m+3T/2$、$c_v\simeq3/2$，故 $c_s^2\simeq5T/(3m)$；高温时 $e\simeq3T$、$c_v\simeq3$，得到 $c_s^2\to1/3$。相对论声速的惯性分母包含总焓，所以静质量不能在低温声速的计算中丢掉。
+
+\subsection{全局平衡与 Killing 条件}
+
+给每个流体元指定一个 $T(x),\mu(x),U^\mu(x)$，就可写出局域平衡分布。但从一个流体元飞到另一个的粒子，携带着它原来的动量；两处平衡分布如果不匹配，自由飞行仍会改变分布。各小块内部的碰撞已使分布达到平衡，却不能自动消除这种变化。若局域平衡分布同时沿粒子轨道保持不变，使碰撞与粒子运动都不再改变它，就称为\textbf{全局平衡}。
+
+先考虑没有电磁力的粒子。沿轨道取参数 $\lambda$，使 $\mathrm dx^\mu/\mathrm d\lambda=P^\mu$，并记沿轨道的相空间导数为 $\mathcal L$。测地运动满足 $\cd_P P=0$。令 $\chi=\alpha+\beta_\mu P^\mu$，利用协变导数的乘积法则，有 $\mathrm d\chi/\mathrm d\lambda=P^\mu\p_\mu\alpha+P^\mu P^\nu\cd_\mu\beta_\nu$；反对称部分与对称的 $P^\mu P^\nu$ 收缩为零。再由 $f_0=(e^{-\chi}-\epsilon)^{-1}$ 求导，$\mathrm df_0/\mathrm d\chi=f_0(1+\epsilon f_0)$，便得
+\begin{equation}\label{eq:kin-equilibrium-killing}
+ \frac{\mathcal L[f_0]}{f_0(1+\epsilon f_0)}
+ =P^\mu\p_\mu\alpha+P^\mu P^\nu\cd_{(\mu}\beta_{\nu)} .
+\end{equation}
+经典情形只须把分母取为 $f_0$。括号表示对两个指标取对称部分。这一步说明，检验平衡只需检验一个关于动量的一次加二次多项式，而不必直接处理指数函数。
+
+这个多项式须对整个未来质量壳为零，限制很强。可在一点的正交标架中记 $a_\mu=\p_\mu\alpha$、$B_{\mu\nu}=\cd_{(\mu}\beta_{\nu)}$。比较相同大小、相反方向的空间动量，奇数部分要求 $a_i+2EB_{0i}=0$；由于 $E$ 可变，故 $a_i=B_{0i}=0$。再比较相同大小、不同方向的动量，二次项只能各向同性，即 $B_{ij}=b\delta_{ij}$。剩下的条件是 $a_0E+B_{00}E^2+b(E^2-m^2)=0$。对一切 $E\geq m$ 成立时，各个幂次的系数均为零。
+
+因此对 $m>0$，有 $\p_\mu\alpha=0$、$\cd_{(\mu}\beta_{\nu)}=0$。后一式正是 Killing 方程：平衡的四温度须沿一个不改变时空度规的流。其含义是，同一平衡态在不同位置的速度和温度，不能脱离时空对称性随意选取。若只有无质量粒子，常数项 $-bm^2$ 不再限制 $b$，允许 $B_{\mu\nu}=b g_{\mu\nu}$；这就是共形 Killing 条件。它可保持无质量分布，却不保证加入有质量温度计后，整个体系仍处于通常的全局热平衡。
+
+量子统计也有同样的结构。普通巨正则权重是 $e^{-(\widehat H-\mu\widehat N)/T}$；当温度、速度随位置变化时，应把总能量和总数改写为各处密度的积分。在类空面 $\Sigma$ 上定义
+\begin{equation}\label{eq:kin-density-operator}
+ \widehat\varrho_\Sigma=Z^{-1}\exp\left[-\int_\Sigma\mathrm d\Sigma\,
+ n_{\Sigma\mu}\big(\beta_\nu\widehat T^{\mu\nu}+\alpha\widehat N^\mu\big)\right].
+\end{equation}
+这里 $\widehat T^{\mu\nu}$、$\widehat N^\mu$ 分别为能动张量和守恒数流算符，$Z$ 使密度算符的迹为一。静止平直情形有 $n_{\Sigma\mu}=(-1,0,0,0)$、$\beta_\nu=(-1/T,0,0,0)$，指数便是 $-\int(\widehat T^{00}/T-\alpha\widehat N^0)\mathrm d^3x=-(\widehat H-\mu\widehat N)/T$，可以直接核对两个符号。
+
+现在把积分面向未来推进。若侧边没有通量，Gauss 定理将两个面上的积分差写成中间四维薄层的散度积分。由 $\cd_\mu\widehat T^{\mu\nu}=0$、$\cd_\mu\widehat N^\mu=0$，乘积求导只留下 $\widehat T^{\mu\nu}\cd_{(\mu}\beta_{\nu)}+\widehat N^\mu\p_\mu\alpha$。所以 Killing 条件与常数 $\alpha$ 使指数不依赖积分面，描述的是同一个平衡态。若任意指定 $T(x),\mu(x),U^\mu(x)$ 而不满足这些条件，上式定义的密度算符通常会依赖积分面，因而不能表示同一个平衡态。\footnote{四温度与统计算符的联系见 Becattini，\href{https://arxiv.org/abs/1606.06605}{\emph{Thermodynamic equilibrium in relativity}}。这里的法矢和指数已按本书号差改写。}
+
+\subsection{引力场与旋转平衡}
+
+在引力场中，各处静止钟的走时不同，因而“各处温度相同”并不是全局平衡的一般条件。考虑静态度规 $\mathrm ds^2=-N^2(\bm x)\mathrm dt^2+\gamma_{ij}\mathrm dx^i\mathrm dx^j$，其中 $N>0$ 是 lapse，表示静止钟的固有时间与坐标时间之比；这里的 $N(\bm x)$ 不表示粒子数。令 $\xi=\p_t$，则 $\xi^2=-N^2$，静止观者的单位 4-速为 $U^\mu=\xi^\mu/N$。
+
+全局平衡要求 $\beta^\mu$ 是 Killing 场，最直接的选择是 $\beta^\mu=\xi^\mu/T_\infty$，其中 $T_\infty$ 为常数。另一方面 $\beta^\mu=U^\mu/T=\xi^\mu/(NT)$，比较系数便得 $NT=T_\infty$。又因 $\alpha=\mu/T$ 为常数，有 $N\mu=\mu_\infty$。这两条关系分别是热平衡与扩散平衡在静态引力场中的形式。$T_\infty$ 只是所选 Killing 时间归一化下的常数；仅在适当的渐近平坦归一化下，它才是无穷远温度。
+
+也可从粒子交换理解这个结果。沿自由轨道，
+$\mathrm d(\xi_\mu P^\mu)/\mathrm d\lambda
+=P^\mu P^\nu\cd_{(\mu}\xi_{\nu)}=0$，
+所以守恒的是 Killing 能量 $\mathcal E_\xi=-\xi\cdot P=NE$，不是每个位置静止观者所测的当地能量 $E$。于是全局权重 $f_0=e^{(\mu_\infty-\mathcal E_\xi)/T_\infty}$ 在每点都等于 $e^{(\mu-E)/T}$。粒子从一处到另一处时，当地能量随引力红移改变，而温度也按同一比例改变，才能保持相同的统计权重。
+
+对 $NT=\text{常数}$ 求空间导数，得 $\p_iT+T\p_i\ln N=0$。静止观者维持位置所需的加速度是 $a_i=\p_i\ln N$，故平衡条件也写成 $\p_iT+Ta_i=0$。这里温度梯度与加速度共同出现；只看温度梯度就判断能量正在由高温处流向低温处，会漏掉引力的作用。在 Schwarzschild 外部，$N=\sqrt{1-2M/r}$，从而 $T(r)=T_\infty/\sqrt{1-2M/r}$。靠近视界，静止观者的加速度和这种静止热浴的形式温度都发散，说明固定静止平衡的假设不能无条件延拓过视界。
+
+旋转热浴还可以交换角动量。在平直时空，一个以角速度 $\Omega$ 旋转的平衡系综，其权重应含 $\mathcal E-\Omega L$：固定旋转环境下，向系统输入角动量也会改变环境的能量。协变写法取 $\beta=(\xi+\Omega\psi)/T_0$，其中 $\xi,\psi$ 分别为定常和轴对称 Killing 场，$\Omega$ 为常数。若 $L=\psi\cdot P$，则 $-\beta\cdot P=(\mathcal E_\xi-\Omega L)/T_0$，当地温度为 $T=T_0/\sqrt{-(\xi+\Omega\psi)^2}$。
+
+在平直圆柱坐标中，$\xi=\p_t$、$\psi=\p_\phi$，而 $g_{\phi\phi}=r^2$，所以 $(\xi+\Omega\psi)^2=-1+\Omega^2r^2$，得到 $T=T_0/\sqrt{1-\Omega^2r^2}$。只有 $r|\Omega|<1$ 时，这个矢量才能归一为物质的 4-速。半径再大，刚性转动所需的切向速度会超过光速，因而不能维持同一刚性旋转热浴。一般定常度规中也须逐点检查热平衡 Killing 场是否类时。
+
+带电粒子还与电场交换能量。记电荷为 $q$、电磁场强为 $F_{\mu\nu}$，其动量满足 $\cd_P P^\mu=qF^\mu{}_\nu P^\nu$，故对 $\alpha+\beta\cdot P$ 求轨道导数时，比无外力情形多出 $q\beta^\mu F_{\mu\nu}P^\nu$。一次动量项的系数现在必须满足 $\p_\nu\alpha=-q\beta^\mu F_{\mu\nu}$，Killing 条件则不变。化学势的空间变化因而还要补偿电势差。
+
+若选取沿平衡流不变的势，即 $\mathcal L_\beta A=0$，可直接在分量中计算
+$\beta^\mu F_{\mu\nu}=\mathcal L_\beta A_\nu-\p_\nu(\beta^\mu A_\mu)
+=-\p_\nu(\beta\cdot A)$。
+于是 $\p_\nu(\alpha-q\beta\cdot A)=0$。静态情形用 $\beta=\xi/T_\infty$，并乘以 $T_\infty$，得到 $N\mu-qA_t=\text{常数}$。它是包含引力红移的电化学平衡；只有没有相应电势差时，才退为 $N\mu=\text{常数}$。
+
+\section{协变相空间与输运}\label{sec:kin-geometry}
+
+平衡分布描述粒子怎样占据状态；离开平衡后，还须知道这些状态怎样随时间移动。一个粒子即使没有碰撞，也会改变位置和动量，许多粒子的分布便被轨道带着演化。相空间输运把这种运动写成一条连续性规律。弯曲时空中，必须同时处理轨道、动量坐标和计数体积，才能使不同观者得到同一个粒子数。
+
+\subsection{质量壳几何}
+
+先考虑不带电的自由粒子。沿用正则力学，把位置 $x^\mu$ 与协变动量 $P_\mu$ 配成共轭变量；所有这些变量组成余切丛。在这里，“余切丛”可理解为在每个时空点附上它的动量空间。未施加质量壳约束时，四个位置加四个动量构成八维空间。辛形式 $\omega=\mathrm dx^\mu\wedge\mathrm dP_\mu$ 记录这些共轭配对；Hamilton 函数取 $H=g^{\mu\nu}P_\mu P_\nu/2$。
+
+这一 $H$ 的作用是生成轨道，不能直接当作某个观者测得的正能量。设相流为 $X_H=\dot x^\mu\p_{x^\mu}+\dot P_\mu\p_{P_\mu}$，点表示对轨道参数 $\lambda$ 求导。按本书约定 $\iota_{X_H}\omega=\mathrm dH$，左端是 $\dot x^\mu\mathrm dP_\mu-\dot P_\mu\mathrm dx^\mu$。比较两种微分的系数，就得到通常的 Hamilton 方程：
+\begin{equation}\label{eq:kin-hamilton-flow}
+ \frac{\mathrm dx^\mu}{\mathrm d\lambda}=P^\mu,\qquad
+ \frac{\mathrm dP_\mu}{\mathrm d\lambda}=-\frac12(\p_\mu g^{\alpha\beta})P_\alpha P_\beta,
+ \qquad \frac{\mathrm dH}{\mathrm d\lambda}=0 .
+\end{equation}
+最后一式也可直接由 $\dot H=(\p_xH)\dot x+(\p_PH)\dot P$ 看出：两项相消。对有质量粒子，取 $\lambda=\tau/m$，便使 $\mathrm dx^\mu/\mathrm d\lambda=m\,\mathrm dx^\mu/\mathrm d\tau=P^\mu$；无质量粒子则保留相应的仿射参数。
+
+升动量指标时要记住，度规也沿路径变化。因此不是只把 $\dot P_\mu$ 乘以 $g^{\mu\nu}$，而是
+\begin{equation}\label{eq:kin-geodesic-momentum}
+ \begin{aligned}
+ \frac{\mathrm dP^\mu}{\mathrm d\lambda}
+ &= (\p_\rho g^{\mu\nu})P^\rho P_\nu
+    -\frac12 g^{\mu\nu}(\p_\nu g^{\alpha\beta})P_\alpha P_\beta\\
+ &=-\Gamma^\mu_{\alpha\beta}P^\alpha P^\beta .
+ \end{aligned}
+\end{equation}
+第二行用到了 $\p_\rho g^{\mu\nu}=-g^{\mu\alpha}g^{\nu\beta}\p_\rho g_{\alpha\beta}$；将两个动量指标对称化，系数恰好组成 Christoffel 联络。这说明 Hamilton 轨道就是测地线。又因为 $H$ 保持不变，初始满足 $H=-m^2/2$ 的粒子以后仍在同一质量壳上；再选未来分支，便得到前面使用的七维相空间。
+
+相体积是否改变，由相流的散度决定。正则坐标中的散度为 $\p_{x^\mu}\p_{P_\mu}H-\p_{P_\mu}\p_{x^\mu}H=0$，所以 $\mathrm d^4x\,\mathrm d^4P_\mu$ 随流不变。这是协变 Hamilton 描述中的 Liouville 定理。它不是说位置体积和动量体积各自不变，而是说二者的乘积不被相流压缩；气体在位置上聚集时，动量空间可以相应展开。
+
+现在将八维体积限制到质量壳。用 $\delta(P^2+m^2)$ 选出正确的动量长度，再用 $\Theta(\text{未来})$ 保留未来分支。壳约束沿流不变，因此这一步不破坏保体积性质。时空体积本身是 $\sqrt{-g}\mathrm d^4x$，其中 $g=\det g_{\mu\nu}$；从正则体积中分离它，动量测度便须带 $1/\sqrt{-g}$。按前面的态计数归一化，
+\begin{equation}\label{eq:kin-shell-measure}
+ \mathrm d\mathcal P=\frac{2g_{\rm s}}{(2\pi)^3\sqrt{-g}}
+ \mathrm d^4P_\mu\,\delta(g^{\mu\nu}P_\mu P_\nu+m^2)\Theta(\text{未来})
+ =\frac{g_{\rm s}\,\mathrm dP_1\mathrm dP_2\mathrm dP_3}
+ {(2\pi)^3\sqrt{-g}\,P^0} .
+\end{equation}
+右端的三个积分变量是协变空间动量。要看清分母，从 $\delta(F(y))=\sum_r\delta(y-y_r)/|F'(y_r)|$ 出发，在固定 $P_i$ 下对 $P_0$ 积分。此时 $\p(P^2+m^2)/\p P_0=2g^{0\nu}P_\nu=2P^0$，恰好消去式中的二。这里假定 $t$ 是时间函数，未来粒子有 $P^0>0$；这也避免了根的符号歧义。
+
+在以 $U$ 为时间轴的当地正交标架中，$\sqrt{-g}=1$、$P^{\hat0}=E$，就回到 $g_{\rm s}\mathrm d^3p/[(2\pi)^3E]$。前面的二是本书测度的归一化选择，使结果含 $1/E$；内部态的计数已经包含在 $g_{\rm s}$ 中，数流积分外不能再乘一次它。质量为零时，除去不代表粒子轨道的锥顶 $P=0$，其余未来光锥上推导相同。
+
+\subsection{带电粒子与正交标架}
+
+电磁场使粒子动量沿路径改变，但需要区分两种动量：实验测量的\textbf{机械动量} $P_\mu$ 与 Hamilton 方程中的\textbf{正则动量} $\pi_\mu=P_\mu+qA_\mu$。势 $A_\mu$ 作规范变换时，$\pi_\mu$ 随之变化，机械动量则不变。取 $H=g^{\mu\nu}(\pi_\mu-qA_\mu)(\pi_\nu-qA_\nu)/2$，先在固定正则动量下求位置导数，得到
+$\dot\pi_\mu=-\tfrac12(\p_\mu g^{\alpha\beta})P_\alpha P_\beta+qP^\nu\p_\mu A_\nu$。
+
+再由 $\dot P_\mu=\dot\pi_\mu-q\dot x^\nu\p_\nu A_\mu$，两项电磁势导数组成场强：
+$\dot P_\mu=-\tfrac12(\p_\mu g^{\alpha\beta})P_\alpha P_\beta+qF_{\mu\nu}P^\nu$。
+升指标并加上沿路径的联络项，便是 $\cd_P P^\mu=qF^\mu{}_\nu P^\nu$。由于 $P_\mu F^\mu{}_\nu P^\nu=0$，Lorentz 力不改变 $P^2$，所以仍可在固定质量壳上演化。这与电场可以改变观者所测能量并不矛盾：保持不变的是静质量，不是 $E$。
+
+一个粒子沿轨道走过后，分布的变化由链式法则给出。选 $x^\mu$ 与三个独立逆变动量 $P^i$ 为坐标，$P^0$ 由质量壳求出，便有 $\mathrm df/\mathrm d\lambda=\dot x^\mu\p_\mu f+\dot P^i\p_{P^i}f$。没有碰撞时，占据随轨道搬运，这个导数为零；有碰撞时，粒子还会进入或离开所考察的动量态。把这种改变除以轨道参数间隔 $\mathrm d\lambda$，所得净变化率称为\textbf{协变碰撞项} $\mathcal C_{\rm cov}[f]$。将运动与碰撞合在一起，便得到\textbf{Boltzmann 方程}
+\begin{equation}\label{eq:kin-boltzmann}
+ \mathcal L_q[f]:=P^\mu\p_\mu f+
+ \left(qF^i{}_{\nu}P^\nu-\Gamma^i_{\alpha\beta}P^\alpha P^\beta\right)
+ \frac{\p f}{\p P^i}=\mathcal C_{\rm cov}[f].
+\end{equation}
+左端的\textbf{输运算子} $\mathcal L_q$ 给出沿粒子轨道的变化率：第一项来自粒子通过不同位置，第二项来自动量受力或随坐标标架改变。这里的 $\p_\mu$ 固定所选的三个动量坐标，不能同时把由壳条件决定的 $P^0$ 当作第四个独立变量。
+
+这个方程与熟悉的输运方程只差时间参数的换算。在当地惯性标架中，$\mathrm dt/\mathrm d\lambda=E$，所以左端除以 $E$ 后成为 $\p_t+\bm v\cdot\bm\nabla+q(\bm E+\bm v\times\bm B)\cdot\bm\p_p$，其中 $\bm v=\bm p/E$，粗体 $\bm E$ 表示电场。相应地，每单位当地时间的碰撞项是 $C_t=\mathcal C_{\rm cov}/E$，与第 5 章的定义相同。若改用弯曲坐标的坐标时间，应由 $\mathrm dt/\mathrm d\lambda=P^0$ 除以 $P^0$；坐标时间与当地钟并不总是一回事。
+
+碰撞在当地实验室标架中计算往往最方便。因此也可选择正交标架 $e_{\hat a}{}^\mu$，用当地动量分量 $P^{\hat a}$ 作变量。即使粒子作自由落体，这些分量也可能改变，因为不同位置的标架方向不同。定义标架联络 $\nabla_{e_{\hat c}}e_{\hat b}=\omega^{\hat a}{}_{\hat b\hat c}e_{\hat a}$，对 $P=P^{\hat a}e_{\hat a}$ 求沿轨道的导数，就有
+\[
+ \cd_P P=
+ \left(\frac{\mathrm dP^{\hat a}}{\mathrm d\lambda}
+       +\omega^{\hat a}{}_{\hat b\hat c}P^{\hat b}P^{\hat c}\right)e_{\hat a},
+ \qquad
+ \frac{\mathrm dP^{\hat a}}{\mathrm d\lambda}
+ =-\omega^{\hat a}{}_{\hat b\hat c}P^{\hat b}P^{\hat c}
+       +qF^{\hat a}{}_{\hat b}P^{\hat b}.
+\]
+联络项正是标架自身变化的补偿，不能因为采用当地 Minkowski 标架就将它删掉。只有在一点上，可以选惯性标架令联络瞬时为零。
+
+此外还应区分两个尺度条件。将一次碰撞当作发生在平直时空，需要碰撞作用范围和持续时间远小于曲率尺度；建立流体描述，则需要平均自由程和弛豫时间远小于宏观变化尺度。前一条件可以成立而后一条件不成立，这时当地散射计算仍可用，流体近似却未必可靠。
+
+\subsection{输运弱形式与引力源}
+
+直接求整个 $f(x,P)$ 往往很难，宏观问题却通常只需要数流、能量或动量等少数平均量。把分布乘以动量的幂再积分，所得量称为分布的\textbf{动量矩}，例如 $N^\mu$ 和 $T^{\mu\nu}$。要得到它们的演化方程，可在输运方程中乘上相应的单粒子权重再对动量积分，这一步称为取矩。所谓\textbf{弱形式}，就是把方程作用在一个任意光滑权重 $\psi(x,P)$ 上，使这类平均关系一次写出。
+
+由乘积法则，$\mathcal L_q(f\psi)=\psi\mathcal C_{\rm cov}+f\mathcal L_q\psi$。将左端在质量壳上积分，动量方向的导数可分部积分；若 $f\psi$ 在动量无穷远衰减足够快，边界项消失。Liouville 定理保证余下的测度导数、联络项恰好合成时空协变散度。因此
+\begin{equation}\label{eq:kin-weak}
+ \cd_\mu\int P^\mu\psi f\,\mathrm d\mathcal P
+ =\int\left(\psi\mathcal C_{\rm cov}+f\mathcal L_q\psi\right)\mathrm d\mathcal P .
+\end{equation}
+左端也可写成 $(-g)^{-1/2}\p_\mu[\sqrt{-g}\int P^\mu\psi f\,\mathrm d\mathcal P]$。它表示这个加权粒子流穿过一个小体积边界的净流出；右端的第一项是碰撞对该量的改变，第二项是单粒子权重沿自由运动或受力轨道的改变。保体积测度的价值正在于此：不需要再添加坐标造成的虚假源项。
+
+取 $\psi=1$，左端正是前面定义的粒子数流的散度，得到 $\cd_\mu N^\mu=\int\mathcal C_{\rm cov}\mathrm d\mathcal P$。若碰撞守恒粒子数，右端为零；有产生和湮灭反应时则未必为零。这个结论由碰撞的性质决定，不能仅从自由输运得到。
+
+取 $\psi=P^\nu$ 时还须小心：它带有时空指标，右侧的沿轨道导数也必须包含这个指标的联络。具体说，要用 $\mathcal L_qP^\nu+\Gamma^\nu_{\alpha\beta}P^\alpha P^\beta=qF^\nu{}_\lambda P^\lambda$；测地运动的联络项恰好相消。代入前面定义的能动张量，便有
+\begin{equation}\label{eq:kin-force-moment}
+ \cd_\mu T^{\mu\nu}
+ =\int P^\nu\mathcal C_{\rm cov}\,\mathrm d\mathcal P
+       +qF^\nu{}_\lambda N^\lambda .
+\end{equation}
+这说明外力在宏观方程中表现为力密度。对多种粒子求和，碰撞可在组分之间交换动量，但总碰撞项的 4-动量矩为零；若 $J^\mu=\sum_a q_aN_a^\mu$，就得到 $\cd_\mu T^{\mu\nu}=F^\nu{}_\lambda J^\lambda$。同理，各种粒子数可以不守恒，总电荷却须守恒。电磁场的应力散度恰好为相反的力密度，将场与粒子都计入后，总能动张量才是 Einstein 方程所需的守恒源。
+
+正分布还给出了引力源的若干直接检验。对未来向单位类时观者 $v$，测得的能量密度是 $T_{\mu\nu}v^\mu v^\nu=\int(P\cdot v)^2f\,\mathrm d\mathcal P\geq0$，所以这种粒子物质满足弱能量条件。其能量流 $-T^\mu{}_\nu v^\nu=\int[-P\cdot v]P^\mu f\,\mathrm d\mathcal P$ 是未来粒子动量的非负叠加。在当地标架中，每项的能量不小于空间动量模；由三角不等式，叠加后的能量流仍是未来因果矢量。这给出了主能量条件，而不需要先假定流体状态方程。
+
+质量壳还固定了迹：$T^\mu{}_\mu=-m^2\int f\,\mathrm d\mathcal P$。任何单位观者所测单粒子能量至少为 $m$，即 $(P\cdot v)^2\geq m^2$，因此
+\begin{equation}\label{eq:kin-strong-energy}
+ \left(T_{\mu\nu}-\frac12Tg_{\mu\nu}\right)v^\mu v^\nu
+ =\int\left[(P\cdot v)^2-\frac{m^2}{2}\right]
+          f\,\mathrm d\mathcal P\geq0 .
+\end{equation}
+这里 $T=T^\mu{}_\mu$ 表示迹，不是温度。式中正是强能量条件所检验的组合。这些性质来自正分布和普通粒子的质量壳；真空能等并无这种表示，不能从这里的证明直接推出其能量条件。
+
+\section{碰撞与非平衡统计}\label{sec:kin-collision}
+
+自由输运告诉我们粒子沿什么轨道运动，尚未说明两个粒子相遇后怎样改变分布。碰撞项承担这部分工作。不过，相遇的概率不仅取决于每个粒子各自在哪里，还取决于它们是否相关。先交代这种信息怎样进入方程，才能看清只保留单粒子分布时舍弃了哪些信息，以及这种近似为什么允许熵增加。
+
+\subsection{粒子关联与碰撞近似}
+
+单粒子分布相同的两盒气体，可以有不同的碰撞历史。例如在第一盒中，两粒子的位置、动量独立抽取；在第二盒中，每次都把它们安排成相向运动。若分别只观察一个粒子，两种制备未必容易区分；同时观察两个粒子，相遇的机会却很不同。两粒子的联合概率不能写成各自概率的乘积时，就存在\textbf{粒子关联}。因此，精确的单粒子演化一般不能只由单粒子分布决定。
+
+这个问题在经典力学中就已出现。令 $z_i=(\bm x_i,\bm p_i)$，归一化的多体概率密度满足 $\int F_N\,\mathrm dz_1\cdots\mathrm dz_N=1$。将其余粒子的变量积分掉，并按粒子数计数，定义\textbf{约化数密度}
+\begin{equation}\label{eq:kin-reduced-density}
+ \begin{aligned}
+ F_1&=N\int F_N\,\mathrm dz_2\cdots\mathrm dz_N,\\
+ F_2&=N(N-1)\int F_N\,\mathrm dz_3\cdots\mathrm dz_N .
+ \end{aligned}
+\end{equation}
+前者对单粒子相空间积分给 $N$，后者给有序粒子对数 $N(N-1)$；这与积分为一的边缘概率要区分。若粒子 1 受到外力及两体力 $\bm F_{12}$，对 $N$ 体 Liouville 方程积分掉其余变量，得到
+\begin{equation}\label{eq:kin-bbgky-first}
+ \p_tF_1+\bm v_1\cdot\bm\nabla_1F_1
+ +\bm F_{\rm ext}\cdot\bm\p_{p_1}F_1
+ =-\bm\p_{p_1}\cdot\int\bm F_{12}F_2\,\mathrm dz_2 .
+\end{equation}
+推导中，粒子 $2,\ldots,N$ 各自的输运项成为积分边界项，在分布于边界衰减时消失；粒子 1 所受的力却仍要对第二个粒子的位置、动量求平均，因此留下 $F_2$。对 $F_2$ 作同样处理，又出现 $F_3$。这些依次相连的方程称为 \textbf{BBGKY 关联层级}：每少保留一个粒子的详细信息，它对已保留粒子的影响就转入更高阶关联。
+
+这个低速例子用来说明信息层级。相对论粒子的相互作用须由局域碰撞或中介场描述，不能把一个瞬时两体势直接搬到任意参考系。无论采用哪种微观描述，要得到只含单粒子分布的演化方程，都必须对关联作近似。
+
+对稀薄气体，碰撞作用范围远小于平均自由程，碰撞历时也远短于两次碰撞间隔。两粒子在相遇之前通常来自互不相关的区域，于是用各自单粒子分布的乘积近似\emph{入射}粒子对的联合分布；这称为\textbf{分子混沌近似}。用上述数密度记号，在宏观粒子数下可写 $F_2^{\rm in}\simeq F_1F_1$；有限固定粒子数的独立抽样还带有 $(N-1)/N$ 的计数修正。将各分布统一换成每个内部态的占据后，这一近似就是碰撞项中的 $f_1f_2$。不能直接把具有不同测度和归一化的 $F_2$ 与 $f_1f_2$ 等同。
+
+碰撞之后的两个粒子仍然相关：它们的总能量、总动量共同受到同一次散射限制。所以分子混沌并未断言所有时刻的所有粒子对都独立。它只在每次计算新的入射率时，用当前单粒子分布替代入射关联，再把短暂的散射过程压缩成局域转移率。这要求两次碰撞之间仍能辨认粒子的独立运动，并且新入射率不依赖很久以前的碰撞历史。若长程作用主要表现为许多粒子的平均力，可以保留由分布自身决定的平均场而忽略短程碰撞；这称为 \textbf{Vlasov 近似}，其适用条件与稀薄气体的局域碰撞近似不同。
+
+\subsection{散射率与守恒矩}
+
+碰撞项是单位相空间体积中的“流入率减流出率”。对 $1+2\leftrightarrow3+4$，粒子 $1$ 可因 $3+4$ 的逆反应而产生，也可因 $1+2$ 的正反应而离开所考察的动量态。经典率正比于入射占据的乘积；量子统计还要考虑末态是否容易被占据。玻色子的末态占据越多，跃迁越容易发生，因子 $1+f$ 表示这种\textbf{受激增强}； Fermi 子已占据的态不能再容纳同种粒子，因子 $1-f$ 表示这种 \textbf{Pauli 阻塞}，统一记作 $1+\epsilon f$。
+
+先固定测度与时间的约定，以免相差一个能量因子。第 5 章的矩阵元公式使用 $\mathrm d\Pi_i=\mathrm d^3p_i/[(2\pi)^3 2E_i]$，内部态在矩阵元及求和中处理；本章矩测度是 $\mathrm d\mathcal P_i=2g_{{\rm s},i}\mathrm d\Pi_i$。在粒子 1 的每单位坐标时间方程中，率的前因子为 $1/(2E_1)$。协变输运算子含 $P^\mu\p_\mu$，在当地惯性系中把整个时间方程乘 $E_1$，因此留下 $E_1/(2E_1)=1/2$。对可区分的入射、出射粒子，得到
+\begin{equation}\label{eq:kin-amplitude-collision}
+ \begin{aligned}
+ \mathcal C_{{\rm cov},1}={}&\frac12\int\!\mathrm d\Pi_2\mathrm d\Pi_3\mathrm d\Pi_4\,
+ (2\pi)^4\delta^{(4)}(P_1+P_2-P_3-P_4)\overline{|\mathcal M|^2}\\
+ &\times\left[f_3f_4(1+\epsilon_1f_1)(1+\epsilon_2f_2)
+       -f_1f_2(1+\epsilon_3f_3)(1+\epsilon_4f_4)\right].
+ \end{aligned}
+\end{equation}
+$\delta$ 函数要求一次碰撞前后的总 4-动量相同，$\overline{|\mathcal M|^2}$ 给相应通道的散射强度。内部态的平均与求和沿用第 5 章约定，不能又在每条腿上额外乘简并度。相同末态还要除去重复计数因子：例如无区别的两个末态，积分中的 $(P_3,P_4)$ 与 $(P_4,P_3)$ 描述同一个物理结果，须除以 $2!$。这项因子与前面的 $1/2$ 来源不同，不能互相抵消。
+
+也可把散射率除以入射粒子通量，用具有面积量纲的\textbf{散射截面}表示碰撞强度。不变入射通量记为 $4\mathcal F$。这里 $\mathcal F=\sqrt{(P_1\cdot P_2)^2-m_1^2m_2^2}$，微分截面为
+\[
+ \mathrm d\sigma=\frac{\overline{|\mathcal M|^2}}{4\mathcal F}
+ (2\pi)^4\delta^{(4)}(\sum P)\mathrm d\Pi_3\mathrm d\Pi_4 .
+\]
+将它代回稀薄气体的损失项，并除去输运方程前的 $E_1$，有
+\[
+ \frac1{2E_1}\,\frac{\mathrm d^3p_2}{(2\pi)^3\,2E_2}
+ \,4\mathcal F\,\sigma
+ =\frac{\mathrm d^3p_2}{(2\pi)^3}\,
+   \frac{\mathcal F}{E_1E_2}\,\sigma .
+\]
+于是每单位时间的散射率是数密度、截面和一个速度因子的乘积。其中衡量两束粒子相遇通量的速度因子称为\textbf{通量速度}，其值为 $v_{\rm M}=\mathcal F/(E_1E_2)$。它衡量两束粒子的相遇通量，不是某粒子静系中对另一粒子的测速。对反向传播的两束无质量粒子，$P_1\cdot P_2=-2E_1E_2$，故 $v_{\rm M}=2$，并不违反局域光速限制。
+
+以下证明只需散射率非负，以及交换入射与出射时散射权重不变的性质，不必反复携带矩阵元。后一个性质源于\textbf{微观可逆性}：在这里所取的不破坏时间反演与空间反演的散射中，正过程与逆过程有相同的微观权重。以下简记 $\mathcal C_i:=\mathcal C_{{\rm cov},i}$，无动量标签时写作 $\mathcal C$；它仍是协变碰撞项。对单组分经典弹性气体，把所有计数因子和守恒 $\delta$ 函数统一吸入\textbf{碰撞核} $W_{12;34}\geq0$，约定
+$\mathcal C_1=\int\mathrm d\mathcal P_2\mathrm d\mathcal P_3\mathrm d\mathcal P_4\,W_{12;34}(f_3f_4-f_1f_2)$。这个定义已经完成了从 $\mathrm d\Pi$ 到 $\mathrm d\mathcal P$ 的换算，不能再把两套前因子叠加。
+
+为了求一个单粒子量 $\psi(P)$ 的总碰撞变化，考察 $I_\psi=\int\psi_1\mathcal C_1\,\mathrm d\mathcal P_1$。令 $\Delta f=f_3f_4-f_1f_2$，用 $\int_{1234}$ 简记四个动量积分。先交换入射标签 $1,2$；核与测度不变，故
+$I_\psi=\tfrac12\int_{1234}W(\psi_1+\psi_2)\Delta f$。再在整个积分中交换入射与出射，$\Delta f$ 变号，得到
+$I_\psi=-\tfrac12\int_{1234}W(\psi_3+\psi_4)\Delta f$。将两式平均，便有
+\begin{equation}\label{eq:kin-collision-weak}
+ \int\psi_1\mathcal C_1\,\mathrm d\mathcal P_1
+ =\frac14\int\prod_{i=1}^4\mathrm d\mathcal P_i\,W_{12;34}
+ (\psi_1+\psi_2-\psi_3-\psi_4)(f_3f_4-f_1f_2).
+\end{equation}
+这就是碰撞项的弱形式：不追踪某个动量格点的流入流出，而直接问一个加性量在整次碰撞中改变多少。
+
+若 $\psi_1+\psi_2=\psi_3+\psi_4$，该量称为\textbf{碰撞不变量}，相应碰撞矩为零。弹性单组分气体的 $\psi=1$ 表示粒子数，$\psi=P^\mu$ 表示 4-动量。对反应混合物，则须把各物种方程相加，并以真正守恒的荷加权；某一物种的粒子数未必单独守恒。额外选择律或运动学隔离还可能保留其它不变量，不能在尚未检查散射通道前将它们删去。
+
+\subsection{熵产生与微观可逆性}
+
+碰撞既守恒能量和动量，又会改变分布的形状，因而需要一个量衡量这种重排的方向。将熵密度及其空间输运合成一个 4-矢量，称为\textbf{熵流}。经典气体的熵流为 $S^\mu=-\int P^\mu(f\ln f-f)\mathrm d\mathcal P$。对括号求 $f$ 导数，两个常数项相消，正好留下 $\ln f$；利用输运的弱形式，故有 $\cd_\mu S^\mu=-\int\mathcal C\ln f\,\mathrm d\mathcal P$。将式~\eqref{eq:kin-collision-weak} 中的 $\psi$ 取为 $\ln f$，再记 $a=f_1f_2$、$b=f_3f_4$，得到
+\begin{equation}\label{eq:kin-classical-h}
+ \cd_\mu S^\mu
+ =\frac14\int\prod_{i=1}^4\mathrm d\mathcal P_i\,W_{12;34}
+ (a-b)\ln\frac ab\geq0 .
+\end{equation}
+不等式只用到对数单调：$a>b$ 时两个因子都正，$a<b$ 时两个因子都负。零占据可由正分布的极限处理。这使熵增加成为每个可达散射通道的非负贡献之和，而不依赖复杂碰撞项之间偶然的抵消。由碰撞方程得到熵不减的这一结论，称为 \textbf{H 定理}。
+
+若所有有非零散射率的通道都达到等号，每一对正、逆过程的粒子转移率就分别相等；这称为\textbf{详细平衡}。此时 $\ln f_1+\ln f_2=\ln f_3+\ln f_4$。因此 $\ln f$ 本身必须是碰撞不变量。在散射能连通整个质量壳，且独立的单粒子加性不变量只有粒子数与 4-动量时，它只能是这些量的线性组合，即 $\ln f=\alpha+\beta_\mu P^\mu$。这里的 $\alpha,\beta_\mu$ 可以随时空点变化，因为一次局域碰撞只比较同一点的动量态。量子情形将相应不变量换成 $\ln[f/(1+\epsilon f)]$，由同样的增益、损失对称化恢复 Bose、Fermi 平衡分布。第 5 章的量子 H 定理与此具有相同结构。
+
+这时碰撞项为零，分布不再因碰撞改变，称为\textbf{碰撞平衡}。即使每点的碰撞项都为零，不同位置的温度或速度仍可使粒子自由飞行后偏离原分布。因此局域平衡是否也是整个输运方程的精确解，还须检验式~\eqref{eq:kin-equilibrium-killing} 中的时空条件。
+
+微观碰撞可以反向发生，为什么宏观熵仍有确定方向？精确 Hamilton 流保持相体积，对整个体系的 $-\int F_N\ln(F_N/F_*)\mathrm d\Gamma_N$ 求导只得边界项，细粒化熵不变；这里 $F_*$ 是固定的参考密度，使对数中的比值无量纲，其选择不影响熵的变化。单粒子熵却没有保存所有粒子间的关联。相遇之后，两粒子的出射动量互有关联；分子混沌近似在计算后续入射率时不再保留这份完整历史，因而允许单粒子熵增加。若将所有速度精确反向，出射关联会成为特殊的入射关联，恰好超出了同一分子混沌假设。
+
+这种差别可用两个粒子的概率直接说明。令归一化联合概率为 $w_{12}$，边缘概率为 $w_1,w_2$，用\textbf{相互信息}量化联合分布与独立分布的差异，定义
+$I=\int w_{12}\ln[w_{12}/(w_1w_2)]$。对正概率，利用 $-\ln x\geq1-x$，并取 $x=w_1w_2/w_{12}$ 积分，便得 $I\geq\int(w_{12}-w_1w_2)=0$。展开对数又有 $S_{12}=S_1+S_2-I$。所以把关联丢掉而只保留边缘分布，所得熵会比完整联合熵大。无碰撞运动也可能把分布卷成越来越细的结构；若观察时分辨不出这些细节，记录到的熵也可能增加。但这种丢失分辨率的效应并非碰撞项给出的熵产生。
+
+要定量比较分布与平衡态的差异，可定义相对于固定均匀平衡 $f_0$ 的\textbf{相对熵流}
+\begin{equation}\label{eq:kin-relative-entropy}
+ D^\mu=\int P^\mu\left[f\ln\frac f{f_0}-f+f_0\right]\mathrm d\mathcal P .
+\end{equation}
+令 $y=f/f_0$，括号为 $f_0(y\ln y-y+1)$；该函数在 $y=1$ 处取最小值零，因而任意未来向观者测得的相对熵密度都非负。求散度时出现 $\ln(f/f_0)\mathcal C$，而 $\ln f_0$ 是碰撞不变量，其碰撞积分为零，故 $\cd_\mu D^\mu=-\cd_\mu S^\mu\leq0$。在弯曲时空中，只要背景 $f_0$ 也被自由流保持、没有额外边界通量，同一证明成立。
+
+置 $f=f_0(1+\phi)$，用 $\ln(1+\phi)=\phi-\phi^2/2+\cdots$，括号的一阶项相消，得到 $D^\mu=\tfrac12\int P^\mu f_0\phi^2\,\mathrm d\mathcal P+O(\phi^3)$。这个正二次型说明，在线性理论里分布偏离的自然大小是一个带平衡权重的平方积分。
+
+\subsection{局域平衡与慢变量}
+
+碰撞通常很快改变分布的细节，却不能在同一点消灭总能量、动量或守恒荷。后一类量只有流入、流出物质元才会改变，所以在大尺度上演化较慢。这种相较微观碰撞过程变化缓慢、必须独立记录的量称为\textbf{慢变量}。它们也是流体变量的动力学来源：它们保存了微观弛豫之后仍无法迅速消去的信息。
+
+令相关输运过程的平均自由程为 $\ell_{\rm mfp}$，宏观变化尺度为 $L$，定义 \textbf{Knudsen 数} $\mathrm{Kn}=\ell_{\rm mfp}/L$。将空间、时间按宏观尺度无量纲化，输运与碰撞方程可写成 $\mathcal Lf=\mathrm{Kn}^{-1}\mathcal C[f]$。$\mathrm{Kn}\ll1$ 表示一个宏观变化时间内已发生很多有效碰撞。按微观尺度与宏观尺度之比逐阶求分布，是\textbf{梯度展开}的做法；每增加一阶，就多保留一次缓慢的宏观变化。代入 $f=f_0+\mathrm{Kn}f_1+\cdots$，将碰撞算子展开为 $\mathcal C[f_0]+\mathrm{Kn}\mathcal C'[f_0]f_1+\cdots$，逐阶比较便得
+$\mathcal C[f_0]=0$、$\mathcal Lf_0=\mathcal C'[f_0]f_1$。前式确定局域平衡族，后式计算宏观梯度维持的微小非平衡修正。因而局域平衡是受尺度分离控制的首项，一般并非完整方程的精确解。
+
+多组分气体还须区分弹性散射的快平衡和化学反应的慢平衡。若反应只守恒若干荷 $Q_A$，组分 $a$ 携带荷 $q_{aA}$，则最大熵分布中的化学势为 $\mu_a=\sum_Aq_{aA}\mu_A$。等价地，记反应 $r$ 改变的粒子数为 $\nu_{ra}$，化学平衡要求 $\sum_a\nu_{ra}\mu_a=0$：各组分的化学势须同时满足这些线性约束。
+
+例如 $A+A\leftrightarrow B$ 若有效发生，要求 $2\mu_A=\mu_B$，独立化学参数的数目就减少一个。但若这条反应远慢于所研究的膨胀，弹性碰撞虽已使各组分有共同温度，丰度却还来不及达到上述比例，此时须把尚未达到平衡的组分丰度也作为独立变量，另外描述它随反应缓慢变化的过程。流体中应保留多少变量，最终由这些时间尺度决定，不能只由能动张量的代数分解决定。
+
+\section{流体矩与闭合关系}\label{sec:flu-closure}
+
+完整分布 $f(x,P)$ 在每个时空点仍是动量的函数，未知量远多于温度、密度和速度。流体描述的目标，是用少量动量平均代替这整个函数。下面先看这些平均满足什么精确方程，再说明有限个方程还缺少什么。由此也能分清热平衡流体、无碰撞气体和具有不同整体速度的粒子群叠加之间的差别。
+
+\subsection{矩层级与闭合条件}
+
+第 1 章已将理想流体的能动张量投影成能量方程和 Euler 方程。现在反过来问：若从粒子的 Boltzmann 方程出发，为什么会出现这些宏观量，何时可以只演化它们？
+
+按前面的定义，对分布乘上动量再积分便得到动量矩。零阶矩只给一种标量加权计数；一阶矩 $N^\mu=\int P^\mu f\,\d\mathcal P$ 给粒子流，二阶矩 $T^{\mu\nu}=\int P^\mu P^\nu f\,\d\mathcal P$ 给能量与动量的通量。在当地静系，$N^{\hat0}$ 是数密度，$T^{\hat0\hat0}$ 是能量密度，$T^{\hat i\hat j}$ 则记录沿 $i$ 方向输运的 $j$ 分量动量。高阶矩继续描述分布的偏斜、尾部及各向异性等信息。
+
+一般记 $M^{\mu_1\cdots\mu_r}=\int P^{\mu_1}\cdots P^{\mu_r}f\,\d\mathcal P$，其中 $M^\mu=N^\mu$，$M^{\mu\nu}=T^{\mu\nu}$。将式~\eqref{eq:kin-weak} 中的权重取为 $r$ 个动量的乘积。沿轨道求导时，每个动量因子都贡献一次 Lorentz 力；与坐标标架有关的变化则合并成各自由指标上的协变导数。于是
+\begin{equation}\label{eq:flu-moment-chain}
+ \cd_\alpha M^{\alpha\mu_1\cdots\mu_r}
+ =r q F^{(\mu_1}{}_{\beta}M^{\mu_2\cdots\mu_r)\beta}
+  +\mathcal C^{\mu_1\cdots\mu_r},\qquad
+ \mathcal C^{\mu_1\cdots\mu_r}
+ :=\int P^{\mu_1}\cdots P^{\mu_r}\mathcal C_{\rm cov}\,\d\mathcal P .
+\end{equation}
+这里 $q$ 是粒子电荷，括号表示归一化对称化，中性气体取 $q=0$。右边的 $r$ 不是额外统计因子：例如 $r=2$ 时，作用于 $P^\mu P^\nu$ 的力项是
+$qF^\mu{}_\beta P^\beta P^\nu+qF^\nu{}_\beta P^\mu P^\beta$，积分后恰好等于 $2qF^{(\mu}{}_\beta M^{\nu)\beta}$。
+
+检查最低两阶便能认出熟悉的守恒律。取 $r=0$，在粒子数守恒的碰撞中得到 $\cd_\mu N^\mu=0$；取 $r=1$，4-动量碰撞矩为零，得到 $\cd_\mu T^{\mu\nu}=qF^\nu{}_\beta N^\beta$。右端是外场对物质的力密度；把电磁场自身的能动张量也计入后，才得到总能动量守恒。矩还受质量壳约束：收缩任意两个动量指标，$P^2=-m^2$，故
+$g_{\mu_1\mu_2}M^{\mu_1\mu_2\cdots\mu_r}=-m^2M^{\mu_3\cdots\mu_r}$，各个迹不能独立指定。
+
+困难从更高阶开始。只有碰撞不变量所对应的零阶、一阶碰撞矩自动消失；一般的 $\mathcal C^{\mu_1\cdots\mu_r}$ 仍含整个 $f$ 的信息，而左端又出现高一阶矩。为高阶矩补写方程，未知量也跟着增加，这便是\textbf{矩层级}。在平直时空的普通概率问题中，知道均值和方差，也不能确定三阶矩，更不能唯一算出两个分布相乘的碰撞积分；这里遇到的是同一问题。
+
+因此，有限矩描述还须用已保留的变量表达那些未保留的矩；提供这种表达的关系称为\textbf{闭合关系}。局域平衡将 $f$ 限在由 $T,\mu,U^\mu$ 参数化的一族分布中，所有高阶矩便由这些参数算出；梯度展开计算这族分布周围的偏离；也可以把若干偏离本身作为额外演化变量。守恒律告诉我们哪些量不会被碰撞改变，闭合关系才告诉我们应力和高阶通量怎样依赖这些量，两者承担不同工作。
+
+一个容易混淆的地方是：能动张量具有完美流体形式，并不等于分布已经热化。以无质量气体为例，在共动标架取 $f=Ae^{-p/\Lambda_1}+Be^{-p/\Lambda_2}$，其中 $A,B>0$、$\Lambda_1\ne\Lambda_2$。这不是单一温度的指数分布，但它只依赖动量模，角积分仍有 $\int n^i\,\d\Omega=0$、$\int n^in^j\,\d\Omega=4\pi\delta^{ij}/3$。所以 $T^{\hat0\hat i}=0$、$T^{\hat i\hat j}=\varepsilon\delta^{ij}/3$，正好是完美流体的代数形式。
+
+甚至固定数密度和能量密度后，径向谱仍有许多选择。碰撞若足够有效，这些分布会在相同守恒约束下继续增熵，最后才达到热分布。因此低阶应力只能检验部分角向信息，不能替代完整的热平衡判据。记分布接近局域平衡的特征时间为 $\tau_{\rm rel}$。流体闭合还须有 $\mathrm{Kn}\sim\tau_{\rm rel}/L\ll1$ 的尺度分离，使一次碰撞弛豫期间的背景近乎不变；若另有衰减很慢的非平衡部分，也须额外描述其演化。
+
+\subsection{焓、涡量与环流}
+
+流体中的旋转不仅取决于速度，还受可压缩性和热力学性质影响。将这些影响逐项放进 Euler 方程容易掩盖它们的联系。对理想、无外力且粒子数守恒的流体，可用前面定义的每粒子焓 $\mathfrak h=(\varepsilon+p)/n$：能量密度加压强之和承担相对论流体的惯性，除以数密度后就给每粒子的惯性权重。
+
+令 $\mathfrak s=s/n$ 为无量纲比熵。由 $\d\varepsilon=T\d s+\mu\d n$ 与 $s=n\mathfrak s$，有
+$\d\varepsilon=(T\mathfrak s+\mu)\d n+nT\d\mathfrak s
+=\mathfrak h\d n+nT\d\mathfrak s$，最后用了 Euler 热力学关系。再对 $\mathfrak h=(\varepsilon+p)/n$ 求微分，$\d n$ 项恰好抵消，得到 $\d\mathfrak h=T\d\mathfrak s+\d p/n$。这一步把压强梯度改写成焓梯度和熵梯度，使 Euler 方程中的各项能够用同一热力学变量整理。
+
+将焓与速度合成一形式 $\vartheta_\mu=\mathfrak h U_\mu$，以其外微分 $\Omega_{\mu\nu}=2\cd_{[\mu}(\mathfrak h U_{\nu]})$ 定义\textbf{焓加权涡量}。它相当于焓加权动量的旋度；因反对称化消去无挠联络，也可写成两个普通偏导之差。记沿流线的 4-加速度为 $a^\mu=U^\nu\cd_\nu U^\mu$。直接收缩第一指标，
+$U^\mu\Omega_{\mu\nu}
+=(U^\mu\cd_\mu\mathfrak h)U_\nu+\mathfrak h a_\nu+\cd_\nu\mathfrak h$：
+最后一项来自 $U^\mu U_\mu=-1$，而 $U^\mu\cd_\nu U_\mu=0$。第一项和最后一项合在一起正是空间投影，故
+\begin{equation}\label{eq:flu-carter}
+ U^\mu\Omega_{\mu\nu}
+ =\mathfrak h a_\nu+h_\nu{}^\alpha\cd_\alpha\mathfrak h
+ =T h_\nu{}^\alpha\cd_\alpha\mathfrak s
+ =T\cd_\nu\mathfrak s .
+\end{equation}
+第二个等号用 Euler 方程
+$\mathfrak h a_\nu=-h_\nu{}^\alpha\cd_\alpha p/n$，再代入焓微分，压强项消去。最后一个等号用理想流体沿流线的比熵守恒 $U^\mu\cd_\mu\mathfrak s=0$。这样，速度受压强驱动的方程就变成了焓加权涡量与熵梯度的关系。
+
+沿闭曲线对 $\vartheta$ 的积分称为焓加权\textbf{环流}。取一条随物质运动的闭曲线 $\mathcal C_\lambda$，即曲线上每一点都沿 $U^\mu$ 推进相同的流参数 $\lambda$。积分量 $\oint\vartheta$ 同时因场变化和曲线移动而改变，两者合起来就是 Lie 导数。Cartan 公式给
+$\mathcal L_U\vartheta=\iota_U\d\vartheta+\d(\iota_U\vartheta)
+=T\d\mathfrak s-\d\mathfrak h$，其中 $\iota_U\vartheta=-\mathfrak h$。闭路上 $\oint\d\mathfrak h=0$，因而
+\begin{equation}\label{eq:flu-kelvin}
+ \frac{\d}{\d\lambda}\oint_{\mathcal C_\lambda}\mathfrak h U_\mu\,\d x^\mu
+ =\oint_{\mathcal C_\lambda}T\,\d\mathfrak s,\qquad
+ \mathcal L_U\Omega=\d T\wedge\d\mathfrak s .
+\end{equation}
+第二式由第一步的一形式关系再取外微分得到：$\d^2\mathfrak h=0$，且外微分与 Lie 导数可交换。
+
+若比熵在整条物质环上相同，$\d\mathfrak s$ 沿环为零，环流守恒，这就是相对论 Kelvin 定理。但每条流线各自保持比熵，并不要求不同流线的比熵相同。若横向存在熵差，且温度梯度与它不平行，$\d T\wedge\d\mathfrak s$ 便可产生涡量。这说明理想流体假设本身并不足以排除一切涡量生成。
+
+在冷、慢运动极限，$\mathfrak h\simeq m$、$U^i\simeq v^i$；沿空间闭环的积分便退为 $m\oint\bm v\cdot\d\bm x$，与熟悉的速度环流相接。整个推导要求速度场光滑、比熵沿流线守恒。一旦场不再光滑或比熵沿流线变化，上述推导条件就不再满足。
+
+\subsection{激波与熵条件}
+
+当有限幅度的压缩集中到很薄的一层，温度、密度和速度可能在宏观分辨率下呈现跳跃，这种传播的压缩间断称为\textbf{激波}。此时普通偏导在界面上不再是有限函数，光滑场的梯度展开不能直接使用。不过，把守恒律在包围界面的一个薄体积中积分，仍然有明确意义：薄层不储存有限表面荷时，流入通量必须等于流出通量。
+
+设界面为 $\Phi(x)=0$，两侧的跃变记作 $[A]=A_2-A_1$。将数流写成 $N^\mu=N_1^\mu+\Theta(\Phi)[N^\mu]$，求散度时，阶跃函数产生
+$\delta(\Phi)\p_\mu\Phi[N^\mu]$。两侧各自满足守恒方程，因而剩下的奇异项也必须为零。对能动张量同理，没有表面荷、表面应力或奇异外力时，得到
+$[N^\mu]\p_\mu\Phi=0$、$[T^{\mu\nu}]\p_\mu\Phi=0$。这就是守恒律的\textbf{跳跃条件}；它并未要求先知道冲击层内部的分布。
+
+具体取一个局部平直的平面激波静系，界面位于 $x=0$，物质由侧 1 沿正 $x$ 方向进入侧 2。两侧远离冲击层时为理想流体，$U^\mu=\gamma(1,v,0,0)$、$\gamma=(1-v^2)^{-1/2}$，记 $w=\varepsilon+p$。连续的三个通量分别是
+$j=N^x=n\gamma v$、$T^{x0}=w\gamma^2v$、$T^{xx}=w\gamma^2v^2+p$。它们依次表示粒子流、能量通量和法向动量流。
+
+以下考虑真正有物质穿过的激波，取 $j>0$。以 $\mathfrak h=w/n$ 写能量通量，$w\gamma^2v=j\mathfrak h\gamma$，故其连续性给 $[\mathfrak h\gamma]=0$。同样，$w\gamma^2v^2=j^2\mathfrak h/n$，故动量流连续性给
+$j^2[\mathfrak h/n]+[p]=0$。这先确定共同的粒子通量平方。再由 $\gamma^2-(\gamma v)^2=1$，有 $\gamma^2=1+j^2/n^2$；将能量通量条件平方，得到
+$[\mathfrak h^2]+j^2[(\mathfrak h/n)^2]=0$。代入通量平方，并用 $[X^2]=[X](X_2+X_1)$ 消去差值，最终得到
+\begin{equation}\label{eq:flu-taub}
+ j^2=-\frac{p_2-p_1}{\mathfrak h_2/n_2-\mathfrak h_1/n_1},\qquad
+ \mathfrak h_2^2-\mathfrak h_1^2
+ =(p_2-p_1)\left(\frac{\mathfrak h_2}{n_2}+\frac{\mathfrak h_1}{n_1}\right).
+\end{equation}
+右式称 \textbf{Taub 激波绝热线}。它把速度从守恒关系中消掉，只联系两侧热力学状态；给定上游状态及物态方程后，便可求允许的下游状态，再由 $j=n\gamma v$ 恢复速度。这里的“绝热”指没有外来热交换，并不表示比熵守恒。$j=0$ 时没有物质穿过界面，但两侧密度仍可不同，这称为\textbf{接触间断}；此时不能沿用上述除以 $j$ 的步骤，须直接回到通量条件。
+
+守恒律还不足以选出实际出现的间断，因为将速度全部反向，通量关系仍能成立。熵律提供额外方向。两侧的理想熵流为 $S^\mu=sU^\mu$，于是 $S^x=j\mathfrak s$。同样对阶跃求分布导数，$\cd_\mu S^\mu\geq0$ 要求 $[S^x]=j[\mathfrak s]\geq0$。在所选 $j>0$ 的流向上，物质穿过物理激波后比熵不能下降。
+
+真实冲击层具有有限厚度，其中粒子碰撞把有序流动的能量转成无规则运动的内能，并选出满足熵增和积分守恒的间断解。若厚度接近平均自由程，就需要动理学计算层内结构，有限阶梯度近似通常不能控制任意强激波的误差；但两侧的积分守恒条件仍然成立。这也是激波理论中将“允许的跃变”与“层内剖面”分开处理的原因。
+
+还可从信号传播理解压缩激波的方向。物质静系中的声波速度是 $\pm c_s$，变换到界面静系便为 $(v\pm c_s)/(1\pm vc_s)$。若上游入流超声而下游入流亚声，上游两个声方向都随物质朝向界面，下游则有一个声方向可以返回界面。小扰动传播路径称为\textbf{特征线}；这些路径进入激波，信息便在那里汇合。这是通常压缩激波的情形。存在相变等更复杂物态时，仍须结合熵条件和完整波结构判断，不能只凭压强跳跃的正负选择所有解。
+
+\subsection{无碰撞定态与多流}
+
+流体近似依靠碰撞快速压低许多动量自由度。另一种可控极限恰好相反：碰撞可忽略，粒子沿各自轨道运动。这时求解分布的有效办法是先找轨道守恒量。它们在粒子走动时不变，任何仅依赖这些量的分布也就不会沿轨道改变。
+
+对中性粒子的测地流和 Killing 场 $\xi^\mu$，沿轨道求 $P_\mu\xi^\mu$ 的导数。动量的协变导数为零，只留下 $P^\mu P^\nu\cd_\mu\xi_\nu$；因两个动量相乘是对称张量，只有 $\cd_{(\mu}\xi_{\nu)}$ 有贡献，故 $\mathcal L(P_\mu\xi^\mu)=0$。若独立轨道守恒量为 $I_A$，链式法则立即给
+$\mathcal L[\Phi(I_1,\ldots,I_k)]=\sum_A(\p\Phi/\p I_A)\mathcal L[I_A]=0$。所以任意非负、具有所需有限矩的 $f=\Phi(I_1,\ldots,I_k)$ 都是无碰撞解。若还要求分布不随所选时间坐标变化，即为\textbf{定态}，就应选择相应不显含时间的守恒量。这是一种充分构造法，并非任意列出几个守恒量就已参数化全部解。
+
+例如静态球对称背景中，能量 $\mathcal E=-P_t$ 和总角动量平方 $\ell^2=P_\vartheta^2+P_\varphi^2/\sin^2\vartheta$ 都守恒。取 $f=\Phi(\mathcal E,\ell^2)$，便同时保持时移和空间旋转对称。但是在某一点，径向方向由球心自然选定，分布可以偏好径向轨道，也可以偏好近圆轨道。因此 $T^{\hat r\hat r}$ 与 $T^{\hat\vartheta\hat\vartheta}$ 未必相等；球对称限制的是转动整个位置和动量后的分布，动量各向同性则要求固定一点后转动动量也不改变分布，后者更强。
+
+若要描述单向吸积，还需说明哪些入射轨道由边界填充。径向动量的符号可在没有转向点的轨道支上区分入射与出射，但粒子经过转向点时会改变符号，因而不能任意把它当成整个轨道上的新守恒量。定态分布的边界条件与轨道连通性必须一并考虑。
+
+带电粒子的机械动量会被电磁场改变，守恒量也要加入规范势。沿用正则动量 $\pi_\mu=P_\mu+qA_\mu$。若 $\xi$ 是 Killing 场，沿 Lorentz 力轨道有
+$\mathcal L_q(\xi^\mu P_\mu)=qP^\nu\xi^\mu F_{\mu\nu}$；对附加项 $q\xi^\mu A_\mu$ 求导，再用
+$\xi^\mu F_{\mu\nu}+\p_\nu(\xi^\mu A_\mu)=(\mathcal L_\xi A)_\nu$，得到
+$\mathcal L_q(\xi^\mu\pi_\mu)=qP^\nu(\mathcal L_\xi A)_\nu$。
+若势只在规范意义下保持对称，即 $\mathcal L_\xi A=\d\chi_\xi$，则右端为 $q\,\mathcal L_q[\chi_\xi]$，所以 $\xi^\mu\pi_\mu-q\chi_\xi$ 守恒。严格不变规范只是 $\chi_\xi=0$ 的特例。单有度规的 Killing 场，并不足以保证带电粒子的机械能守恒。\footnote{切丛中的对称性与带电气体的构造见 Sarbach、Zannias，\href{https://arxiv.org/abs/1311.3532}{Tangent bundle formulation of a charged gas}。这里直接用轨道守恒量构造分布。}
+
+无碰撞也不等于没有应力。若一束粒子具有共同的 4-速度，在束自身的静系没有随机运动，就称为\textbf{冷束}。取两个反向的冷束，每束固有数密度为 $n_b$，速度为 $U_\pm^\mu=\gamma(1,\pm v,0,0)$。每束自身都是尘埃，但总能动张量须相加：
+$T^{\mu\nu}=mn_b(U_+^\mu U_+^\nu+U_-^\mu U_-^\nu)$。在总静系中，两个 $T^{0x}$ 一正一负而抵消，两个 $T^{xx}$ 却都含 $v^2$，因此
+$T^{00}=2mn_b\gamma^2$、$T^{xx}=2mn_b\gamma^2v^2$，应力沿这三个坐标方向已是对角形式，其对角分量称为\textbf{主应力}；另两个主应力为零。有限应力来自两束之间的相对运动，不需要粒子间碰撞。
+
+这个例子说明，同一点同时存在几个具有不同整体速度的粒子群，就出现了\textbf{多流}。各粒子速度相对平均值的分散程度称为\textbf{速度弥散}；单一平均速度不能记录这部分信息。第 5 章轨道交叉后的单流近似失效，正是这一现象；继续演化完整分布，或至少保留应力等更高矩，才能记录重叠各束携带的动量信息。能否用简单流体闭合，仍要由动力学和所需精度决定。
+
+\section{耗散流体与输运系数}\label{sec:hyd-transport}
+
+局域平衡给出了物态方程，却还没有说明物质偏离平衡时如何交换能量和动量。设相邻两层气体的温度不同：一个粒子飞入邻层时，仍带着出发处的能量分布；只有经过碰撞，它才逐渐适应该处的温度。流速和化学势的空间变化也有类似效果。因此实际分布一般略偏离当地平衡谱，这个偏离使粒子在不同区域之间搬运能量、粒子数与动量。伴随熵产生的这类过程统称为\textbf{耗散输运}。
+
+碰撞可以消除分布的许多细节，却不能改变参与碰撞的总粒子数和总 4-动量。本节要在这些守恒约束下求出由缓慢空间变化维持的分布修正，再由修正计算输运的强弱。以下先取一种具有守恒粒子数的经典稀薄气体；量子统计只在另行说明处加入。记 $E=-U\cdot P$、$K^\mu=h^\mu{}_\nu P^\nu$，故 $K^2=E^2-m^2$。这里 $K^\mu$ 是局域空间动量，不是新的独立质量壳坐标。
+
+\subsection{匹配条件与流体标架}
+
+讨论偏离平衡之前，须先指定与哪一个平衡态比较。只说某处温度是 $T$ 还不够：非平衡能谱未必有一个能同时拟合所有动量范围的温度。一个可操作的办法是先测量某些低阶矩，再选一个具有相同矩的平衡分布。
+
+给定一个非平衡 $f$，总可写成 $f=f_0+\delta f$，其中 $f_0=\exp(\alpha-\beta E)$、$\alpha=\mu/T$、$\beta=1/T$。但同一个 $f$ 可以用稍不同的 $T,\mu,U^\mu$ 分解，故必须指定\textbf{匹配条件}。最常用的条件是令真实粒子密度和能量密度等于平衡值，即 $\int E\delta f\,\d\mathcal P=0$、$\int E^2\delta f\,\d\mathcal P=0$。对给定的 $U^\mu$，只要平衡态的热力学响应矩阵可逆，这两个标量条件局域地确定 $T,\mu$。具体说，先由给定 $f$ 算出 $n_{\rm true}=\int Ef\,\d\mathcal P$ 和 $\varepsilon_{\rm true}=\int E^2f\,\d\mathcal P$，再解 $n(T,\mu)=n_{\rm true}$、$\varepsilon(T,\mu)=\varepsilon_{\rm true}$。所谓匹配，就是规定平衡部分负责承载这两个测得的密度，把剩下的信息交给 $\delta f$；它没有把真实分布强行变成平衡分布。
+
+先明确如何把不同方向的动量平均分开。尖括号表示\textbf{空间对称无迹投影}：$A^{\langle\mu\nu\rangle}=h^{\mu\nu}{}_{\alpha\beta}A^{\alpha\beta}$，其中 $h^{\mu\nu}{}_{\alpha\beta}=h^\mu{}_{(\alpha}h^\nu{}_{\beta)}-h^{\mu\nu}h_{\alpha\beta}/3$。它先取当地静系中的空间部分，再将指标对称化，最后减去各向同性的平均值。相对于所选 $U^\mu$，以 $V^\mu$ 表示净粒子数输运，称为\textbf{粒子扩散流}；以 $q^\mu$ 表示净能量输运，称为\textbf{能流}。三个主压强平均值相对平衡压强 $p(T,\mu)$ 的偏差称为\textbf{体压强修正} $\Pi$，去掉该平均值后的方向应力差称为\textbf{剪切应力} $\pi^{\mu\nu}$。这里 $\pi^{\mu\nu}$ 对应第 1 章的 $\Pi^{\mu\nu}$，$V^\mu$ 对应前文的 $\bm N^\mu$。数流与能动张量于是分解为
+\begin{equation}\label{eq:hyd-decomposition}
+ \begin{aligned}
+ N^\mu&=nU^\mu+V^\mu,\\
+ T^{\mu\nu}&=\varepsilon U^\mu U^\nu+(p+\Pi)h^{\mu\nu}
+       +2U^{(\mu}q^{\nu)}+\pi^{\mu\nu},\\
+ V^\mu&=\int K^\mu\delta f\,\d\mathcal P,\qquad
+ q^\mu=\int EK^\mu\delta f\,\d\mathcal P,\\
+ \Pi&=\frac13\int K^2\delta f\,\d\mathcal P,\qquad
+ \pi^{\mu\nu}=\int P^{\langle\mu}P^{\nu\rangle}\delta f\,\d\mathcal P .
+ \end{aligned}
+\end{equation}
+在当地静系中，这些定义直接给出上述物理解释。无迹条件 $\pi^i{}_i=0$ 避免把同一各向同性应力同时计入 $\Pi$ 和 $\pi$。
+
+从给定物理流中提取 $U,T,\mu$ 的约定称为\textbf{流体标架}；这里改变的是物理流的分解方式，坐标与局域正交标架均可保持不变。之所以还要选定 $U^\mu$，是因为非平衡时，粒子数的流动方向和能量的流动方向未必相同，因而不能把“物质静止”理解成唯一的条件。我们可以选择无净能流的观者，也可以在数流类时时选择无净粒子流的观者；两个选择都描述同一个 $N^\mu,T^{\mu\nu}$。使 $q^\mu=0$ 的选择称为 \textbf{Landau 标架}，在分布上要求 $\int EK^\mu\delta f\,\d\mathcal P=0$。当 $n\ne0$ 且数流类时时，使 $V^\mu=0$ 的选择称为 \textbf{Eckart 标架}。选定其中一种后，独立耗散量分别是标量 $\Pi$、一个空间矢量以及无迹张量 $\pi$，独立分量数为一、三、五。
+
+设 $U'^\mu=U^\mu+\delta u^\mu$，$U\cdot\delta u=0$，而 $\delta u$ 与耗散量同阶。从同一个 $N^\mu,T^{\mu\nu}$ 重新投影，直接得到 $V'^\mu=V^\mu-n\delta u^\mu$、$q'^\mu=q^\mu-w\delta u^\mu$，其中 $w=\varepsilon+p$。例如 $V^\mu=h^\mu{}_\nu N^\nu=N^\mu-nU^\mu$，改变投影方向立即给出 $V'^\mu=V^\mu-n\delta u^\mu$。对能流用 $q^\mu=-h^\mu{}_\alpha T^{\alpha\beta}U_\beta$，将平衡部分 $T^{\alpha\beta}=\varepsilon U^\alpha U^\beta+p h^{\alpha\beta}$ 代入一阶变化，便出现系数 $\varepsilon+p$。因此 $q$ 的改变含焓密度 $w$，并非只含能量密度。由这两个变换式可见，$V^\mu-nq^\mu/w$ 在一阶不变。从 Landau 标架改用 Eckart 标架所需的速度差为 $\delta u^\mu=V^\mu/n$；真实的物理流仍未改变。
+
+温度、化学势也能作一阶重定义。设真实密度为 $n+\mathcal N,\varepsilon+\mathcal A$，则 $T,\mu$ 的改变使 $\mathcal N'=\mathcal N-\delta n$、$\mathcal A'=\mathcal A-\delta\varepsilon$、$\Pi'=\Pi-\delta p$。常用匹配取 $\mathcal N=\mathcal A=0$，但这不是守恒律的要求。在分布上，$\delta\ln f_0=\delta\alpha-E\delta\beta+\beta K_\mu\delta u^\mu$，故 $\delta f$ 要减去 $f_0\delta\ln f_0$，总 $f$ 才不变。求变分时，$E=-U\cdot P$ 给 $\delta E=-K\cdot\delta u$，所以速度项的符号为正。上式只是 $1,P^\mu$ 的线性组合，改变的是平衡参数与分布修正之间的分配。匹配条件在这些等价分解中选定一个，真实分布 $f$ 始终不变。
+
+\subsection{熵流与一阶本构关系}
+
+输运方向不能任意指定。热通常从高温处传向低温处，相邻层的速度差通常也会随动量交换而减小；这些方向都受熵增加约束。下面先从守恒律算出熵产生，再辨认哪些梯度驱动哪些耗散流。
+
+记沿流体元世界线的\textbf{随流导数}为 $D=U^\mu\cd_\mu$，当地静系中的空间导数为 $\nabla_\perp^\mu=h^{\mu\nu}\cd_\nu$。速度散度 $\theta=\cd_\mu U^\mu$ 称为\textbf{膨胀率}，速度梯度的空间对称无迹部分 $\sigma^{\mu\nu}=\cd^{\langle\mu}U^{\nu\rangle}$ 称为\textbf{剪切率}；加速度仍为 $a^\mu=DU^\mu$。$D$ 跟着流体元测变化，$\nabla_\perp$ 比较同一当地静系内邻近位置；$\theta$ 测量体积的相对变化率，$\sigma$ 则只测改变形状而不改变体积的速度梯度。沿 $U_\nu$ 收缩能动量守恒给能量方程，数流守恒直接给粒子数方程：
+
+\begin{equation}\label{eq:hyd-balance-diss}
+ \begin{aligned}
+ D\varepsilon+(w+\Pi)\theta+\cd_\mu q^\mu+q_\mu a^\mu
+            +\pi^{\mu\nu}\sigma_{\mu\nu}&=0,\\
+ Dn+n\theta+\cd_\mu V^\mu&=0.
+ \end{aligned}
+\end{equation}
+能量式中的各项有明确来源。例如 $U_\nu\cd_\mu(\varepsilon U^\mu U^\nu)=-D\varepsilon-\varepsilon\theta$；压强项补上 $-(p+\Pi)\theta$。对能流的两个对称项，利用 $U\cdot q=0$，分别得到 $-\cd\cdot q$ 与 $-q\cdot a$。对剪切项则有 $U_\nu\cd_\mu\pi^{\mu\nu}=-\pi^{\mu\nu}\cd_\mu U_\nu=-\pi^{\mu\nu}\sigma_{\mu\nu}$，因为 $\pi$ 横向、对称、无迹，其余速度梯度均被投影掉。
+
+这里用的是完整的 $\cd_\mu q^\mu$；若改为空间散度，$\cd_\mu q^\mu=\nabla_{\perp\mu}q^\mu+q\cdot a$，加速度项便出现两次。不同书中的系数常由这个区别造成。
+
+以 $s$ 表示共动熵密度，用 $T\d s=\d\varepsilon-\mu\d n$ 和 $Ts=w-\mu n$，将式 \eqref{eq:hyd-balance-diss} 代入 $T\cd_\mu(sU^\mu)$。此时平衡部分的膨胀项恰好相消，留下
+\[
+ T\cd_\mu(sU^\mu)
+ =-\Pi\theta-\pi^{\mu\nu}\sigma_{\mu\nu}
+  -\cd_\mu q^\mu-q\cdot a+\mu\cd_\mu V^\mu .
+\]
+再用乘积法则：$\cd_\mu(q^\mu/T)=(\cd\cdot q)/T-q\cdot\cd T/T^2$，而 $\cd_\mu(\alpha V^\mu)=\alpha\cd\cdot V+V\cdot\cd\alpha$。将耗散量与宏观梯度各按小量的一次计数。把两项全散度合到熵流中，便得到保留一次耗散修正的一阶熵流 $S^\mu=sU^\mu+q^\mu/T-\alpha V^\mu$，以及二阶熵产生
+\begin{equation}\label{eq:hyd-entropy-production}
+ \cd_\mu S^\mu=-\frac{\Pi\theta}{T}
+    -\frac{\pi^{\mu\nu}\sigma_{\mu\nu}}{T}
+    -\frac{q^\mu}{T^2}(\nabla_{\perp\mu}T+Ta_\mu)
+    -V^\mu\nabla_{\perp\mu}\alpha .
+\end{equation}
+熵产生已经成为“耗散流乘以相应驱动梯度”的和。对各向同性物质，一个标量梯度不能在线性阶选出一个特定空间方向，无迹张量也不能凭空变成矢量；所以在无外场且不破坏宇称时，不同张量阶数的通道不能在线性关系中混合。选 Landau 标架后 $q=0$，便只剩体积变化、形状变化和化学势梯度三个通道。使每一项非负的最简单选择为
+\begin{equation}\label{eq:hyd-first-order}
+ \Pi=-\zeta\theta,\qquad
+ \pi^{\mu\nu}=-2\eta\sigma^{\mu\nu},\qquad
+ V^\mu=-\kappa\nabla_\perp^\mu\alpha,\qquad
+ \zeta,\eta,\kappa\geq0 .
+\end{equation}
+这里的负号与本书的 $(-+++)$ 号差、$T^{ij}$ 的动量流定义一致：平直静系中 $\pi^{xy}=-\eta\p_xv_y$。例如代回后，剪切项成为 $2\eta\,\sigma^{\mu\nu}\sigma_{\mu\nu}/T$；空间指标上的度规正定，故 $\eta\geq0$ 保证它不为负。$\zeta$ 和 $\kappa$ 同理。这类以宏观变量及其梯度确定耗散流的关系称为\textbf{本构关系}，其中的系数称为\textbf{输运系数}。$\zeta$ 是响应体积变化的\textbf{体黏度}，$\eta$ 是响应形状变化的\textbf{剪切黏度}，$\kappa$ 则衡量粒子扩散对 $\alpha$ 梯度的响应。守恒律适用于不同材料，本构关系描述它们输运性质的差异。熵律规定系数的符号，却不能求出数值。
+
+在 Eckart 标架，用 $\d p=nT\d\alpha-wT\d\beta$ 及零阶 Euler 式 $wa^\mu=-\nabla_\perp^\mu p$，有 $\nabla_\perp^\mu T+Ta^\mu=-nT^2\nabla_\perp^\mu\alpha/w$。为核对这个关系，将 Gibbs--Duhem 式写成 $\nabla_\perp p=nT\nabla_\perp\alpha+(w/T)\nabla_\perp T$，代入 Euler 方程后，温度梯度便与加速度项按上述方式组合。在 Landau 标架 $V_L=-\kappa\nabla_\perp\alpha$；改到 Eckart 标架需取 $\delta u=V_L/n$，故 $q_E=-wV_L/n=\kappa w\nabla_\perp\alpha/n$。消去 $\nabla_\perp\alpha$，得到 $q^\mu=-\lambda(\nabla_\perp^\mu T+Ta^\mu)$，其中 $\lambda=\kappa w^2/(n^2T^2)$。在无净粒子流的 Eckart 标架中，能流 $q^\mu$ 就是\textbf{热流}，$\lambda$ 称为\textbf{热导率}；上述关系是相对论的 \textbf{Fourier 定律}。其中的加速度项不是额外热源；在引力场中的全局平衡，它恰好抵消温度梯度。
+
+\subsection{碰撞算子的零模与可解条件}
+
+热力学只告诉我们输运系数应为非负，不能区别稀薄气体和强烈碰撞的气体。这个区别藏在碰撞算子中：一个给定形状的分布扰动，以多快的速度被散射抹平？在近乎平衡时，答案由碰撞项的一次变分给出。
+
+令 $\delta f=f_0\phi$，即用 $\phi$ 表示相对偏离。对满足微观可逆性的弹性二体碰撞，保留扰动的一次项，定义\textbf{线性化碰撞算子} $\mathcal C_{\rm cov}[f_0(1+\phi)]=-f_0\mathscr L\phi+O(\phi^2)$。例如经典增益减损因子在一阶为 $f_{03}f_{04}(\phi_3+\phi_4)-f_{01}f_{02}(\phi_1+\phi_2)$。详细平衡使两组平衡权重相等，所以只剩 $\Delta\phi=\phi_1+\phi_2-\phi_3-\phi_4$。算子定义中的负号，使碰撞对分布偏离的抑制对应于 $\mathscr L$ 的非负性；下面可直接验证这一点。
+
+取带有平衡权重的内积 $\langle a,b\rangle_0=\int f_0ab\,\d\mathcal P$。它像有限维向量的点积，不过把动量上的求和换成积分。在这个内积下，算子的双线性型可写成对称的\textbf{碰撞括号}
+\begin{equation}\label{eq:hyd-collision-bracket}
+ \langle a,\mathscr Lb\rangle_0
+ =\frac14\int\d\Gamma_{12\to34}\,f_{01}f_{02}
+ (a_1+a_2-a_3-a_4)(b_1+b_2-b_3-b_4).
+\end{equation}
+这里 $\d\Gamma$ 已包含四条质量壳测度、守恒 $\delta$ 函数、跃迁率及同种粒子计数因子，其归一化按上述 $\mathcal C_{\rm cov}$ 定义固定。证明只需先把 $a_1$ 与粒子 2 交换平均，再交换初末态；详细平衡将 $f_{03}f_{04}$ 换成 $f_{01}f_{02}$，四项便合成括号。因而交换 $a,b$ 不改变结果，这就是\textbf{自伴性}；取 $a=b$ 后被积函数为非负的 $(\Delta a)^2$，这就是\textbf{半正定性}。所谓半正定，是允许某些非零扰动仍有零碰撞衰减。等号要求 $a_1+a_2=a_3+a_4$，满足 $\mathscr La=0$ 的非零函数称为算子的\textbf{零模}，它们组成的空间称为核。在允许充分散射的单组分气体中，核由 $1,P^\mu$ 张成：改变局域平衡的温度、化学势和速度，不会产生碰撞衰减。
+
+带零模的算子不能像普通非奇异矩阵一样直接求逆。例如方程组 $0x=s_1$、$\gamma y=s_2$（$\gamma>0$）：必须先有 $s_1=0$，才能解出 $y=s_2/\gamma$，而 $x$ 仍需另加条件确定。碰撞方程也一样。线性方程 $\mathscr L\phi=-f_0^{-1}\mathcal Lf_0$ 有解，必须使右端与这些零模正交。若 $\psi$ 是零模，自伴性给 $\langle\psi,\mathscr L\phi\rangle_0=\langle\mathscr L\psi,\phi\rangle_0=0$，便直接得到了这个\textbf{可解条件}。乘 $1,P^\mu$ 再积分，正交条件恰好成为零阶数流和能动量守恒。这解释了分布的梯度展开为何要先用理想流体方程消去部分随流导数；否则不是多保留了信息，而是要求一个带零特征值的算子求解不相容的源。
+
+这个条件在这里具有物理意义：碰撞无法吸收净能量、净动量或净粒子数的源，因而这些量的变化必须先由流体守恒方程承担。解出的非平衡部分只负责碰撞能够弛豫的其余动量结构。
+
+具体构造时，可取零模基 $\psi_A=(1,P^\mu)$，写 Gram 矩阵 $G_{AB}=\langle\psi_A,\psi_B\rangle_0$，投影为 $\mathsf P a=\psi_A(G^{-1})^{AB}\langle\psi_B,a\rangle_0$。$G$ 只是这些基函数的两两内积组成的矩阵；它保证即使基没有归一化，投影后仍能保留恰好相同的五个零模分量。由定义可验 $\mathsf P^2=\mathsf P$，且 $\langle\psi_A,(1-\mathsf P)a\rangle_0=0$。先在 $\mathsf Q=1-\mathsf P$ 上解 $\phi_\perp=-\mathscr L_\perp^{-1}\mathsf Q(f_0^{-1}\mathcal Lf_0)$，再加上 $c^A\psi_A$ 满足所选匹配条件。这里求逆需要适当的碰撞率和函数空间；若有额外守恒量，须把新零模也投影掉；极慢反应产生的近零衰减方向虽然不属于严格的核，也可能需要保留为慢变量。两种情形都不能直接沿用只有五个守恒变量的近似。对 Bose 或 Fermi 气体，用 $\delta f=f_0(1+\epsilon f_0)\phi$ 和对应的正权碰撞括号，逻辑相同。
+
+\subsection{梯度展开与耗散通道}
+
+上一小节已经说明怎样求逆，现在还须把需要求逆的源写清楚。实际源来自平衡参数的时空变化；把它分成标量、矢量和张量后，每种梯度就能单独求解。这种先按宏观梯度展开分布、再逐阶用低阶守恒律消去随流导数的程序，称为 \textbf{Chapman--Enskog 展开}。
+
+暂不加电磁外力。在一个事件的局域惯性系中对 $\ln f_0=\alpha+\beta U\cdot P$ 求沿轨道导数。沿测地线，动量平行输运，所以 $\mathcal LE=-P^\mu P^\nu\cd_\mu U_\nu$。链式法则先给出 $f_0^{-1}\mathcal Lf_0=P\cdot\cd\alpha-E P\cdot\cd\beta+\beta P^\mu P^\nu\cd_\mu U_\nu$。再写 $P^\mu=EU^\mu+K^\mu$，并将速度梯度分解为 $\cd_\mu U_\nu=-U_\mu a_\nu+\sigma_{\mu\nu}+\omega_{\mu\nu}+\theta h_{\mu\nu}/3$，其中 $\omega_{\mu\nu}=h_\mu{}^\alpha h_\nu{}^\beta\cd_{[\alpha}U_{\beta]}$ 是空间速度梯度的反对称部分，称为\textbf{涡率}，描述当地刚性转动。它与前面的焓加权涡量不同，这里没有焓的权重。利用 $U_\nu\cd_\mu U^\nu=0$，逐项收缩后有
+\begin{equation}\label{eq:hyd-streaming-source}
+ \begin{aligned}
+ f_0^{-1}\mathcal Lf_0={}&E D\alpha-E^2D\beta
+ +K^\mu(\nabla_{\perp\mu}\alpha-E\nabla_{\perp\mu}\beta+\beta E a_\mu)\\
+ &+\beta P^{\langle\mu}P^{\nu\rangle}\sigma_{\mu\nu}
+       +\frac{\beta K^2}{3}\theta .
+ \end{aligned}
+\end{equation}
+涡率的反对称部分与 $P^\mu P^\nu$ 缩并为零，故一阶各向同性气体没有由刚性转动直接产生的剪切熵。用理想 Euler 式及 $\nabla_\perp p=nT\nabla_\perp\alpha-wT\nabla_\perp\beta$，可写成 $\beta E a_\mu=-(nE/w)\nabla_{\perp\mu}\alpha+E\nabla_{\perp\mu}\beta$。后项恰好抵消原来的温度导数，矢量括号因此化为 $(1-nE/w)\nabla_\perp\alpha$。这里消去导数只使用零阶方程；其误差再乘一次梯度，已属当前一阶计算之外。
+
+令 $D\alpha=A\theta$、$D\beta=B\theta$。理想的 $Dn=-n\theta$、$D\varepsilon=-w\theta$ 给出
+\begin{equation}\label{eq:hyd-scalar-source}
+ \begin{pmatrix} n_\alpha&n_\beta\\ \varepsilon_\alpha&\varepsilon_\beta\end{pmatrix}
+ \begin{pmatrix} A\\B\end{pmatrix}
+ =-\begin{pmatrix}n\\w\end{pmatrix},\qquad
+ Q(E)=EA-E^2B+\frac{\beta(E^2-m^2)}3 .
+\end{equation}
+这里用到了链式法则 $Dn=n_\alpha D\alpha+n_\beta D\beta$，能量密度亦然。设行列式为 $\mathcal D=n_\alpha\varepsilon_\beta-n_\beta\varepsilon_\alpha$，则 $A=(w n_\beta-n\varepsilon_\beta)/\mathcal D$、$B=(n\varepsilon_\alpha-w n_\alpha)/\mathcal D$。所以 $Q(E)$ 中的系数完全由物态函数及其导数决定，并不是另添的输运参数。偏导均对 $(\alpha,\beta)$ 取；粒子数不守恒的体系应删去不存在的独立化学势方程。记 $K_\alpha^\mu=(1-nE/w)K^\mu$，则三个源就是 $Q\theta$、$K_\alpha^\mu\nabla_{\perp\mu}\alpha$ 和 $\beta P^{\langle\mu}P^{\nu\rangle}\sigma_{\mu\nu}$。在零模的正交补空间上逐一求逆，再按匹配条件补齐零模，得到一阶分布。
+
+这些表达式还能给出可计算的正定输运公式。由匹配条件，$\int Q\delta f\,\d\mathcal P=\beta\Pi$，且 $\int K_\alpha^\mu\delta f\,\d\mathcal P=V^\mu-nq^\mu/w$。第一个等式中，$EA$ 和 $-E^2B$ 两项的积分分别被数密度和能量密度匹配消去，只留下 $\beta\int K^2\delta f/3=\beta\Pi$。第二个等式则直接来自 $V,q$ 的定义。这使碰撞方程的解与可测耗散量建立了联系。
+
+利用各向同性，矢量双线性型正比于 $h^{\mu\nu}$，无迹张量双线性型正比于 $h^{\mu\nu\alpha\beta}$，分别取迹便得
+\begin{equation}\label{eq:hyd-transport-brackets}
+ \begin{aligned}
+ \zeta&=T\langle Q,\mathscr L_\perp^{-1}Q\rangle_0,\\
+ \kappa&=\frac13\langle K_{\alpha\mu},\mathscr L_\perp^{-1}K_\alpha^\mu\rangle_0,\\
+ \eta&=\frac{\beta}{10}\langle P_{\langle\mu}P_{\nu\rangle},
+             \mathscr L_\perp^{-1}P^{\langle\mu}P^{\nu\rangle}\rangle_0 .
+ \end{aligned}
+\end{equation}
+矢量式中的 $1/3$ 来自三个空间分量的平均。对剪切，空间对称无迹张量有五个独立分量，投影张量的迹为五；再与 $\pi^{\mu\nu}=-2\eta\sigma^{\mu\nu}$ 中的二比较，便得到 $1/10$。这两个数来自张量投影，不能靠量纲估算。
+
+在零模已去掉的空间内，若碰撞算子的本征值为正，其逆的本征值也为正。因此每一式都是非负的二次型，正的碰撞弛豫率直接给出非负输运系数。式中的逆算子可用正交多项式展开求矩阵逆；增大基的阶数是在改善碰撞问题的解，并不增加宏观守恒量。对无质量经典气体，$n\propto e^\alpha\beta^{-3}$、$\varepsilon=3n/\beta$，由数守恒得 $D\alpha-3D\beta/\beta=-\theta$，由能量守恒得 $D\alpha-4D\beta/\beta=-4\theta/3$。两式相减即得 $D\beta=\beta\theta/3$，再代回得 $D\alpha=0$。因此式 \eqref{eq:hyd-scalar-source} 给 $A=0,B=\beta/3$，于是 $Q=0$、$\zeta=0$。这种无质量气体没有体黏滞，在这里表现为标量驱动源本身消失。
+
+\subsection{弛豫时间模型}
+
+真实碰撞算子的求逆往往需要数值计算。为把角积分、能量权重和时间响应完整算一遍，先用一个把偏离平衡按固定时间拉回的模型。它忽略不同形状的分布偏离之间的差别，但保留了一个可检验的输运计算。
+
+取 \textbf{Anderson--Witting 弛豫时间模型} $\mathcal C_{\rm cov}=-E(f-f_0)/\tau_R$，其中 $\tau_R$ 不依赖动量。对空间均匀的共动流体元，输运项是 $E\p_t f$，两边约去 $E$ 后才得到 $\p_t f=-(f-f_0)/\tau_R$。若 $f_0$ 固定，解为 $\delta f(t)=\delta f(0)e^{-t/\tau_R}$；所以 $\tau_R$ 确实是该流体元所测的弛豫时间。每单位时间碰撞项为 $C_t=-(f-f_0)/\tau_R$，协变碰撞项中的能量因子则不可省掉。其数矩、能动量矩分别正比于 $\int E\delta f\,\d\mathcal P$、$\int EP^\mu\delta f\,\d\mathcal P$；所以前面的数密度、能量密度匹配和 Landau 条件使此模型严格保持这些守恒矩。任意选择别的 $f_0$ 或动量依赖的 $\tau_R$ 后，守恒性必须重新检验。
+
+在径向积分中记 $k=|\bm p|=\sqrt{E^2-m^2}$。在一阶梯度近似中，流项只作用于 $f_0$，于是 $\delta f=-\tau_R\mathcal Lf_0/E$。取其中的剪切源便得到 $\delta f_\pi=-\tau_R\beta f_0P^{\langle\alpha}P^{\beta\rangle}\sigma_{\alpha\beta}/E$。在共动系，球面平均满足
+\begin{equation}\label{eq:hyd-angular-fourth}
+ \begin{aligned}
+ \int\d\Omega\,\hat p_i\hat p_j\hat p_k\hat p_l
+ &=\frac{4\pi}{15}(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}),\\
+ \int\d\Omega\,p^{\langle i}p^{j\rangle}p^{\langle k}p^{l\rangle}
+ &=\frac{8\pi k^4}{15}h^{ijkl}.
+ \end{aligned}
+\end{equation}
+这个角积分不需要逐个计算球坐标分量。各向同性先规定它只能是三个 $\delta$ 乘积之和，完全对称性又使三个系数相同。将 $i=j$、$k=l$ 并求和，左边为 $\int\d\Omega\,(\hat{\bm p}^2)^2=4\pi$，右边为 $(9+3+3)A$，故 $A=4\pi/15$。随后对两组指标各作一次无迹投影，$\delta_{ij}\delta_{kl}$ 项被消去，其余两项合成第二式。把 $\delta f_\pi$ 代入应力矩时，一条 $E^{-1}$ 来自弛豫模型的解，另一条来自 $\d\mathcal P$。在静系中，$\pi^{ij}=-\tau_R\beta\int g_{\rm s}\d^3p\,f_0p^{\langle i}p^{j\rangle}p^{\langle k}p^{l\rangle}\sigma_{kl}/[(2\pi)^3E^2]$。对角度积分，再与 $-2\eta\sigma^{ij}$ 比较，得到
+\begin{equation}\label{eq:hyd-rta-eta}
+ \begin{aligned}
+ \eta&=\frac{\tau_R}{15T}\int\frac{g_{\rm s}\,\d^3p}{(2\pi)^3}
+                    \frac{k^4}{E^2}e^{\alpha-E/T}\\
+      &=\frac{g_{\rm s}\tau_Re^\alpha}{30\pi^2T}
+          \int_0^\infty\frac{k^6}{k^2+m^2}e^{-\sqrt{k^2+m^2}/T}\,\d k .
+ \end{aligned}
+\end{equation}
+第二行中的 $k^6$ 由测度的 $k^2\d k$ 与剪切权重 $k^4$ 合成。无质量时 $E=k$，分母再消去两个 $k$，径向积分为 $\int_0^\infty k^4e^{-k/T}\d k=4!T^5$，故 $\eta=4g_{\rm s} e^\alpha T^4\tau_R/(5\pi^2)=4p\tau_R/5$。从角平均中的 $1/15$ 到径向积分中的 $4!$ 都不可省掉；少一条质量壳中的 $E^{-1}$ 会得到错误的量纲和系数。量子气体只需把最后的 $f_0$ 改成 $f_0(1+\epsilon f_0)$；对无质量、常 $\tau_R$ 的体系，分部积分仍给 $\eta=4p\tau_R/5$。
+
+还可在均匀背景上保留剪切驱动的时间依赖。线性式为
+\[
+ (\p_t+1/\tau_R)\delta f_\pi=-\frac{\beta f_0}{E}P^{\langle i}P^{j\rangle}\sigma_{ij}(t).
+\]
+这个一阶常微分方程可乘积分因子 $e^{t/\tau_R}$ 求解。以过去平衡为初态，某个过去时刻 $t'$ 的驱动对现在的贡献乘上 $e^{-(t-t')/\tau_R}$：时间相隔越久，它的影响越小。将这些贡献从 $-\infty$ 积到 $t$，再取应力矩，得到
+\begin{equation}\label{eq:hyd-rta-memory}
+ \pi^{ij}(t)=-\frac{2\eta}{\tau_R}\int_{-\infty}^t e^{-(t-t')/\tau_R}\sigma^{ij}(t')\,\mathrm dt'.
+\end{equation}
+当 $\sigma$ 在 $\tau_R$ 内几乎不变时，可把它移出积分，剩余指数的积分为 $\tau_R$，便恢复瞬时的一阶本构关系。若驱动变化较快，过去一段时间的剪切率都在影响现在的应力，这就是有限记忆。对上式求时间导数，积分上端先给 $\sigma(t)$，指数再给原积分的 $-1/\tau_R$，因而在这个线性均匀剪切通道中，$\tau_R\dot\pi^{ij}+\pi^{ij}=-2\eta\sigma^{ij}$，以及 $\eta(\omega)=\eta/(1-i\omega\tau_R)$。频率式采用 $\sigma(t)\propto e^{-i\omega t}$；代入时间微分方程便有 $(1-i\omega\tau_R)\pi=-2\eta\sigma$。在 $|\omega\tau_R|\ll1$ 时它退回静态黏度，高频驱动则会产生幅度减小和相位滞后。这直接确定了该模型在此通道中的松弛时间。
+
+弛豫模型让不同形状的分布偏离按同一时间尺度消失，适合显示结构，却不能给任意相互作用的精确输运数值。真正的输运系数由微分截面及其角权决定；总碰撞率大并不保证方向弛豫快，前向散射尤其如此。式 \eqref{eq:hyd-transport-brackets} 保留了这个区别。
+
+\section{瞬态流体与因果性}\label{sec:hyd-transient}
+
+一阶本构把应力直接写成当前的速度梯度，等于假定分子来得及立即调整。上一节的记忆积分已经表明，真实调整需要有限时间。若初态具有尚未衰减的非平衡应力，或驱动变化与碰撞弛豫一样快，就应让这些应力本身随时间演化。这种保留耗散量独立时间演化的描述称为\textbf{瞬态流体}。
+
+保留一个时间导数看似只比一阶公式多一步，却会改变方程的传播性质。哪些分布细节会很快消失，哪些需要独立演化，取决于各自的衰减时间。除熵增加之外，还须检查两个要求：在线性近似下，小扰动不能自行无界增长，即\textbf{线性稳定性}；局域扰动不能向光锥外传递影响，即\textbf{因果性}。它们需要分别计算。
+
+\subsection{碰撞谱与慢模闭合}
+
+守恒律只给出五个方程，非平衡分布却有无穷多个动量矩。式 \eqref{eq:flu-moment-chain} 已给出一般矩层级：守恒矩只是碰撞矩恰为零的最初几行，不能据此删除其余各行。一个动量矩只是对分布的一种加权平均：权重取能量的一次方、二次方或不同的方向多项式，就能分辨分布的不同细节。有限个低阶矩相同，并不能保证高能尾部或角分布相同。下面按空间转动分解这些矩，辨认哪些细节很快消失，哪些仍需保留自己的弛豫时间。
+
+在流体元中，可将动量权重先作空间投影，再将所有指标对称化并减去所有迹，定义\textbf{不可约矩} $\rho_r^{\mu_1\cdots\mu_\ell}=\int E^rP^{\langle\mu_1}\cdots P^{\mu_\ell\rangle}\delta f\,\d\mathcal P$。这里尖括号将前面的二阶投影推广到任意阶；称为不可约，是因为同一阶的这些分量在空间转动下彼此混合，不必再借助其它张量类型。指标 $r$ 改变能量权重，$\ell$ 则标记角分布的类型：$\ell=0$ 只看各向同性的能谱，$\ell=1$ 看净定向流动，$\ell=2$ 看去迹后的方向应力差。对固定 $\ell$，仍有无穷多个不同 $r$ 的矩；保留一个剪切张量不等于已保留全部剪切形状的能量依赖。
+
+匹配条件为 $\rho_1=\rho_2=0$、$\rho_1^\mu=0$；耗散量是 $V^\mu=\rho_0^\mu$、$\pi^{\mu\nu}=\rho_0^{\mu\nu}$，以及 $\Pi=(\rho_2-m^2\rho_0)/3=-m^2\rho_0/3$。这里用 $K^2=E^2-m^2$ 把压强修正写成两个标量矩之差，再用能量密度匹配 $\rho_2=0$ 化简。在 $m=0$ 时，能动张量的迹条件已使这个体压强修正消失，不能反过来除以 $m^2$ 定义一个无质量的标量矩。
+
+将流项写成 $E D\delta f+K\cdot\nabla_\perp\delta f$，乘 $E^{r-1}P^{\langle\mu_1}\cdots P^{\mu_\ell\rangle}$ 后积分，第一项给 $D\rho_r$。这里不能把权重当成与时空无关：不同流体元的静系方向不同，因而相同粒子动量的共动能量和空间投影也不同。例如在一点的惯性标架内，固定动量变量时有 $DE=-a\cdot P$，以及 $Dh^{\mu\nu}=a^\mu U^\nu+U^\mu a^\nu$。将这些导数从积分中整理出来，就会生成 $\theta\rho$、$\sigma\rho$、涡率与加速度乘矩的项；空间流项则使邻近的张量阶数耦合。把碰撞项线性化，对固定的 $\ell$ 可写成
+\begin{equation}\label{eq:hyd-moment-matrix}
+ D\boldsymbol\rho^{(\ell)}+\mathsf A^{(\ell)}\boldsymbol\rho^{(\ell)}
+ =\boldsymbol b^{(\ell)}\mathcal F^{(\ell)}
+   +\boldsymbol{\mathcal R}^{(\ell)},\qquad
+ \mathcal F^{(0)}=\theta,\quad
+ \mathcal F^{(1)\mu}=\nabla_\perp^\mu\alpha,\quad
+ \mathcal F^{(2)\mu\nu}=\sigma^{\mu\nu}.
+\end{equation}
+$\boldsymbol{\mathcal R}$ 包含上述导数耦合和碰撞的非线性部分，矩阵 $\mathsf A$ 则由实际碰撞核计算。粗体 $\boldsymbol\rho^{(\ell)}$ 表示同一张量类型下所有能量矩排成的列向量；$\mathsf A$ 的非对角元说明碰撞一般会把一种能量依赖变成另一种。把矩阵对角化，才可能找到可以独立衰减的组合。尤其要注意时间的定义：协变输运方程中随流导数前带有 $E$，约去它以后，时间演化的碰撞算子含 $\mathscr L/E$。所以不能直接把协变碰撞算子的本征值当作每单位流体元固有时间的弛豫频率。上一节弛豫模型中 $\mathcal C_{\rm cov}=-E\delta f/\tau_R$ 与 $\p_t\delta f=-\delta f/\tau_R$ 的差别正是一个例子。
+
+设去掉守恒零模后 $\mathsf A=\mathsf\Omega\,\mathrm{diag}(\chi_0,\chi_1,\ldots)\mathsf\Omega^{-1}$，取 $X_i=(\mathsf\Omega^{-1})_{ir}\rho_r$。这些在忽略驱动和高阶耦合时能够独立衰减的组合称为\textbf{碰撞模}，其衰减率 $\chi_i$ 的集合称为\textbf{碰撞谱}。$\mathsf\Omega$ 的列给出各模在原矩基上的分量，$X_i$ 是其振幅。若 $\chi_i>0$，关掉驱动后它按时间尺度 $\chi_i^{-1}$ 衰减。忽略高阶耦合时，各模满足 $DX_i+\chi_iX_i=b_i\mathcal F$。沿一条流线，其精确解为
+\begin{equation}\label{eq:hyd-memory-mode}
+ X_i(\tau)=e^{-\chi_i(\tau-\tau_0)}X_i(\tau_0)
+      +\int_{\tau_0}^{\tau}e^{-\chi_i(\tau-\tau')}b_i\mathcal F(\tau')\,\d\tau',
+\end{equation}
+此处先把 $\chi_i,b_i$ 在一段流线上视为常数。在初始瞬态已衰减后，令 $u=\tau-\tau'$，积分变成 $b_i\int_0^\infty e^{-\chi_i u}\mathcal F(\tau-u)\d u$。若驱动在时间 $\chi_i^{-1}$ 内变化很小，可展开 $\mathcal F(\tau-u)=\mathcal F(\tau)-uD\mathcal F(\tau)+\cdots$。再用 $\int_0^\infty e^{-\chi_i u}\d u=\chi_i^{-1}$、$\int_0^\infty u e^{-\chi_i u}\d u=\chi_i^{-2}$，便有 $X_i=b_i\mathcal F/\chi_i-b_iD\mathcal F/\chi_i^2+\cdots$。这给出该模的梯度展开；完整的松弛方程还保留着指数记忆及其初始条件。
+
+因此，一个模能否被直接替换为本构公式，取决于我们观察的时间尺度。如果它比所有关心的变化都快，便可近似跟随当前驱动；若它的衰减时间与观察时间相近，初始振幅就不能丢掉。
+
+按衰减时间保留慢模、近似消去快模的做法称为\textbf{慢模闭合}。Denicol、Niemi、Moln\'ar 和 Rischke 据此建立的瞬态矩理论简称 \textbf{DNMR}。其关键是对每个耗散通道保留最慢模的时间导数，把较快模置为其随动值 $X_{i>0}\simeq b_i\mathcal F/\chi_i$，而非令这些模为零。若一个张量通道有多个同样缓慢的模，就应多保留相应变量。对具有独立体压强修正的单组分气体，五个平衡变量加上 $\Pi,V^\mu,\pi^{\mu\nu}$ 的九个分量构成十四个宏观变量，但输运系数仍接收所有快速矩的贡献。
+
+另一种选择先把 $\phi$ 限为动量的至多二次多项式，再选取有限个矩方程，这称为 \textbf{Grad 十四矩近似}。常数项、四个一次项和十个对称二次项共有十五个系数；质量壳关系 $P^2=-m^2$ 使一个二次组合与常数项重复，所以只有十四个独立组合。五个平衡参数与九个耗散分量正好提供同样多的变量。它与慢模闭合的步骤不同：前者先限制分布形状，后者先辨认衰减时间，再消去快模。两种操作不交换。设所有矩的定常解为 $\boldsymbol\rho=\mathsf A^{-1}\boldsymbol b\mathcal F$，可测耗散量为 $J=\boldsymbol c^{\mathsf T}\boldsymbol\rho$，则其输运系数含 $\boldsymbol c^{\mathsf T}\mathsf A^{-1}\boldsymbol b$；直接只保留一个矩一般不会给出这个数。用两矩模型就能看清：若定常方程为 $a\rho_1+b\rho_2=s_1$、$c\rho_1+d\rho_2=s_2$，先解第二式得 $\rho_2=(s_2-c\rho_1)/d$，再代入第一式，得到 $(a-bc/d)\rho_1=s_1-bs_2/d$。被消去的快矩仍修正了衰减系数和驱动；直接令 $\rho_2=0$ 会把这两项贡献一起漏掉。
+
+\subsection{十四矩分布与剪切应力}
+
+矩方程本身仍需分布近似，才能计算碰撞矩及高阶矩。最简单的选择之一，是把相对偏离 $\phi=\delta f/f_0$ 展开成低次动量多项式。在刚才介绍的 Grad 十四矩近似中，常数项和一次项主要关联匹配与守恒量，二次项已经能携带剪切应力。以下只取其中的剪切部分，完整算出它的系数。
+
+对无质量经典气体，先取 Grad 剪切修正的形式 $\delta f_G=C f_0\pi_{\alpha\beta}P^\alpha P^\beta$。由于 $\pi$ 横向且无迹，数密度、能量密度和能流匹配自动满足：前两者的角积分只留下 $\delta^{ij}\pi_{ij}=0$，能流则含三个空间动量分量，是球面上的奇函数。系数 $C$ 仍须由应力矩确定。将式~\eqref{eq:hyd-angular-fourth} 代入，得
+\begin{equation}\label{eq:hyd-grad-normalization}
+ \begin{aligned}
+ \int\d\mathcal P\,f_0P^{\langle i}P^{j\rangle}P^kP^l\pi_{kl}
+ &=\frac{g_{\rm s}e^\alpha}{15\pi^2}\pi^{ij}
+                  \int_0^\infty k^5e^{-k/T}\,\d k\\
+ &=8pT^2\pi^{ij}=2wT^2\pi^{ij}.
+ \end{aligned}
+\end{equation}
+这里 $\d\mathcal P\propto k\,\d k\,\d\Omega$，四个空间动量再给 $k^4$，所以径向权重为 $k^5$。令 $x=k/T$，则 $\int_0^\infty k^5e^{-k/T}\d k=T^6\int_0^\infty x^5e^{-x}\d x=5!T^6$；再用 $p=g_{\rm s}e^\alpha T^4/\pi^2$ 和 $w=4p$，便得到第二行。定义要求取完应力矩后仍是输入的 $\pi^{ij}$，即 $C(2wT^2)\pi^{ij}=\pi^{ij}$，因此 $C=1/(2wT^2)$。但系数正确并不保证任意动量上都物理。由于非零无迹应力至少有一个负主值，沿相应方向的 $C\pi_{ij}p^ip^j$ 会随 $k^2$ 变得很负，最终使总分布 $f_0+\delta f_G=f_0(1+C\pi_{ij}p^ip^j)$ 变负。它因而是近乎平衡、用于低阶矩的近似，不能当作任意大动量上均保持正性的分布。它的动量依赖也不同于 Chapman--Enskog 式中的 $E^{-1}$；让两者产生同一个剪切矩，并不使整个分布相同。
+
+还可用它独立算出熵的曲率。经典熵密度为 $s=-\int E(f\ln f-f)\,\d\mathcal P$。利用 $(1+\phi)\ln(1+\phi)=\phi+\phi^2/2+O(\phi^3)$ 展开，熵的一次变化为 $-\int E\ln f_0\,\delta f\,\d\mathcal P$。由于 $\ln f_0=\alpha-\beta E$，这个积分恰是两个匹配条件的线性组合，所以消失。余下的二次项给 $\delta s=-\tfrac12\int E f_0\phi^2\,\d\mathcal P$。对上述 Grad 分布，所需径向矩比应力归一化多一个 $E$：
+\begin{equation}\label{eq:hyd-grad-entropy}
+ \begin{aligned}
+ \int E f_0(P^\alpha P^\beta\pi_{\alpha\beta})^2\,\d\mathcal P
+ &=\frac{g_{\rm s}e^\alpha}{15\pi^2}\pi^{\alpha\beta}\pi_{\alpha\beta}
+                  \int_0^\infty k^6e^{-k/T}\,\d k\\
+ &=12wT^3\pi^{\alpha\beta}\pi_{\alpha\beta},\\
+ \delta s&=-\frac{3}{2wT}\pi^{\alpha\beta}\pi_{\alpha\beta}.
+ \end{aligned}
+\end{equation}
+算熵时比算应力多出一个 $E=k$，因此径向积分从 $5!T^6$ 变成 $6!T^7$。最后再乘 $\phi^2$ 中的 $C^2=1/(4w^2T^4)$ 和展开系数 $-1/2$，就得到负的熵修正。其负号表示在守恒密度相同时，非平衡剪切分布比平衡分布的熵小。这确定了所选分布近似下熵的二次修正，尚未给出应力如何随时间变化。
+
+\subsection{非平衡熵与松弛时间}
+
+上一小节用一个具体分布算出了偏离平衡时熵减少多少。也可以暂不指定分布，把这种减少写成宏观耗散量的二次型，再要求其时间变化符合熵律。这条方法能够解释为什么耗散应力需要松弛时间，但其中的二次系数仍须由微观理论提供。在无粒子扩散的 Landau 标架，将熵流扩到耗散量的二次阶，取
+\begin{equation}\label{eq:hyd-entropy-second}
+ S^\mu=\left[s-\frac{b_0\Pi^2+b_2\pi^{\alpha\beta}\pi_{\alpha\beta}}{2T}\right]U^\mu,
+ \qquad b_0,b_2>0 .
+\end{equation}
+$b_0,b_2$ 衡量固定守恒密度时熵对耗散量的曲率。与刚才的 Grad 计算比较，$-b_2\pi^2/(2T)=-3\pi^2/(2wT)$，因此该近似给 $b_2=3/w$。这里先不考虑扩散，所以独立的耗散变量只有体压强和剪切应力。各向同性要求熵修正是标量；在二次阶，最直接的选择就是 $\Pi^2$ 和 $\pi^{\alpha\beta}\pi_{\alpha\beta}$。后者在静系中为各应力分量平方之和，非负。因此正的 $b_0,b_2$ 表示固定守恒密度时平衡态是局域熵极大值。令 $\pi^2=\pi^{\alpha\beta}\pi_{\alpha\beta}$。求熵流散度时，要同时微分耗散量、系数和 $U^\mu$。例如体通道的附加项贡献为
+\[
+ -T\cd_\mu\left(\frac{b_0\Pi^2}{2T}U^\mu\right)
+ =-b_0\Pi D\Pi-\frac{T\Pi^2}{2}
+       \left[D\left(\frac{b_0}{T}\right)+\frac{b_0}{T}\theta\right].
+\]
+剪切通道同理；横向无迹性保证 $D(\pi^2)=2\pi_{\mu\nu}D\pi^{\langle\mu\nu\rangle}$。将式~\eqref{eq:hyd-entropy-production} 的熵产生也合并进来，得到
+\begin{equation}\label{eq:hyd-second-entropy-div}
+ \begin{aligned}
+ T\cd_\mu S^\mu={}&-\Pi\left[\theta+b_0D\Pi
+ +\frac{T\Pi}{2}\left(D\frac{b_0}{T}+\frac{b_0\theta}{T}\right)\right]\\
+ &-\pi_{\mu\nu}\left[\sigma^{\mu\nu}+b_2D\pi^{\langle\mu\nu\rangle}
+ +\frac{T\pi^{\mu\nu}}2\left(D\frac{b_2}{T}+\frac{b_2\theta}{T}\right)\right].
+ \end{aligned}
+\end{equation}
+把两组方括号分别设为 $-\Pi/\zeta$ 和 $-\pi^{\mu\nu}/(2\eta)$，就保证 $T\cd_\mu S^\mu=\Pi^2/\zeta+\pi^2/(2\eta)\geq0$。由此 $\tau_\Pi=\zeta b_0$、$\tau_\pi=2\eta b_2$；在线性近均匀平衡处，方程化为
+\begin{equation}\label{eq:hyd-relaxation}
+ \tau_\Pi D\Pi+\Pi=-\zeta\theta,\qquad
+ \tau_\pi D\pi^{\langle\mu\nu\rangle}+\pi^{\mu\nu}=-2\eta\sigma^{\mu\nu}.
+\end{equation}
+以体通道为例，在线性近似下把系数及驱动 $\theta$ 视为常数，它的解为 $\Pi(t)=-\zeta\theta+[\Pi(0)+\zeta\theta]e^{-t/\tau_\Pi}$。所以本构值 $-\zeta\theta$ 是最终追随的值，真实应力则用有限时间趋近它；初始应力是一个需要另外给定的变量。对刚才的 Grad 熵近似，$b_2=3/w$ 还给出 $\tau_\pi=6\eta/w$。这不能与另一种闭合的 $\eta=4p\tau_R/5$、$\tau_\pi=\tau_R$ 同时强加；后两式给 $6\eta/w=6\tau_R/5$。不同分布近似与快模消去方法会改变瞬态参数，比较理论时须把这些条件一并说明。
+
+对扩散加入 $-b_1V^2U^\mu/2$ 后，同样可得到 $\tau_VDV^{\langle\mu\rangle}+V^\mu=-\kappa\nabla_\perp^\mu\alpha$，其中 $\tau_V=\kappa b_1$。
+
+熵方法解释了松弛结构，却没有独自决定所有二阶项。前式已出现 $\theta\pi$ 和温度导数乘 $\pi$；一般动理学还会给出 $\pi^{\lambda\langle\mu}\sigma^{\nu\rangle}{}_{\lambda}$、$\pi^{\lambda\langle\mu}\omega^{\nu\rangle}{}_{\lambda}$、$\Pi\sigma^{\mu\nu}$、$\nabla_\perp^{\langle\mu}V^{\nu\rangle}$ 以及耗散量的二次组合。这些项中的涡率已在速度梯度分解中定义。各系数要由具体微观动力学确定，不能仅凭熵增加补一个通用数值。
+
+组织截断时，除了 $\mathrm{Kn}=\ell_{\rm mfp}/L$，还须量化偏离平衡本身有多大。用平衡密度归一化耗散量所得的比值称为\textbf{逆 Reynolds 数}，例如 $|\Pi|/w$、$\sqrt{\pi^2}/w$、$\sqrt{V^2}/n$。$\theta\pi$ 属于 $\mathrm{Kn}\,\mathrm{Re}^{-1}$，$\pi\pi$ 属于 $\mathrm{Re}^{-2}$，二阶纯梯度属于 $\mathrm{Kn}^2$。Knudsen 数比较粒子完成局域弛豫所需的距离与宏观变化尺度，逆 Reynolds 数则比较非平衡应力或流与平衡密度的大小。一个初态可以空间上很平缓，却具有相当大的各向异性应力；也可以应力很小，却变化得很急。因此梯度小与初始耗散应力小是两个条件；保留松弛模正是为了描述尚未达到一阶本构值的初态。把松弛方程再迭代一次，例如 $\pi=-2\eta\sigma+2\tau_\pi D(\eta\sigma)+\cdots$，只得到低频近似，并不能保留完整方程的高频传播性质。
+
+\subsection{横向剪切模}
+
+只讨论系数为正还不够：相对论要求一个局域扰动不能立即影响光锥以外。先选最简单的扰动来检验这一点。让相邻气层沿 $y$ 方向相对滑动，而变化只发生在 $x$ 方向；压强和密度在线性阶不必改变，于是只剩剪切通道。这样垂直于变化方向的速度扰动称为\textbf{横向剪切模}。
+
+在平直均匀平衡态上，取沿 $x$ 变化的横向速度 $v=\delta U^y$。线性守恒式是 $w\p_tv+\p_x\pi^{xy}=0$。若直接代入一阶本构 $\pi^{xy}=-\eta\p_xv$，便得到扩散方程 $\p_tv-D_\eta\p_x^2v=0$，$D_\eta=\eta/w$。它描述高低速度层被逐渐抹平，因此低频下很合理。然而，若把这条近似方程用于任意短时、任意小尺度，它的点源解正比于 $t^{-1/2}\exp[-x^2/(4D_\eta t)]$，任意 $t>0$ 时在任意远处都不为零。这里的问题是点源扰动能够到达的时空区域；长波近似下合理的衰减规律，并不能保证任意短时的传播也合理。
+
+扩散式在流体静系衰减，也不保证在任意惯性系稳定。令 $t'=\gamma(t-Vx)$、$x'=\gamma(x-Vt)$，$\gamma=(1-V^2)^{-1/2}$。对在新坐标中空间均匀的扰动 $v\propto e^{zt'}$，有 $\p_t=\gamma\p_{t'}$、$\p_x=-\gamma V\p_{t'}$，原扩散式便给 $z[\gamma-D_\eta\gamma^2V^2z]=0$。除零根外还有 $z=1/(D_\eta\gamma V^2)>0$。这里是把同一个偏微分方程换到新的初始面，不是声称有限波数的静系衰减模经实波数变换必然增长；上述包含最高阶导数的部分不允许有限速度传播，也就不能保证在任意类空面上指定初始数据都得到稳定演化。
+
+现在保留式 \eqref{eq:hyd-relaxation} 的剪切松弛。对 $w\p_t v=-\p_x\pi^{xy}$ 作用 $\tau_\pi\p_t+1$，再用 $\tau_\pi\p_t\pi^{xy}+\pi^{xy}=-\eta\p_xv$ 消去应力，便得到带二阶时间导数的\textbf{电报方程}
+\begin{equation}\label{eq:hyd-telegraph}
+ \tau_\pi\p_t^2v+\p_tv-D_\eta\p_x^2v=0,\qquad
+ \omega_\pm=\frac{-i\pm\sqrt{-1+4\tau_\pi D_\eta k^2}}{2\tau_\pi},
+\end{equation}
+这里取扰动为 $e^{-i\omega t+ikx}$，故 $\p_t\to-i\omega$、$\p_x\to ik$；方程变成 $-\tau_\pi\omega^2-i\omega+D_\eta k^2=0$，两根由二次公式直接给出。复频率的虚部控制时间振幅：$\operatorname{Im}\omega<0$ 表示衰减，正值则表示增长。小 $k$ 时一支为 $\omega=-iD_\eta k^2+O(k^4)$，它在 $k\to0$ 时频率趋于零，称为\textbf{流体模}；另一支为 $\omega=-i/\tau_\pi+iD_\eta k^2+O(k^4)$；后一支在 $k\to0$ 时仍以有限速率衰减，因此称为\textbf{非流体松弛模}；相反，守恒量对应的慢支在无限长波时不能靠碰撞自身消失。在很短的时间和空间尺度上，最高阶导数 $\tau_\pi\p_t^2v-D_\eta\p_x^2v$ 决定信号前沿；它具有波动方程形式，因而决定信号前沿的\textbf{特征速度}为 $v_T^2=D_\eta/\tau_\pi=\eta/(w\tau_\pi)$。这里检验的是前沿传播，而不是任意有限波数处的相速度或群速度。正的 $w,\eta,\tau_\pi$ 保证这个通道在静系衰减；要求特征不越出光锥，还需 $\tau_\pi\geq\eta/w$。
+
+常弛豫时间的无质量模型中，若该剪切闭合取 $\tau_\pi=\tau_R$，前面已算得 $\eta=4p\tau_R/5$ 和 $w=4p$，所以 $v_T^2=1/5$。这一步同时检验了黏滞系数、松弛时间与号差；只证明 $\eta>0$ 还不足以得到这个因果结论。
+
+\subsection{声模与稳定性}
+
+剪切扰动只检查一种运动。若速度扰动沿传播方向，物质还会被压缩，能量密度和压强随之变化，体黏滞也参与演化。这种纵向速度、密度和压强共同变化的扰动称为\textbf{声模}；它可以施加比横向通道更强的限制。
+
+为把计算集中在这些作用上，取无独立守恒荷、$p=p(\varepsilon)$ 的流体，记 $c_s^2=\d p/\d\varepsilon$。纵向扰动由 $\delta\varepsilon,v=\delta U^x,\Pi,\pi=\pi^{xx}$ 描述，线性式为
+\begin{equation}\label{eq:hyd-sound-system}
+ \begin{aligned}
+ \p_t\delta\varepsilon+w\p_xv&=0,&
+ w\p_tv+c_s^2\p_x\delta\varepsilon+\p_x(\Pi+\pi)&=0,\\
+ \tau_\Pi\p_t\Pi+\Pi&=-\zeta\p_xv,&
+ \tau_\pi\p_t\pi+\pi&=-\frac43\eta\p_xv.
+ \end{aligned}
+\end{equation}
+第一式说明压缩改变能量密度，第二式说明平衡压强梯度和耗散应力梯度共同加速流体。体应力只响应体积变化；剪切应力还要从纵向速度梯度中减去各向同性的三分之一，因此 $\sigma^{xx}=\p_xv-\theta/3=2\p_xv/3$，与本构系数二相乘便产生 $4/3$。令时间依赖为 $e^{zt+ikx}$，先由第一、第三、第四式解出
+\[
+ \delta\varepsilon=-\frac{ikw}{z}v,\qquad
+ \Pi=-\frac{ik\zeta}{1+\tau_\Pi z}v,\qquad
+ \pi=-\frac{ik(4\eta/3)}{1+\tau_\pi z}v .
+\]
+代入动量式，再乘 $z/w$，得到
+\begin{equation}\label{eq:hyd-sound-dispersion}
+ z^2+c_s^2k^2+\frac{k^2z}{w}
+ \left(\frac{\zeta}{1+\tau_\Pi z}+
+       \frac{4\eta/3}{1+\tau_\pi z}\right)=0.
+\end{equation}
+上述消元暂时除过 $z$ 和两个松弛因子；要包含可能落在这些特殊值上的解，须回到原系统的行列式，即乘回分母后的四次特征多项式：
+\[
+ \begin{aligned}
+ 0={}&(z^2+c_s^2k^2)(1+\tau_\Pi z)(1+\tau_\pi z)\\
+ &+\frac{k^2z}{w}\left[\zeta(1+\tau_\pi z)
+                 +\frac{4\eta}{3}(1+\tau_\Pi z)\right].
+ \end{aligned}
+\]
+在 $k=0$ 时，它正好给出两个守恒零根和 $z=-1/\tau_\Pi,-1/\tau_\pi$ 两个松弛根。若只看分式消元后的表达式，会漏掉后两者。对长波声支，先写 $z=\pm ic_sk+a k^2+\cdots$。分母在所需阶数可取为一；代回分式方程的 $k^3$ 项，便得 $2a+(\zeta+4\eta/3)/w=0$。利用 $z=-i\omega$，声支为 $\omega=\pm c_sk-i(\zeta+4\eta/3)k^2/(2w)+O(k^3)$。在高频极限保留各项的最高阶导数贡献，令 $z=-ivk$，两个分母的最高阶部分分别为 $\tau_\Pi z,\tau_\pi z$，所以每个分式中的 $z$ 都相消。约去共同的 $k^2$，非零纵向特征速度满足
+\begin{equation}\label{eq:hyd-longitudinal-speed}
+ v_L^2=c_s^2+\frac{\zeta}{w\tau_\Pi}+\frac{4\eta}{3w\tau_\pi}\leq1.
+\end{equation}
+因此横向因果并不保证声道因果。对上面的无质量模型，$\zeta=0,c_s^2=1/3$，得 $v_L^2=3/5$。
+
+上面的速度限制约束信号前沿，但它本身还没有证明所有振幅都不增长。逐个求四次多项式的根可以检查稳定性，不过还有更透明的办法：寻找一个衡量扰动大小的正量，并证明它只会减少。它像振动系统的能量，但这里只作为数学上的二次范数使用。对周期边界或衰减扰动，构造正二次型
+\begin{equation}\label{eq:hyd-linear-energy}
+ \mathcal E_2=\frac12\int\d x\left[
+ \frac{c_s^2}{w}(\delta\varepsilon)^2+w v^2+
+ \frac{\tau_\Pi}{\zeta}\Pi^2+
+ \frac{3\tau_\pi}{4\eta}\pi^2\right].
+\end{equation}
+具体地，将四条演化式依次乘以 $c_s^2\delta\varepsilon/w$、$v$、$\Pi/\zeta$、$3\pi/(4\eta)$ 并积分。前两条产生 $-c_s^2\delta\varepsilon\,\p_xv-c_s^2v\,\p_x\delta\varepsilon$，合起来是全导数，边界条件使其积分为零。速度式中的 $-v\p_x(\Pi+\pi)$ 分部积分后成为 $(\Pi+\pi)\p_xv$；两条松弛式各自给 $-\Pi\p_xv$ 和 $-\pi\p_xv$，恰好再相消。因此只剩平方项，$\dot{\mathcal E}_2=-\int\d x[\Pi^2/\zeta+3\pi^2/(4\eta)]\leq0$。这表示该二次范数不会增长；空间均匀的守恒扰动可以保持不变，并不要求所有扰动最终都衰减到零。某个黏度为零时，应删去对应独立耗散通道，而不是在该式中除以零。此证明要求 $w>0,c_s^2>0$ 和正的松弛参数，只涉及这里的线性均匀背景；一般有荷、各向异性非平衡背景或与 Einstein 方程耦合时，仍须检查完整方程的最高阶导数部分及其全部传播方向。
+
+\subsection{一般一阶理论与双曲性}
+
+到这里容易产生一个疑问：有限传播似乎总要额外引入 $\Pi,\pi$ 的演化方程，是否所有“一阶流体”都必然非因果？关键在于，“一阶”首先数的是本构关系中出现多少次导数，而守恒律还会对本构关系再求一次导数。一般一阶本构本来就可以产生二阶偏微分方程；它是否含适当的时间最高阶导数，取决于匹配和变量的选择。
+
+下面把决定短时、短距离传播的最高阶导数部分称为方程的\textbf{主部}。前面的非因果性来自传统 Landau／Eckart 一阶本构的特定选择，不能推广成所有一阶相对论理论的禁令。一般匹配允许 $\mathcal A,\mathcal N,q^\mu$ 含一阶时间导数；它们进入守恒方程后会改变二阶微分算子的主部。例如真实能量密度可以写成平衡值加上一个含 $DT$ 或 $\theta$ 的一阶修正，能流也可以含加速度。将它们放回守恒律，就会出现二阶时间导数。还可在本构关系中加入与零阶运动方程成比例的项。这些项在按阶消去导数时属于更高阶，却会改变把截断方程当作完整初值问题时的传播性质。标架变换与这种表示选择应分别说明。
+
+一个可算的横向例子是取 $q^\mu=\chi(a^\mu+\nabla_\perp^\mu p/w)$，其中 $\chi>0$ 是这一表示中的系数。括号的物理内容是加速度与理想压强力的失配；在理想方程上它为零，但现在保留在本构式里。对横向扰动有 $\delta T^{0y}=wv+\chi\p_tv$，而 $\delta T^{xy}=-\eta\p_xv$；守恒立即给
+\begin{equation}\label{eq:hyd-general-frame-transverse}
+ \chi\p_t^2v+w\p_tv-\eta\p_x^2v=0,\qquad
+ z_\pm=\frac{-w\pm\sqrt{w^2-4\chi\eta k^2}}{2\chi}.
+\end{equation}
+因此 $\chi,\eta,w>0$ 使静系横向根不增长，特征速度为 $\sqrt{\eta/\chi}$，要求 $\chi\geq\eta$。这一例子的根仍可用普通二次公式处理：若判别式非负，平方根不超过 $w$，两根均非正；若判别式为负，两根的实部都是 $-w/(2\chi)$。小 $k$ 时展开平方根，慢根仍是 $z=-\eta k^2/w+O(k^4)$，所以一阶输运不变；新增的快根约为 $-w/\chi$。这显示一阶本构如何产生有限传播速度，却没有证明整个有荷纵向系统的稳定性。
+
+Bemfica、Disconzi、Noronha 与 Kovtun 所发展的理论通常简称 \textbf{BDNK}。它在完整的标量、矢量通道中选择这样的匹配与导数结构，并对热力学导数和输运参数施加条件，使完整方程能够因果、稳定地传播扰动。上式只是其思想的横向演示，不是完整 BDNK 系统。要检查一般的耦合方程，将主部中的导数替换为某个方向的波矢，得到的矩阵称为\textbf{主符号}；它决定短波扰动如何传播。仅有实特征速度还不够：若特征矢不完整，或某方向上基变得任意病态，即使各根看似不增长，短波初值仍可能被异常放大。\textbf{强双曲性}要求每个空间方向上都有完整、条件受控的实特征基；除此之外，还须要求给定初始数据后，解在一段时间内存在、唯一，并连续依赖初始数据，这称为初值问题的\textbf{局域适定性}。线性色散不增长、特征速度小于光速与非线性局域适定性是三个不同的检验。对称正的耗散系数或某一条大波数群速度不等式，都不能单独替代后者。
+
+从动理学看，这些选择仍可通过零模齐次解和投影方法实现；若只要求相同的低频精度，这些选择仍可以给出不同的高频行为。因此松弛时间不应任意拟合到违反因果界限，也不应把高频附加模超出微观适用范围的行为当作真实气体谱。使用哪一种闭合，最终要同时交代其慢变量、误差阶次和初值范围。\footnote{矩谱及其闭合参见 Denicol 等，\href{https://arxiv.org/abs/1202.4551}{从 Boltzmann 方程推导瞬态流体}；各种耗散理论的比较见 Rocha 等，\href{https://arxiv.org/abs/2311.15063}{Theories of Relativistic Dissipative Fluid Dynamics}。一般匹配的微观投影见 Gabarrete 等，\href{https://arxiv.org/abs/2508.14251}{相对论带电气体的流体极限}；动理学推导的讲法可参阅 Jeon 与 Heinz，\href{https://arxiv.org/abs/1503.03931}{Introduction to Hydrodynamics}。}
+
+\section{纵向膨胀与各向异性流体}\label{sec:flu-bjorken}
+
+前面分别讨论了分布、矩和流体闭合；现在用一个可以把许多积分算完的膨胀体系，将三者放在一起比较。体系只沿一个方向伸长。自由飞行会让纵向和横向动量逐渐不同，碰撞则尝试重新分配动量。由此可以直接看到，压强各向异性从何而来，守恒律为什么还需要闭合，以及一个近似怎样回到通常的剪切黏性。
+
+\subsection{自由飞行与主应力}
+
+在平直时空中取 $t>|z|$ 的区域，定义 $\tau=\sqrt{t^2-z^2}$、$\varsigma=\operatorname{artanh}(z/t)$，即 $t=\tau\cosh\varsigma$、$z=\tau\sinh\varsigma$。$\varsigma$ 固定的轨道满足 $z/t=\tanh\varsigma$，是沿纵向匀速运动的观者；$\tau$ 就是其固有时。对 $t,z$ 求微分代入 $-\d t^2+\d z^2$，交叉项抵消，得
+$\d s^2=-\d\tau^2+\d x^2+\d y^2+\tau^2\d\varsigma^2$。度规虽依赖 $\tau$，这里只是平直时空的坐标变换，曲率仍为零。
+
+沿 $z$ 方向的 Lorentz boost 将快度 $\varsigma$ 加上一个常数。因此，假定分布的宏观量不依赖 $\varsigma$，再要求横向均匀，并选固定 $\varsigma$ 的世界线为流体轨道，就得到 \textbf{Bjorken 膨胀}：不同纵向位置的共动观者见到相同的局域演化，只是各自相对实验室的速度不同。共动速度为 $U=\p_\tau$，纵向单位矢量为 $Z=\tau^{-1}\p_\varsigma$；因 $\sqrt{-g}=\tau$，膨胀率为 $\cd_\mu U^\mu=\tau^{-1}\p_\tau\tau=1/\tau$。
+
+在共动正交标架中，记纵向主应力 $P_L=T^{\hat z\hat z}$、横向主应力 $P_T=T^{\hat x\hat x}=T^{\hat y\hat y}$。它们是两个不同方向的动量通量，未必等于同一个平衡压强。对满足上述对称性的无能流体系，可以写
+$T^{\mu\nu}=\varepsilon U^\mu U^\nu+P_T h^{\mu\nu}+(P_L-P_T)Z^\mu Z^\nu$。
+其中 $T^{\tau\tau}=\varepsilon$、$T^{\varsigma\varsigma}=P_L/\tau^2$。由度规得到
+$\Gamma^\tau_{\varsigma\varsigma}=\tau$、$\Gamma^\varsigma_{\tau\varsigma}=\Gamma^\varsigma_{\varsigma\tau}=1/\tau$，于是能量守恒的三个贡献分别为
+$\p_\tau T^{\tau\tau}=\dot\varepsilon$、
+$\Gamma^\mu_{\mu\tau}T^{\tau\tau}=\varepsilon/\tau$、
+$\Gamma^\tau_{\varsigma\varsigma}T^{\varsigma\varsigma}=P_L/\tau$。相加给
+\begin{equation}\label{eq:flu-bj-energy}
+ \frac{\d\varepsilon}{\d\tau}=-\frac{\varepsilon+P_L}{\tau}.
+\end{equation}
+也可从作功理解它。固定横向面积及快度宽度的物质元，体积正比于 $\tau$；只有纵向长度在增加，所以 $\d(\varepsilon V)=-P_L\d V$。体积稀释给 $\varepsilon/\tau$，纵向作功再给 $P_L/\tau$。这个方程对完美流体、黏性流体和无碰撞气体都成立，差别只在如何确定 $P_L$。
+
+自由粒子的正则纵向动量 $P_\varsigma$ 守恒，因为度规不依赖 $\varsigma$。但共动标架所测的是 $p_z=P_\varsigma/\tau$，所以 $\dot p_z=-p_z/\tau$；横向动量 $p_T$ 不变。这不是曲率造成的力，而是粒子在运动中被不同共动观者测量所产生的变化。沿轨道 $f$ 不变，链式法则给
+$(\p_\tau-p_z\p_{p_z}/\tau)f=0$。特征线上的 $\tau p_z$ 为常数，故
+$f(\tau,p_T,p_z)=f(\tau_0,p_T,\tau p_z/\tau_0)$。
+
+因此，即使初态各向同性，给定纵向动量格点在稍后也会对应初态更大的纵向动量，分布沿 $p_z$ 逐渐收窄；横向则没有同样的收窄。碰撞能把横向动量重新分配到纵向，但能量守恒本身不能告诉我们这种重分配有多快。
+
+\subsection{椭球分布与角积分}
+
+各向异性很小时，可以在平衡分布上加一个小的剪切修正。若纵横压强差已经很大，这种修正可能与原分布同阶，甚至使截断后的 $f$ 变成负数。一个替代办法是先选取本身非负、允许较大形变的分布族，把主要各向异性放进最低阶。
+
+对无质量粒子，取
+\begin{equation}\label{eq:flu-rs}
+ f(\tau,\bm p)=F\!\left(\frac{\sqrt{p_T^2+(1+\xi)p_z^2}}{\Lambda}\right),
+ \qquad \xi>-1 .
+\end{equation}
+$F$ 是固定的非负径向函数，$\Lambda$ 是动量尺度。等占据曲面在动量空间中是椭球：$\xi>0$ 时沿纵向压扁，$-1<\xi<0$ 时沿纵向拉长。$\xi>-1$ 保证根号内正定。只有 $F$ 取热分布且 $\xi=0$ 时，才能直接把 $\Lambda$ 解释成温度。
+
+先算能量与应力。无质量粒子有 $E=p$，故 $\varepsilon$ 的径向权重为 $p^3\d p$；$P_L$ 比它多乘 $p_z^2/p^2$，一个横向主应力则多乘 $p_x^2/p^2$。记 $\mu_p=p_z/p$，对方位角平均后，后两个因子分别为 $\mu_p^2$、$(1-\mu_p^2)/2$。令 $q_p=p\sqrt{1+\xi\mu_p^2}$，在固定角度下有
+$p^3\d p=q_p^3\d q_p/(1+\xi\mu_p^2)^2$。这样每个积分都分成同一个径向积分和一个不同的角积分。
+
+以相同 $F,\Lambda$ 的各向同性值作下标 $\mathrm{iso}$，便得
+\begin{equation}\label{eq:flu-r-functions}
+ \begin{aligned}
+ \varepsilon&=\varepsilon_{\rm iso}(\Lambda)R(\xi),&
+ P_L&=p_{\rm iso}(\Lambda)R_L(\xi),&
+ P_T&=p_{\rm iso}(\Lambda)R_T(\xi),\\
+ R&=\int_0^1\frac{\d\mu_p}{(1+\xi\mu_p^2)^2},&
+ R_L&=3\int_0^1\frac{\mu_p^2\d\mu_p}{(1+\xi\mu_p^2)^2},&
+ R_T&=\frac{3R-R_L}{2}.
+ \end{aligned}
+\end{equation}
+积分上下限本来是 $-1,1$；被积函数为偶函数，用各向同性值归一化后就成为上述 $0,1$ 积分。$R_L$ 中的 $3$ 来自 $p_{\rm iso}=\varepsilon_{\rm iso}/3$。最后一个关系也可由角权重相加看出：两份横向权重加一份纵向权重等于一，因此 $2P_T+P_L=\varepsilon$，正是无质量能动张量的迹约束。
+
+这些角积分可以显式求出。先记
+$A(\xi)=\int_0^1\d\mu_p/(1+\xi\mu_p^2)$。对 $\xi>0$ 换元 $u=\sqrt\xi\,\mu_p$，得到 $A=\arctan\sqrt\xi/\sqrt\xi$。再用
+$(1+\xi\mu_p^2)^{-2}
+=\tfrac12\p_{\mu_p}[\mu_p/(1+\xi\mu_p^2)]
++\tfrac12(1+\xi\mu_p^2)^{-1}$，
+第一项直接给端点值，第二项就是 $A/2$。所以 $R=\tfrac12[(1+\xi)^{-1}+A]$。
+
+为求 $R_L$，在分子使用 $\xi\mu_p^2=(1+\xi\mu_p^2)-1$，便有 $R_L=3(A-R)/\xi$；再用 $A=2R-(1+\xi)^{-1}$ 消去 $A$，得到
+\begin{equation}\label{eq:flu-r-evaluated}
+ R=\frac12\left[\frac1{1+\xi}+A(\xi)\right],\qquad
+ R_L=\frac3\xi\left[R-\frac1{1+\xi}\right],\qquad
+ R_T=\frac{3R-R_L}{2}.
+\end{equation}
+当 $-1<\xi<0$，同一个 $A$ 积分给 $\operatorname{artanh}\sqrt{-\xi}/\sqrt{-\xi}$。$\xi=0$ 处公式中的 $1/\xi$ 是可去奇点，应取极限，结果为 $R=R_L=R_T=1$。
+
+小形变展开也最好从积分本身进行。将分母展开为
+$(1+\xi\mu_p^2)^{-2}=1-2\xi\mu_p^2+3\xi^2\mu_p^4+\cdots$，
+再用 $\int_0^1\mu_p^{2k}\d\mu_p=1/(2k+1)$，得到
+$R=1-2\xi/3+3\xi^2/5+O(\xi^3)$、
+$R_L=1-6\xi/5+9\xi^2/7+O(\xi^3)$、
+$R_T=1-2\xi/5+9\xi^2/35+O(\xi^3)$。
+纵向压强下降得更快，符合椭球被压扁的几何图像。
+
+数密度的径向权重只有 $p^2\d p$，因而角积分变成
+$\int_0^1\d\mu_p/(1+\xi\mu_p^2)^{3/2}$。
+其原函数为 $\mu_p/\sqrt{1+\xi\mu_p^2}$，所以
+$n=n_{\rm iso}(\Lambda)/\sqrt{1+\xi}$。同一个结果也可由线性换元 $q_z=\sqrt{1+\xi}\,p_z$ 的体积 Jacobian 直接得到。
+
+接下来要区分形状参数 $\Lambda$ 与由能量密度定义的温度。若 $F$ 选为零化学势的平衡函数，无质量积分有 $\varepsilon_{\rm iso}(\Lambda)\propto\Lambda^4$。Landau 能量匹配要求 $\varepsilon_{\rm eq}(T)=\varepsilon$，故 $T=\Lambda R^{1/4}$。在\emph{固定匹配能量}下，应力应写成 $P_L=\varepsilon R_L/(3R)$、$P_T=\varepsilon R_T/(3R)$；分别展开这两个比值，才得到
+$P_L=\varepsilon[1-8\xi/15+O(\xi^2)]/3$、
+$P_T=\varepsilon[1+4\xi/15+O(\xi^2)]/3$。
+改变形状时，匹配同时调整了 $\Lambda$，所以不能把固定 $\Lambda$ 的展开直接当作固定能量的剪切修正。\footnote{椭球分布与矩闭合见 Martinez、Ryblewski、Strickland，\href{https://doi.org/10.1103/PhysRevC.85.064913}{Boost-invariant (2+1)-dimensional anisotropic hydrodynamics}；流体与动理学的衔接亦见 Jeon、Heinz，\href{https://arxiv.org/abs/1503.03931}{Introduction to Hydrodynamics}。本节取其中横向均匀的可积特例。}
+
+\subsection{各向异性矩闭合}
+
+先用无碰撞解检查这族分布。把初态的椭球形式代入自由飞行特征线解，根号内的纵向系数变成
+$(1+\xi_0)(\tau/\tau_0)^2$，所以
+$\Lambda(\tau)=\Lambda_0$、
+$1+\xi(\tau)=(1+\xi_0)(\tau/\tau_0)^2$。
+因此椭球族在这个无碰撞特例下确实由动力学保持，而非仅仅猜测其形状。
+
+也可检验它是否满足能量守恒。由 $A$ 的显式表达式求导，得到
+$A'=[(1+\xi)^{-1}-A]/(2\xi)$；代入式~\eqref{eq:flu-r-evaluated}，化简为
+$2(1+\xi)R'=-R-R_L/3$。
+沿自由飞行解，$\dot\xi=2(1+\xi)/\tau$、$\dot\Lambda=0$，故
+$\dot\varepsilon=\varepsilon_{\rm iso}R'\dot\xi
+=-\varepsilon_{\rm iso}(R+R_L/3)/\tau$，
+恰好等于式~\eqref{eq:flu-bj-energy} 的右端。
+
+在长时间自由飞行下，$\xi$ 很大，$A\sim\pi/(2\sqrt\xi)$，于是 $R\sim\pi/(4\sqrt\xi)$、$R_L/R\sim3/\xi$。因此 $\varepsilon\propto\tau^{-1}$，而 $P_L/\varepsilon\to0$：纵向动量越来越小，纵向作功也越来越弱。若碰撞反而始终维持各向同性，$P_L=\varepsilon/3$，同一个能量方程给 $\varepsilon\propto\tau^{-4/3}$。能量下降得更快，是因为后者不断把动量补到纵向，持续对膨胀作功；这里没有使用引力场方程。
+
+现在加入动量无关的 Anderson--Witting 弛豫时间模型
+$\mathcal C_{\rm cov}=-E(f-f_{\rm eq})/\tau_R$，其中 $\tau_R$ 可随局域状态变化。当地每单位共动时间的输运方程是
+$(\p_\tau-p_z\p_{p_z}/\tau)f=-(f-f_{\rm eq})/\tau_R$。
+右端使每个动量态以同一时间尺度趋向匹配后的平衡分布。Landau 能量匹配保证其能量矩为零：对右端乘 $E$ 并按普通动量体积积分，正比于 $\varepsilon-\varepsilon_{\rm eq}=0$，所以能量方程保持原样。
+
+为了再求各向异性怎样演化，定义三阶矩
+$\mathcal I_L=\int E p_z^2 f\,\d\mathcal P$、
+$\mathcal I_T=\int E p_x^2 f\,\d\mathcal P$。
+测度中的 $1/E$ 与前面的 $E$ 消去，故它们等于按普通动量体积加权的 $p_z^2$、$p_x^2$ 积分；它们不是主应力本身，而是多带一个能量权重的矩。横向对称性使 $x,y$ 两份相同。
+
+将每单位时间方程分别乘 $p_z^2,p_x^2$ 再积分。在纵向方程中，分部积分给
+$\int p_z^3\p_{p_z}f\,\d^3p=-3\int p_z^2f\,\d^3p$；
+在横向方程中，$p_x^2$ 与 $p_z$ 无关，只留下
+$\int p_x^2p_z\p_{p_z}f\,\d^3p=-\int p_x^2f\,\d^3p$。
+这里都假定分布在动量无穷远衰减，边界项为零。因此
+\begin{equation}\label{eq:flu-third-moments}
+ \dot{\mathcal I}_L+\frac{3\mathcal I_L}{\tau}
+ =-\frac{\mathcal I_L-\mathcal I_{\rm eq}}{\tau_R},\qquad
+ \dot{\mathcal I}_T+\frac{\mathcal I_T}{\tau}
+ =-\frac{\mathcal I_T-\mathcal I_{\rm eq}}{\tau_R}.
+\end{equation}
+点表示 $\d/\d\tau$。纵向系数为三，含一份动量空间的体积稀释和两份 $p_z$ 权重的红移；横向权重不红移，所以只有一份。
+
+在椭球分布中取 $q_z=\sqrt{1+\xi}\,p_z$。动量体积带来 $(1+\xi)^{-1/2}$，纵向的 $p_z^2$ 再带来 $(1+\xi)^{-1}$，于是
+$\mathcal I_L=\mathcal I_{\rm iso}(\Lambda)/(1+\xi)^{3/2}$、
+$\mathcal I_T=\mathcal I_{\rm iso}(\Lambda)/\sqrt{1+\xi}$。
+由于径向积分的总动量次数为五，$\mathcal I_{\rm iso}\propto\Lambda^5$。在相同零化学势平衡函数下，$\mathcal I_{\rm eq}/\mathcal I_{\rm iso}(\Lambda)=(T/\Lambda)^5=R^{5/4}$。
+
+接着，将式~\eqref{eq:flu-third-moments} 的两式分别除以 $\mathcal I_L,\mathcal I_T$ 后相减。左端成为
+$\d\ln(\mathcal I_L/\mathcal I_T)/\d\tau+2/\tau
+=-\dot\xi/(1+\xi)+2/\tau$；
+右端成为
+$\mathcal I_{\rm eq}(1/\mathcal I_L-1/\mathcal I_T)/\tau_R
+=\xi R^{5/4}\sqrt{1+\xi}/\tau_R$。
+另一方面，对 $\varepsilon=\varepsilon_{\rm iso}(\Lambda)R(\xi)$ 求导，利用 $\varepsilon_{\rm iso}\propto\Lambda^4$，能量方程便给出第一个关系。两者合在一起得到
+\begin{equation}\label{eq:flu-ahydro-closure}
+ \begin{aligned}
+ 4R\frac{\dot\Lambda}{\Lambda}+R'\dot\xi
+   &=-\frac{R+R_L/3}{\tau},\\
+ \frac{\dot\xi}{1+\xi}-\frac2\tau
+   &=-\frac{\xi R^{5/4}\sqrt{1+\xi}}{\tau_R}.
+ \end{aligned}
+\end{equation}
+这两个方程分别确定动量尺度和椭球形状。第二式把两个相反机制分开：膨胀项使纵向分布收窄，碰撞项则把 $\xi$ 拉回零。令 $\tau_R\to\infty$，立即恢复前面的精确自由飞行关系。
+
+近平衡时展开第二式，得
+$\dot\xi=2/\tau-\xi/\tau_R+O(\xi/\tau,\xi^2/\tau_R)$。
+若 $\tau_R/\tau\ll1$，宏观背景在一次弛豫中变化很小，最低阶可让碰撞项与膨胀源平衡，取 $\xi\simeq2\tau_R/\tau$。将它代入固定能量的压强展开，得到
+$P_L-\varepsilon/3=-16\varepsilon\tau_R/(45\tau)$。
+通常一阶黏性流体在这一对称性下给 $P_L=p-4\eta/(3\tau)$；用 $p=\varepsilon/3$ 比较系数，便得 $\eta=4p\tau_R/5$，与式~\eqref{eq:hyd-rta-eta} 从线性化分布求出的结果一致。这个检验说明，两种组织在各向异性很小时描述同一剪切输运。
+
+最后要明确闭合的近似在哪里。椭球族只有 $\Lambda,\xi$ 两个未知函数，我们选择精确能量矩和两个三阶矩的\emph{相对}演化作为两个方程，并未同时满足式~\eqref{eq:flu-third-moments} 的全部信息。一般带碰撞的 Boltzmann 演化会让分布离开椭球族，未选取的矩仍可能有残差。检验这些残差，或与完整动理学解比较，才能估计误差；保持守恒和分布非负本身还不等于精确解出碰撞动力学。
+
+此处还选了零化学势平衡函数，不要求粒子数单独守恒。若粒子数也必须守恒，只调节一个能量温度通常不足以同时匹配数密度；应给分布增加独立化学参数，以数密度和能量密度共同匹配，再补入数矩演化方程。这样，大的纵横压强差仍可放入最低阶分布，剩余偏离再作展开，同时清楚保留每一项物理约束。
+
+\section{流体的有效作用量}\label{sec:eft-fluid}
+
+前面的动理学从一个个粒子出发，再把不需要分辨的动量信息压缩成流体矩。在相互作用体系中，若一种微观激发能在足够长的时间内像独立粒子那样传播，就称为\textbf{准粒子}。有些物质没有这样的长寿命激发，无法从稀薄气体的碰撞图像起步。流体描述仍可能成立，因为能量、动量和守恒荷不能在一个小区域内自行消失，只能流向邻近区域；足够长波的密度扰动因而变化缓慢。只要这些慢变量附近仍能建立局域平衡，就可以直接写它们的长波理论。
+
+所谓\textbf{有效作用量}，是在选定尺度上只保留所需自由度的作用量。作用量给每一种场的完整分布赋一个数；这种以函数为自变量的量称为\textbf{泛函}。未被显式保留的微观运动，会影响其中的系数。构造时先问哪些场足以描述流体，再问对称性允许哪些组合，最后按导数的多少排序。若变化尺度为 $L$、微观尺度为 $\ell_{\rm mic}$，多一个导数通常就多一阶 $\ell_{\rm mic}/L$ 的抑制。这给出了可控制的近似次序。对称性约束系数之间的关系，系数的数值仍须由微观理论或实验匹配。
+
+本节考虑无耗散运动与静态平衡：前者检验作用量能否给出理想流体的运动方程，后者考察外场改变时平衡密度和应力如何调整。
+
+\subsection{物质坐标与内部对称性}
+
+通常的速度场回答“此处的流体向哪里运动”。另一种描述是先给每个流体元编号，再问“此处现在是哪一个流体元”。三维空间需要三个独立编号，记为 $\phi^I(x)$，$I=1,2,3$，称为\textbf{物质坐标}。沿同一个流体元的世界线，编号不变，所以 $U^\mu\p_\mu\phi^I=0$。这些场是流体元的标记，不是额外增加的三种物质。
+
+编号本身不应产生可测的能量。对于普通流体，特别要求保持标记空间体积的重标记 $\phi^I\mapsto\xi^I(\phi)$ 为对称变换，即 $\det(\p\xi^I/\p\phi^J)=1$。这允许一个小块在体积不变时改变形状而不付出静态剪切能。描述平衡恢复应力与小剪切形变之比的系数称为\textbf{静态剪切模量}；固体通常有非零的这一系数，普通流体则为零。两者的差别在这里成为对作用量的对称性要求。
+
+怎样从编号找回速度？三个梯度 $\p_\mu\phi^I$ 都垂直于流线，因此可用它们的反对称乘积构造流线方向：
+\[
+ J_b^\mu=\frac16\epsilon^{\mu\nu\rho\sigma}\epsilon_{IJK}
+       \p_\nu\phi^I\p_\rho\phi^J\p_\sigma\phi^K .
+\]
+$\epsilon^{\mu\nu\rho\sigma}$ 是时空定向张量，选择定向使 $J_b^\mu$ 指向未来。把任一 $\p_\mu\phi^L$ 与它缩并，会出现两个相同梯度对反对称指标的乘积，结果为零。对 $J_b^\mu$ 求散度时，每项又含一对对称的二阶导数与反对称指标缩并，因此 $\cd_\mu J_b^\mu=0$ 恒成立。这两项性质都来自定义，还没有使用运动方程。
+
+现在令 $b=\sqrt{-J_b^\mu J_{b\mu}}$、$U^\mu=J_b^\mu/b$，便有 $U^2=-1$ 和 $\cd_\mu(bU^\mu)=0$。在当地静止系中，$b$ 是单位物理体积所含的标记体积；压缩同一批流体元会使它增大。这里要求三个空间梯度独立且 $J_b^\mu$ 类时；若这些条件失效，流体元标记本身就不再是合适的局部坐标。
+
+若流体还带一种守恒 $U(1)$ 荷，引入相位变量 $\psi$ 组织它的荷流。除常数平移外，普通流体的最低阶理论还要求 $\psi\mapsto\psi+\lambda(\phi)$ 为对称变换：不同流体元可以各自选相位零点，但沿同一流线的改变量固定。
+
+因此 $U^\mu\p_\mu\lambda(\phi)=0$，沿流线的相位变化不受这项重定义影响，横向梯度则会改变。为了探测荷流，引入预先给定、可由外界调节的场 $A_\mu$，称为\textbf{外源}；它自身不在这里参与求解。规范变换取 $A_\mu\mapsto A_\mu-\p_\mu\Lambda$、$\psi\mapsto\psi+\Lambda$，所以不变量是 $y=U^\mu(\p_\mu\psi+A_\mu)$。另一方面，三个物质梯度组成矩阵 $B^{IJ}$；记重标记的导数矩阵为 $R^I{}_J:=\p\xi^I/\p\phi^J$，它使 $B$ 变成 $RBR^{\mathsf T}$。由于 $\det R=1$，行列式保持不变，最低导数阶的作用量便可写为
+\begin{equation}\label{eq:eft-Fby}
+ S_0=\int\d^4x\sqrt{-g}\,F(b,y),\qquad
+ B^{IJ}=g^{\mu\nu}\p_\mu\phi^I\p_\nu\phi^J,\qquad b^2=\det B.
+\end{equation}
+最后的 $b^2=\det B$ 也可直接核对：在当地共动标架中，物质梯度只有空间分量，$B$ 是这些梯度的 Gram 矩阵，行列式正是它们张成体积的平方；这与 $J_b$ 的定义相同。$F$ 是尚待由物态关系确定的函数，下标 $F_b,F_y$ 表示其偏导数。这里的最低导数阶，指不再对 $b,y,U^\mu$ 这些局域流体量求导；物质坐标的一阶梯度已经用于定义密度和速度。
+
+\subsection{能动张量与热力学关系}
+
+作用量中的 $F$ 与压强、能量密度是什么关系，不能只凭它们的量纲判断。应力描述改变几何时物质怎样作出响应，因而应从度规变分读出；荷流则是对外源 $A_\mu$ 的响应。先固定 $\phi^I,\psi,A_\mu$，变分逆度规。
+
+由 $\delta\ln\det B=\mathop{\rm tr}(B^{-1}\delta B)$ 和 $b=\sqrt{\det B}$，有
+\[
+ \delta b=\frac b2(B^{-1})_{IJ}\p_\mu\phi^I\p_\nu\phi^J\delta g^{\mu\nu}
+          =\frac b2h_{\mu\nu}\delta g^{\mu\nu}.
+\]
+第二步值得说明。括号中的张量与 $U^\nu$ 缩并为零，与任一 $\p^\nu\phi^K$ 缩并则返回 $\p_\mu\phi^K$；这三个梯度张成静止空间，所以该张量正是空间投影 $h_{\mu\nu}$。
+
+还要计入归一化速度的度规依赖。由于 $\sqrt{-g}J_b^\mu$ 只含与度规无关的反对称符号及标量梯度，$\delta J_b^\mu=J_b^\mu g_{\alpha\beta}\delta g^{\alpha\beta}/2$。对 $U^\mu=J_b^\mu/b$ 求变分，便有 $\delta U^\mu=U^\mu(g_{\alpha\beta}-h_{\alpha\beta})\delta g^{\alpha\beta}/2=-U^\mu U_\alpha U_\beta\delta g^{\alpha\beta}/2$，继而 $\delta y=-yU_\mu U_\nu\delta g^{\mu\nu}/2$。
+
+最后将这些式子和 $\delta\sqrt{-g}=-\sqrt{-g}g_{\mu\nu}\delta g^{\mu\nu}/2$ 代入，得到
+\[
+ \delta S_0=\frac12\int\sqrt{-g}\,
+ \left[-Fg_{\mu\nu}+bF_bh_{\mu\nu}-yF_yU_\mu U_\nu\right]
+ \delta g^{\mu\nu}\d^4x .
+\]
+按 $\delta S_0=-\int\sqrt{-g}T_{\mu\nu}\delta g^{\mu\nu}\d^4x/2$ 读出应力，再用 $h_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$，可得
+\begin{equation}\label{eq:eft-stress}
+ T_{\mu\nu}=(yF_y-bF_b)U_\mu U_\nu+(F-bF_b)g_{\mu\nu},\qquad
+ J^\mu=\frac{1}{\sqrt{-g}}\frac{\delta S_0}{\delta A_\mu}=F_yU^\mu.
+\end{equation}
+与理想流体的 $T_{\mu\nu}=(\varepsilon+p)U_\mu U_\nu+pg_{\mu\nu}$、$J^\mu=nU^\mu$ 比较，先得到 $n=F_y$、$\varepsilon=yF_y-F$、$p=F-bF_b$。对能量密度作全微分时，$F_y\d y$ 与 $\d(yF_y)$ 中的同一项相消，留下 $\d\varepsilon=y\d F_y-F_b\d b$。它与第一节的 $\d\varepsilon=T\d s+\mu\d n$ 具有相同形式，因此可识别 $s=b$、$T=-F_b$、$\mu=y$。$b$ 的总体归一化可吸收进标记空间的体积单位，这里选使它恰等于熵密度。
+
+现在 $\varepsilon+p=yF_y-bF_b=Ts+\mu n$ 自动成立。也可反过来由给定的物态关系确定 $F=\mu n-\varepsilon$：它的自然变量是 $s,\mu$，全微分为 $\d F=-T\d s+n\d\mu$。这是将能量密度的变量 $n$ 换成 $\mu$ 得到的热力学势。通常 $F$ 既不是压强 $p$，也不是负能量密度 $-\varepsilon$；不含守恒荷时才有 $\varepsilon=-F$。
+
+守恒方程也可逐项检查。固定其它场，对 $\psi$ 变分有 $\delta y=U^\mu\p_\mu\delta\psi$，因此 $\delta_\psi S_0=\int\sqrt{-g}\,nU^\mu\p_\mu\delta\psi\,\d^4x$。分部积分、令边界变分为零，任意 $\delta\psi$ 的系数给出 $\cd_\mu(nU^\mu)=0$。熵流 $sU^\mu=J_b^\mu$ 的守恒则无需运动方程。前者是动力学，后者是本构造的恒等式；这正说明当前作用量只含无耗散普通流体，尚未允许熵产生。
+
+能量动量守恒来自同一作用量的坐标不变性。记外场强度为 $F_{\mu\nu}=\p_\mu A_\nu-\p_\nu A_\mu$。作无穷小坐标变换，$\delta g_{\mu\nu}=2\cd_{(\mu}\xi_{\nu)}$，外源的变化可写成 $\delta A_\mu=\xi^\nu F_{\nu\mu}+\p_\mu(\xi^\nu A_\nu)$。使用场方程后，物质场的变分项消失；外源中纯梯度的一项又因荷守恒而消失。剩余的度规项分部积分后为 $-\xi_\nu\cd_\mu T^{\mu\nu}$，外力项为 $\xi_\nu F^\nu{}_\mu J^\mu$。任意 $\xi_\nu$ 的系数必须为零，故 $\cd_\mu T^{\mu\nu}=F^\nu{}_\mu J^\mu$。这种由对称性给出的关系称为\textbf{Ward 恒等式}。无外场时便恢复能量动量守恒；物态关系和守恒式在这里来自同一个泛函。\footnote{物质坐标表述见 Dubovsky 等，\href{https://arxiv.org/abs/1107.0731}{Effective field theory for hydrodynamics}；此处直接按本书号差作变分。}
+
+\subsection{声模与导数展开}
+
+作用量的物理内容可以用小扰动检验：它应当给出流体的声波，而不能凭空多出固体式的剪切波。取无荷均匀背景 $\phi^I=b_0^{1/3}(x^I+\xi^I)$，平直时空中的 $\xi^I$ 表示标记偏移。由 $U^\mu\p_\mu\phi^I=0$，线性阶的速度为 $v^i=-\dot\xi^i$；负号只是因为记录的是经过固定位置的标记，而不是流体元本身的位移。
+
+先直接计算 $B$：
+\[
+ \frac{B^{IJ}}{b_0^{2/3}}
+ =\delta^{IJ}+\p_I\xi^J+\p_J\xi^I
+   +\p_k\xi^I\p_k\xi^J-\dot\xi^I\dot\xi^J .
+\]
+对小矩阵 $M$，$\sqrt{\det(1+M)}=1+\tfrac12\mathop{\rm tr}M+\tfrac18(\mathop{\rm tr}M)^2-\tfrac14\mathop{\rm tr}(M^2)+\cdots$。把 $M$ 的一次、二次部分分开代入，便得到
+\begin{equation}\label{eq:eft-b-expansion}
+ \frac b{b_0}=1+\p_i\xi^i+\frac12\left[
+ (\p_i\xi^i)^2-\p_i\xi^j\p_j\xi^i-\dot\xi^i\dot\xi_i\right]+O(\xi^3).
+\end{equation}
+再将 $F(b)$ 展开为 $F(b_0)+F_b\delta b+\tfrac12F_{bb}(\delta b)^2$。一次项 $F_b b_0\p_i\xi^i$ 是空间散度，在边界扰动消失或周期边界条件下不影响运动方程。二阶中，
+$\int(\p_i\xi^i)(\p_j\xi^j)\d^3x=-\int\xi^i\p_i\p_j\xi^j\d^3x$，而
+$\int\p_i\xi^j\p_j\xi^i\d^3x=-\int\xi^i\p_j\p_i\xi^j\d^3x$，两者相同。
+因此 $F_b\delta b$ 留下 $-b_0F_b\dot{\bm\xi}^{\,2}/2$，$F_{bb}$ 项留下 $b_0^2F_{bb}(\bm\nabla\cdot\bm\xi)^2/2$。合在一起就是
+\begin{equation}\label{eq:eft-sound-action}
+ S_0^{(2)}=\frac{w_0}{2}\int\d^4x\left[
+ \dot{\bm\xi}^{2}-c_s^2(\bm\nabla\cdot\bm\xi)^2\right],\qquad
+ w_0=-b_0F_b=\varepsilon_0+p_0,\qquad
+ c_s^2=\frac{b_0F_{bb}}{F_b}.
+\end{equation}
+由 $\d\varepsilon/\d b=-F_b$、$\d p/\d b=-bF_{bb}$，作用量中的 $c_s^2$ 正是物态导数 $\d p/\d\varepsilon$。对 $\xi_i$ 变分并分部积分，得到 $\ddot\xi_i-c_s^2\p_i\p_j\xi^j=0$。取平面波 $\bm\xi\propto e^{-i\omega t+i\bm k\cdot\bm x}$，矩阵方程为 $\omega^2\xi_i=c_s^2k_i k_j\xi_j$。
+
+把扰动分成沿 $\bm k$ 的纵向部分和满足 $\bm k\cdot\bm\xi^{\rm T}=0$ 的横向部分，前者改变局部体积，给 $\omega^2=c_s^2k^2$；后者不产生一阶压缩，在本阶满足 $\ddot\xi_i^{\rm T}=0$。没有空间恢复力正对应零静态剪切模量，不能将这两个横向自由度也算作声波。动能系数 $w_0>0$ 保证没有负能量小扰动，$c_s^2\geq0$ 保证长波纵向模不指数增长；声锥还须位于光锥内，故另有 $c_s^2\leq1$。
+
+最低阶只分辨局部压缩，不分辨密度在相邻位置之间变化得多快。要提高精度，可以加入含更多导数的项。例如 $\Delta\mathcal L=-\kappa_b\cd_\mu b\cd^\mu b/2$。在线性阶 $\delta b=b_0\bm\nabla\cdot\bm\xi$，故其二次部分为
+$\kappa_b b_0^2[(\p_t\bm\nabla\cdot\bm\xi)^2-|\bm\nabla(\bm\nabla\cdot\bm\xi)|^2]/2$。
+对纵向平面波，第一项贡献 $k^2\omega^2|\xi_L|^2$，第二项贡献 $-k^4|\xi_L|^2$。将它们加到最低阶作用量，二次核成为 $[w_0+\kappa_b b_0^2k^2]\omega^2-[w_0c_s^2+\kappa_b b_0^2k^2]k^2$。令核为零，并按小 $k$ 展开，得
+\begin{equation}\label{eq:eft-sound-dispersion}
+ \omega^2=\frac{w_0c_s^2+\kappa_b b_0^2k^2}{w_0+\kappa_b b_0^2k^2}\,k^2
+ =c_s^2k^2+\frac{\kappa_b b_0^2}{w_0}(1-c_s^2)k^4+O(k^6).
+\end{equation}
+这个例子把作用量中一个允许的导数项变成了可观测的声波色散修正。右端展开要求 $|\kappa_b|b_0^2k^2\ll w_0$；分式形式只是当前截断作用量的代数结果，并未预测任意短波的传播。
+
+更高阶还可加入 $\cd_\mu U_\nu\cd^\mu U^\nu$ 及曲率等标量。不过，写法不同不一定表示新的可测系数。两个拉氏量若只差全微分，在上述边界条件下给同一运动方程；某些项还只相当于略微改变场的定义。这种更换描述变量而不改变物理内容的操作称为\textbf{场重定义}。具体说，$S_0[\Phi+\delta\Phi]=S_0[\Phi]+\int(\delta S_0/\delta\Phi)\delta\Phi+\cdots$，故与最低阶运动方程成比例的高阶项，可由局域场重定义移去。整理各阶独立项时，必须消除这类冗余。
+
+高阶导数项只按其截断阶数扰动使用。若把一个截断多项式在任意高频精确求解，可能出现额外根；但这些根通常已落在被省略的更高阶项同样重要的范围，不能只凭它们断言微观体系多出了新模式。
+
+\subsection{平衡生成泛函}
+
+另一个问题是：把物质放入缓慢变化的静态引力场或外电势中，密度和应力怎样调整？这不需要先追踪趋近平衡的全过程。第一节已说明，配分函数的对数对外参量求导给平均值。现在将外参量推广为随位置变化的源，将给定温度、化学势及外源的配分函数记为 $Z$，定义\textbf{平衡生成泛函} $W=\ln Z$。它以整组外源函数为自变量，对这些函数求变分可依次产生密度、应力及其平衡关联。
+
+把定常背景写成 $\d s^2=-e^{2\sigma}(\d t+a_i\d x^i)^2+\gamma_{ij}\d x^i\d x^j$。记相对于坐标时间 $t$ 的温度和化学势参数为常数 $T_0,\mu_0$。为理解热权重，将实时间延拓为 $t=-i\tau_{\rm E}$，称 $\tau_{\rm E}$ 为\textbf{虚时间}；演化算符 $e^{-iHt}$ 随之变成 $e^{-H\tau_{\rm E}}$。于是 $e^{-H/T_0}$ 对应长度 $1/T_0$ 的虚时间演化，迹将两端接合，得到称为\textbf{热圆}的周期方向。静止钟的固有周期比坐标周期多一个 $e^\sigma$，所以当地温度为 $T=T_0e^{-\sigma}$，正是前面的引力红移关系。外源 $A_0$ 改变每单位守恒荷的能量，与常数化学势合成 $\mu=e^{-\sigma}(A_0+\mu_0)$，从而 $\nu:=\mu/T=(A_0+\mu_0)/T_0$。
+
+在最低导数阶，每个小块仍按均匀物质贡献 $p\,\mathrm dV/T$；把它们相加，局部广延性给
+\begin{equation}\label{eq:eft-W0}
+ W_0=\frac1{T_0}\int\d^3x\sqrt{\gamma}\,e^\sigma p(T,\mu).
+\end{equation}
+改变几何时，当地温度和化学势也会改变，不能把 $p(T,\mu)$ 当作固定常数。固定 $T_0,\mu_0$，有 $\delta T=-T\delta\sigma$、$\delta\mu=-\mu\delta\sigma+e^{-\sigma}\delta A_0$。利用 $p_T=s$、$p_\mu=n$，便得到 $\delta p=-(Ts+\mu n)\delta\sigma+e^{-\sigma}n\delta A_0$。再加上体积因子的 $\delta e^\sigma=e^\sigma\delta\sigma$，$\delta\sigma$ 的总系数成为 $p-Ts-\mu n=-\varepsilon$。空间测度的变分则为 $\delta\sqrt\gamma=\sqrt\gamma\,\gamma^{ij}\delta\gamma_{ij}/2$。于是，在 $a_i=0$ 的静态背景上
+\begin{equation}\label{eq:eft-Wvariation}
+ \delta W_0=\frac1{T_0}\int\d^3x\sqrt{\gamma}\left[
+ -e^\sigma\varepsilon\,\delta\sigma+n\,\delta A_0
+ +\frac12e^\sigma p\gamma^{ij}\delta\gamma_{ij}\right].
+\end{equation}
+响应的定义是 $\delta W=\int\sqrt{\gamma}e^\sigma(T^{\mu\nu}\delta g_{\mu\nu}/2+J^\mu\delta A_\mu)\d^3x/T_0$。其中 $\delta g_{00}=-2e^{2\sigma}\delta\sigma$，所以与前式逐项比较，恰得 $T^{00}=e^{-2\sigma}\varepsilon$、$T^{ij}=p\gamma^{ij}$、$J^0=e^{-\sigma}n$。这些红移因子来自坐标分量与当地测量值之间的换算。热力学导数、应力及荷流由同一个泛函产生，因而不能彼此独立指定。
+
+梯度修正也受到同样的约束。以一个具体例子说明，取允许的二阶项
+\[
+ W_2=\frac1{2T_0}\int\d^3x\sqrt{\gamma}\,e^\sigma
+        K\gamma^{ij}\p_i\nu\p_j\nu .
+\]
+先令 $K$ 为常数。这项记录化学势与温度之比在空间中变化时的静态响应。
+
+以下用 $D_i$ 表示空间度规 $\gamma_{ij}$ 的协变导数。在 $\sigma=0$ 的背景上，$\delta\nu=\delta A_0/T_0$；平方梯度的变分给两份相同贡献，抵消前面的 $1/2$。所以 $\delta W_2=T_0^{-2}\int\sqrt\gamma K D^i\nu D_i\delta A_0\,\d^3x$。忽略边界通量并分部积分，得
+\[
+ \delta W_2=-\frac1{T_0^2}\int\d^3x\sqrt{\gamma}\,K D_iD^i\nu\,\delta A_0.
+\]
+与密度源的定义比较，二阶数密度修正为 $n_2=-K D_iD^i\nu/T_0$。应力的变分有两部分：测度 $\sqrt\gamma$ 给 $\gamma^{ij}(D\nu)^2/2$，逆度规的 $\delta\gamma^{ij}=-\gamma^{ik}\gamma^{jl}\delta\gamma_{kl}$ 给 $-D^i\nu D^j\nu$。因此
+\begin{equation}\label{eq:eft-static-gradient}
+ T_2^{ij}=K\left[\frac12\gamma^{ij}(D\nu)^2-D^i\nu D^j\nu\right],\qquad
+ D_jT_2^{ji}=-K(D^2\nu)D^i\nu=n_2D^iA_0.
+\end{equation}
+最后的散度也能直接算出。第一项的导数为 $K D_j\nu D^iD^j\nu$；第二项的导数有两项，分别为 $-K(D^2\nu)D^i\nu$ 和 $-KD^j\nu D_jD^i\nu$。标量二阶导数可交换，使第一项与最后一项相消，只剩式中的结果；再用 $D_iA_0=T_0D_i\nu$，便是电力与应力梯度的平衡。应力中的两个梯度结构与密度中的 Laplace 项不能各赋一个任意系数，否则就破坏这项关系。允许 $K(T,\mu)$ 变化时，链式求导会再生出相应的密度与能量修正；这些系数仍由同一个 $K$ 联系。
+
+这类约束只涉及平衡可见的响应。在定常平衡中，剪切率及不可逆扩散驱动力为零，故 $W$ 无法决定剪切黏度等耗散系数；它们控制随时间变化的扰动。\footnote{平衡泛函方法见 Banerjee 等，\href{https://arxiv.org/abs/1203.3544}{Constraints on Fluid Dynamics from Equilibrium Partition Functions}；Jensen 等，\href{https://arxiv.org/abs/1203.3556}{Towards hydrodynamics without an entropy current}。}
+
+\section{响应、涨落与非平衡场论}\label{sec:eft-fluctuation}
+
+热平衡只要求宏观平均量不再变化，并不要求每次测量都给同一个结果。一个小流体元的能量、粒子数和应力仍在涨落；外界稍加扰动后，它们又会逐渐恢复平衡。微观运动既造成随机偏离，也负责抹平偏离，所以平衡涨落的大小与扰动衰减的速度不能独立指定。
+
+\subsection{线性响应与 Kubo 关系}
+
+要测一种物质怎样响应，先说明用什么外界扰动去推动它。设可观测量为 $O$，外源 $j$ 通过 $\delta H(t)=-\int\d^3x\,j(t,\bm x)O(t,\bm x)$ 耦合；例如外化学势耦合数密度，外电势与矢势分别耦合荷密度与电流。负号表示正源倾向于增大与它耦合的量。若源足够小，外源引起的平均量变化可以只保留正比于 $j$ 的部分，这称为\textbf{线性响应}。
+
+计算时先把未受扰动的时间演化归入算符，只让外源改变状态；这种分配时间依赖的方式称为\textbf{相互作用绘景}。其中演化算符满足 $i\p_tU_I=\delta H(t)U_I$，从遥远过去积分并保留源的一次项，得 $U_I(t,-\infty)=1-i\int_{-\infty}^t\delta H(t')\d t'+O(j^2)$。将它与伴随算符分别放在 $O$ 两侧，$U_I^\dagger O U_I$ 的两项一次修正合成一个对易子，故
+\[
+ \delta\langle O(x)\rangle=i\int_{-\infty}^{x^0}\d t'\,\langle[\delta H(t'),O(x)]\rangle.
+\]
+前面的关联函数描述不同位置的涨落联系；这里还要允许两个观测时刻不同，并保留算符的乘积顺序。定义\textbf{迟滞函数} $G_R^{OO}(x)=-i\Theta(t)\langle[O(x),O(0)]\rangle$，便有 $\delta\langle O(x)\rangle=-\int\d^4x'\,G_R(x-x')j(x')$，简记为 $-G_R*j$。这里的阶跃函数 $\Theta(t)$ 在 $t>0$ 时为一、$t<0$ 时为零，保证外源只能影响其后的观测；“迟滞”指的正是这个因果顺序，而不是另加一个任意的时间延迟。以下 Fourier 模均取 $e^{-i\omega t+i\bm k\cdot\bm x}$，相应的正变换使用 $e^{i\omega t-i\bm k\cdot\bm x}$。比较不同源约定时，须同时保留 $\delta H=-jO$ 与响应公式前的负号。
+
+先用扩散作一个可以算完的例子。考虑均匀、无荷背景上与动量解耦的守恒荷，令 $\chi=(\p n/\p\mu)_T>0$。静态时改变化学势应当给 $\delta n=\chi\delta\mu$，所以自由能在平衡点附近的曲率是 $\p\mu/\p n=1/\chi$。外源 $\delta\mu_{\rm ext}$ 对应上面的 $j$，局部自由能的二次项因而为 $\int[(\delta n)^2/(2\chi)-\delta\mu_{\rm ext}\delta n]\d^3x$。
+
+对 $\delta n$ 变分，得到驱动粒子流动的化学势差 $\delta n/\chi-\delta\mu_{\rm ext}$。不可逆流从较高的化学势流向较低的化学势，故 $\bm J=-\sigma_Q\bm\nabla(\delta n/\chi-\delta\mu_{\rm ext})$。其中 $\sigma_Q\geq0$ 衡量单位化学势梯度引起多大的荷流，称为该解耦荷道的\textbf{电导率}，荷的单位已吸收进其定义。若将扩散流写成 $V^\mu=-\kappa h^{\mu\nu}\cd_\nu(\mu/T)$，恒温时便有 $\sigma_Q=\kappa/T$。把 $\bm J$ 代入 $\p_t\delta n+\bm\nabla\cdot\bm J=0$，再用 $\p_t\to-i\omega$、$\bm\nabla^2\to-k^2$，得到
+\begin{equation}\label{eq:eft-density-response}
+ (-i\omega+Dk^2)\delta n=\sigma_Qk^2\delta\mu_{\rm ext},\qquad
+ D=\frac{\sigma_Q}{\chi},\qquad
+ G_R^{nn}=-\frac{\chi Dk^2}{Dk^2-i\omega}.
+\end{equation}
+由此得到的 $D=\sigma_Q/\chi$ 称为\textbf{Einstein 关系}：扩散速度不仅取决于流动能力 $\sigma_Q$，也取决于同样化学势差能造成多大的密度差 $\chi$。它来自同一流既要趋向正确的静态分布，又要满足守恒律。分母的零点 $\omega=-iDk^2$ 对应 $e^{-Dk^2t}$ 的衰减；波长越长，搬运粒子所需的时间越长。
+
+这里还有一个容易误读的极限。先令 $\omega\to0$，允许空间不均匀的外源作用足够久，实际响应 $-G_R$ 给 $\chi$，再令 $k\to0$ 仍保持该结果。反过来，在严格 $k=0$ 处改变外源，没有空间梯度驱动流动，封闭体系的总荷又不能改变，所以动态响应为零。两个极限不交换是守恒量的物理性质。在有限背景荷密度上，荷流还含随整体运动的对流部分，须先投影出这一动量贡献，才能套用上述单一扩散式。
+
+剪切黏度也可按“选源、算响应、读系数”的顺序求出。取均匀度规扰动 $\delta g_{xy}=\delta g_{yx}=h_{xy}(t)$，让空间坐标网格缓慢剪切，流体仍取 $U^\mu=(1,\bm0)$。源耦合为 $T^{\mu\nu}\delta g_{\mu\nu}/2=T^{xy}h_{xy}$。两个对称分量抵消 $1/2$，因此 $h_{xy}$ 正是耦合 $T^{xy}$ 的源。
+
+虽无坐标速度梯度，变化的几何仍产生剪切。由 $\Gamma^0_{xy}=\dot h_{xy}/2$ 和 $U_0=-1$，有 $\cd_xU_y=-\Gamma^0_{xy}U_0=\dot h_{xy}/2$；该扰动没有体积膨胀，所以 $\sigma^{xy}=\dot h_{xy}/2$。黏滞应力为 $-2\eta\sigma^{xy}=-\eta\dot h_{xy}$。此外逆度规的变化给 $\delta(pg^{xy})=-p h_{xy}$，合起来是 $\delta T^{xy}=-p h_{xy}-\eta\dot h_{xy}$。
+
+Fourier 变换后，$\delta T^{xy}=(-p+i\eta\omega)h_{xy}$。与 $\delta T^{xy}=-G_R^{xy,xy}h_{xy}$ 比较，便得 $G_R^{xy,xy}=p-i\eta\omega+O(\omega^2)$。压强项是瞬时的实响应；黏度控制与时间导数有关的虚部。只在相同时间起作用的实响应如何计入，不影响
+\begin{equation}\label{eq:eft-kubo}
+ \eta=-\lim_{\omega\to0^+}\frac{\mathop{\rm Im}G_R^{xy,xy}(\omega,\bm0)}{\omega},\qquad
+ \sigma_Q=-\lim_{\omega\to0^+}\frac{\mathop{\rm Im}G_R^{J^xJ^x}(\omega,\bm0)}{\omega}.
+\end{equation}
+第二式可同样看出：均匀矢势 $A_x(t)$ 产生电场 $E_x=-\dot A_x$；电导率的定义给 $\delta J^x=\sigma_QE_x=-\sigma_Q\dot A_x=i\omega\sigma_QA_x$，与源响应比较，便有 $\mathop{\rm Im}G_R^{J^xJ^x}=-\sigma_Q\omega$。这里仍限于已去掉动量零模的电流，否则整体加速可能产生另一种零频贡献。式~\eqref{eq:eft-kubo} 这类从迟滞关联的低频极限求输运系数的公式称为\textbf{Kubo 关系}。它把本构系数转化为微观理论的关联函数，因而也适用于没有清楚准粒子碰撞图像的物质。
+
+\subsection{涨落耗散关系}
+
+确定性流体方程会把扰动逐渐抹平，但热平衡中的涨落并不会从此消失。它们需要由微观自由度持续激发。这种随机激发应有多强才与给定的耗散相容，可以直接从热权重推出，而不必另作经验猜测。
+
+令 $O$ 为已减去平衡均值的 Hermitian 可观测量，并假定它不改变背景的守恒荷；密度、应力和相应电流都可按这种方式处理。两个算符的先后顺序在量子理论中有区别，故分别记 $G^>(t)=\langle O(t)O(0)\rangle$、$G^<(t)=\langle O(0)O(t)\rangle$。在能量本征态间插入完备集，用 $O(t)=e^{iHt}Oe^{-iHt}$，得
+\[
+ \begin{aligned}
+ G^>(\omega)&=\frac{2\pi}{Z}\sum_{a,b}e^{-E_a/T}
+ |O_{ab}|^2\delta(\omega+E_a-E_b),\\
+ G^<(\omega)&=\frac{2\pi}{Z}\sum_{a,b}e^{-E_b/T}
+ |O_{ab}|^2\delta(\omega+E_a-E_b).
+ \end{aligned}
+\]
+第二行已交换求和指标。delta 函数要求 $E_b-E_a=\omega$，所以同一跃迁的两个热权重之比为 $e^{\omega/T}$，即 $G^>(\omega)=e^{\omega/T}G^<(\omega)$。在巨正则系综中，矩阵元连接的两态具有同一守恒荷，化学势项在这个比值中相消。这就是二点函数的\textbf{Kubo--Martin--Schwinger 条件}，简称\textbf{KMS 条件}；它表达平衡中正、反向跃迁的热权重关系。
+
+将两个顺序之差记为\textbf{谱函数} $\rho=G^>-G^<$，将其平均记为\textbf{对称关联函数} $G_{\rm sym}=(G^>+G^<)/2$。前者来自对易子，决定响应；后者平均了两个观测顺序，描述测量涨落。把 $G^>=e^{\omega/T}G^<$ 代入两者的比值，利用 $(e^x+1)/(e^x-1)=\coth(x/2)$，得到
+\begin{equation}\label{eq:eft-FDT}
+ G_{\rm sym}(\omega,\bm k)
+ =\frac12\coth\frac{\omega}{2T}\,\rho(\omega,\bm k)
+ =-\coth\frac{\omega}{2T}\,\mathop{\rm Im}G_R(\omega,\bm k).
+\end{equation}
+式~\eqref{eq:eft-FDT} 称为\textbf{涨落耗散关系}，它把平衡涨落与响应中造成能量损耗的部分联系起来。最后一步可由定义验证。将对易子的 Fourier 展开代入 $-i\Theta(t)\langle[O(t),O(0)]\rangle$，时间积分只从零到正无穷，给出
+$G_R(\omega)=\int\rho(\omega')\d\omega'/[2\pi(\omega-\omega'+i0)]$。
+这里的 $+i0$ 表示从上半复频率平面趋近实轴，保证迟滞边界条件；用 $1/(x+i0)=\mathop{\rm PV}(1/x)-i\pi\delta(x)$，就有 $\mathop{\rm Im}G_R=-\rho/2$。$\mathop{\rm PV}$ 表示在奇点两侧对称取极限的主值积分。因此式~\eqref{eq:eft-FDT} 的负号与前面的源约定一致。低频 $|\omega|\ll T$ 时，$\coth(\omega/2T)\simeq2T/\omega$，量子关系退为经典形式 $G_{\rm sym}\simeq-2T\,\mathop{\rm Im}G_R/\omega$：响应的耗散部分固定了热涨落谱。
+
+把扩散的迟滞函数代入，取其虚部，得到 $G_{\rm sym}^{nn}=2T\sigma_Qk^2/[\omega^2+(Dk^2)^2]$。分母仍由同一个扩散衰减率控制，分子则给维持平衡涨落所需的强度。这个结果可以用局部随机流复现：将未被逐一分辨的微观运动对荷流的贡献记为随机场 $\bm\xi$，称为\textbf{噪声}。取 $\bm J=-D\bm\nabla\delta n+\bm\xi$，其中 $\langle\bm\xi\rangle=0$，并令
+\begin{equation}\label{eq:eft-noise}
+ \langle\xi_i(t,\bm x)\xi_j(t',\bm x')\rangle
+ =2T\sigma_Q\delta_{ij}\delta(t-t')\delta^{(3)}(\bm x-\bm x').
+\end{equation}
+这种以 delta 函数表示时空相关的近似称为\textbf{白噪声}；在当前分辨率下，不同时空小块之间的随机冲击没有相关。随机项加在流上，因而每次随机历史仍满足粒子数守恒。连续性给 $(-i\omega+Dk^2)\delta n=-ik_i\xi_i$；将该式与其复共轭相乘并平均，分子为 $k_i k_j(2T\sigma_Q\delta_{ij})=2T\sigma_Qk^2$，分母为 $|Dk^2-i\omega|^2$，恰好复现上面的谱。再用 $\int_{-\infty}^{\infty}\d\omega/(\omega^2+a^2)=\pi/a$ 对频率积分，得
+\[
+ \int\frac{\d\omega}{2\pi}\,G_{\rm sym}^{nn}(\omega,\bm k)
+ =\frac{T\sigma_Qk^2}{Dk^2}=T\chi,
+\]
+恰是巨正则分布的等时荷涨落。噪声的二和温度因子都可由此核对。严格守恒的全局零模要由所选系综固定，不能把非零 $k$ 的稳态结果直接当作封闭体系总荷会自行涨落。
+
+黏滞应力也必须有相应的随机部分 $\Xi^{ij}$。对称空间张量可分为无迹剪切和纯迹压缩，两种模式分别由 $\eta$、$\zeta$ 耗散。无迹投影为 $\mathcal P^{ij,kl}=(\delta^{ik}\delta^{jl}+\delta^{il}\delta^{jk})/2-\delta^{ij}\delta^{kl}/3$。各向同性要求同一通道内各方向的噪声强度相同；分别应用式~\eqref{eq:eft-FDT}，其协方差为 $4T\eta\mathcal P^{ij,kl}+2T\zeta\delta^{ij}\delta^{kl}$，也就是
+\begin{equation}\label{eq:eft-stress-noise}
+ \langle\Xi^{ij}(x)\Xi^{kl}(x')\rangle
+ =2T\left[\eta(\delta^{ik}\delta^{jl}+\delta^{il}\delta^{jk})
+ +\left(\zeta-\frac23\eta\right)\delta^{ij}\delta^{kl}\right]\delta^{(4)}(x-x').
+\end{equation}
+例如 $xy,xy$ 分量的强度为 $2T\eta$，纯迹变量 $\Xi^{ii}/3$ 的强度为 $2T\zeta$。两者的方差都不能为负，分别要求 $\eta,\zeta\geq0$，与熵产生的条件相同。一般时空中，将空间 Kronecker 符号换成 $h^{\mu\nu}$，并将 $\delta^{(4)}(x-x')$ 换成满足 $\int\sqrt{-g}\,\delta_g(x,x')\d^4x=1$ 的不变 delta 函数；这些关系在当地共动标架上成立。
+
+真实微观噪声有有限相关时间和长度；白噪声只是保留远低于微观弛豫率的频率、远长于微观尺度的波长时的近似，不能无限向高频延伸。
+
+\subsection{随机扩散与响应场}
+
+随机方程给出一次噪声作用下的演化；求平均时，还须把所有可能的噪声和相应历史按概率加起来。把时空先分成小格点，对每个格点上的场值作普通积分，再取连续极限，这种对整组场历史的求和称为\textbf{场积分}，测度记为 $\mathcal D\Phi$。当保留多个慢变量，或要计算它们的非线性相互作用时，将方程和噪声合在同一个积分里，更容易统一求响应与关联。这个改写首先是一次概率积分的整理，不是增加新的微观假设。
+
+先取各格点上都服从 Gauss 分布的白噪声，其权重为 $\mathcal P[\xi]\propto\exp[-\int\bm\xi^2\d^4x/(4T\sigma_Q)]$。协方差 $2T\sigma_Q$ 决定了分母，这与普通 Gauss 变量的权重 $e^{-x^2/(2\langle x^2\rangle)}$ 相同，只是每个时空小格点都有一组变量。含源的连续性要求 $\mathcal E:=\p_t\delta n-D\bm\nabla^2\delta n+\sigma_Q\bm\nabla^2\delta\mu_{\rm ext}+\bm\nabla\cdot\bm\xi=0$。在对所有密度历史积分时，应逐点插入 delta 函数，只保留满足方程的历史；这些 delta 函数的乘积简记为 $\delta[\mathcal E]$。
+
+这一步还需要固定时间积分的规则。当前噪声的系数不依赖正在涨落的密度，称为\textbf{加性噪声}。取每步的确定性项在步初密度上计算，使步末密度由步初密度与该步噪声决定，这称为\textbf{It\^o 离散}。由方程约束改用密度历史积分时，须乘 Jacobian $\det(\delta\mathcal E/\delta n)$；在这种离散下，约束对各步末密度的导数构成三角矩阵，对角元为常数，所以目前的 Jacobian 可吸入归一化。先规定这些细节，才可把下面的形式积分理解为普通积分的连续极限。
+
+普通 delta 函数可写成 $\delta(z)=\int\d a\,e^{iaz}/(2\pi)$；逐点使用同一恒等式，便有 $\delta[\mathcal E]\propto\int\mathcal D\widehat n\,e^{i\int\widehat n\mathcal E}$。$\widehat n$ 称为\textbf{响应场}，这里的帽号表示辅助积分变量，并非量子算符。把 $\widehat n\bm\nabla\cdot\bm\xi$ 分部积分为 $-\bm\nabla\widehat n\cdot\bm\xi$，噪声积分就成了可逐点完成的 Gauss 积分：
+\[
+ \int\mathcal D\xi\,\exp\int\d^4x\left[
+ -\frac{\bm\xi^2}{4T\sigma_Q}-i\bm\nabla\widehat n\cdot\bm\xi\right]
+ \ \propto\ \exp\left[-T\sigma_Q\int\d^4x(\bm\nabla\widehat n)^2\right].
+\]
+具体的配方是
+$-\bm\xi^2/(4T\sigma_Q)-i\bm\nabla\widehat n\cdot\bm\xi
+=-(\bm\xi+2iT\sigma_Q\bm\nabla\widehat n)^2/(4T\sigma_Q)-T\sigma_Q(\bm\nabla\widehat n)^2$。
+第一项的积分只给与场无关的归一化，第二项留下实的负指数。因此 $Z=\int\mathcal D\delta n\mathcal D\widehat n\,e^{iI}$，其中
+\begin{equation}\label{eq:eft-msr}
+ I=\int\d^4x\left\{
+ \widehat n\left(\p_t\delta n-D\bm\nabla^2\delta n
+ +\sigma_Q\bm\nabla^2\delta\mu_{\rm ext}\right)
+ +iT\sigma_Q(\bm\nabla\widehat n)^2\right\}.
+\end{equation}
+这就是\textbf{Martin--Siggia--Rose 表述}，简称\textbf{MSR}。实的线性项保存连续性方程，虚的二次项在 $e^{iI}$ 中成为负的实指数，保存噪声的 Gauss 概率。虚部并不意味着概率增长；正是 $\mathop{\rm Im}I\geq0$ 使大响应场受到压低。
+
+可以用一次矩阵求逆检查这项改写。令 $K=-i\omega+Dk^2$，按 $(\delta n,\widehat n)$ 的次序写无源二次核，
+\[
+ \mathcal K=\begin{pmatrix}0&K^*\\K&2iT\sigma_Qk^2\end{pmatrix},
+ \qquad
+ \mathcal K^{-1}=
+ \begin{pmatrix}
+ -2iT\sigma_Qk^2/(KK^*)&K^{-1}\\
+ (K^*)^{-1}&0
+ \end{pmatrix}.
+\]
+以 $e^{iI}$ 为权重的 Gauss 关联为 $i\mathcal K^{-1}$，所以密度关联是 $2T\sigma_Qk^2/(KK^*)$，响应场自身的关联为零，混合关联含迟滞解算子 $K^{-1}$。源项或原线性方程又给 $\delta\langle n\rangle/\delta\mu_{\rm ext}=\sigma_Qk^2/K$。它们分别复现扩散响应和热涨落，说明辅助场没有增加新的物理随机自由度，也核对了作用量实部、虚部的归一化。\footnote{涨落与响应的场论表述可参看 Kovtun，\href{https://arxiv.org/abs/1205.5040}{Lectures on hydrodynamic fluctuations in relativistic theories}。}
+
+同一方法可接到前面的动理学矩方程。设保留的矩满足 $\mathcal E_A[X]=\xi_A$，噪声关联为 $\langle\xi_A(x)\xi_B(x')\rangle=\mathcal N_{AB}\delta(x-x')$。先用 $\widehat X_A$ 实现各方程的 delta 函数，再对 Gauss 噪声配方，便得 $I=\int[\widehat X_A\mathcal E_A+i\widehat X_A\mathcal N_{AB}\widehat X_B/2]$。噪声矩阵进入虚二次项，确定性矩方程进入实线性项。
+
+以一个归一化剪切松弛模为例。若 $\dot X+X/\tau=\xi$，从遥远过去开始的迟滞解为 $X(t)=\int_{-\infty}^t e^{-(t-t')/\tau}\xi(t')\d t'$。设 $\langle\xi(t)\xi(t')\rangle=N\delta(t-t')$，则双重时间积分被 delta 函数化为一个积分，给 $\langle X^2\rangle=N\int_0^\infty e^{-2s/\tau}\d s=N\tau/2$。平衡分布已规定方差为 $C$，所以噪声强度必须是 $N=2C/\tau$。Fourier 解 $X=\xi/(\tau^{-1}-i\omega)$ 再给频谱 $2C\tau/(1+\omega^2\tau^2)$。它在 $\omega\tau\ll1$ 才近似为常数；有限频率下保留的是有时间相关的矩涨落。
+
+由碰撞算子确定松弛率、由平衡分布确定矩协方差，就同时确定了线性矩理论的噪声。这把瞬态流体的松弛变量与场积分中的响应场接了起来。\footnote{从 Boltzmann 矩到涨落场积分的系统例子见 Mir\'on-Granese、Kandus、Calzetta，\href{https://arxiv.org/abs/2210.07422}{Field Theory Approaches to Relativistic Hydrodynamics}。}
+
+对于均匀剪切道，这个论证可直接和 Kubo 公式比较。取 $\tau_\pi\dot\pi^{xy}+\pi^{xy}=-\eta\dot h_{xy}+\Xi^{xy}$，并采用式~\eqref{eq:eft-stress-noise} 的噪声强度 $2T\eta$。空间上的 delta 相关仍须保留；为讨论有限的等时方差，另定义体积 $V$ 上的平均应力 $\overline\pi^{xy}=V^{-1}\int_V\pi^{xy}\d^3x$。对均匀系数和周期边界条件，解得
+\begin{equation}\label{eq:eft-relax-FDT}
+ G_R^{xy,xy}=p-\frac{i\eta\omega}{1-i\omega\tau_\pi},\qquad
+ G_{\rm sym}^{xy,xy}=\frac{2T\eta}{1+\omega^2\tau_\pi^2},\qquad
+ \langle(\overline\pi^{xy})^2\rangle=\frac{T\eta}{V\tau_\pi}.
+\end{equation}
+随机方程在频域给 $\pi^{xy}=(i\eta\omega h_{xy}+\Xi^{xy})/(1-i\omega\tau_\pi)$；前一项决定响应，后一项的方差要除以 $1+\omega^2\tau_\pi^2$，便分别得到前两式。频率积分给当地等时协方差 $(T\eta/\tau_\pi)\delta^{(3)}(\bm x-\bm x')$，再对两个位置作体积平均，才得到第三式的 $1/V$。白噪声连续近似下，未经空间平均的点方差不是有限数值。也可对第一式取虚部，再使用经典涨落耗散关系，得到同一谱。
+
+非流体极点 $\omega=-i/\tau_\pi$ 因而同时控制平均剪切应力的弛豫和它的相关时间。白的是驱动噪声 $\Xi^{xy}$；被松弛方程过滤后的应力 $\pi^{xy}$ 本身具有有限时间相关。若只给确定性方程加入松弛时间，却仍把应力的所有频率涨落都当作白噪声，就不再满足这项检验。
+
+多个矩之间通常还会相互影响。设 $\dot{\bm X}=-A\bm X+\bm\xi$，噪声协方差为 $N\delta(t-t')$，平衡等时协方差为 $C$。一个小时间步内，$\bm X(t+\Delta t)=(1-A\Delta t)\bm X(t)+\Delta\bm W$，其中同一步噪声满足 $\langle\Delta\bm W\Delta\bm W^{\mathsf T}\rangle=N\Delta t$，并与步初变量不相关。因此
+$C(t+\Delta t)-C(t)=(-AC-CA^{\mathsf T}+N)\Delta t$，稳态要求 $AC+CA^{\mathsf T}=N$。
+
+将一段运动倒放时，密度不变，速度和动量反号。变量在这种变换下不变或反号，分别称为具有偶或奇的\textbf{时间反演宇称}。若所选变量的宇称相同且满足详细平衡，不可逆演化的矩阵可写成 $A=LC^{-1}$，$L=L^{\mathsf T}\geq0$，从而 $N=2L$。不同宇称之间还允许可逆耦合：写成 $A=(L+Q)C^{-1}$、$Q^{\mathsf T}=-Q$ 时，$Q$ 在 $AC+CA^{\mathsf T}$ 中相消，不产生噪声。这给出了从碰撞矩阵和静态矩涨落确定噪声矩阵的办法，也说明逐个猜测相互独立的噪声通常会漏掉交叉关联。
+
+\subsection{双路径作用量与 KMS 对称性}
+
+MSR 从经典随机方程出发；若要保留量子统计，适合的起点是密度算符的实时演化。计算期望值时，密度算符左边有向前演化的振幅，右边有其复共轭。因此需要两条历史，而不只是通常计算跃迁振幅的一条。把两条历史分别耦合外源，定义 $Z[J_1,J_2]=\mathop{\rm Tr}(U[J_1]\widehat\varrho_0U[J_2]^\dagger)$，其中 $\widehat\varrho_0$ 是初始密度算符；迹使两条历史的末端接合。这称为\textbf{Schwinger--Keldysh 双路径表述}。
+
+量子演化同样可以写成对场历史的积分，一条历史的振幅权重为 $e^{iS[\Phi]}$。两条路径分别向前、向后演化，复共轭改变指数的符号，故总权重中的微观作用量为 $S[\Phi_1]-S[\Phi_2]$。定义\textbf{平均组合} $\Phi_r=(\Phi_1+\Phi_2)/2$、\textbf{差场} $\Phi_a=\Phi_1-\Phi_2$，源也作相同组合，则 $J_1\Phi_1-J_2\Phi_2=J_a\Phi_r+J_r\Phi_a$。$\Phi_r$ 记录共同的物理历史，差场记录两条演化历史之间的偏离。后者在经典统计极限中起响应场的作用，所以两套场并非两份独立流体。
+
+当两边施加同一个源时，由演化算符的幺正性 $U^\dagger U=1$，正向与反向演化抵消，故 $Z[J,J]=\mathop{\rm Tr}\widehat\varrho_0=1$；复共轭则交换两条支路，给 $Z[J_1,J_2]^*=Z[J_2,J_1]$。在消去衰减很快的自由度后，这些性质仍须保留。以 $e^{iI}$ 为权重的有效作用量因而满足 $I[\Phi_r,0]=0$、$I[\Phi_r,\Phi_a]^*=-I[\Phi_r,-\Phi_a]$，概率衰减还要求 $\mathop{\rm Im}I\geq0$。
+
+第一项说明不能只用 $\Phi_r$ 组成一个非零作用量；第二项按差场幂次展开，说明奇数个差场的系数为实，偶数个差场的系数为纯虚；第三项要求虚二次型非负。于是最低阶形式自然就是“差场乘确定性方程，加上虚的噪声二次项”。式~\eqref{eq:eft-msr} 恰满足这些条件。只写一套实场的普通作用量，无法同时保留这种耗散响应与正定噪声。
+
+以上条件来自幺正性，即使初态不在热平衡也应满足。热态还带有 $e^{-H/T}$，将一个算符穿过这个因子，等价于沿虚时间移动一个热周期；这正是前面二点 KMS 关系的来源。配合时间反演，它在长波有效理论中成为局域的\textbf{动力学 KMS 对称性}。在相对论流体中，热平移方向由 $\beta^\mu=U^\mu/T$ 确定，差场的变换含 $\Phi_r$ 沿 $\beta^\mu$ 的虚位移。具体形式随变量在时间反演下是奇还是偶，以及响应场的归一化而变，不能把所有流体变量都当作普通标量。
+
+一个单模计算可以把抽象约束落实。令时间反演下不变的变量 $x$ 的自由能为 $\mathcal F(x)$，无噪声运动沿自由能下降：$\dot x=-M\mathcal F'(x)$，$M>0$。加入噪声后为 $\dot x+M\mathcal F'(x)=\xi$。暂将噪声系数 $D_{\rm n}$ 当成独立常数，$\langle\xi(t)\xi(t')\rangle=2D_{\rm n}\delta(t-t')$，MSR 作用量为 $I=\int[a(\dot x+M\mathcal F')+iD_{\rm n}a^2]\d t$；这里 $D_{\rm n}$ 与前面的扩散常数 $D$ 不同。
+
+这次允许 $\mathcal F$ 非线性，必须明确积分规则。为在时间反演中使用通常的链式法则，本例在相邻两个时刻的平均位置计算确定性项，称为中点规则或\textbf{Stratonovich 离散}。加性噪声下它与 It\^o 描述同一随机过程，但场积分的 Jacobian 与取样规则必须配套。离散约束写为 $x_{j+1}-x_j+M\Delta t\,\mathcal F'((x_{j+1}+x_j)/2)-\Delta W_j=0$；它对 $x_{j+1}$ 的导数为 $1+(M\Delta t/2)\mathcal F''$。各步相乘，在连续极限给 $J[x]\propto\exp[(M/2)\int\mathcal F''(x)\d t]$，故完整路径权重是 $J[x]e^{iI}$。这个 Jacobian 在路径反转下不变，下面只需检查 $I$ 的变化；中点规则则保证 $\int\mathcal F'\dot x\,\d t=\mathcal F(x_f)-\mathcal F(x_i)$。
+
+对时间反演后的历史取 $x'(t)=x(-t)$、$a'(t)=-a(-t)+i\mathcal F'(x(-t))/T$。换回积分变量后，$\dot x$ 改变符号，而三项分别变成
+\[
+ \begin{aligned}
+ a'\dot x'&=a\dot x-i\mathcal F'\dot x/T,\\
+ Ma'\mathcal F'&=-Ma\mathcal F'+iM(\mathcal F')^2/T,\\
+ iD_{\rm n}(a')^2&=iD_{\rm n}a^2
+     +2D_{\rm n}a\mathcal F'/T-iD_{\rm n}(\mathcal F')^2/T^2 .
+ \end{aligned}
+\]
+要求 $a\mathcal F'$ 的系数仍为 $M$，就有 $-M+2D_{\rm n}/T=M$，即 $D_{\rm n}=TM$；同时 $(\mathcal F')^2$ 的额外项也相消。剩下的变化为 $-i\int\mathcal F'\dot x\,\d t/T=-i[\mathcal F(x_f)-\mathcal F(x_i)]/T$，仅是端点项。反向历史的初态是前向历史的终态，因此初态热权重 $e^{-\mathcal F/T}$ 恰好补偿该端点差，得到平衡详细平衡关系。这是 MSR 响应变量下的经典实现；换成 Schwinger--Keldysh 差场变量，可等价表为热时间的虚平移。
+
+也可直接考察变量 $x$ 的概率分布 $P(x,t)$。概率不会凭空产生，其变化可写成连续性方程 $\p_tP=-\p_xj_x$；其中 $j_x$ 称为\textbf{概率流}，表示概率沿 $x$ 轴的搬运。上述随机过程给 $j_x=-M\mathcal F'P-D_{\rm n}\p_xP$，第一项来自确定性运动，第二项来自随机扩散。代入候选平衡分布 $P_{\rm eq}\propto e^{-\mathcal F/T}$，有 $j_x=(-M+D_{\rm n}/T)\mathcal F'P_{\rm eq}$，只有 $D_{\rm n}=TM$ 才在各处为零。作用量的对称性与“热平衡中没有净概率流”给出同一要求。
+
+由此可见，噪声强度 $2TM$ 并非在耗散方程之外任意补上的参数。将单变量自由能换成局域泛函、将 $M$ 换成守恒流的空间算子，就得到扩散情形的 $2T\sigma_Q$；非线性流体中，相同要求还联系含不同个数响应场的高阶项。KMS 对称性约束这些联系，但具体输运系数仍需匹配。\footnote{耗散流体的 Schwinger--Keldysh 构造见 Crossley、Glorioso、Liu，\href{https://arxiv.org/abs/1511.03646}{Effective field theory of dissipative fluids}；经典极限和动力学 KMS 的讲解见 Glorioso、Liu，\href{https://arxiv.org/abs/1805.09331}{Lectures on non-equilibrium effective field theories and fluctuating hydrodynamics}。}
+
+\subsection{流体涨落与长时尾}
+
+前面每一个固定波数的线性模都按指数衰减，是否意味着所有观测量最终都按同一方式消失？还要注意两点：守恒模的衰减率会随波数趋零而趋零；应力等观测量又含速度的乘积。把连续无穷多个越来越慢的模叠加，便可能得到比指数衰减更慢的幂律，这称为\textbf{长时尾}。
+
+在三维无荷均匀流体中，记 $w=\varepsilon+p$、$D_\eta=\eta/w$。先确定速度的平衡涨落：小速度下 $U^0\simeq1+\bm v^2/2$，故 $T^{00}\simeq\varepsilon+w\bm v^2$，实验室熵密度为 $sU^0\simeq s+s\bm v^2/2$。无荷时 $Ts=w$，因此固定温度下的二次自由能代价为 $\int[T^{00}-TsU^0-(\varepsilon-Ts)]\d^3x=\int w\bm v^2\d^3x/2$。热权重因而给每个独立速度分量的 Fourier 方差 $T/w$。横向部分满足 $\bm q\cdot\bm v=0$，应插入投影 $P_{ij}^{\rm T}=\delta_{ij}-\hat q_i\hat q_j$；线性剪切扩散再给
+$\langle v_i(t,\bm q)v_j(0,-\bm q)\rangle=(T/w)P_{ij}^{\rm T}e^{-D_\eta q^2|t|}$，这里省略了动量守恒 delta 函数。
+
+理想应力已含二次对流项 $T^{xy}\supset wv_xv_y$。即使速度本身近似 Gauss ，这个乘积也有非平凡关联。 Gauss 四点函数可以配成两点函数的乘积；减去各时刻单独的平均后，只剩跨越两个时刻的两种配对，即 $(v_x,v_x)(v_y,v_y)$ 和 $(v_x,v_y)(v_y,v_x)$。这就是这里所用的\textbf{Wick 配对}。将减去平均值乘积的关联记为 $\langle AB\rangle_c:=\langle AB\rangle-\langle A\rangle\langle B\rangle$，称为\textbf{连通关联}。空间积分要求两条内部动量大小相同、方向相反，因此
+\begin{equation}\label{eq:eft-longtail}
+ \begin{split}
+ C_{xy}(t)&:=\int\d^3x\,\langle T^{xy}(t,\bm x)T^{xy}(0,\bm0)\rangle_c\big|_{\rm transverse}\\ &=T^2\int\frac{\d^3q}{(2\pi)^3}
+ \left(P_{xx}^{\rm T}P_{yy}^{\rm T}+P_{xy}^{\rm T}P_{yx}^{\rm T}\right)e^{-2D_\eta q^2|t|}
+ =\frac{7T^2}{15(8\pi D_\eta|t|)^{3/2}}.
+ \end{split}
+\end{equation}
+这一结果的系数可以逐步核对。两条速度关联各给 $T/w$，抵消应力前的 $w^2$；两个衰减指数相乘，给 $e^{-2D_\eta q^2|t|}$。投影的组合为 $1-\hat q_x^2-\hat q_y^2+2\hat q_x^2\hat q_y^2$。球面对称性给 $\langle\hat q_x^2\rangle=1/3$；四阶平均只能为 $A(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})$，将 $i=j$、$k=l$ 求和得 $1=15A$，故 $\langle\hat q_x^2\hat q_y^2\rangle=1/15$。角平均于是为 $7/15$。
+
+最后，三个一维 Gauss 积分给 $\int\d^3q\,e^{-a q^2}/(2\pi)^3=(4\pi a)^{-3/2}$。取 $a=2D_\eta|t|$，便得到式~\eqref{eq:eft-longtail}。这只是两个横向模的贡献；声模还会增加别的项，但不会改变此处展示的机制。长时积分主要取样 $q\sim(D_\eta t)^{-1/2}$，时间越长，涉及的波长越大，所以 $t^{-3/2}$ 不依赖短程截止的细节。
+
+式~\eqref{eq:eft-longtail} 不能用于 $t\to0$，因为短时积分会探测流体近似以外的高动量。其低频特征却可以与短时细节分开：先减去谱的零频常数，时间积分中便出现 $\cos(\omega t)-1$。令 $u=|\omega|t$，再分部积分，
+\[
+ \int_0^\infty\frac{\cos(\omega t)-1}{t^{3/2}}\d t
+ =-2|\omega|^{1/2}\int_0^\infty\frac{\sin u}{\sqrt u}\d u
+ =-\sqrt{2\pi|\omega|}.
+\]
+最后的积分可加 $e^{-\epsilon u}$ 收敛因子，用 $\Gamma(1/2)=\sqrt\pi$ 计算后令 $\epsilon\to0^+$。这里两端均有限；将真实的短时部分与长时近似之间的差补回，只会另外改变解析项。
+
+所以对称谱含 $|\omega|^{1/2}$。用经典低频关系 $\mathop{\rm Im}G_R\simeq-\omega G_{\rm sym}/(2T)$，可知迟滞应力关联含相应的 $\omega|\omega|^{1/2}$ 虚部；其因果解析延拓通常写成 $(-i\omega)^{3/2}$。这个分数次幂位于一阶 $\omega$ 与二阶 $\omega^2$ 之间，无法由有限个局域导数项表示。
+
+短程涨落修正压强和黏度，长时尾留下非解析的频率依赖，因而计算精度还取决于涨落近似。确定性闭合描述忽略涨落的平均运动，相关与长时响应则需要守恒模的随机涨落；各类作用量在重叠的适用域内须匹配系数和守恒律。
