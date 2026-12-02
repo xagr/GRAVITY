@@ -223,7 +223,7 @@ O(1,3) 的固有子群 SO(1,3) 称\textbf{狭义正交群}，正时固有子群�
 
 3 维矢量内积为零 $\bm V\cdot\bm W=\delta_{ij}V^i W^j$ 等价为二者夹角为 $\pi/2$，这里夹角定义为单位圆弧长。推广之，用可逆的对称阵 $(g_{\mu\nu})$ 定义内积 $g_{\mu\nu}V^\mu W^\nu$，再得到线长、模长、夹角概念。$g_{\mu\nu}$ 称为\textbf{度规}(metric)。对称性 $g_{\mu\nu}=g_{\nu\mu}$ 使内积满足交换律。
 取惯性系，设 $V^\mu,W^\mu$ 分别只有时间、空间分量，即 $V^\mu=V^0\delta_0^\mu,W^\mu=W^i\delta_i^\mu$，则内积 $\eta_{\mu\nu}V^\mu W^\nu=\eta_{0i}V^0W^i=0$。
-这说明对钟并发展几何学后，同时面与各观者线正交，换言之，时空正交性在实验上由对钟产生\footnote{几何的理论概念只能代数地定义，如勾股定理。实际用物理定律来约定一类基准，各类规则形状的日常用品就是这样生产的。比如，默认光走空间直线、Lorentz 力确定空间正交性、宇称不守恒确定空间右手性。}。虽然时空图中动系坐标轴不是欧氏正交，但被约定为闵氏时空上的正交。
+这说明对钟并发展几何学后，同时面与各观者线正交，换言之，时空正交性在实验上由对钟产生\footnote{几何概念在数学上通过公理和数学结构定义，而现实中的几何形状则必须依靠物理定律建立可操作、可校准的测量与制造基准；日常规则形状的产品正是据此制造的。}。虽然时空图中动系坐标轴不是欧氏正交，但被约定为闵氏时空上的正交。
 这套体系符合除平面几何第五公理外的其余公理。公理的特征是可替代性，故这说明第五公理不能由其余公理推出，而只能作为欧氏几何的约束：欧氏几何就是 Descartes 系下的勾股定理，$\delta_{ij}$ 称\textbf{欧氏度规}。
 ${\eta}_{\mu\nu}$ 称为\textbf{闵氏度规}，给出\textbf{闵氏几何}。
 定义 $(g^{\mu\nu}):=(g_{\mu\nu})^{-1}$，即满足 $g^{\mu \lambda} g_{\lambda\nu}=g_{\nu\lambda}g^{\lambda\mu}=\delta^\mu_\nu$。称 $g^{\mu\nu}$ 为\textbf{度规逆}。
@@ -231,10 +231,10 @@ $T^\mu$ 在度规 $g_{\mu\nu}$ 下的\textbf{对偶矢量}(dual vector) 为 $T_\
 并且还可用度规逆对偶回去：$T^\mu=g^{\mu\nu}T_\nu$。
 广义单位阵 $\diag(\pm1,\cdots,\pm1)$ 的逆就是自身，因此 $(\eta^{\mu\nu})=(\eta_{\mu\nu})$。
 
-\emph{连续}曲线 $x^\mu(\sigma),\sigma\in[a,b]$ 为一系列折线之逼近，每一间隔由度规给出，故\emph{若极限存在}，线长为
+\emph{连续}曲线 $x^\mu(\sigma),\sigma\in[a,b]$ 为一系列折线之逼近，每一间隔由度规给出，故线长为
 \[L:=\lim_{|P|\to 0}\sum_{\alpha=1}^m \sqrt{|\Delta s^2_\alpha|},\quad \Delta s^2_\alpha=g_{\mu\nu}\Delta x^\mu_\alpha\Delta x^\nu_\alpha,\quad\Delta x^\mu_\alpha = x^\mu(\sigma_\alpha) - x^\mu(\sigma_{\alpha-1}),\]
-其中\emph{分割} $P=\{\sigma_\alpha\}_{\alpha=0}^m$ 满足 $a=\sigma_0<\cdots<\sigma_m=b$，\emph{分割大小}为 $|P|=\max_\alpha(\Delta\sigma_\alpha),\Delta\sigma_\alpha=\sigma_\alpha-\sigma_{\alpha-1}$。
-物理学默认导函数 $T^\mu=\dv*{x^\mu}{\sigma}$ 存在且仅在有限点不连续，即曲线\textbf{分段}(piecewise) $C^1$，则存在 $\xi_\alpha\in[\sigma_{\alpha-1},\sigma_\alpha]$ 使 $\sqrt{|\Delta s^2_\alpha|}=\Delta\sigma_\alpha\sqrt{|g_{\mu\nu}T^\mu(\xi_\alpha)T^\nu(\xi_\alpha)|}+o(\Delta\sigma_\alpha)$，因此求和极限就是积分 
+\emph{若极限存在}。其中\emph{分割} $P=\{\sigma_\alpha\}_{\alpha=0}^m$ 满足 $a=\sigma_0<\cdots<\sigma_m=b$，\emph{分割大小}为 $|P|=\max_\alpha(\Delta\sigma_\alpha),\Delta\sigma_\alpha=\sigma_\alpha-\sigma_{\alpha-1}$。
+物理学默认导函数 $T^\mu=\dv*{x^\mu}{\sigma}$ 仅在有限点不连续，即曲线\textbf{分段}(piecewise) $C^1$，则 $\exists\xi_\alpha\in[\sigma_{\alpha-1},\sigma_\alpha]$ 使 $\sqrt{|\Delta s^2_\alpha|}=\Delta\sigma_\alpha\sqrt{|g_{\mu\nu}T^\mu(\xi_\alpha)T^\nu(\xi_\alpha)|}+o(\Delta\sigma_\alpha)$，因此求和极限就是积分 
 \[L=\int\sqrt{|\d s^2|}=\int\sqrt{|g_{\mu\nu}\d x^\mu\d x^\nu|}=\int\d\sigma\sqrt{|g_{\mu\nu}T^\mu T^\nu|},\]
 将 $T^\mu$ 称为曲线的\textbf{切矢}(tangent vector)，上式就类似于速度模长积分为路程。
 \begin{figure}[ht]
@@ -361,9 +361,9 @@ $L$ 不显含的量称\textbf{循环坐标}，比如 $\pdv*{L}{s}=0$，则变换
 S=\int\d{t}L=-m\int\d{t}\sqrt{-\eta_{\mu\nu}\dot x^\mu \dot x^\nu} = -m\int\d\tau.
 }
 }
-由先前讨论可预料，$\int\d\tau$ 极值结果就是直线，符合实验观测，作用量构造正确。
-注意 $\sqrt{-\eta_{\mu\nu}\dot x^\mu \dot x^\nu}=1/\gamma$，对 $\dot x^\mu$ 偏导为 $-\gamma\eta_{\mu\nu}\dot x^\nu=-U_\mu$，这里 $U^\mu:=\dv*{x^\mu}{\tau}=\gamma\dot x^\mu$ 就是曲线的类时切矢，称\textbf{4-速}，且线长参数将导致它是单位切矢：$U^\mu U_\mu =-1$。
-$\dot x^\mu$ 的空间部分 $\dot{x}^i$ 称为\textbf{3-速}，对偶为 $\dot{x}_i=\eta_{ij}\dot{x}^j=\delta_{ij}\dot{x}^j$。
+如先前讨论预料，$\int\d\tau$ 极值结果就是直线，符合实验观测，作用量构造正确。
+注意 $\sqrt{-\eta_{\mu\nu}\dot x^\mu \dot x^\nu}=1/\gamma$，对 $\dot x^\mu$ 偏导为 $-\gamma\eta_{\mu\nu}\dot x^\nu=-U_\mu$，$U^\mu:=\dv*{x^\mu}{\tau}=\gamma\dot x^\mu$ 就是曲线的类时切矢，称\textbf{4-速}，线长参数将导致它是单位切矢：$U^\mu U_\mu =-1$。
+$\dot x^\mu$ 空间部分 $\dot{x}^i$ 称为\textbf{3-速}，对偶为 $\dot{x}_i=\eta_{ij}\dot{x}^j=\delta_{ij}\dot{x}^j$。
 由 $\dot x^0=1,\ddot x^0=0$ 得 $\dot{x}_\mu\ddot{x}^\mu=\dot{x}_i\ddot{x}^i$，则 $\dot U^\mu = \gamma\ddot x^\mu + \gamma^3\dot{x}_i\ddot{x}^i\dot x^\mu$。$\ddot{x}^i$ 称为\textbf{3-加速}。
 E-L 方程为
 \eq{
@@ -384,7 +384,7 @@ $p^\mu=\eta^{\mu\nu}p_\nu=m U^\mu$ 称为\textbf{4-动量}。上式即表示运�
 模方为 $A^\mu A_\mu=\gamma^4 \ddot{x}^i\ddot{x}_i+\gamma^6(\dot{x}^i \ddot{x}_i)^2$。
 固有系中 $\dot{x}^i=0$，故 4-加速等于固有系 3-加速。
 
-设质点走世界线 $L$。对它的物理量取坐标分量，相当于用坐标系测量，但若只关心 $o\in L$，实际上可用当时当地测量，而无需参考系和坐标系。设穿过 $o$ 的任意观者 $G$，$o$ 处具有 4-速 $Z^\mu$。$(o,Z)$ 称为一个\textbf{瞬时观者}(instantaneous observer)。原则上还可配备完整的正交归一的矢量 $\{e_I\}_{I=0}^3$，称为\textbf{标架}(tetrad)。
+设质点世界线 $L$。用坐标系测量其物理量获得坐标分量，但若只关心 $o\in L$，实际上可用直接测量法而无需参考系和坐标系。设穿过 $o$ 的任意观者 $G$，$o$ 处具有 4-速 $Z^\mu$。$(o,Z)$ 称为一个\textbf{瞬时观者}(instantaneous observer)。原则上还配备完整的正交归一矢 $\{e_I\}_{I=0}^3$，称为\textbf{标架}(tetrad)。
 惯性系 $\{x\}$ 下 $\delta^\mu_I = e_I^\mu$ 也是一种标架。
 与 $Z^\mu$ 正交的矢量称为 $Z^\mu$ 的\textbf{空间矢量}(spatial vector)。
 $L$ 的 4-速设 $U^\mu$ 关于 $(o,Z)$ 的 \textbf{3+1 分解}为 $U^\mu = A Z^\mu + w^\mu$，其中 $w^\mu$ 是空间矢量，则 $A=-U^\mu Z_\mu = -\eta_{\mu\nu}U^\mu\delta^\nu_0 = U^\mu\delta^0_\mu = U^0$。故 $L$ 在 $(o,Z)$ 所测的 Lorentz 因子为 $\gamma=-U^\mu Z_\mu$。空间分解为 $U^\mu - U^0 Z^\mu = U^\mu + U^\nu Z_\nu Z^\mu$ 可记 $h^\mu{}_\nu U^\nu$，
@@ -392,7 +392,7 @@ $L$ 的 4-速设 $U^\mu$ 关于 $(o,Z)$ 的 \textbf{3+1 分解}为 $U^\mu = A Z^
 称为\textbf{投影映射}(projection map)。
 $h^\mu{}_\nu U^\nu$ 时间分量为零，空间分量为 $U^i=\gamma\dot x^i$，因此可把 $h^\mu{}_\nu U^\nu/(-U^\mu Z_\mu)$ 作为 $Z^\mu$ 所测 3-速。若 $U^\mu=Z^\mu$，则称 $(o,Z)$ 是 $L$ 在 $o$ 的\textbf{瞬时固有观者}。固有系就是处处设置瞬时固有观者。
 
-由对称性，$p_\mu=\pdv*{L}{\dot x^\mu}$ 的分量解释为能量、动量。$Z^\mu$ 所测\textbf{能量}、\textbf{3-动量}分别为
+由时空对称性，$p_\mu=\pdv*{L}{\dot x^\mu}$ 的分量解释为能量、动量。$Z^\mu$ 所测\textbf{能量}、\textbf{3-动量}为
 \[E=p^0=-p^\mu Z_\mu=p_i \dot{x}^i-L=\gamma m,\quad \bm p^\mu = p^\mu - E Z^\mu.\]
 以 $Z$ 为惯性系，4-动量可写作 $p^\mu=\gamma m \dot x^\mu=E\dot x^\mu=(E,\bm p)$。
 $E=\gamma m$ 是著名的\textbf{质能方程}。
@@ -581,7 +581,7 @@ Cartan 注意到，逆变矢量场总相切于一族曲线，反之也可用曲�
 这构成线性代数、现代微分几何的基石，称为\textbf{映射语言}，详见 \S\ref{sec:manifold} 或 \S\ref{appx:manifold}。
 很多人因其语言之优雅，成了 Cartan 及其后世之信徒，常声称其优势在于无需借助坐标，即 Cartan 关于矢量的定义是几何的、坐标无关的。这一论断当然过分夸张。
 这种所谓“坐标无关”，我们给出准确陈述：\textbf{坐标独立性}(coordinate independence)或\textbf{坐标选择无关}，从而支撑了物理上的坐标冗余性。
-但对于赝张量，映射语言需要将其强行定义为“坐标系依赖的张量”，非常累赘，分量语言反成聪明的选择。唯遇到歧义或能简化推导时，才讨论映射语言。
+但对赝张量，映射语言需将其强行定义为“坐标系依赖”张量，非常累赘，分量语言反成明智之选。唯遇歧义或能简化推导时才讨论映射语言。
 坐标变换的链式法则和全微分为
 \[\pdv{\xi^\alpha}=\pdv{x^\mu}{\xi^\alpha}\pdv{x^\mu},\quad \d\xi^\beta = \pdv{\xi^\beta}{x^\mu} \d x^\mu.\]
 这可看做矢量的展开关系。按照映射语言，$\p_\alpha:=\pdv*{\xi^\alpha}$ 是切矢，称为系 $\{\xi\}$ 的第 $\alpha$ 个\textbf{坐标基矢}。它在系 $\{x\}$ 的 $\mu$ 分量为 $\p_\alpha^\mu:=\pdv*{x^\mu}{\xi^\alpha}$，对应的曲线族参数 $x^\mu(\xi)$ 就是坐标变换。
@@ -589,23 +589,24 @@ Cartan 注意到，逆变矢量场总相切于一族曲线，反之也可用曲�
 $\pdv*{\xi^\alpha}$ 坐标分量变换为 $\pdv*{x'^\mu}{\xi^\alpha}=\pdv{x'^\mu}{x^\nu}\pdv*{x^\nu}{\xi^\alpha}$。
 注意 $\{x\}$ 的 $0$ 坐标基在 $\{x\}$ 下表为 $\delta^\mu_0$，变换到另一系 $\{x'\}$ 为 $\pdv*{x'^\mu}{t}$。$\delta^\mu_\nu,\pdv*{x'^\mu}{t}$ 都是张量但 $\delta^\mu_0$ 不是。
 取闵氏度规和惯性系 $\{y\}$，则惯性系 $\{x\}$ 坐标基的内积处处为$\eta_{\mu\nu}\pdv{y^\mu}{x^\alpha}\pdv{y^\nu}{x^\beta}=\eta_{\alpha\beta}$，可见 Poincaré 变换的正交性 $|\Lambda|=1$ 等价为惯性系 $\{x\}$ 的正交归一性。
-$\d\xi^\beta$ 的展开分量为 $\pdv*{\xi^\beta}{x^\mu}$，由 Jacobi 矩阵可逆性，$\pdv*{\xi^\beta}{x^\mu}$ 与 $\pdv*{x^\mu}{\xi^\alpha}$ 互逆，故 $\d\xi^\beta$ 可称\textbf{对偶坐标基}。Cartan 用多重映射定义张量，从而张量可用坐标基、对偶坐标基展开，等价为变换律语言。可见度规是\emph{指定好的}对称、分量矩阵可逆的 (0,2)-张量，$g_{\mu\nu}\d x^\mu\d x^\nu$ 实质是坐标基展开。
-考虑任意的坐标变换，线元将保持二次型
+$\d\xi^\beta$ 的展开分量为 $\pdv*{\xi^\beta}{x^\mu}$，由 Jacobi 矩阵可逆性，$\pdv*{\xi^\beta}{x^\mu}$ 与 $\pdv*{x^\mu}{\xi^\alpha}$ 互逆，故 $\d\xi^\beta$ 可称\textbf{对偶坐标基}。Cartan 用多重映射定义张量，从而张量可用坐标基、对偶坐标基展开，等价为变换律语言。可见度规是\emph{已指定的}对称、分量矩阵可逆 (0,2)-张量，$g_{\mu\nu}\d x^\mu\d x^\nu$ 实质是坐标基展开。
+考虑任意坐标变换，线元将保持二次型
 \eq{
     g_{\mu\nu}\d x^\mu\d x^\nu=g'_{\gamma\sigma}\d x'^\gamma\d x'^\sigma\iff
 \tcbhighmath{g'_{\gamma\sigma}= g_{\mu\nu}\pdv{x^\mu}{x'^\gamma}\pdv{x^\nu}{x'^\sigma}.}
 }
 并且默认\textbf{Gauss 假设}：对任意点存在局部的坐标系，使线元在该点、该系表为广义勾股定理，即 $(g_{\mu\nu})$ 表为广义单位阵 $\diag(\pm1,\cdots,\pm1)$。因此线元一定是二次型，不研究 $\d\ell=(|\d x|^k+|\d y|^k)^{1/k}$。
 由于上式是合同变换，则任意系的分量矩阵都将保持可逆。
-注意，由 $g_{\mu\nu}$ 变换可知 $\pdv*{x^\mu}{\xi^\alpha}$ 的度规对偶 $g_{\mu\nu} \pdv*{x^\mu}{\xi^\alpha} = g'_{\mu\nu} \pdv*{\xi^\mu}{x^\alpha}\ne \pdv*{\xi^\mu}{x^\alpha}$ 不等于对偶基。
+注意，$\pdv*{x^\mu}{\xi^\alpha}$ 的度规对偶 $g_{\mu\nu} \pdv*{x^\mu}{\xi^\alpha} = g'_{\mu\nu} \pdv*{\xi^\mu}{x^\alpha}\ne \pdv*{\xi^\mu}{x^\alpha}$ 不等于对偶基。
 
 广义不变性、等效原理共同决定引力耦合方式。
 任点 $X$ 存在相应局域惯性系 $\{\xi_X\}$ 使
-$\d\tau |_{x=X} = (-\eta_{\alpha\beta}\d\xi_X^\alpha\d\xi_X^\beta)^{1/2} |_{x=X}$，变换到任意坐标系 $\{x\}$：
+$\d\tau^2|_{x=X} = -\eta_{\alpha\beta}\d\xi_X^\alpha\d\xi_X^\beta |_{x=X}$。
+整体积分所遍历的坐标系不应随积分点而改变，但 $\xi_X$ 却要不断重新选取，故需收纳进从任意 $\{x\}$ 出发定义的量，并能满足协变性：
 \eq{\label{eq:metric}
-    g_{\mu\nu}(x):= \eta_{\alpha\beta}e^\alpha_\mu(x) e^\beta_\nu(x),\quad e^\alpha_\mu(X) = \pdv{\xi_X^\alpha}{x^\mu}\Big|_{x=X},\quad \d\tau |_{x=X} = \sqrt{-g_{\mu\nu}(X)\d x^\mu\d x^\nu}.
+    g_{\mu\nu}(x):= \eta_{\alpha\beta}e^\alpha_\mu(x) e^\beta_\nu(x),\quad e^\alpha_\mu(X) = \pdv{\xi_X^\alpha}{x^\mu}\Big|_{x=X},\quad \d\tau^2 |_{x=X} = -g_{\mu\nu}(X)\d x^\mu\d x^\nu|_{x=X}.
 }
-$e^\alpha_\mu(x)$ 称\textbf{余标架场}，$g_{\mu\nu}$ 称为\textbf{时空度规}或\textbf{Lorentz 度规}。自由落体质点的作用量于是写作
+$e^\alpha_\mu$ 称\textbf{余标架场}，$g_{\mu\nu}$ 称\textbf{Lorentz 时空度规}。自由落体质点的作用量于是写作
 \eq{
 \tcbhighmath{
     S=-m\int\d\tau=-m\int\sqrt{-g_{\mu\nu}\d x^\mu \d x^\nu}.
@@ -614,11 +615,10 @@ $e^\alpha_\mu(x)$ 称\textbf{余标架场}，$g_{\mu\nu}$ 称为\textbf{时空�
 考虑粒子系统。第 $n$ 条粒子世界线记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$。
 $\{x\}$ 测量粒子 $n$ 的 Lorentz 因子为 $\gamma_n=u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{\gamma_n}$。
 将质点系推广为流体表述就能将语言统一为场论。
-设无引力时的拉氏量 $\Lag$。$\{\xi_X\}$ 下被积量为 $\d[4]\xi_X|_{x=X}\Lag(X)$。
-为了满足不变性，尝试用度规吸收掉行列式。
-记度规在 $\{x\}$ 系的行列式是 $g:=\det(g_{\mu\nu})$。对度规定义取行列式有
-\[g(X)=\det(\eta_{\alpha\beta})\det\big(e^\alpha_\mu(X)\big)\det(e^\beta_\nu(X))=-\det(e^\beta_\nu(X))^{2},\]
-可见 $g$ 虽与坐标选择有关，但一定保号，即引力度规的行列式总是负的，无关号差。由变换固有性（或只关心绝对值），$\d[4]\xi_X|_{x=X} = \d[4]{x} \det\big(e^\beta_\nu(X)\big) = \d[4]{x}\sqrt{-g(X)}$。
+设无引力时的拉氏量 $\Lag$。$\{\xi_X\}$ 下 $X$ 处被积量为 $\d[4]\xi_X|_{x=X}\Lag(X)$。
+同理，尝试用度规吸收掉 $\xi_X$。
+度规在 $\{x\}$ 的行列式是 $g:=\det(g_{\mu\nu})=\det(\eta_{\alpha\beta})\det\big(e^\alpha_\mu\big)\det\big(e^\beta_\nu\big)=-e^2$，标架行列式为 $e:=\det\big(e^\alpha_\mu\big)$。
+可见 $g$ 虽与坐标选择有关，但一定保号，即引力度规的行列式总是负的，无关号差。由变换固有性（或只关心绝对值），$\d[4]\xi_X|_{x=X} = \d[4]{x}|_{x=X} e(X) = \d[4]{x}|_{x=X}\sqrt{-g(X)}$。
 $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。
 离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{分布}(distribution)。}：
 \eq{
@@ -705,7 +705,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 其中 $U^\lambda := \dv*{x^\lambda}{\tau}$ 是任意系 4-速。
 规定 $\dot m = 0$，则 
 \[\dot p_\kappa = mg_{\kappa\nu}\dot U^\nu + mg_{\kappa\nu,\mu} \dot x^\mu U^\nu,\quad \pdv{L}{x^\kappa}=\frac{1}{2}m\frac{g_{\mu\nu,\kappa}\dot x^\mu\dot x^\nu}{\sqrt{-g_{\mu\nu}\dot x^\mu\dot x^\nu}}=\frac{1}{2}mg_{\mu\nu,\kappa}\dot x^\mu U^\nu.\]
-代入 E-L 方程后约去 $m$，用 $g^{\kappa\lambda}$ 缩并，乘以 $\gamma=\dv{t}{\tau}$ 得\textbf{自由落体方程}
+代入 E-L 方程后约去 $m$，用 $g^{\kappa\lambda}$ 缩并，乘以 $\gamma=\dv*{t}{\tau}$ 得\textbf{自由落体方程}
 \eq{\label{eq:general-coordinate}
     \dv{U^\lambda}{\tau}+\frac 12g^{\kappa\lambda}\left(2g_{\kappa\nu,\mu}-g_{\mu\nu,\kappa}\right)U^\mu U^\nu=0.
 }
