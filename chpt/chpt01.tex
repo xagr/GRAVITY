@@ -611,7 +611,7 @@ $\d\xi_p^\alpha|_p$ 是 $\{\xi_p\}$ 对偶坐标基在 $p$ 处的取值。
 }
 $g_{\mu\nu}$ 称\textbf{Lorentz 时空度规}。
 标架场 $e_\alpha = e_\alpha^\mu\p_\mu$ 是 $e^\alpha$ 的对偶，即逐点选取 $\{\xi_p\}$ 坐标基 $e_\alpha|_p = \p/{\p\xi_p^\alpha}|_p$ 光滑地拼出整个标架场，分量是 $e_\alpha^\mu(p)={\p x^\mu}/{\p\xi_p^\alpha}|_p$。由对偶性可知 $g_{\mu\nu}e^\mu_\alpha e^\nu_\beta=\eta_{\alpha\beta}$，故的确处处\emph{正交归一}。
-场论做法是相似的。设无引力时的拉氏量 $\Lag$。$\{\xi_p\}$ 下 $p$ 处被积量为 $\d[4]\xi_p|_p\Lag(p)$。
+场论做法是相似的。$\{\xi_p\}$ 下 $p$ 处拉氏形式为 $\d[4]\xi_p|_p\Lag(p)$，其中 $\Lag$ 也局域恢复狭义相对论。
 同理尝试用度规吸收掉 $\xi_p$。
 度规在 $\{x\}$ 的行列式是 $g:=\det(g_{\mu\nu})=\det(\eta_{\alpha\beta})\det\big(e^\alpha_\mu\big)\det\big(e^\beta_\nu\big)=-e^2$，标架行列式为 $e:=\det\big(e^\alpha_\mu\big)$。
 可见 $g$ 虽与坐标选择有关，但符号总是负的，无关号差。由变换固有性或只关心绝对值，$\d[4]\xi_p|_p = \d[4]{x}|_p e(p) = \d[4]{x}|_p\sqrt{-g(p)}$。
@@ -647,7 +647,7 @@ $g_{\mu\nu}\d x^\mu \d x^\nu$ 具有广义不变性。绝对对象 $\eta_{\mu\nu
 故广义不变性、等效原理一定是一种动力学对称性，它约束的是引力相互作用。
 结合等效原理，我们知道 $g_{\mu\nu}$ 所关乎的物质状态是能量，也就存在物质激发引力场的定量关系，称为\textbf{引力场方程}或\textbf{场方程}。故除了与其它物质场的耦合 $\Lag_M\sqrt{-g}$，还须加入引力场的自身耦合 $\Lag_G\sqrt{-g}$ 来代表自由引力场，将总作用量变分求出关于 $g_{\mu\nu}(x)$ 的二阶非线性偏微分方程组。
 
-考察粒子在引力场中的具体运动规律。
+先考察粒子在引力场中的具体运动规律。
 由 $L=-m\sqrt{-g_{\mu\nu}\dot x^\mu\dot x^\nu}$ 得正则动量
 \[p_\kappa=\pdv{L}{\dot x^\kappa} = \frac{mg_{\kappa\lambda}\dot x^\lambda}{\sqrt{-g_{\mu\nu}\dot x^\mu\dot x^\nu}} = mg_{\kappa\lambda}U^\lambda.\]
 其中 $U^\lambda := \dv*{x^\lambda}{\tau}$ 是任意系 4-速。
@@ -935,7 +935,7 @@ $T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 
 在弱场意义下，若 $h_{\mu\nu,0}\approx 0$ 且场源物质与试验质点的运动均低速，则称\textbf{Newton 极限}。新理论应在这一极限下还原回 Newton 引力，才认为是成功的理论，并确定出所需的耦合常数。
 考虑测试质点 $U^\mu=\gamma(1,\dot{\bm x})$，由归一性知 $\gamma = 1/
 \sqrt{-g_{00}-2g_{0i}\dot x^i-g_{ij}\dot x^i\dot x^j}=1+O(h,\dot{\bm x}^2)$，故 $U^\mu\simeq\delta^\mu_0+O(h,\dot{\bm x})$。即在弱场低速极限下近似与时轴相切，$U$ 零阶上是 $\p_{t}$。
-由于 $\{^{\lambda}_{\mu\nu}\}^{(1)}=O(h)$，运动方程为 $\dv*{U^\mu}{\tau}=-\{_{00}^\mu\}^{(1)} + O(h^2) \approx \frac 12 \eta^{\mu\nu} h_{00,\nu} + O(h^2)$（最后一步是因为 $h_{\mu\nu,0}\approx 0$），即得 $\ddot{x}^i\approx\frac 12 \delta^{ij} h_{00,j}$。引力势在 Newton 第二定律 $\ddot{x}^i=-\p^i\phi$ 中出现，得
+由于 $\{^{\lambda}_{\mu\nu}\}^{(1)}=O(h)$，运动为 $\dv*{U^\mu}{\tau}=-\{_{00}^\mu\}^{(1)} + O(h^2) \approx \frac 12 \eta^{\mu\nu} h_{00,\nu} + O(h^2)$（最后一步是因为 $h_{\mu\nu,0}\approx 0$），得 $\ddot{x}^i\approx\frac 12 \delta^{ij} h_{00,j}$。引力势在 Newton 第二定律 $\ddot{x}^i=-\p^i\phi$ 中出现，故
 \eq{\label{eq:h-g-phi}
     h_{00}=-2\phi,\quad g_{00}=-(1+2\phi),
 }
@@ -1528,11 +1528,13 @@ $\d s^2=0$ 即 $t=\pm\left(r+2M\ln|r-2M|\right)+C$。
 连续介质模型包括如岩石的刚性(rigid)物质，即固体(solid)，亦包括如气体、液体的可流物质，即流体。考察任意微小界面，两侧的流体微元可互相挤压、拉伸，固体若欲保持坚硬，不能有沿界面方向的相对滑动。流体中，阻碍滑动的切应力远小于垂直于界面的正应力。相对论宇观下，正应力显著大到连固体也会流动，便难有固体与流体之别，都统一在流体描述下。
 流体描述是大量粒子离散系统的连续极限，对微观量进行系综平均或粗粒化，就得到宏观量。常用对称能动张量 $T^{\mu\nu}$、\textbf{粒子数流}(flux) $N^\mu$、Euler 4-速 $U^\mu$。先不具体定义，看作三种任意对象，仅要求 $T^{\mu\nu}$ 对称、$U^\mu$ 归一。
 $N^\mu$ 沿 $U^\mu$ 分解为 $N^\mu=n U^\mu + \bm N^\mu$，$n=-N^\nu U_\nu$ 是\textbf{共动数密度}，$\bm N^\mu=h^\mu{}_\nu N^\nu$ 称扩散流。
-同理任意对称张量分解为
+无论微观动理如何，宏观能动张量总可沿宏观运动分解。按推导 \eqref{eq:projection} 的办法，或直接由最小耦合，可知投影映射仍为 $\delta^\mu_\nu + U^\mu U_\nu$，故任意对称张量分解为（考虑弯曲时空）
 \eq{
-T^{\mu\nu}=\varepsilon U^\mu U^\nu+2U^{(\mu}q^{\nu)}+ph^{\mu\nu}+\Pi^{\mu\nu},
+T^{\mu\nu}=\varepsilon U^\mu U^\nu+2U^{(\mu}q^{\nu)}+ph^{\mu\nu}+\Pi^{\mu\nu},\quad h^{\mu\nu} = g^{\mu\nu} + U^\mu U^\nu.
 }
-其中 $\varepsilon= (-U_\alpha)(-U_\beta)T^{\alpha\beta} = T^{\mu\nu}U_\mu U_\nu$ 就是\textbf{共动能量密度}；$q^\nu=-U_\alpha h^\nu{}_{\beta}T^{\alpha\beta}$ 就是固有能流密度或热流；剩下 $P^{\mu\nu}=h^\mu{}_{\alpha}h^\nu{}_{\beta}T^{\alpha\beta}$ 是空间张量（任意指标与 $U^\mu$ 缩并为零），而三维对称张量总可迹分解 $ph^{\mu\nu}+\Pi^{\mu\nu}$，后者是无迹部分 $\pi^\mu{}_\mu=0$。由$h^{\mu\nu}=\eta^{\nu\lambda}h^\mu{}_\lambda=\eta^{\mu\nu}+U^\mu U^\nu$ 得 $h_{\mu\nu}T^{\mu\nu}=h_{\mu\nu}P^{\mu\nu}=P^\mu{}_\mu=3p$，故 $p=\frac13h_{\mu\nu}T^{\mu\nu}$。
+其中 $\varepsilon= (-U_\alpha)(-U_\beta)T^{\alpha\beta} = T^{\mu\nu}U_\mu U_\nu$ 就是\textbf{共动能量密度}；$q^\nu=-U_\alpha h^\nu{}_{\beta}T^{\alpha\beta}$ 就是固有能流密度或热流；剩下 $P^{\mu\nu}=h^\mu{}_{\alpha}h^\nu{}_{\beta}T^{\alpha\beta}$ 是空间张量（任意指标与 $U^\mu$ 缩并为零），而三维对称张量总可迹分解 $ph^{\mu\nu}+\Pi^{\mu\nu}$，后者是无迹部分 $\pi^\mu{}_\mu=0$。
+%% 弯曲 or 平直？
+而 $h_{\mu\nu}T^{\mu\nu}=h_{\mu\nu}P^{\mu\nu}=P^\mu{}_\mu=3p$，故 $p=\frac13h_{\mu\nu}T^{\mu\nu}$。
 共动系中 $U^\mu=\delta^\mu_0$，则 $N^0=n$， $q^0=h^{0\mu}=\Pi^{0\mu}=0$，$T^{00}=\varepsilon,T^{0i}=q^i,T^{ij}=p\delta^{ij}+\Pi^{ij}$，$p=T^i{}_i/3$。
 各向同性就是空间旋转对称，一个三维矩阵要满足各向同性，就等价为正比于单位阵，故 $p h^{\mu\nu}$（共动系表为 $p\delta^{ij}$）就称\textbf{各向同性应力}；各向异性项 $\Pi^{\mu\nu}$ 称\textbf{剪切应力}。
 之后会证明，局域平衡的经典稀薄气体，按照相对论性能量均分定理可得气体状态方程 $p=nk_B T$。
@@ -1543,7 +1545,7 @@ $U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\
 在 Laudau 共动系中 $T^{0i}=q^i=0$。
 若流体满足 $q^\mu=0$ 和（共动系）各向同性 $\Pi^{\mu\nu}=0$，则可表为
 \eq{
-    T^{\mu\nu} = \varepsilon U^\mu U^\nu + p h^{\mu\nu} =  \tcbhighmath{(\varepsilon+p)U^\mu U^\nu + p\eta^{\mu\nu}.}
+    T^{\mu\nu} = \varepsilon U^\mu U^\nu + p h^{\mu\nu} =  \tcbhighmath{(\varepsilon+p)U^\mu U^\nu + p g^{\mu\nu}.}
 }
 原则上总可取 Laudau 标架使 $q^\mu=0$，故比较微妙。
 将下述情况称为“无热流”：若流体的确能定义 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不能定义，比如光子气，仅要求取 Laudau 标架使 $q^\mu=0$ 即可。
@@ -1553,11 +1555,10 @@ $U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\
 
 $\varepsilon,p$ 的关系称\textbf{物态方程}，具体情况需要研究微观动理。
 考虑最简单的\textbf{质点气}，即流体由大量微观有质粒子组成。
-
+以下只考虑平直时空。
+将 $\sum_n {p^\mu_n p^\nu_n}\delta_n /E_n =: \hat T^{\mu\nu}$ 记作\textbf{微观能动张量}。
 $m_n$ 可强调地称\textbf{固有质量}。
 注意本节要区分“固有”“共动”二字，前者代表微观数据，后者代表宏观 $U^\mu$。
-
-
 \textbf{微观粒子数流}为 Lorentz 矢量
 \eq{
     \hat N^\mu := \sum_n \frac{p_n^\mu}{E_n} \delta_n = \sum_n\int\d{\tau_n} u^\mu_n\delta^4_n.
@@ -1599,6 +1600,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 注意 $n\in c$ 可多于二体，但就算只考虑二体也没关系，因为瞬时模型其实使三体碰撞在相空间中零测，瞬时碰撞\emph{几乎}是二体碰撞。
 总之，瞬时定域碰撞模型说明，虽然耦合项原则上不能退化为零，但贡献的能动张量散度为零，介质场没有储存动量。
 
+考虑弯曲时空。
 将宏观守恒 $\p_\mu T^{\mu\nu} = 0$ 施以理想流体，沿 $-U_\nu$ 缩并得到时间分量，称能量方程
 \eq{
     -U_\nu\p_\mu( (\varepsilon+p) U^\mu U^\nu)-U^\nu\p_\nu p = (\varepsilon+p) \p_\mu U^\mu + U^\mu \p_\mu \varepsilon = 0.
@@ -1620,8 +1622,10 @@ k_BT\d{\mathfrak s}=p\d(\frac{1}{n})+\d(\frac{\varepsilon}{n}) = \frac{1}{n^2}(n
 (\varepsilon+p)U^\mu\p_\mu U^\lambda + (\eta^{\lambda\mu} + U^\lambda U^\mu)\p_\mu p=0.
 }
 \textbf{相对论性流体力学}(relativistic fluid dynamics)的基本框架就包括上述方程，以及流体模型的物态方程。
-上式对尘埃而言就是 $U^\mu\p_\mu U^\lambda = 0$，说明宏观运动的确化为单流直线。
-$(\varepsilon+p)$ 称为\textbf{惯性系数}，恢复 $c$ 为 $\frac{\varepsilon+p}{c^2}$，微观速度远小于 $c$ 时 $p \ll \varrho c^2$，故惯性系数退化为质量密度，便回到经典 Euler 方程 $\varrho\left(\pdv{t}+\bm u\cdot\grad\right)\bm u+\grad p=0$。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
+上式对尘埃而言就是 $U^\mu\p_\mu U^\lambda = 0$，说明宏观运动的确化为单流测地线。
+$(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $\frac{\varepsilon+p}{c^2}$，微观速度远小于 $c$ 时 $p \ll \varrho c^2$，故惯性系数退化为质量密度，便回到经典 Euler 方程 $\varrho\left(\pdv{t}+\bm u\cdot\grad\right)\bm u+\grad p=0$。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
+
+Newton 极限下流体微观随机速度远小于光速，因此 $p\ll \varepsilon$，$\varepsilon$ 退化为 $\varrho$。
 
 宏观经典流体\textbf{Fock-Dirac-Hawking 作用量}为
 \eq{
@@ -1705,7 +1709,7 @@ $R_{ij}=:\Lambda_{ij}+S_{ij}$，
 }
 再令 $u_2=u_3=0$ 就有 $\Lambda_{11}=\Lambda_{00}=\gamma, \Lambda_{01}=\Lambda_{01}=-\gamma u_1$，即二维增速变换，常记作 $\Lambda(\theta)$。鉴于此，任意 Lorentz 变换可用 $R_{1},R_{2}\in\mathrm{SO}(3)$ 表为 $R_{1} \Lambda(\theta) R_{2}$ 的形式。
 
-\section{进阶话题}
+\section{进阶内容}
 
 \subsection{Noether 定理}\label{sec:Noe}
 进行无穷小变换 $\Phi(x)\to\tilde\Phi(\tilde x)$，带来变化
@@ -2037,6 +2041,7 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\textbf{4-势}，规范自由性导致 $\varphi+C,\bm A+\grad f$ 的选取自由。整体对称性催生守恒电流，规范化催生电磁场。
 另一例子是 $\pi$ 介子场的\textbf{手征对称性}，对称荷为色荷，局域化得到强相互作用色场。实际上，引力也是规范场。
 
+若视之为新导数，则类似于协变导数 $\cd$，U(1) 不变性将偏导局域化为新导数。
 
 可对 $A^\mu$ 人为约定规范固定条件。比如\textbf{Lorenz 规范}\footnote{指丹麦物理学家 Ludvig Valentin Lorenz(1829-1891)。当然它又是 Lorentz 协变的，所以也可叫做 Lorentz 规范。二人名字的发音相同，容易混淆，需要注意 Lorentz 是荷兰的物理学家，相对论的奠基者之一。}
 \eq{
