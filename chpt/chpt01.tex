@@ -868,15 +868,15 @@ R_{\lambda\mu\nu\kappa} = 2g_{[\lambda|[\kappa,\nu]|\mu]} +g_{\sigma\rho}\left(\
 \eq{
 \{_{ \sigma\mu}^\sigma\}=\frac{g^{\sigma \kappa}}{2} \left( g_{\sigma \kappa,\mu}+ 2 g_{\mu [\kappa,\sigma]}\right)=\frac{g^{\sigma \kappa}}{2}   g_{\sigma\kappa,\mu}=\frac{\p_\mu g}{2g}=\frac{\p_\mu\sqrt{-g}}{\sqrt{-g}}=\p_\mu\ln\sqrt{-g},
 }
-再据 $g_{\mu\nu,\lambda}=2\{^\rho_{\lambda(\mu}\}g_{\nu)\rho}$ 得 $\p_\lambda(\sqrt{-g}g^{\mu\nu}) = \sqrt{-g}(\{_{ \sigma\lambda}^\sigma\}g^{\mu\nu}-2\{^\rho_{\lambda(\mu}\}g_{\nu)\rho})$，
+再据 $g_{\mu\nu,\lambda}=2\{^\rho_{\lambda(\mu}\}g_{\nu)\rho}$ 得 $\p_\lambda(\sqrt{-g}g^{\mu\nu}) = \sqrt{-g}(\{_{ \sigma\lambda}^\sigma\}g^{\mu\nu}-2\{^{(\mu}_{\lambda\rho}\}g^{\nu)\rho})$，
 从而
 \begin{align*}
     R\sqrt{-g}
 &=2\p_\lambda (\sqrt{-g} g^{\mu [\nu} \{_{\mu \nu}^{\lambda]}\} )+2\sqrt{-g}g^{\mu\nu} \{^\lambda_{\mu[\sigma}\}\{^\sigma_{\nu]\lambda}\}.
 \end{align*}
 全散度中包含 $\sqrt{-g},g^{\mu\nu},\{^\lambda_{\mu\nu}\}$，变分只涉及 $\var g^{\mu\nu},\var\{_{\mu\nu}^\lambda\}$。
-此边界项依据 $\var g=0,\p\var g=0$（等价为 $\var\{_{\mu\nu}^\lambda\}=0$）这两个条件，结合 Gauss 定理 \eqref{eq:Gauss} 而消除。
-换言之，相差边界项地有等效 $R_{\mu\nu} \simeq 2 \{^\lambda_{\mu[\sigma}\}\{^\sigma_{\nu]\lambda}\}$（只不过不是张量），
+此边界项依据 $\var g=0,\p\var g=0$（$\var\{_{\mu\nu}^\lambda\}=0$）这两个条件，结合 Gauss 定理 \eqref{eq:Gauss} 而消除。
+换言之，在作用量中相差边界项地有等效 $R \simeq 2g^{\mu\nu}\{^\lambda_{\mu[\sigma}\}\{^\sigma_{\nu]\lambda}\}$（右侧并非张量），
 故它其实仍可用 $\Lag(g,\p g)$ 的 E-L 方程 $\pdv*{\Lag}{g_{\mu\nu}}=\p_\lambda(\pdv*{\Lag}{g_{\mu\nu,\lambda}})$ 计算。
 更聪明的办法是按 $\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$ 三项分开处理。
 对行列式 $A=\det(A_{\mu\nu})$ 求导涉及\textbf{Jacobi 公式}：
@@ -888,7 +888,31 @@ R_{\lambda\mu\nu\kappa} = 2g_{[\lambda|[\kappa,\nu]|\mu]} +g_{\sigma\rho}\left(\
     \var g=gg^{\mu\nu}\var g_{\mu\nu}&=-g g_{\mu\nu}\var g^{\mu\nu},\quad \delta \sqrt{-g}=-\frac12\sqrt{-g}g_{\mu\nu}\var g^{\mu\nu}.\\
     \var\int\d[4]x\sqrt{-g}\,\Lag &= \int\d[4]x\sqrt{-g}\left(\fdv{\Lag}{g^{\mu\nu}} - \frac12 g_{\mu\nu}\Lag\right)\var g^{\mu\nu}.
 \end{align*}
-经硬算或利用下节方法知边界项 $\sqrt{-g} g^{\mu\nu}\var R_{\mu\nu}=2\p_\lambda(\sqrt{-g} g^{\mu [\nu} \delta \{_{\mu \nu}^{\lambda]}\})$，消除，则
+为简便，记 $H^{\mu\nu}:=\sqrt{-g}g^{\mu\nu}$，由前述公式有
+$
+\p_\lambda H^{\mu\nu}
+=H^{\mu\nu}\{^\sigma_{\sigma\lambda}\}
+-2H^{\rho(\mu}\{^{\nu)}_{\lambda\rho}\},
+\p_\nu H^{\mu\nu}
+=-H^{\rho\sigma}\{^\mu_{\rho\sigma}\}
+$。
+直接对 Ricci 张量变分，利用克氏符的下指标对称性及哑指标轮换，得
+\begin{align*}
+H^{\mu\nu}\var R_{\mu\nu}
+&=H^{\mu\nu}(\p_\lambda\var\{^\lambda_{\mu\nu}\}
+-\p_\nu\var\{^\lambda_{\mu\lambda}\})+
+(H^{\mu\nu}\{^\sigma_{\sigma\lambda}\}
+-2H^{\rho(\mu}\{^{\nu)}_{\lambda\rho}\})\var\{^\lambda_{\mu\nu}\}
++H^{\rho\sigma}\{^\mu_{\rho\sigma}\}
+\var\{^\lambda_{\mu\lambda}\}\\
+&=H^{\mu\nu}(\p_\lambda\var\{^\lambda_{\mu\nu}\}
+-\p_\nu\var\{^\lambda_{\mu\lambda}\})
++(\p_\lambda H^{\mu\nu})\var\{^\lambda_{\mu\nu}\}
+-(\p_\nu H^{\mu\nu})\var\{^\lambda_{\mu\lambda}\}\\
+&=\p_\lambda(H^{\mu\nu}\var\{^\lambda_{\mu\nu}\})
+-\p_\nu(H^{\mu\nu}\var\{^\lambda_{\mu\lambda}\})=2\p_\lambda(\sqrt{-g}g^{\mu[\nu}\var\{^{\lambda]}_{\mu\nu}\}).
+\end{align*}
+故 $\sqrt{-g}g^{\mu\nu}\var R_{\mu\nu}$ 为全散度项，可在上述边界条件下消除。则
 \eq{\tcbhighmath{\var\int\d[4]x\sqrt{-g}\, R 
 \simeq\int \d[4]x\sqrt{-g}\, \left(R_{\mu\nu}-\frac 12 g_{\mu\nu} R\right) \var g^{\mu\nu}.}}
 称 $G_{\mu\nu}=R_{\mu\nu}-\frac 12 g_{\mu\nu} R$ \textbf{Einstein 张量}。还可有 $G:=g^{\mu\nu}G_{\mu\nu}=R-\frac{1}{2}\delta^\mu_\mu R=-R\Rightarrow R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G$。这里没有引入物质场，因此自由引力场在最小耦合意义上满足 $G_{\mu\nu}=0$ 即 $R_{\mu\nu}=0$，称\textbf{真空方程}(vacuum equation)。闵氏度规显然是一个解。
@@ -920,8 +944,8 @@ R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G=\kappa\left(T_{\mu\nu}-\frac12 g_{\m
 可见 $T^{00}$ 是\textbf{能量密度}，$T^{0i}=T^{i0}$ 是\textbf{动量密度}或\textbf{能流密度}，$T^{ij}$ 是\textbf{动流密度}或\textbf{应力张量}。
 $T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 4-动流密度。
 
-如果引力足够弱，$h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 为小量，即 $|h_{\mu\nu}|\ll 1$，就能在 $\eta_{\mu\nu}$ 的近似惯性系下将引力解释为 $h_{\mu\nu}$，此称\textbf{线性近似}。
-比如场源质量较小时，或考虑孤立场源在无穷远处的引力。
+若引力足够弱，$h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 为小量，即 $|h_{\mu\nu}|\ll 1$，就能在 $\eta_{\mu\nu}$ 的近似惯性系下将引力解释为 $h_{\mu\nu}$，此称\textbf{线性近似}。
+比如源质量较小时或考虑孤立源在无穷远处的引力。
 度规逆满足 $g^{\mu\nu}g_{\nu\lambda}=\delta^\mu_\lambda$，假设 $g^{\mu\nu} = \eta^{\mu\nu} + k^{\mu\nu}$。记 $h^{\mu\nu} := \eta^{\alpha\mu}\eta^{\beta\nu}h_{\alpha\beta}$，
 代入有 $k^{\mu\nu} = -h^{\mu\nu} + O(h^2)$，因此一阶上 $g^{\mu\nu} = \eta^{\mu\nu} - h^{\mu\nu}$。由于所考虑的物理量 $T^{\cdots}$ 几乎使用 $h_{\mu\nu}$ 构造，属于 $O(h)$，因此升降指标 $g_{\mu\nu} T^{\nu\cdots} = \eta_{\mu\nu} T^{\nu\cdots} + O(h^2)$，即相当于用 $\eta_{\mu\nu}$ 升降。这包括 $h_{\mu\nu}$ 自身的升降，当然例外也正是 $g^{\mu\nu} \ne \eta^{\alpha\mu}\eta^{\beta\nu}g_{\alpha\beta}$。
 考虑无穷小变换或单参微分同胚 $\delta x^\mu=x'^\mu-x^\mu=\epsilon^\mu(x)$，则（以下均省略 $O(\epsilon^2)$）
@@ -931,15 +955,15 @@ $T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 
     \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) \im \bar\var h_{\mu\nu} = - (\p_\mu \epsilon_\nu + \p_\nu \epsilon_\mu).
 }
 第二步是注意 $\bar\var\eta_{\mu\nu}=0,\p_\rho \eta_{\mu\nu} = 0$ 并省略 $O(\epsilon h)$。
-此即 $h_{\mu\nu}$ 规范变换。$h_{\mu\nu}$ 当然不是 Lorentz 张量，这也可理解为 Lorentz 变换加上规范补偿项，类似于 $A^\mu$ 的情形。
-在弱场意义下，假若物质\textbf{低速}，即 $h_{\mu\nu,0}=0$ 且试验质点近似静止。总称\textbf{Newton 极限}。故若广义相对论能还原回 Newton 引力，就可认为这是成功的引力理论。从而，可在这一情形确定出广义相对论所需的耦合常数。
-弱场给出线性克氏符
+此即 $h_{\mu\nu}$ 规范变换。$h_{\mu\nu}$ 当然\emph{不是} Lorentz 张量，变换是 Lorentz 变换加上规范补偿项(compensation)。
+线性克氏符为
 \eq{
     \{^\rho_{\mu\nu}\}^{(1)} = \frac{1}{2} \eta^{\rho\lambda} (\p_\mu h_{\nu\lambda} + \p_\nu h_{\mu\lambda} - \p_\lambda h_{\mu\nu}) = O(h).
 }
 故曲率中克氏符乘积项为 $O(h^2)$，只剩下偏导部分 $R^{(1)}_{\mu\nu\rho\sigma} = 2h_{[\mu|[\sigma,\rho]|\nu]}$。
-做规范变换 $h_{\mu\nu} \to h_{\mu\nu} + \p_\mu \xi_\nu + \p_\nu \xi_\mu$ 下，容易发现 $\xi$ 项全部消失，故具有规范不变性，说明曲率在地位上完全等价于电磁学的 $F_{\mu\nu}$。
+做规范变换 $h_{\mu\nu} \to h_{\mu\nu} + \p_\mu \xi_\nu + \p_\nu \xi_\mu$ 下，容易发现 $\xi$ 项全部消失，故具有规范不变性。
 可见，微分同胚不变性、等效原理引入的规范场是 $h_{\mu\nu}$。
+在弱场意义下，假若物质\textbf{低速}，即 $h_{\mu\nu,0}=0$ 且试验质点近似静止，则总称\textbf{Newton 极限}。在这一近似中，广义相对论应当还原回 Newton 引力，才可认为是成功的理论，并确定出广义相对论所需的耦合常数。
 取坐标系使 $U^\mu$ 与时轴相切，取坐标基 $T=\pdv*{t}$，由归一性知
 \eq{
     U^\mu={T^\mu}/{\sqrt{-T_\mu T^\mu}},
@@ -951,8 +975,8 @@ $T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 
 }
 其中规定 $h_{\mu\nu},\phi$ 在无穷远处均衰减至零。
 由 $h_{00}=-2\phi$ 和 $R^{(1)}_{\mu\nu}$ 得 $R_{00}=-\frac 12 \nabla^2 h_{00}=\nabla^2\phi$。
-Newton 极限下场源 $\sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的速度也远小于光速。
-于是低速共动观者为 $U^\mu=\delta^\mu_0$，得 $T_{00}=\sum_n m_n \delta_n=:\varrho$。由前文知 $R=-G=-\kappa T=\kappa\varrho$。取 $R_{00}-\frac{1}{2}\eta_{00} R = \kappa T_{00}$（$h_{00} R$ 是 $O(h^2)$），得 $\nabla^2\phi-\frac 12 (-1)\kappa \varrho=\kappa\varrho$，于是 $\nabla^2\phi = \frac{\kappa}{2}\varrho$，
+场源 $\sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 在 Newton 极限下速度也远小于光速。
+低速共动观者为 $U^\mu=\delta^\mu_0$，得 $T_{00}=\sum_n m_n \delta_n=:\varrho$。而 $R=-G=-\kappa T=\kappa\sum_n m_n \delta_n/\gamma_n\approx\kappa\varrho$。取 $R_{00}-\frac{1}{2}\eta_{00} R = \kappa T_{00}$（$h_{00} R$ 是 $O(h^2)$），得 $\nabla^2\phi-\frac 12 (-1)\kappa \varrho=\kappa\varrho$ 即 $\nabla^2\phi = \frac{\kappa}{2}\varrho$，
 这正是 Newton 引力的 Poisson 方程，其实验确定出 $\kappa=8\pi$，则
 \eq{
 \tcbhighmath{
@@ -1785,7 +1809,7 @@ $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\te
     \p_\mu A^\mu =0.
 }
 这种 $A^\mu$ 总是存在的，因为对任意 $\p^\mu A_\mu \ne 0$ 的 $A^\mu$，总可构造 $\tilde A_\mu = A_\mu + \p_\mu f$ 且 $\square f=\p^\mu\p_\mu f=-\p^\mu A_\mu $（这里 $\square=\p^\mu\p_\mu = -\p_t^2 + \nabla^2$ 为 d'Alembert 算子，$\nabla^2$ 为 Laplace 算子），即可有 $\p^\mu \tilde A_\mu =0$。“$\square f =$\,常数”的非零解存在且甚多。
-若选择 $\p_\mu A^\mu=0$，由于这是 Lorentz 标量，那 $A^\mu$ 当然是 Lorentz 矢量。然而也可采取\textbf{Coulomb 规范} $\div\bm A=\p_iA^i=0$，为使新系中 $\p'_iA'^i=0$，变换必形如 $A'^\mu(x') = \Lambda^\mu{}_\nu A^\nu(x) + \p'^\mu\Omega(x')$，伴随着规范补偿项(compensation)。
+若选择 $\p_\mu A^\mu=0$，由于这是 Lorentz 标量，那 $A^\mu$ 当然是 Lorentz 矢量。然而也可采取\textbf{Coulomb 规范} $\div\bm A=\p_iA^i=0$，为使新系中 $\p'_iA'^i=0$，变换必形如 $A'^\mu(x') = \Lambda^\mu{}_\nu A^\nu(x) + \p'^\mu\Omega(x')$，伴随着规范补偿项。
 因此 $A^\mu$ 并非时空中的普通 Lorentz 矢量，其本质目的是保持协变导数。在数学上，此称内部对称性空间上的\textbf{规范联络}。
 
 为研究 $A_\mu$ 的动力学，需构造自由电磁场作用量。它应是抵消规范冗余的物理可观测量。
@@ -1809,7 +1833,7 @@ $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\te
  F_{[\mu\nu,\lambda]}=2  A_{[[\nu,\mu],\lambda]}=2  A_{[\nu,(\mu,\lambda)]}=0,
 }
 这已给出 $\div\bm B=0$ 和 $\curl\bm E=-\p_t \bm B$。%% 也可从 $A^\mu U_\mu = 0$ 出发，由 $F_{\mu\nu} U^\mu U^\nu=0$ 通过分配律理解其反称性。
-使用 $F_{\mu\nu}$ 的最简单构造是 $F_{\mu\nu} F^{\mu\nu}=2(\bm B^2-\bm E^2)$。
+使用 $F_{\mu\nu}$ 的最简单构造是 $F_{\mu\nu} F^{\mu\nu}=2(\bm B^2-\bm E^2)$，保持规范不变。故在地位上 $F_{\mu\nu}$ 完全类似于曲率。
 考虑 $\Lag= \Lag_0 + \Lag_1 + \Lag_2$，这里 $\Lag_2 = -\frac{1}{16\pi}F^{\mu\nu} F_{\mu\nu}$ 的耦合强度由实验测定并取 Gauss 几何制($4\pi\epsilon_0 = 1$)。
 以 $\bar\delta$ 表示前文 $\Phi,A_\mu$ 都变的 U(1) 变换，$\delta$ 表示单独 $A_\mu$ 任意变分，则 $\delta\Lag_0=0$。
 对称性给出 $\bar\delta(\Lag_0+\Lag_1) = 0$ 和 $\bar\delta\Lag_0 = -J_0^\mu\p_\mu\alpha$，以及 $\bar\delta(\Lag_0+\Lag_1) - \delta(\Lag_0+\Lag_1) = -J^\mu\p_\mu\alpha$。
