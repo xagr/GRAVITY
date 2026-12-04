@@ -559,10 +559,7 @@ Einstein 起初想寻找适用于一切参考系的所谓“广义相对性原�
         \textbf{广义不变性} \quad 拉氏形式是在任意（正时固有）坐标变换下不变的标量。
     }
 \end{center}
-这里正时固有是指
-\eq{
-    \pdv{x'^0}{x^0} > 0,\quad \det(\pdv{x'^\mu}{x^\nu}) = 1.
-}
+这里正时固有是指 $\pdv*{x'^0}{x^0} > 0, \det(\pdv*{x'^\mu}{x^\nu}) = 1$。
 
 广义不变性使作用量、方程具有\textbf{广义协变性}；并且能出现的绝对对象，也将在更任意的坐标变换下不变。
 $c,G,\hbar$ 这种常数可以出现。
@@ -594,7 +591,7 @@ $\d\xi^\beta$ 的展开分量为 $\pdv*{\xi^\beta}{x^\mu}$，由 Jacobi 矩阵�
 考虑任意坐标变换，线元将保持二次型
 \eq{
     g_{\mu\nu}\d x^\mu\d x^\nu=g'_{\gamma\sigma}\d x'^\gamma\d x'^\sigma\iff
-\tcbhighmath{g'_{\gamma\sigma}= g_{\mu\nu}\pdv{x^\mu}{x'^\gamma}\pdv{x^\nu}{x'^\sigma}.}
+g'_{\gamma\sigma}= g_{\mu\nu}\pdv{x^\mu}{x'^\gamma}\pdv{x^\nu}{x'^\sigma}.
 }
 并且默认\textbf{Gauss 假设}：对任意点存在局部的坐标系，使线元在该点、该系表为广义勾股定理，即 $(g_{\mu\nu})$ 表为广义单位阵 $\diag(\pm1,\cdots,\pm1)$。因此线元一定是二次型，不研究 $\d\ell=(|\d x|^k+|\d y|^k)^{1/k}$。
 由于上式是合同变换，则任意系的分量矩阵都将保持可逆。
@@ -629,9 +626,7 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
 $\{x\}$ 测量粒子 $n$ 的 Lorentz 因子为 $\gamma_n=u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{\gamma_n}$。
 离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{广义函数}或\textbf{分布}(distribution)。}：
 \eq{
-\tcbhighmath{
     \int_{\R}\d{x} f(x)\delta(x-x_0):=f(x_0) \iff \delta(x)=\begin{cases}+\infty,& x=0,\\ 0,& x\ne 0;\end{cases}\quad \int_{\R}\d{x} \delta(x)=1.
-}
 }
 \eq{
     \int\d[\cate{N}]{x} f(x)\delta^\cate{N}(x-x_0)=f(x_0) \iff \delta^\cate{N}(x)=\prod_{\mu=0}^{\cate{N}-1}\delta(x^\mu).
@@ -720,7 +715,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 \[
     0 = e^\alpha_\lambda(p)\left(\dv{U^\lambda}{\tau}+\{^\lambda_{\mu\nu}\}U^\mu U^\nu\right)_p = \dv{\tau}(\pdv{\xi_p^\alpha}{x^\mu}U^\mu)\bigg|_p = \dv[2]{\xi_p^\alpha}{\tau}\bigg|_p.
 \]
-或注意 $\tilde g_{\alpha\beta,\gamma}|_p=0$ 等价为 $\widetilde{\{^\lambda_{\mu\nu}\}}(p)=0$，而容易根据拉氏理论或直接验证得出， 运动方程广义协变，在 $\xi^\alpha_p(x)$ 中它是 $\dv*[2]{\xi_p^\gamma}{\tau}+\widetilde{\{^\lambda_{\mu\nu}\}}\dv{\xi_p^\mu}{\tau}\dv{\xi_p^\nu}{\tau}=0$，取 $p$ 即 $\dv*[2]{\xi_p^\gamma}{\tau}|_p=0$。
+或注意 $\tilde g_{\alpha\beta,\gamma}|_p=0$ 等价为 $\widetilde{\{^\gamma_{\alpha\beta}\}}(p)=0$，而容易根据拉氏理论或直接验证得出， 运动方程广义协变，在 $\xi^\alpha_p(x)$ 中它是 $\dv*[2]{\xi_p^\gamma}{\tau}+\widetilde{\{^\gamma_{\alpha\beta}\}}\dv{\xi_p^\alpha}{\tau}\dv{\xi_p^\beta}{\tau}=0$，取 $p$ 即 $\dv*[2]{\xi_p^\gamma}{\tau}|_p=0$。
 可见，$p$ 处总存在 $\{\xi_p\}$ 将度规表为闵氏且一阶导为零，从而使 E-L 方程局域恢复狭义相对论。这一要求只是进一步约束了度规的一阶导。
 具体构造只需让 $\xi_p^\alpha(x)$ 在 $p$ 处一阶导为 $e^\alpha_\lambda(p)$、二阶导为 $e^\alpha_\lambda(p)\{^\lambda_{\mu\nu}\}(p)$（克氏符由 \eqref{eq:metric-christ} 定义），由前文知必有 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$ 且 $\tilde g_{\alpha\beta,\gamma}|_p=0$。这可看作等效原理用度规表达的一个等价表述。
 也可直接验证，不妨取
@@ -739,7 +734,7 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
 \pdv{x'^\alpha}{x^\mu}{x^\nu}=\{^\lambda_{\mu\nu}\}\pdv{x'^\alpha}{x^\lambda}=0 \iff \pdv{x^\mu}{x'^\alpha}{x'^\beta} = 0.
 }
 
-注意两个关键性质
+注意两个关键性质（$p$ 点并不重要，略去）
 \begin{align*}
     0 &= \pdv{\delta^\lambda_\nu}{x^\mu} = \pdv{x^\mu}(\pdv{x^\lambda}{\xi^\alpha}\pdv{\xi^\alpha}{x^\nu}) = \{^\lambda_{\mu\nu}\} + \pdv{\xi^\alpha}{x^\nu} \pdv{x^\mu}\pdv{x^\lambda}{\xi^\alpha},\\
     \pdv{f}{x^{\mu}}{x^{\nu}} &= \pdv{x^{\mu}}(\pdv{\xi^\alpha}{x^{\nu}}\pdv{f}{\xi^\alpha}) = \pdv{f}{\xi^\alpha} \pdv{\xi^\alpha}{x^\mu}{x^{\nu}} + \pdv{\xi^\alpha}{x^{\nu}}\pdv{f}{x^{\mu}}{\xi^\alpha}.
@@ -749,7 +744,7 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
     \pdv{x^\rho}{x^{\prime \mu}}{x^{\prime \nu}} &= \{^\lambda_{\mu\nu}\}' \pdv{x^\rho}{x^{\prime \lambda}} + \pdv{\xi^\alpha}{x^{\prime \nu}} \pdv{x^{\prime \mu}}\pdv{x^\rho}{\xi^\alpha} = \{^\lambda_{\mu\nu}\}' \pdv{x^\rho}{x^{\prime \lambda}} + \pdv{x^\sigma}{x^{\prime \nu}}\pdv{x^\tau}{x^{\prime \mu}} \pdv{\xi^\alpha}{x^\sigma}\pdv{x^\tau}\pdv{x^\rho}{\xi^\alpha}\\
     &= \{^\lambda_{\mu\nu}\}' \pdv{x^\rho}{x^{\prime \lambda}} - \pdv{x^\sigma}{x^{\prime \nu}}\pdv{x^\tau}{x^{\prime \mu}} \{_{\tau \sigma}^\rho\},
 \end{align*}
-因此克氏符是赝张量：
+因此克氏符是赝张量（也可从 \eqref{eq:metric-christ} 证明）：
 \[\{^\lambda_{\mu\nu}\}' = \pdv{x^{\prime \lambda}}{x^\rho} \pdv{x^\tau}{x^{\prime \mu}} \pdv{x^\sigma}{x^{\prime \nu}} \{_{\tau \sigma}^\rho\} + \pdv{x^{\prime \lambda}}{x^\rho} \pdv{x^\rho}{x^{\prime \mu}}{x^{\prime \nu}}=\pdv{x^{\prime \lambda}}{x^\rho} \pdv{x^\tau}{x^{\prime \mu}} \pdv{x^\sigma}{x^{\prime \nu}} \{_{\tau \sigma}^\rho\} - \pdv{x^\tau}{{x^{\prime \mu}}} \pdv{x^\rho}{x^{\prime \nu}}  \pdv{x^{\prime \lambda}}{x^\tau}{x^\rho} .\]
 所以上下 $\lambda,\mu$ 指标没错开书写，且考虑到一般不会混淆。
 自由粒子运动为直线，说明无
@@ -766,7 +761,7 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
 考虑自由引力场部分 $\Lag_G$。
 注意，局域惯性系影响的是 $\sqrt{-g}$，标量 $\Lag_G$ 广义不变，故它只能是引力规范不变张量的缩并。最简单的是自缩并，形如 $T^\mu{}_\mu = g^{\mu\nu} T_{\mu\nu}$。
 这种张量场应当\emph{在一点}就能直接表征引力场强弱，无需借助邻域。
-它不能是 $g_{\mu\nu}$ 级的，因为可取局域惯性系使 $\tilde g_{\alpha\beta}=\eta_{\alpha\beta}$；也不能是 $g_{\mu\nu,\lambda}$ 级的，因为可取局域惯性系消为 $\widetilde{\{^\gamma_{\alpha\beta}\}}=0$，从而按 \eqref{eq:metric-christ} 一阶导为零。意味着至少要考虑二阶导。为简单，先考虑至多二阶、且关于二阶线性的张量。
+它不能是 $g_{\mu\nu}$ 级的，因为可取局域惯性系使 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$；也不能是 $g_{\mu\nu,\lambda}$ 级的，因为可消为 $\tilde g_{\alpha\beta,\gamma}|_p=0$ ，一阶导为零。意味着至少要考虑二阶导。为简单，先考虑至多二阶、且关于二阶线性的张量。
 物理图像上，相比于单条测地运动，潮汐现象必须在足够大邻域内，等效原理不再适用。潮汐涉及相对加速度，故可预料，包含度规二阶导的张量也代表着潮汐现象或引力场的强弱。
 
 在局域惯性系 $\{\xi\}$ 下，这一张量只能是 $g_{\mu\nu,\lambda\kappa}$ 的线性组合。一阶导和克氏符按 \eqref{eq:metric-christ} 相互表出，因此等价为 $\p_\kappa\{^\lambda_{\mu\nu}\}$ 的线性组合。
