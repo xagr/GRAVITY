@@ -695,7 +695,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 对度规变换求偏导再取 $p$
 \begin{align*}
     g_{\mu\nu,\lambda}(p) &= \tilde g_{\alpha\beta,\gamma}|_p e^\gamma_\lambda(p) e^\alpha_\mu(p) e^\beta_\nu(p) + \eta_{\alpha\beta}\left(\pdv{\xi_p^\alpha}{x^\lambda}{x^\mu}\bigg|_p e^\beta_\nu(p) + \pdv{\xi_p^\beta}{x^\lambda}{x^\nu}\bigg|_p e^\alpha_\mu(p)\right)\\
-    \Rightarrow\tilde g_{\alpha\beta,\gamma}|_p &= (e^\lambda_\gamma e^\mu_\alpha e^\nu_\beta)|_p(g_{\mu\nu,\lambda} - \{^\rho_{\lambda\mu}\}g_{\rho\nu} - \{^\rho_{\lambda\nu}\}g_{\rho\mu})|_p,\quad\{^\lambda_{\mu\nu}\}(p):=e^\lambda_\alpha(p)\pdv{\xi_p^\alpha}{x^\mu}{x^\nu}\bigg|_p.  
+    \iff\tilde g_{\alpha\beta,\gamma}|_p &= (e^\lambda_\gamma e^\mu_\alpha e^\nu_\beta)|_p(g_{\mu\nu,\lambda} - \{^\rho_{\lambda\mu}\}g_{\rho\nu} - \{^\rho_{\lambda\nu}\}g_{\rho\mu})|_p,\enspace\{^\lambda_{\mu\nu}\}(p):=e^\lambda_\alpha(p)\pdv{\xi_p^\alpha}{x^\mu}{x^\nu}\bigg|_p.  
 \end{align*}
 这里 $\tilde g_{\alpha\beta,\gamma} = \pdv*{\tilde g_{\alpha\beta}}{\xi_p^\gamma}$，并将 $\{^\lambda_{\mu\nu}\}(p)$ 逐点拼成\textbf{Christoffel 符号} $\{^\lambda_{\mu\nu}\}$，简称\textbf{克氏符}。
 可见 $\tilde g_{\alpha\beta,\gamma}|_p = 0$ 等价于
@@ -764,53 +764,91 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
 它不能是 $g_{\mu\nu}$ 级的，因为可取局域惯性系使 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$；也不能是 $g_{\mu\nu,\lambda}$ 级的，因为可消为 $\tilde g_{\alpha\beta,\gamma}|_p=0$ ，一阶导为零。意味着至少要考虑二阶导。为简单，先考虑至多二阶、且关于二阶线性的张量。
 物理图像上，相比于单条测地运动，潮汐现象必须在足够大邻域内，等效原理不再适用。潮汐涉及相对加速度，故可预料，包含度规二阶导的张量也代表着潮汐现象或引力场的强弱。
 
-在局域惯性系 $\{\xi\}$ 下，这一张量只能是 $g_{\mu\nu,\lambda\kappa}$ 的线性组合。一阶导和克氏符按 \eqref{eq:metric-christ} 相互表出，因此等价为 $\p_\kappa\{^\lambda_{\mu\nu}\}$ 的线性组合。
-代入克氏符的变换式有
-\[\p_\nu\{^\lambda_{\mu\kappa}\}
-=\pdv{x^\lambda}{\xi^\alpha}
-\pdv{\xi^\beta}{x^\mu}
-\pdv{\xi^\delta}{x^\kappa}
-\pdv{\xi^\gamma}{x^\nu}
-\pdv{\xi^\gamma} \widetilde{\{^\alpha_{\beta\delta}\}}
-+
-\pdv{\xi^\alpha}{x^\mu}{x^\kappa} \p_\nu \pdv{x^\lambda}{\xi^\alpha}
-+ \pdv{x^\lambda}{\xi^\alpha} \p_\nu\p_\mu\p_\kappa \xi^\alpha.\]
-考虑局域惯性系间的变换 $\{\xi\}\to\{x\}$，即 $\pdv*{\xi^\alpha}{x^\mu}{x^\kappa} = 0 \Leftrightarrow \pdv*{x^\lambda}{\xi^\beta}{\xi^\alpha} = 0$，故
+在局域惯性系 $\{\xi_p\}$ 下，这一张量的非平凡部分只能是 $\tilde g_{\alpha\beta,\gamma\delta}|_p$ 的线性组合。
+一阶导和克氏符按 \eqref{eq:metric-christ} 相互表出，因此等价为 $\widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p$ 的线性组合。
+固定 $\{\xi_p\}$，对克氏符的变换式求导，再取 $p$ 点。由于 $\widetilde{\{^\alpha_{\beta\delta}\}}|_p=0$，对其前方 Jacobi 矩阵元求导的各项皆消去，故
+\[
+\p_\nu\{^\lambda_{\mu\kappa}\}|_p
+=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)|_p
+\widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p
++\left.\pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}\p_\nu\pdv{x^\lambda}{\xi_p^\alpha}\right|_p
++e^\lambda_\alpha(p)
+\p_\nu\p_\mu\p_\kappa\xi_p^\alpha|_p.
+\]
+先考虑 $p$ 点处局域惯性系间的变换 $\{\xi_p\}\to\{x\}$，即 ${\p\xi_p^\alpha}/{\p x^\mu}{\p x^\kappa} |_p=0$。于是
 \begin{align*}
-    \p_\nu\{^\lambda_{\mu\kappa}\}
-&=\pdv{x^\lambda}{\xi^\alpha}
-\pdv{\xi^\beta}{x^\mu}
-\pdv{\xi^\delta}{x^\kappa}
-\pdv{\xi^\gamma}{x^\nu}
-\pdv{\xi^\gamma} \widetilde{\{^\alpha_{\beta\delta}\}}
-+ \pdv{x^\lambda}{\xi^\alpha} \p_\nu\p_\mu\p_\kappa \xi^\alpha\\
-    \text{或者}&=\pdv{x^\lambda}{\xi^\alpha}
-\pdv{\xi^\beta}{x^\mu}
-\pdv{\xi^\delta}{x^\kappa}
-\pdv{\xi^\gamma}{x^\nu}
-\pdv{\xi^\gamma} \widetilde{\{^\alpha_{\beta\delta}\}}
-- \pdv{\xi^\alpha}{x^\kappa} \pdv{\xi^\beta}{x^\mu} \pdv{\xi^\gamma}{x^\nu} \pdv{\xi^\gamma}\pdv{x^\lambda}{\xi^\beta}{\xi^\alpha}.
+    \left.\p_\nu\{^\lambda_{\mu\kappa}\}\right|_p
+&=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)|_p
+\widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p
++e^\lambda_\alpha(p)
+\p_\nu\p_\mu\p_\kappa\xi_p^\alpha|_p\\
+    \text{或者}&=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)|_p
+\widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p
+- (e^\alpha_\kappa e^\beta_\mu e^\gamma_\nu)|_p \pdv{\xi_p^\gamma}\pdv{x^\lambda}{\xi_p^\beta}{\xi_p^\alpha}\bigg|_p.
 \end{align*}
-从两种表达式皆可看出，额外项是任意函数，唯一约束为 $\mu\nu\kappa$（$\alpha\beta\gamma$）的全对称性。因此构造张量必取其中两个指标反称。直接取 $\mu\kappa$ 得到平凡的零张量 $\{^\lambda_{[\mu\kappa]}\}=0$，不考虑；由于 $\{^\lambda_{[\mu\kappa]}\}=0$，另外两种取法是等价的。不妨取 $\nu\kappa$。故在任意局域惯性系中，由 $g_{\mu\nu,\lambda\kappa}$ 线性组合的张量必须正比于 $\p_{[\nu}\{^\lambda_{\kappa]\mu}\}$。考虑
+两种表达式皆可看出，
+额外项由坐标变换三阶导决定，不改变一、二阶导的前提下可任意选取，唯一约束为 $\mu\nu\kappa$（$\alpha\beta\gamma$）的全对称性。
+由于 $\{^\lambda_{[\mu\kappa]}\}=0$，仅考虑指标轮换而不作缩并，克氏符一阶导的线性组合无非形如
+$
+(a\p_\nu\{^\lambda_{\mu\kappa}\}
++b\p_\kappa\{^\lambda_{\mu\nu}\}
++c\p_\mu\{^\lambda_{\nu\kappa}\})_p
+$。
+变换后额外项的系数为 $a+b+c$，故满足局域惯性系间张量变换律的充要条件是 $a+b+c=0$。
+代入 $b=-a-c$，原线性组合即
+$
+(2a\p_{[\nu}\{^\lambda_{\kappa]\mu}\}
++2c\p_{[\mu}\{^\lambda_{\kappa]\nu}\})_p
+$。
+可见为消去全对称的额外项，非平凡的张量构造必由其中两个指标的\emph{反称化}给出，且相互间仅涉及线性组合与指标轮换。
+% 直接取 $\mu\kappa$ 得到平凡的零张量 $\{^\lambda_{[\mu\kappa]}\}=0$，不考虑
+由于 $\{^\lambda_{[\mu\kappa]}\}=0$，这两种取法是等价的。
+不妨取 $\nu\kappa$ 反称，则线性组合张量在该系该点必须正比于 $\widetilde{\{^\lambda_{\mu[\kappa}\}}_{,\nu]}|_p$，考虑
 \[
-R^\lambda{}_{\mu\nu\kappa} =\pdv{x^\lambda}{\xi^\alpha}\pdv{\xi^\beta}{x^\mu}\pdv{\xi^\gamma}{x^\nu}\pdv{\xi^\delta}{x^\kappa}\tilde R^\alpha{}_{\beta\gamma\delta},\quad \tilde R^\alpha{}_{\beta\gamma\delta}=\pdv{\xi^\gamma}\widetilde{\{^\alpha_{\beta\delta}\}}-\pdv{\xi^\delta}\widetilde{\{^\alpha_{\beta\gamma}\}}.
+\tilde R^\alpha{}_{\beta\gamma\delta}(p)
+:=
+\left(
+\pdv{\xi_p^\gamma}\widetilde{\{^\alpha_{\beta\delta}\}}
+-\pdv{\xi_p^\delta}\widetilde{\{^\alpha_{\beta\gamma}\}}
+\right)_p.
 \]
-注意
+至此反称化所得分量满足逐点张量变换律，故可将各点的分量光滑地拼成张量场。利用标架，将其变换至任意 $\{x\}$：
 \[
-\pdv{\xi^\alpha}{x^\sigma} \p_\nu \pdv{x^\lambda}{\xi^\alpha}
-= - \{^\lambda_{\nu\sigma}\} \iff \p_\nu \pdv{x^\lambda}{\xi^\alpha}
-= - \{^\lambda_{\nu\sigma}\} \pdv{x^\sigma}{\xi^\alpha} \im \pdv{\xi^\alpha}{x^\mu}{x^\kappa} \p_\nu \pdv{x^\lambda}{\xi^\alpha} = - \{^\lambda_{\nu\sigma}\} \{^\sigma_{\mu\kappa}\}.
+R^\lambda{}_{\mu\nu\kappa}
+:=e^\lambda_\alpha e^\beta_\mu e^\gamma_\nu e^\delta_\kappa
+\tilde R^\alpha{}_{\beta\gamma\delta}.
 \]
-故 $\p_\nu\{^\lambda_{\mu\kappa}\} - \p_\kappa\{^\lambda_{\mu\nu}\} = R^\lambda{}_{\mu\nu\kappa} - \{^\lambda_{\nu\sigma}\} \{^\sigma_{\mu\kappa}\} + \{^\lambda_{\kappa\sigma}\} \{^\sigma_{\mu\nu}\}$，即
+现考虑 $\{x\}$ 下表达式。注意固定 $\{\xi_p\}$，对 Jacobi 矩阵的互逆关系求导，再取 $p$ 点，有
+\begin{align*}
+\left.e^\alpha_\sigma(p)\p_\nu
+\pdv{x^\lambda}{\xi_p^\alpha}\right|_p
+&=-\{^\lambda_{\nu\sigma}\}(p)
+\iff\left.\p_\nu\pdv{x^\lambda}{\xi_p^\alpha}\right|_p
+=-\{^\lambda_{\nu\sigma}\}(p)e^\sigma_\alpha(p)\\
+\xRightarrow{\text{由克氏符的定义}} \left.\pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}\right|_p
+&=e^\alpha_\sigma(p)\{^\sigma_{\mu\kappa}\}(p)\iff
+\left.
+\pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}
+\p_\nu\pdv{x^\lambda}{\xi_p^\alpha}
+\right|_p
+=-\{^\lambda_{\nu\sigma}\}(p)\{^\sigma_{\mu\kappa}\}(p).
+\end{align*}
+代回前述克氏符一阶导的变换式，取 $\nu\kappa$ 反称，三阶导项消去，得
+$
+(\p_\nu\{^\lambda_{\mu\kappa}\}-\p_\kappa\{^\lambda_{\mu\nu}\})_p
+=
+(R^\lambda{}_{\mu\nu\kappa}-\{^\lambda_{\nu\sigma}\}\{^\sigma_{\mu\kappa}\}+\{^\lambda_{\kappa\sigma}\}\{^\sigma_{\mu\nu}\})_p
+$。
+由 $p$ 任意性，现可略去 $p$ 符号，得整个张量场在任意坐标系的表达
 \eq{
-R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sigma[\nu}\} \{^\sigma_{\kappa]\mu}\}.
+R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sigma[\nu}\}\{^\sigma_{\kappa]\mu}\}.
 }
-可以证明 $R^\lambda{}_{\mu\nu\kappa}=0$ 的确等价于 $g_{\mu\nu}=\eta_{\mu\nu}$。
-由于 $R^\lambda{}_{\mu\nu\kappa}$ 是唯一关于 $g_{\mu\nu,\lambda\kappa}$ 线性的张量，且直接具有潮汐意义，见 \S\ref{sec:tidal}，故选择用它描述引力。
+可证邻域内 $R^\lambda{}_{\mu\nu\kappa}\equiv0$ 的确等价于存在局域坐标系使 $g_{\mu\nu}\equiv\eta_{\mu\nu}$。
+综上，在不作缩并等额外代数运算的前提下，由局域惯性系中克氏符一阶导的指标轮换与线性组合构造的张量，皆可由 $R^\lambda{}_{\mu\nu\kappa}$ 及其指标轮换线性表出。故 $R^\lambda{}_{\mu\nu\kappa}$ 是关于 $g_{\mu\nu,\lambda\kappa}$ 线性的基本非平凡张量的唯一构造。且直接具有潮汐意义，见 \S\ref{sec:tidal}，故选择用它描述引力。
 数学上称为\textbf{Riemann 内禀曲率}(intrinsic curvature)或\textbf{曲率}。\S\ref{sec:curvature} 解释为何称为曲率。
 曲率为零时称度规或时空为\textbf{平直的}(flat)，非零时称\textbf{弯曲的}(curved)。
 为了让公式更加对称，考虑\textbf{降指标 Riemann 曲率} $R_{\lambda\mu\nu\kappa}=g_{\lambda\sigma}{R^\sigma}_{\mu\nu\kappa}$，它与原先 ${R^\lambda}_{\mu\nu\kappa}$ 有等价的独立分量数。
-曲率的对称性具体在 \S\ref{sec:curvature} 中讨论，且可得唯一非平凡缩并 $R_{\mu\nu}:={R^\sigma}_{\mu\sigma\nu}$，称为\textbf{Ricci 张量}，并且
+曲率的对称性具体在 \S\ref{sec:curvature} 中讨论，且可得唯一非平凡缩并 $R_{\mu\nu}:={R^\sigma}_{\mu\sigma\nu}$，称\textbf{Ricci 张量}，且
 \eq{
     R_{\mu\nu}=R_{(\mu\nu)}.
 }
