@@ -343,10 +343,12 @@ $L$ 不显含的量称\textbf{循环坐标}，比如 $\pdv*{L}{s}=0$，则变换
 为方便，我们严格地归纳为一种\textbf{不变性}(invariance)：
 \begin{center}
     \tcbox{
-    \textbf{Lorentz 不变性}\quad 作用量是在（正时固有）Lorentz 变换下不变的标量。
+    \textbf{Lorentz 不变性}\quad 拉氏形式在（正时固有）Lorentz 变换下不变。
     }
 \end{center}
 实际上可要求 Poincaré 不变性，但习惯上更愿意将时空平移群单独地讨论。
+\textbf{拉氏形式}就是去掉积分的拉氏量配上积分元。
+若只要求作用量是不变标量，拉氏形式不一定也不变，比如相差全微分，见 \S\ref{sec:Noe}。若拉氏形式不变，则积分当然也不变。
 标量可以包括与物质状态无关的量，比如常数 $c,\pi/2,\hbar$，其中 $\hbar=h/2\pi$ 是约化 Planck 常数。
 修改 Lorentz 不变性可得新理论，用于实验检验，结果显示相差不大。
 相对论、量子场论的许多结果，都在极高精度上获得验证。我们目前有充分理由认可 Lorentz 不变，直至存在实验明显证否。
@@ -384,10 +386,10 @@ $p^\mu=\eta^{\mu\nu}p_\nu=m U^\mu$ 称为\textbf{4-动量}。上式即表示运�
 模方为 $A^\mu A_\mu=\gamma^4 \ddot{x}^i\ddot{x}_i+\gamma^6(\dot{x}^i \ddot{x}_i)^2$。
 固有系中 $\dot{x}^i=0$，故 4-加速等于固有系 3-加速。
 
-设质点世界线 $L$。用坐标系测量其物理量获得坐标分量，但若只关心 $o\in L$，实际上可用直接测量法而无需参考系和坐标系。设穿过 $o$ 的任意观者 $G$，$o$ 处具有 4-速 $Z^\mu$。$(o,Z)$ 称为一个\textbf{瞬时观者}(instantaneous observer)。原则上还配备完整的正交归一矢 $\{e_I\}_{I=0}^3$，称为\textbf{标架}(tetrad)。
+设质点世界线 $L$。用坐标系测量其物理量获得坐标分量，但若只关心 $o\in L$，实际上可用直接测量法而无需参考系和坐标系。设穿过 $o$ 的任意观者 $G$，$o$ 处具有 4-速 $Z^\mu$。$(o,Z)$ 称\textbf{瞬时观者}(instantaneous observer)。原则上还配备完整的正交归一矢 $\{e_I\}_{I=0}^3$，称\textbf{正交归一标架}或简称\textbf{标架}(tetrad)。
 惯性系 $\{x\}$ 下 $\delta^\mu_I = e_I^\mu$ 也是一种标架。
-与 $Z^\mu$ 正交的矢量称为 $Z^\mu$ 的\textbf{空间矢量}(spatial vector)。
-$L$ 的 4-速设 $U^\mu$ 关于 $(o,Z)$ 的 \textbf{3+1 分解}为 $U^\mu = A Z^\mu + w^\mu$，其中 $w^\mu$ 是空间矢量，则 $A=-U^\mu Z_\mu = -\eta_{\mu\nu}U^\mu\delta^\nu_0 = U^\mu\delta^0_\mu = U^0$。故 $L$ 在 $(o,Z)$ 所测的 Lorentz 因子为 $\gamma=-U^\mu Z_\mu$。空间分解为 $U^\mu - U^0 Z^\mu = U^\mu + U^\nu Z_\nu Z^\mu$ 可记 $h^\mu{}_\nu U^\nu$，
+与 $Z^\mu$ 正交的矢量称相应\textbf{空间矢量}(spatial vector)。
+$L$ 的 4-速 $U^\mu$ 在 $(o,Z)$ 的 \textbf{3+1 分解}为 $U^\mu = A Z^\mu + w^\mu$，其中 $w^\mu$ 是空间矢量，则 $A=-U^\mu Z_\mu = -\eta_{\mu\nu}U^\mu\delta^\nu_0 = U^\mu\delta^0_\mu = U^0$。故 $L$ 在 $(o,Z)$ 所测 Lorentz 因子为 $\gamma=-U^\mu Z_\mu$。空间分解为 $U^\mu - U^0 Z^\mu = U^\mu + U^\nu Z_\nu Z^\mu$ 可记 $h^\mu{}_\nu U^\nu$，
 \eq{\label{eq:projection} h^\mu{}_\nu:=\delta^\mu_\nu + Z^\mu Z_\nu}
 称为\textbf{投影映射}(projection map)。
 $h^\mu{}_\nu U^\nu$ 时间分量为零，空间分量为 $U^i=\gamma\dot x^i$，因此可把 $h^\mu{}_\nu U^\nu/(-U^\mu Z_\mu)$ 作为 $Z^\mu$ 所测 3-速。若 $U^\mu=Z^\mu$，则称 $(o,Z)$ 是 $L$ 在 $o$ 的\textbf{瞬时固有观者}。固有系就是处处设置瞬时固有观者。
@@ -416,7 +418,7 @@ $\dot m=0$ 时 $F^\mu=m A^\mu$ 且功能关系 $\dot p^i \dot{x}_i=\dot{E}$ 得�
 光速是绝对对象，且由于 $x^0=ct$，必须出现于作用量。假若它是可变的，由于协变性只要求数学形式一致，因此满足；但不满足不变性。换言之，将协变性提升为不变性才能给出光速不变 $c=c'$。可见不变性要求更高。
 考察 $S=-m\int\sqrt{-\eta_{\mu\nu}\d x^\mu \d x^\nu}$，其中仅 $\eta_{\mu\nu}$ 是不变绝对对象。取 $\{x'\}$，则 $\d x'^\mu=\Lambda^\mu{}_\nu \d x^\nu, \eta_{\mu\nu}=\eta_{\mu\nu}'$，进而 $\eta_{\mu\nu}\d x'^\mu \d x'^\nu=\eta_{\mu\nu}\Lambda^{\mu}{}_{\sigma}{\Lambda^{\nu}}_{\lambda}\d x^\sigma \d x^\lambda$。通过取 $\{x''\}$ 可知这满足协变性。但 $\Lambda$ 是可变的绝对对象，好在 $\eta_{\mu\nu}\Lambda^{\mu}{}_{\sigma}{\Lambda^{\nu}}_{\lambda}={\eta}_{\sigma\lambda}$ 吸收了 $\Lambda$，进一步得 $\eta_{\mu\nu}\d x'^\mu \d x'^\nu=\eta_{\mu\nu}\d x^\mu \d x^\nu$，故 $\eta_{\mu\nu}$ 兼具 Lorentz 协变性和不变性。
 在 $\{x\}$ 中写出方程 $p^\mu=m U^\mu$，这里 $U^\mu=\d x^\mu/\d\tau$。两边乘上 $\Lambda$ 得 $\Lambda^\mu{}_\nu p^\nu = m \Lambda^\mu{}_\nu U^\nu$，具有协变性。为满足不变性，注意 $p^\nu,U^\nu$ 是动力学对象，可变，因此取 $U'^\mu=\Lambda^\mu{}_\nu U^\nu$ 来吸收。也即 4-速在另一惯性系下也测得 $U'^\mu=\d x'^\mu/\d\tau$，在 $\{x'\}$ 中仍成立 $p'^\mu=m U'^\mu$。这就得到了相对性原理。
-可见为满足不变性，物理量在不同系的分量将根据 $\d x'^\mu=\Lambda^\mu{}_\nu \d x^\nu$ 进行一定变换。这种量称为\textbf{张量}(tensor)\footnote{物理量有标量、矢量这种 0,1 维矩阵。Cauchy 率先提出张量：他研究介质力学时发现，相邻微元以微小界面分割，之间的作用需要考察界面和作用力方向，故应力需用 2 维矩阵描述。}。
+可见为满足不变性，物理量在不同系的分量将根据 $\d x'^\mu=\Lambda^\mu{}_\nu \d x^\nu$ 进行一定变换。这种量称为\textbf{张量}(tensor)\footnote{物理量有标量、矢量这种 0,1 维矩阵。Cauchy 率先提出张量：他研究介质力学时发现，相邻微元以微小界面分割，之间的作用需要考察界面和作用力方向，故应力(stress)需用 2 维矩阵描述。}。
 消除了 $\Lambda$，方程就不会同时出现两种坐标系符号，即坐标系与方程分量表达一一对应，整个方程是指标平衡的张量方程。$\Lambda$ 只在分量变换律中出现。
 
 像 $U^\mu$ 一样变换的矢量称为\textbf{逆变矢量}(contravector)，上指标又称\textbf{逆变指标}。
@@ -544,7 +546,7 @@ Einstein 于 1907 年察觉到，若 $A,B$ 共同自由落体，二者相对加�
 引力场强正是试验质点加速度，加速度又恰是运动学概念，仅涉及时空坐标；另一方面，由于涉及运动坐标系，局域惯性系必将完整涉及 4 个坐标。因此，我们必须使用四维时空描述引力。
 \begin{center}
     \tcbox{
-        \textbf{等效原理} \quad \emph{逐点}存在时空局域坐标系使作用量的形式犹如无引力狭义相对论。
+        \textbf{等效原理} \quad \emph{逐点}存在时空局域坐标系使拉氏形式恢复狭义相对论。
     }
 \end{center}
 Einstein 起初想寻找适用于一切参考系的所谓“广义相对性原理”，然而不同加速度的系之间无法等价（很显然同种实验的结果不同，可以区分），这一想法几乎迅速打消。
@@ -554,14 +556,13 @@ Einstein 起初想寻找适用于一切参考系的所谓“广义相对性原�
 更进一步，描述参考系本就很麻烦，毕竟只有少数坐标系能作为参考系的对钟结果。然而物理规律本就不受坐标系影响，即坐标冗余性，\emph{尽可能排除人为因素}。何不直接考虑坐标系而非参考系的广义？换言之，之前只考虑 Lorentz 对称理论，现在应要求任意坐标变换下对称：
 \begin{center}
     \tcbox{
-        \textbf{广义不变性} \quad 拉氏密度是在任意（正时固有）坐标变换下不变的标量。
+        \textbf{广义不变性} \quad 拉氏形式是在任意（正时固有）坐标变换下不变的标量。
     }
 \end{center}
 这里正时固有是指
 \eq{
     \pdv{x'^0}{x^0} > 0,\quad \det(\pdv{x'^\mu}{x^\nu}) = 1.
 }
-若只要求作用量对称，拉氏密度不一定也对称，比如相差全微分。若被积函数的变分为零，则积分的变分当然也为零。故不仅要求作用量对称，还要求拉氏密度也对称。
 
 广义不变性使作用量、方程具有\textbf{广义协变性}；并且能出现的绝对对象，也将在更任意的坐标变换下不变。
 $c,G,\hbar$ 这种常数可以出现。
@@ -589,7 +590,7 @@ Cartan 注意到，逆变矢量场总相切于一族曲线，反之也可用曲�
 $\pdv*{\xi^\alpha}$ 坐标分量变换为 $\pdv*{x'^\mu}{\xi^\alpha}=\pdv{x'^\mu}{x^\nu}\pdv*{x^\nu}{\xi^\alpha}$。
 注意 $\{x\}$ 的 $0$ 坐标基在 $\{x\}$ 下表为 $\delta^\mu_0$，变换到另一系 $\{x'\}$ 为 $\pdv*{x'^\mu}{t}$。$\delta^\mu_\nu,\pdv*{x'^\mu}{t}$ 都是张量但 $\delta^\mu_0$ 不是。
 取闵氏度规和惯性系 $\{y\}$，则惯性系 $\{x\}$ 坐标基的内积处处为$\eta_{\mu\nu}\pdv{y^\mu}{x^\alpha}\pdv{y^\nu}{x^\beta}=\eta_{\alpha\beta}$，可见 Poincaré 变换的正交性 $|\Lambda|=1$ 等价为惯性系 $\{x\}$ 的正交归一性。
-$\d\xi^\beta$ 的展开分量为 $\pdv*{\xi^\beta}{x^\mu}$，由 Jacobi 矩阵可逆性，$\pdv*{\xi^\beta}{x^\mu}$ 与 $\pdv*{x^\mu}{\xi^\alpha}$ 互逆，故 $\d\xi^\beta$ 可称\textbf{对偶坐标基}。Cartan 用多重映射定义张量，从而张量可用坐标基、对偶坐标基展开，等价为变换律语言。可见度规是\emph{已指定的}对称、分量矩阵可逆 (0,2)-张量，$g_{\mu\nu}\d x^\mu\d x^\nu$ 实质是坐标基展开。
+$\d\xi^\beta$ 的展开分量为 $\pdv*{\xi^\beta}{x^\mu}$，由 Jacobi 矩阵可逆性，$\pdv*{\xi^\beta}{x^\mu}$ 与 $\pdv*{x^\mu}{\xi^\alpha}$ 互逆，故 $\d\xi^\beta$ 可称\textbf{对偶坐标基}。用多重映射定义张量，从而张量可用坐标基、对偶坐标基展开，等价为变换律语言。可见度规是\emph{已指定的}对称、分量矩阵可逆 (0,2)-张量，展开为 $g=g_{\mu\nu}\d x^\mu\otimes\d x^\nu$，时常忽略 $\otimes$。
 考虑任意坐标变换，线元将保持二次型
 \eq{
     g_{\mu\nu}\d x^\mu\d x^\nu=g'_{\gamma\sigma}\d x'^\gamma\d x'^\sigma\iff
@@ -598,104 +599,84 @@ $\d\xi^\beta$ 的展开分量为 $\pdv*{\xi^\beta}{x^\mu}$，由 Jacobi 矩阵�
 并且默认\textbf{Gauss 假设}：对任意点存在局部的坐标系，使线元在该点、该系表为广义勾股定理，即 $(g_{\mu\nu})$ 表为广义单位阵 $\diag(\pm1,\cdots,\pm1)$。因此线元一定是二次型，不研究 $\d\ell=(|\d x|^k+|\d y|^k)^{1/k}$。
 由于上式是合同变换，则任意系的分量矩阵都将保持可逆。
 注意，$\pdv*{x^\mu}{\xi^\alpha}$ 的度规对偶 $g_{\mu\nu} \pdv*{x^\mu}{\xi^\alpha} = g'_{\mu\nu} \pdv*{\xi^\mu}{x^\alpha}\ne \pdv*{\xi^\mu}{x^\alpha}$ 不等于对偶基。
+协变矢量也称\textbf{余切矢}(cotangent vector)，简称\textbf{余矢}(covector)。
 
 广义不变性、等效原理共同决定引力耦合方式。
-任点 $X$ 存在相应局域惯性系 $\{\xi_X\}$ 使
-$\d\tau^2|_{x=X} = -\eta_{\alpha\beta}\d\xi_X^\alpha\d\xi_X^\beta |_{x=X}$。
-整体积分所遍历的坐标系不应随积分点而改变，但 $\xi_X$ 却要不断重新选取，故需收纳进从任意 $\{x\}$ 出发定义的量，并能满足协变性：
-\eq{\label{eq:metric}
-    g_{\mu\nu}(x):= \eta_{\alpha\beta}e^\alpha_\mu(x) e^\beta_\nu(x),\quad e^\alpha_\mu(X) = \pdv{\xi_X^\alpha}{x^\mu}\Big|_{x=X},\quad \d\tau^2 |_{x=X} = -g_{\mu\nu}(X)\d x^\mu\d x^\nu|_{x=X}.
-}
-$e^\alpha_\mu$ 称\textbf{余标架场}，$g_{\mu\nu}$ 称\textbf{Lorentz 时空度规}。自由落体质点的作用量于是写作
+任点 $p$ 存在\emph{相应}局域惯性系 $\{\xi_p\}$ 使
+$\d s^2|_p = \eta_{\alpha\beta}\d\xi_p^\alpha\d\xi_p^\beta |_p$。
+$\d\xi_p^\alpha|_p$ 是 $\{\xi_p\}$ 对偶坐标基在 $p$ 处的取值。
+所有 $\d\xi_p^\alpha|_p$ 可拼成整体的余标架场 $e^\alpha = e^\alpha_\mu(x)\d x^\mu$，这里 $e^\alpha|_p := \d\xi_p^\alpha|_p$ 但 $e^\alpha|_x \ne \d\xi_p^\alpha|_{x\ne p}$，分量是 $e^\alpha_\mu(p) = {\p\xi_p^\alpha}/{\p x^\mu}|_p$。
+从而遍历时空点进行积分，无需不断重新选取 $\{\xi_p\}$，而是直接作用于从任意 $\{x\}$ 出发定义的广义协变张量 $e^\alpha_\mu$，自由落体质点的作用量写作
 \eq{
 \tcbhighmath{
-    S=-m\int\d\tau=-m\int\sqrt{-g_{\mu\nu}\d x^\mu \d x^\nu}.
+    S=-m\int\d\tau=-m\int\sqrt{-g_{\mu\nu}\d x^\mu \d x^\nu},\quad g_{\mu\nu}:= \eta_{\alpha\beta}e^\alpha_\mu e^\beta_\nu.
 }
 }
-考虑粒子系统。第 $n$ 条粒子世界线记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$。
-$\{x\}$ 测量粒子 $n$ 的 Lorentz 因子为 $\gamma_n=u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{\gamma_n}$。
-将质点系推广为流体表述就能将语言统一为场论。
-设无引力时的拉氏量 $\Lag$。$\{\xi_X\}$ 下 $X$ 处被积量为 $\d[4]\xi_X|_{x=X}\Lag(X)$。
-同理，尝试用度规吸收掉 $\xi_X$。
+$g_{\mu\nu}$ 称\textbf{Lorentz 时空度规}。
+标架场 $e_\alpha = e_\alpha^\mu\p_\mu$ 是 $e^\alpha$ 的对偶，即逐点选取 $\{\xi_p\}$ 坐标基 $e_\alpha|_p = \p/{\p\xi_p^\alpha}|_p$ 光滑地拼出整个标架场，分量是 $e_\alpha^\mu(p)={\p x^\mu}/{\p\xi_p^\alpha}|_p$。由对偶性可知 $g_{\mu\nu}e^\mu_\alpha e^\nu_\beta=\eta_{\alpha\beta}$，故的确处处\emph{正交归一}。
+场论做法是相似的。设无引力时的拉氏量 $\Lag$。$\{\xi_p\}$ 下 $p$ 处被积量为 $\d[4]\xi_p|_p\Lag(p)$。
+同理尝试用度规吸收掉 $\xi_p$。
 度规在 $\{x\}$ 的行列式是 $g:=\det(g_{\mu\nu})=\det(\eta_{\alpha\beta})\det\big(e^\alpha_\mu\big)\det\big(e^\beta_\nu\big)=-e^2$，标架行列式为 $e:=\det\big(e^\alpha_\mu\big)$。
-可见 $g$ 虽与坐标选择有关，但一定保号，即引力度规的行列式总是负的，无关号差。由变换固有性（或只关心绝对值），$\d[4]\xi_X|_{x=X} = \d[4]{x}|_{x=X} e(X) = \d[4]{x}|_{x=X}\sqrt{-g(X)}$。
-$\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。
-离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{分布}(distribution)。}：
-\eq{
-\tcbhighmath{
-    \int_{\R}\d{x} f(x)\delta(x-x_0):=f(x_0) \iff \delta(x)=\begin{cases}+\infty,& x=0,\\ 0,& x\ne 0;\end{cases}\quad \int_{\R}\d{x} \delta(x)=1.
-}
-}
-推广到任意维：
-\eq{
-    \int\d[\cate{N}]{x} f(x)\delta^\cate{N}(x-x_0)=f(x_0) \iff \delta^\cate{N}(x)=\prod_{\mu=0}^{\cate{N}-1}\delta(x^\mu).
-}
-$\int\d[4]{x}\delta^4(x)=1=\int\d[4]{x'}\delta^4(x')$。惯性系间变换时 $\d[4]x=\d[4]x'$，故 $\delta^4(x)$ 是 Lorentz 标量；广义变换则考虑 $\sqrt{-g}\d[4]x=\sqrt{-g'}\d[4]x'$，则 $\delta^4(x)/\sqrt{-g}$ 是广义标量。
-随后改写粒子系统与引力场的耦合：
-\eq{
-    S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n}{\gamma_n(t)\sqrt{-g}} \delta_n(x).
-}
-其中 $\delta_n(x):=\delta(\bm x-\bm x_n(t))$ 的 $t$ 仅通过 $\bm x_n$ 依赖\footnote{由于自变量加粗已表示三维，$\delta$ 函数省略上标 3。}，仍是时空场。
-可直接看出 $\Lag$ 是标量：$\d t/\gamma, m$ 不变，则 $\delta'/(\gamma'\sqrt{-g'}) = \int\d{t'}\delta'^4/(\gamma'\sqrt{-g'}) = \int\d {t}\delta^4/(\gamma\sqrt{-g})=\delta/(\gamma\sqrt{-g})$。
-因此引力与物质场、相互作用媒介场的耦合规律总结为
+可见 $g$ 虽与坐标选择有关，但符号总是负的，无关号差。由变换固有性或只关心绝对值，$\d[4]\xi_p|_p = \d[4]{x}|_p e(p) = \d[4]{x}|_p\sqrt{-g(p)}$。
+$\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。因此引力场与 $\Lag$ 的耦合规律总结为
 \begin{center}
     \tcbox{
         \textbf{最小引力}(gravitational)\textbf{耦合} \quad 拉氏量广义不变，引力通过 $\sqrt{-g}$ 耦合。
     }
 \end{center}
+将质点系推广为流体表述就能将语言统一为场论。
+考虑粒子系统。第 $n$ 条粒子世界线记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$。
+$\{x\}$ 测量粒子 $n$ 的 Lorentz 因子为 $\gamma_n=u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{\gamma_n}$。
+离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{广义函数}或\textbf{分布}(distribution)。}：
+\eq{
+\tcbhighmath{
+    \int_{\R}\d{x} f(x)\delta(x-x_0):=f(x_0) \iff \delta(x)=\begin{cases}+\infty,& x=0,\\ 0,& x\ne 0;\end{cases}\quad \int_{\R}\d{x} \delta(x)=1.
+}
+}
+\eq{
+    \int\d[\cate{N}]{x} f(x)\delta^\cate{N}(x-x_0)=f(x_0) \iff \delta^\cate{N}(x)=\prod_{\mu=0}^{\cate{N}-1}\delta(x^\mu).
+}
+$\int\d[4]{x}\delta^4(x)=1=\int\d[4]{x'}\delta^4(x')$。惯性系间变换时 $\d[4]x=\d[4]x'$，故 $\delta^4(x)$ 是 Lorentz 标量；广义变换则考虑 $\sqrt{-g}\d[4]x=\sqrt{-g'}\d[4]x'$，则 $\delta^4(x)/\sqrt{-g}$ 是广义标量。
+粒子系统与引力场的耦合改写为
+\eq{
+    S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n}{\gamma_n(t)\sqrt{-g}} \delta_n(x).
+}
+其中 $\delta_n(x):=\delta(\bm x-\bm x_n(t))$ 的 $t$ 仅通过 $\bm x_n$ 依赖\footnote{由于自变量加粗已表示三维，$\delta$ 函数省略上标 3。}，仍是时空场。
+可直接看出 $\Lag$ 是标量：$\d t/\gamma, m$ 不变，则 $\delta'/(\gamma'\sqrt{-g'}) = \int\d{t'}\delta'^4/(\gamma'\sqrt{-g'}) = \int\d {t}\delta^4/(\gamma\sqrt{-g})=\delta/(\gamma\sqrt{-g})$。
 当今主流上称这套理论为\textbf{广义相对论}。最初 Einstein 认为“广义”一词来自广义相对性原理、广义协变性，但现在看来是来自等效原理、广义不变性。为避免歧义，Wheeler 很早就提议将该理论称为\textbf{几何动力学}(geometrodynamics)以强调其本质，并且尝试将所有的相互作用都归结为几何。
 
 $g_{\mu\nu}\d x^\mu \d x^\nu$ 具有广义不变性。绝对对象 $\eta_{\mu\nu}$ 在广义变换下可变（即数值上不是张量），也就是 $\eta_{\alpha\beta}\pdv{y^\alpha}{x^\mu}\pdv{ y^\beta}{x^\nu}\ne\eta_{\mu\nu}$，故 $\eta_{\mu\nu}$ 不能出现，且必须直接定义 $g_{\mu\nu}$ 来吸收 Jacobi 矩阵。
-引力作用现解释为度规非闵。因为倘若存在某系使得处处 $g_{\mu\nu}=\eta_{\mu\nu}$，该系就为全局的惯性系，$S$ 彻底地还原回狭义相对论，而非仅在局域惯性系中。
-可见，局域化 Lorentz 不变性、等效原理引入的规范场是 $h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$。
+引力作用现解释为度规非闵。因为倘若存在某系使得处处 $g_{\mu\nu}=\eta_{\mu\nu}$，该系就为\emph{全局}惯性系，$S$ 彻底回到狭义相对论。
 引力场可由时空度规描述，前文提过度规决定一套几何学，故\emph{引力可表为时空几何效应}\footnote{Poincaré 和 Riemann 都尝试过仅用空间几何构建引力理论，但未能成功。引力几何理论的关键就在于补上时间这一维，时间对引力亦有贡献。}，即\textbf{Lorentz几何}。
 然而，由于 $g_{\mu\nu}$ 在广义变换下可变，且必须出现，我们只能期望 $g_{\mu\nu}$ 是动力学对象。
 故广义不变性、等效原理一定是一种动力学对称性，它约束的是引力相互作用。
 结合等效原理，我们知道 $g_{\mu\nu}$ 所关乎的物质状态是能量，也就存在物质激发引力场的定量关系，称为\textbf{引力场方程}或\textbf{场方程}。故除了与其它物质场的耦合 $\Lag_M\sqrt{-g}$，还须加入引力场的自身耦合 $\Lag_G\sqrt{-g}$ 来代表自由引力场，将总作用量变分求出关于 $g_{\mu\nu}(x)$ 的二阶非线性偏微分方程组。
 
-原则上，给定边界条件便可求解方程。问题在于，$g_{\mu\nu}$ 完全确定了吗？
+原则上，给定边界条件便可求解方程。但 $g_{\mu\nu}$ 完全确定了吗？
 显然不能：若 $g_{\mu\nu}(x)$ 是一个解，则可通过 $\{x\}\to \{x'\}$ 得到
 \[g'_{\mu\nu}(x')=g_{\sigma\lambda}(x(x')){\pdv{x^\sigma}{x'^\mu}}(x'){\pdv{x^\lambda}{x'^\nu}}(x').\]
 由广义协变性，直接用 $x$ 去替换函数 $g'_{\mu\nu}(x')$ 中的 $x'$，也即直接去掉撇号，得到的 $g'_{\mu\nu}(x)$ 本就可作为 $\{x\}$ 系下 $g_{\mu\nu}(x)$ 之外一个新解：
 \[g'_{\mu\nu}(x)=g_{\sigma\lambda}(x){\pdv{x^\sigma}{x'^\mu}}(x'(x)){\pdv{x^\lambda}{x'^\nu}}(x'(x)).\]
-此即广义相对论的规范自由性。换言之，度规解之间只能确定到相差 4 个具有坐标变换意义的任意函数。完全确定只需补充 4 个方程，称为\textbf{坐标条件}。
 理解的关键在于：引力场、物质场是客体实在，度规分量 $g_{\mu\nu}(x)$ 只是一种描述方法。
-从主动观点来看，产生了新度规 $g'_{\mu\nu}(x)$，相差了规范变换，但描述的引力场仍一致，在物理上等价，类似于不同 $A^\mu$ 可描述同一电磁场。
-从被动观点来看，度规本身也未变，坐标系是冗余、可变的，则“新度规”是同一度规在其它坐标系的值：
+点变换和坐标变换可互相转换。前者为新旧点在同一系下的表示 $x\to\tilde x$，称\textbf{主动观点}：点变（场、运动路径也一齐拖拽）、坐标系不变；后者为同一点在不同系的表示 $\{x\}\to\{x'\}$，称\textbf{被动观点}：点不变、坐标系变。双向连续的双射称为\textbf{同胚}、双向光滑的双射称\textbf{微分同胚}(diffeomorphism)。我们的流形只考虑可逆光滑坐标变换，主动观点下这就给出微分同胚。
+从主动观点来看，微分同胚产生新度规 $\tilde g(x)$，但描述的引力场仍在物理上\emph{等价}。
+度规解只能确定到相差一个微分同胚变换（4 个任意光滑函数 $\tilde x^\mu(x)$），此称\textbf{规范自由性}(gauge freedom)。
+类似于电磁学，不同电磁势 $\varphi,\bm A$ 仍描述同一电磁场 $\bm E,\bm B$。
+完全确定度规还需补充 4 个方程，称为\textbf{坐标条件}或\textbf{规范固定}(gauge fixing)\textbf{条件}。
+从被动观点来看，度规本身未变，坐标系是冗余可变的，“新度规”是同一度规在其它坐标系的值：
 \begin{align*}
     \text{坐标系：}&\{\{x\},\{x'\},\{x''\}\cdots\},\\
-    \text{度规 $g_{\mu\nu}(x)$：}&\{g_{\mu\nu}(x),g'_{\mu\nu}(x'),g''_{\mu\nu}(x'')\cdots\},\\
-    \text{“新度规” $\tilde g_{\mu\nu}(x)$：}&\{g'_{\mu\nu}(x),g''_{\mu\nu}(x''),\cdots\},
+    \text{度规 $g(x)$：}&\{g_{\mu\nu}(x),g'_{\mu\nu}(x'),g''_{\mu\nu}(x'')\cdots\},\\
+    \text{“新度规” $\tilde g(x)$：}&\{g'_{\mu\nu}(x),g''_{\mu\nu}(x''),\cdots\},
 \end{align*}
 直接搬到现有坐标系下引起了疑惑，但坐标系的物理实质已变。
 广义协变性的本源含义就是方程适于任意坐标系，因此当然要用坐标条件来挑选一个特定坐标系。
 换言之，主动观点认为坐标条件是度规的规范条件，而被动观点认为坐标条件用于约束坐标系。
 
-下述案例将更能说明规范自由性。
-置一孤立场源\footnote{由定域性，总能适当忽略环境对所关心的系统的作用以建立孤立系统模型。此乃物理研究之根基：
-宇宙是无所不包的最大时空，但我们往往只关心某些局部区域，即宇宙子系统。
-理解子系统必须且可以使用孤立系统，否则讨论任何客体时都须考虑整个宇宙的作用，结果一事无成。}。
-研究时坐标系可取为与场源共动，比如地面系或某个遥远观者所尽可能构造的坐标系。
-注意孤立系统各不影响，因而所关心场源的外引力场很弱，则该系近似为惯性系的余地很大。
-并且，当远离所关心的孤立系统时，引力场是\textbf{渐弱的}，比如场源质量较小，这样 $h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 为小量，记 $|h_{\mu\nu}|\ll 1$。
-此称\textbf{线性近似}。我们能在 $\eta_{\mu\nu}$ 的惯性系下将引力近似解释为 $h_{\mu\nu}$。
-度规逆满足 $g^{\mu\nu}g_{\nu\lambda}=\delta^\mu_\lambda$，假设 $g^{\mu\nu} = \eta^{\mu\nu} + k^{\mu\nu}$。记 $h^{\mu\nu} := \eta^{\alpha\mu}\eta^{\beta\nu}h_{\alpha\beta}$，
-代入有 $k^{\mu\nu} = -h^{\mu\nu} + O(h^2)$，因此一阶上 $g^{\mu\nu} = \eta^{\mu\nu} - h^{\mu\nu}$。由于所考虑的物理量 $T^{\cdots}$ 几乎使用 $h_{\mu\nu}$ 构造，属于 $O(h)$，因此升降指标 $g_{\mu\nu} T^{\nu\cdots} = \eta_{\mu\nu} T^{\nu\cdots} + O(h^2)$，即相当于用 $\eta_{\mu\nu}$ 升降。这包括 $h_{\mu\nu}$ 自身的升降，当然例外也正是 $g^{\mu\nu} \ne \eta^{\alpha\mu}\eta^{\beta\nu}g_{\alpha\beta}$。
-考虑无穷小变换（单参微分同胚） $\delta x^\mu=x'^\mu-x^\mu=\epsilon^\mu(x)$，则（以下均省略 $O(\epsilon^2)$）
-\[\delta g_{\mu\nu} = (\delta^\alpha_\mu - \p_\mu \epsilon^\alpha)(\delta^\beta_\nu - \p_\nu \epsilon^\beta) g_{\alpha\beta}(x) - g_{\mu\nu}(x) = - (g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta).\]
-另一方面 $\delta = \bar\var + \epsilon^\lambda\p_\lambda$，因此
-\eq{
-    \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) \im \bar\var h_{\mu\nu} = - (\p_\mu \epsilon_\nu + \p_\nu \epsilon_\mu).
-}
-第二步是注意 $\bar\var\eta_{\mu\nu}=0,\p_\rho \eta_{\mu\nu} = 0$ 并省略 $O(\epsilon h)$。
-此即 $h_{\mu\nu}$ 规范变换。$h_{\mu\nu}$ 当然不是 Lorentz 张量，这也可理解为 Lorentz 变换加上规范补偿项，类似于 $A^\mu$ 的情形。
-
 Einstein 曾为此困扰而企图放弃广义协变性，提出\textbf{空穴论证}(hole argument)：设某时空区域内无物质，但存在由外部物质产生的引力场。取“坐标变换函数”在穴外为恒等变换，在穴内任意，则这说明外部确定的物质分布仍无法决定穴内“引力场”。其错误在于混淆了引力场和 $g_{\mu\nu}(x)$。
 由于空穴论证中假设的坐标变换只发生在空穴中，因而 Einstein 开始讨论时空、坐标系在无物质时的存在性，这实际上是一个更大的话题，超出了对引力规范理论的讨论。最终他提出\textbf{点重合}(point coincidence)\textbf{原理}：\emph{各种可观测事件都归结为世界线的交叉点，物理理论是在预言这些交叉的分布}。物理预言在这种意义下当然具有坐标冗余性。在量子层面 Pauli 不相容似乎与之矛盾，只要将这种重合性理解为通过相互作用交换信息即可。当然，点重合其实还有更多的哲学意义未发掘，而这或许对量子引力的提出有帮助。
 Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑原理}，即物质间的关系是拓扑性质的，实质上是引力场、物质场、时空都被一齐拖拽，而现实中看来，时空未动而坐标系变动。
 这其实分别就是主动和被动观点。
-
-点变换和坐标变换可互相转换。前者为新旧点在同一坐标系下的表示 $x\to\tilde x$，称\textbf{主动观点}：点变（场、运动路径也一齐拖拽）、坐标系不变；后者为同一时空点在不同系的表示 $\{x\}\to\{x'\}$，称\textbf{被动观点}：点不变、坐标系变。双向连续的双射称为\textbf{同胚}、双向光滑的双射称\textbf{微分同胚}(diffeomorphism)。我们只考虑可逆光滑坐标变换，这就给出主动观点下流形之间的微分同胚。
 
 \subsection{Einstein 方程}\label{sec:Einstein}
 
@@ -707,22 +688,53 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 \[\dot p_\kappa = mg_{\kappa\nu}\dot U^\nu + mg_{\kappa\nu,\mu} \dot x^\mu U^\nu,\quad \pdv{L}{x^\kappa}=\frac{1}{2}m\frac{g_{\mu\nu,\kappa}\dot x^\mu\dot x^\nu}{\sqrt{-g_{\mu\nu}\dot x^\mu\dot x^\nu}}=\frac{1}{2}mg_{\mu\nu,\kappa}\dot x^\mu U^\nu.\]
 代入 E-L 方程后约去 $m$，用 $g^{\kappa\lambda}$ 缩并，乘以 $\gamma=\dv*{t}{\tau}$ 得\textbf{自由落体方程}
 \eq{\label{eq:general-coordinate}
-    \dv{U^\lambda}{\tau}+\frac 12g^{\kappa\lambda}\left(2g_{\kappa\nu,\mu}-g_{\mu\nu,\kappa}\right)U^\mu U^\nu=0.
+    \dv[2]{x^\lambda}{\tau}+\frac 12g^{\kappa\lambda}\left(2g_{\kappa\nu,\mu}-g_{\mu\nu,\kappa}\right)\dv{x^\mu}{\tau}\dv{x^\nu}{\tau}=0.
 }
-另一个办法是利用 $\{\xi_X\}$。注意 $\pdv*{\eta_{\alpha\beta}}{\xi_X^\gamma} = 0$，因此 $\tilde A^\alpha=\dv*[2]{\xi_X^\alpha}{\tau}=0$，从而
-\[A^\lambda=\pdv{x^\lambda}{\xi_X^\alpha}\tilde A^\alpha=\pdv{x^\lambda}{\xi_X^\alpha}\dv{\tau}(\pdv{\xi_X^\alpha}{x^\mu}U^\mu)=\tcbhighmath{\dv{U^\lambda}{\tau}+\{^\lambda_{\mu\nu}\}U^\mu U^\nu=0,} \quad \{^\lambda_{\mu\nu}\}:=\pdv{x^\lambda}{\xi_X^\alpha}\pdv{\xi_X^\alpha}{x^\mu}{x^\nu}.\]
-其中 $\{^\lambda_{\mu\nu}\}$ 称\textbf{Christoffel 符号}，简称\textbf{克氏符}。微积分 Schwarz 定理指出，任意坐标均有 $\p_{[\mu}\p_{\nu]}=0$，因此有 $\{^\lambda_{[\mu\nu]}\}=0$。
-将其展开为度规表达式。注意 $\pdv*{\eta_{\alpha\beta}}{x^\lambda} = \pdv{\xi_X^\gamma}{x^\lambda}\pdv{\eta_{\alpha\beta}}{\xi_X^\gamma} = 0$，对式 \eqref{eq:metric} 求坐标偏导得到
+存在 $\{\xi_p\}$ 使拉氏形式恢复狭义相对论，等效原理这一版本的表述，已经足以确定出作用量和度规，且时空度规在该系该处的分量是闵氏。
+具体来说，考察度规场分量变换
+\[
+    g_{\mu\nu} = \tilde g_{\alpha\beta}\pdv{\xi_p^\alpha}{x^\mu}\pdv{\xi_p^\beta}{x^\nu} \xRightarrow{\text{取 $p$}} g_{\mu\nu}(p) = \tilde g_{\alpha\beta}|_p e^\alpha_\mu(p) e^\beta_\nu(p),
+\]
+或直接用 $\tilde g_{\alpha\beta} = g_{\mu\nu}\pdv{x^\mu}{\xi_p^\alpha}\pdv{x^\nu}{\xi_p^\beta}$。这说明 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$ 等价于正交归一性 $ g_{\mu\nu}e^\mu_\alpha e^\nu_\beta=\eta_{\alpha\beta}$，也等价于度规标架定义 $ g_{\mu\nu}=\eta_{\alpha\beta}e^\alpha_\mu e^\beta_\nu$。
+但进一步，拉氏形式的 E-L 方程也应恢复狭义相对论，才符合等效原理最初想描述的局域\emph{惯性}系。
+对度规变换求偏导再取 $p$
+\begin{align*}
+    g_{\mu\nu,\lambda}(p) &= \tilde g_{\alpha\beta,\gamma}|_p e^\gamma_\lambda(p) e^\alpha_\mu(p) e^\beta_\nu(p) + \eta_{\alpha\beta}\left(\pdv{\xi_p^\alpha}{x^\lambda}{x^\mu}\bigg|_p e^\beta_\nu(p) + \pdv{\xi_p^\beta}{x^\lambda}{x^\nu}\bigg|_p e^\alpha_\mu(p)\right)\\
+    \Rightarrow\tilde g_{\alpha\beta,\gamma}|_p &= (e^\lambda_\gamma e^\mu_\alpha e^\nu_\beta)|_p(g_{\mu\nu,\lambda} - \{^\rho_{\lambda\mu}\}g_{\rho\nu} - \{^\rho_{\lambda\nu}\}g_{\rho\mu})|_p,\quad\{^\lambda_{\mu\nu}\}(p):=e^\lambda_\alpha(p)\pdv{\xi_p^\alpha}{x^\mu}{x^\nu}\bigg|_p.  
+\end{align*}
+这里 $\tilde g_{\alpha\beta,\gamma} = \pdv*{\tilde g_{\alpha\beta}}{\xi_p^\gamma}$，并将 $\{^\lambda_{\mu\nu}\}(p)$ 逐点拼成\textbf{Christoffel 符号} $\{^\lambda_{\mu\nu}\}$，简称\textbf{克氏符}。
+可见 $\tilde g_{\alpha\beta,\gamma}|_p = 0$ 等价于
 \eq{\label{eq:metric-christ}
     g_{\mu\nu,\lambda}=\{^\rho_{\lambda\mu}\}g_{\rho\nu}+\{^\rho_{\lambda\nu}\}g_{\rho\mu}\iff
 \tcbhighmath{
     \{^\lambda_{\mu\nu}\}=\frac{1}{2}g^{\sigma\lambda}\left(g_{\sigma\nu,\mu}+ g_{\mu\sigma,\nu}-  g_{\mu\nu,\sigma}\right).
 }
 }
-过程如下。
-因此为从中提出克氏符，只需做指标轮换便可合并同类项。做轮换 $\mu\to\nu\to\sigma\to\mu$ 再消元得 $g_{\sigma\nu,\mu}+ g_{\mu\sigma,\nu}-  g_{\mu\nu,\sigma}=2g_{\sigma\lambda}\{^\lambda_{\mu\nu}\}$。两边与 $g^{\sigma\alpha}$ 缩并可移项，再将 $\alpha$ 换回 $\lambda$ 即可。
-注意 $g_{\kappa\nu,\mu}U^\mu U^\nu=g_{\kappa(\mu,\nu)}U^\mu U^\nu$，因此的确得到式 \eqref{eq:general-coordinate}。
-由克氏符可快速证明 Poincaré 变换的仿射性：任意惯性系下克氏符处处为零，则
+这一步等价的过程如下。微积分 Schwarz 定理指出，任意坐标均有 $\p_{[\mu}\p_{\nu]}=0$，因此有 $\{^\lambda_{[\mu\nu]}\}=0$。
+为从中提出克氏符，只需做指标轮换便可合并同类项。做轮换 $\mu\to\nu\to\sigma\to\mu$ 再消元得 $g_{\sigma\nu,\mu}+ g_{\mu\sigma,\nu}-  g_{\mu\nu,\sigma}=2g_{\sigma\lambda}\{^\lambda_{\mu\nu}\}$。两边与 $g^{\sigma\alpha}$ 缩并可移项，再将 $\alpha$ 换回 $\lambda$ 即可。
+注意 $g_{\kappa\nu,\mu}U^\mu U^\nu=g_{\kappa(\mu,\nu)}U^\mu U^\nu$，因此 \eqref{eq:general-coordinate} 还可写成
+\eq{
+\tcbhighmath{\dv{U^\lambda}{\tau}+\{^\lambda_{\mu\nu}\}U^\mu U^\nu=0.}
+}
+上式局域恢复成直线运动
+\[
+    0 = e^\alpha_\lambda(p)\left(\dv{U^\lambda}{\tau}+\{^\lambda_{\mu\nu}\}U^\mu U^\nu\right)_p = \dv{\tau}(\pdv{\xi_p^\alpha}{x^\mu}U^\mu)\bigg|_p = \dv[2]{\xi_p^\alpha}{\tau}\bigg|_p.
+\]
+或注意 $\tilde g_{\alpha\beta,\gamma}|_p=0$ 等价为 $\widetilde{\{^\lambda_{\mu\nu}\}}(p)=0$，而容易根据拉氏理论或直接验证得出， 运动方程广义协变，在 $\xi^\alpha_p(x)$ 中它是 $\dv*[2]{\xi_p^\gamma}{\tau}+\widetilde{\{^\lambda_{\mu\nu}\}}\dv{\xi_p^\mu}{\tau}\dv{\xi_p^\nu}{\tau}=0$，取 $p$ 即 $\dv*[2]{\xi_p^\gamma}{\tau}|_p=0$。
+可见，$p$ 处总存在 $\{\xi_p\}$ 将度规表为闵氏且一阶导为零，从而使 E-L 方程局域恢复狭义相对论。这一要求只是进一步约束了度规的一阶导。
+具体构造只需让 $\xi_p^\alpha(x)$ 在 $p$ 处一阶导为 $e^\alpha_\lambda(p)$、二阶导为 $e^\alpha_\lambda(p)\{^\lambda_{\mu\nu}\}(p)$（克氏符由 \eqref{eq:metric-christ} 定义），由前文知必有 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$ 且 $\tilde g_{\alpha\beta,\gamma}|_p=0$。这可看作等效原理用度规表达的一个等价表述。
+也可直接验证，不妨取
+\[
+\xi_p^\alpha(x)=e^\alpha_\lambda(p)\left(\Delta x^\lambda+\frac12\{^\lambda_{\mu\nu}\}(p)\Delta x^\mu\Delta x^\nu\right),\quad \Delta x^\mu=x^\mu-p^\mu.
+\]
+$g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p)\Delta x^\lambda+O(\Delta x^2)$，对 ${\p\xi_p^\alpha}/{\p x^\mu} = e^\alpha_\lambda(p)(\delta^\lambda_\mu + \{^\lambda_{\mu\nu}\}(p)\Delta x^\nu)$ 求逆得 ${\p x^\mu}/{\p\xi_p^\alpha} = e_\alpha^\lambda(p)(\delta^\mu_\lambda - \{^\mu_{\lambda\nu}\}(p)\Delta x^\nu) + O(\Delta x^2)$，于是
+\[
+    \tilde g_{\alpha\beta}(x) = g_{\mu\nu}\pdv{x^\mu}{\xi_p^\alpha}\pdv{x^\nu}{\xi_p^\beta} = \eta_{\alpha\beta}+O(\Delta x^2) \implies \tilde g_{\alpha\beta,\gamma}(x) = O(\Delta x).
+\]
+令 $\Delta x=0$ 即可得到结论。
+还可从加速度理解自由落体。局域惯性系中，加速度是 $\tilde A^\alpha|_p={\d^2\xi_p^\alpha}/{\d\tau^2}|_p$，则广义协变的加速度张量 $A^\lambda(p)=e^\lambda_\alpha(p)\tilde A^\alpha|_p=0$ 处处为零。这种意义上，自由落体并不受力，引力理解为时空效应。
+实际上，的确可构造协变的导数而避免偏导的非协变性，下一节再介绍。
+狭义相对论中，闵氏度规的惯性系偏导为零，克氏符也就处处为零，于是可快速证明 Poincaré 变换的仿射性：
 \eq{\label{eq:affine-trans}
 \pdv{x'^\alpha}{x^\mu}{x^\nu}=\{^\lambda_{\mu\nu}\}\pdv{x'^\alpha}{x^\lambda}=0 \iff \pdv{x^\mu}{x'^\alpha}{x'^\beta} = 0.
 }
@@ -784,7 +796,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 \pdv{\xi^\gamma} \widetilde{\{^\alpha_{\beta\delta}\}}
 - \pdv{\xi^\alpha}{x^\kappa} \pdv{\xi^\beta}{x^\mu} \pdv{\xi^\gamma}{x^\nu} \pdv{\xi^\gamma}\pdv{x^\lambda}{\xi^\beta}{\xi^\alpha}.
 \end{align*}
-从两种表达式皆可看出，额外项是任意函数，唯一约束为 $\mu\nu\kappa$（$\alpha\beta\gamma$）的全对称性。因此构造张量必取其中两个指标反称。直接取 $\mu\kappa$ 得到平凡的零张量 $\{^\lambda_{[\mu\kappa]}\}=0$，不考虑；由于 $\{^\lambda_{[\mu\kappa]}\}=0$，另外两种取法是等价的。不妨取 $\nu\kappa$。故类似于电磁学 $F_{\mu\nu}$ 的情况，在任意局域惯性系中，由 $g_{\mu\nu,\lambda\kappa}$ 线性组合的张量必须正比于 $\p_{[\nu}\{^\lambda_{\kappa]\mu}\}$。考虑
+从两种表达式皆可看出，额外项是任意函数，唯一约束为 $\mu\nu\kappa$（$\alpha\beta\gamma$）的全对称性。因此构造张量必取其中两个指标反称。直接取 $\mu\kappa$ 得到平凡的零张量 $\{^\lambda_{[\mu\kappa]}\}=0$，不考虑；由于 $\{^\lambda_{[\mu\kappa]}\}=0$，另外两种取法是等价的。不妨取 $\nu\kappa$。故在任意局域惯性系中，由 $g_{\mu\nu,\lambda\kappa}$ 线性组合的张量必须正比于 $\p_{[\nu}\{^\lambda_{\kappa]\mu}\}$。考虑
 \[
 R^\lambda{}_{\mu\nu\kappa} =\pdv{x^\lambda}{\xi^\alpha}\pdv{\xi^\beta}{x^\mu}\pdv{\xi^\gamma}{x^\nu}\pdv{\xi^\delta}{x^\kappa}\tilde R^\alpha{}_{\beta\gamma\delta},\quad \tilde R^\alpha{}_{\beta\gamma\delta}=\pdv{\xi^\gamma}\widetilde{\{^\alpha_{\beta\delta}\}}-\pdv{\xi^\delta}\widetilde{\{^\alpha_{\beta\gamma}\}}.
 \]
@@ -799,9 +811,9 @@ R^\lambda{}_{\mu\nu\kappa} =\pdv{x^\lambda}{\xi^\alpha}\pdv{\xi^\beta}{x^\mu}\pd
 R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sigma[\nu}\} \{^\sigma_{\kappa]\mu}\}.
 }
 可以证明 $R^\lambda{}_{\mu\nu\kappa}=0$ 的确等价于 $g_{\mu\nu}=\eta_{\mu\nu}$。
-由于 $R^\lambda{}_{\mu\nu\kappa}$ 是唯一关于 $g_{\mu\nu,\lambda\kappa}$ 线性的张量，且直接具有潮汐意义（见 \S\ref{sec:tidal}），故选择用它描述引力。
+由于 $R^\lambda{}_{\mu\nu\kappa}$ 是唯一关于 $g_{\mu\nu,\lambda\kappa}$ 线性的张量，且直接具有潮汐意义，见 \S\ref{sec:tidal}，故选择用它描述引力。
 数学上称为\textbf{Riemann 内禀曲率}(intrinsic curvature)或\textbf{曲率}。\S\ref{sec:curvature} 解释为何称为曲率。
-曲率为零时称度规或时空为\textbf{平直的}(flat)，非零时称\textbf{弯曲的}(curved)。渐弱度规也称\textbf{渐近平直}(asymptotically flat)度规。
+曲率为零时称度规或时空为\textbf{平直的}(flat)，非零时称\textbf{弯曲的}(curved)。
 为了让公式更加对称，考虑\textbf{降指标 Riemann 曲率} $R_{\lambda\mu\nu\kappa}=g_{\lambda\sigma}{R^\sigma}_{\mu\nu\kappa}$，它与原先 ${R^\lambda}_{\mu\nu\kappa}$ 有等价的独立分量数。
 曲率的对称性具体在 \S\ref{sec:curvature} 中讨论，且可得唯一非平凡缩并 $R_{\mu\nu}:={R^\sigma}_{\mu\sigma\nu}$，称为\textbf{Ricci 张量}，并且
 \eq{
@@ -868,44 +880,46 @@ R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G=\kappa\left(T_{\mu\nu}-\frac12 g_{\m
 }
 其中 $p^\mu_n=m_n u^\mu_n, E_n=\gamma_n m_n, \delta^4_n = \delta^4(x-x_n)$。
 上式积分写法可看出 $T^{\mu\nu},\Lag = T^\mu{}_\mu$ 的确是广义张量。
+平直时，$T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的各分量为
+\[
+    T^{00} = \sum_n E_n \delta_n,\quad T^{0i} = \sum_n p^i_n \delta_n = \sum_n E_n\dot x^i_n \delta_n,\quad T^{ij} = \sum_n p^i_n \dot x^j_n \delta_n.
+\]
+可见 $T^{00}$ 是\textbf{能量密度}，$T^{0i}=T^{i0}$ 是\textbf{动量密度}或\textbf{能流密度}，$T^{ij}$ 是\textbf{动流密度}或\textbf{应力张量}。
+$T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 4-动流密度。
 
-\textbf{能量密度}
-是\textbf{动量密度}。
-由  看出 $S^{i0}$ 是\textbf{能流密度}。
-由  看出 $S^{ij}$ 是\textbf{动流密度}或应力(stress)张量。
-$S^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 4-动流密度。
-
-
-
-
-
-无论微观动理如何，宏观能动张量总可沿宏观运动分解。按推导 \eqref{eq:projection} 的办法，或直接由最小耦合，可知投影映射仍为 $\delta^\mu_\nu + U^\mu U_\nu$，故理想流体就是
+如果引力足够弱，$h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 为小量，即 $|h_{\mu\nu}|\ll 1$，就能在 $\eta_{\mu\nu}$ 的近似惯性系下将引力解释为 $h_{\mu\nu}$，此称\textbf{线性近似}。
+比如场源质量较小时，或考虑孤立场源在无穷远处的引力。
+度规逆满足 $g^{\mu\nu}g_{\nu\lambda}=\delta^\mu_\lambda$，假设 $g^{\mu\nu} = \eta^{\mu\nu} + k^{\mu\nu}$。记 $h^{\mu\nu} := \eta^{\alpha\mu}\eta^{\beta\nu}h_{\alpha\beta}$，
+代入有 $k^{\mu\nu} = -h^{\mu\nu} + O(h^2)$，因此一阶上 $g^{\mu\nu} = \eta^{\mu\nu} - h^{\mu\nu}$。由于所考虑的物理量 $T^{\cdots}$ 几乎使用 $h_{\mu\nu}$ 构造，属于 $O(h)$，因此升降指标 $g_{\mu\nu} T^{\nu\cdots} = \eta_{\mu\nu} T^{\nu\cdots} + O(h^2)$，即相当于用 $\eta_{\mu\nu}$ 升降。这包括 $h_{\mu\nu}$ 自身的升降，当然例外也正是 $g^{\mu\nu} \ne \eta^{\alpha\mu}\eta^{\beta\nu}g_{\alpha\beta}$。
+考虑无穷小变换或单参微分同胚 $\delta x^\mu=x'^\mu-x^\mu=\epsilon^\mu(x)$，则（以下均省略 $O(\epsilon^2)$）
+\[\delta g_{\mu\nu} = (\delta^\alpha_\mu - \p_\mu \epsilon^\alpha)(\delta^\beta_\nu - \p_\nu \epsilon^\beta) g_{\alpha\beta}(x) - g_{\mu\nu}(x) = - (g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta).\]
+另一方面 $\delta = \bar\var + \epsilon^\lambda\p_\lambda$，因此
 \eq{
-    T^{\mu\nu} = (\varepsilon+p)U^\mu U^\nu + p g^{\mu\nu}.
+    \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) \im \bar\var h_{\mu\nu} = - (\p_\mu \epsilon_\nu + \p_\nu \epsilon_\mu).
 }
-
-
-
-在弱场意义下，假若所研究的对象还\textbf{低速}，即 $h_{\mu\nu,0}=0$ 且试验质点近似静止。总称\textbf{Newton 极限}。故若广义相对论能还原回 Newton 引力，就可认为这是成功的引力理论。从而，可在这一情形确定出广义相对论所需的耦合常数。
+第二步是注意 $\bar\var\eta_{\mu\nu}=0,\p_\rho \eta_{\mu\nu} = 0$ 并省略 $O(\epsilon h)$。
+此即 $h_{\mu\nu}$ 规范变换。$h_{\mu\nu}$ 当然不是 Lorentz 张量，这也可理解为 Lorentz 变换加上规范补偿项，类似于 $A^\mu$ 的情形。
+在弱场意义下，假若物质\textbf{低速}，即 $h_{\mu\nu,0}=0$ 且试验质点近似静止。总称\textbf{Newton 极限}。故若广义相对论能还原回 Newton 引力，就可认为这是成功的引力理论。从而，可在这一情形确定出广义相对论所需的耦合常数。
 弱场给出线性克氏符
 \eq{
     \{^\rho_{\mu\nu}\}^{(1)} = \frac{1}{2} \eta^{\rho\lambda} (\p_\mu h_{\nu\lambda} + \p_\nu h_{\mu\lambda} - \p_\lambda h_{\mu\nu}) = O(h).
 }
 故曲率中克氏符乘积项为 $O(h^2)$，只剩下偏导部分 $R^{(1)}_{\mu\nu\rho\sigma} = 2h_{[\mu|[\sigma,\rho]|\nu]}$。
 做规范变换 $h_{\mu\nu} \to h_{\mu\nu} + \p_\mu \xi_\nu + \p_\nu \xi_\mu$ 下，容易发现 $\xi$ 项全部消失，故具有规范不变性，说明曲率在地位上完全等价于电磁学的 $F_{\mu\nu}$。
-取坐标系使 $U^\mu$ 与时轴相切，取坐标基 $t^\mu=\pdv*{x^\mu}{t}$，由归一性知
+可见，微分同胚不变性、等效原理引入的规范场是 $h_{\mu\nu}$。
+取坐标系使 $U^\mu$ 与时轴相切，取坐标基 $T=\pdv*{t}$，由归一性知
 \eq{
-    U^\mu={t^\mu}/{\sqrt{-t_\mu t^\mu}},
+    U^\mu={T^\mu}/{\sqrt{-T_\mu T^\mu}},
 }
-从而一阶意义上 $U^\mu=t^\mu$。在该系中 $\pdv*{x^\mu}{t} = \delta^\mu_0$。
+从而一阶意义上 $U=\pdv*{t}$。在该系中 $\pdv*{x^\mu}{t} = \delta^\mu_0$。
 弱场下运动方程可写为 $\dv*{U^\mu}{\tau}=-\{_{00}^\mu\}^{(1)}= \frac 12 \eta^{\mu\nu} h_{00,\nu}$，即得 Newton 第二定律 $\ddot{x}^i=\frac 12 \delta^{ij} h_{00,j}$。Newton 力学定义的引力势形如 $\ddot{x}^i=-\p^i\phi$，故
 \eq{\label{eq:h-g-phi}
     h_{00}=-2\phi,\quad g_{00}=-(1+2\phi),
 }
 其中规定 $h_{\mu\nu},\phi$ 在无穷远处均衰减至零。
-Newton 极限下流体微观随机速度也远小于光速，因此 $p\ll \varepsilon$，$\varepsilon$ 退化为 $\varrho$。
 由 $h_{00}=-2\phi$ 和 $R^{(1)}_{\mu\nu}$ 得 $R_{00}=-\frac 12 \nabla^2 h_{00}=\nabla^2\phi$。
-于是低速共动观者为 $U^\mu=\delta^\mu_0$，得 $T_{00}=\varepsilon=\varrho$。由前文知 $R=-G=-\kappa T=\kappa\varrho$。取 $R_{00}-\frac{1}{2}\eta_{00} R = \kappa T_{00}$（$h_{00} R$ 是 $O(h^2)$），得 $\nabla^2\phi-\frac 12 (-1)\kappa \varrho=\kappa\varrho$，于是 $\nabla^2\phi = \frac{\kappa}{2}\varrho$，
+Newton 极限下场源 $\sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的速度也远小于光速。
+于是低速共动观者为 $U^\mu=\delta^\mu_0$，得 $T_{00}=\sum_n m_n \delta_n=:\varrho$。由前文知 $R=-G=-\kappa T=\kappa\varrho$。取 $R_{00}-\frac{1}{2}\eta_{00} R = \kappa T_{00}$（$h_{00} R$ 是 $O(h^2)$），得 $\nabla^2\phi-\frac 12 (-1)\kappa \varrho=\kappa\varrho$，于是 $\nabla^2\phi = \frac{\kappa}{2}\varrho$，
 这正是 Newton 引力的 Poisson 方程，其实验确定出 $\kappa=8\pi$，则
 \eq{
 \tcbhighmath{
@@ -942,7 +956,7 @@ R_{\mu\nu}^{(2)} = -\frac{1}{2} g^{\alpha\beta} g_{\mu\nu,\alpha\beta} + g^{\alp
 \[\p_0 G^{\mu 0} =-\p_i G^{\mu i} - \{^\mu_{\lambda\nu}\} G^{\lambda\nu} - \{^\nu_{\lambda\nu}\} G^{\mu\lambda},\]
 这不含度规的三阶及更高阶时间偏导，故 $G^{\mu 0}$ 至多只含 $g_{\mu\nu,0}$，即 $G^{\mu 0} =\kappa T^{\mu 0}$ 只能用以约束初值条件，从而动力学方程只剩 $G^{ij} =\kappa T^{ij}$，以确定 $g_{ij,00}$。剩下 $g_{0\mu,00}$ 由坐标条件确定即可，从而可代数或数值地求解方程。详见 \S\ref{sec:Hamilton}。
 第二是\textbf{引力波}。Einstein 本人在 1918 年就关注到方程的波动性，现在我们也的确在 2017 年实验观测到引力波。遗憾的是非线性方程难以求得一般解。有两条途径。
-一是只去研究渐近平直时空的线性近似，称为\textbf{线性引力论}。
+一是只去研究线性近似，称为\textbf{线性引力论}。
 另一条就是寻求严格的特解，数学天才们在此得到了出色的结果。我们主要关注第一种，因为任何可观测的引力波多半强度很低，线性方程好解。最重要的是，在量子场论中，要赋予基本粒子的概念以精确的含义，只有在远离其它所有物质时才可能。对于可能的\textbf{引力子}(graviton)，这就相当于平直时空弱场。
 
 取 $\eta_{\mu\nu}$ 背景惯性系，$h_{\mu\nu}$ 代表度规扰动。
@@ -996,8 +1010,12 @@ $t_{\mu\nu}$ 称为\textbf{引力场能动赝张量}。
 当然，弱场时 $h_{\mu\nu}$ 很小，故把 $t_{\mu\nu}$ 包括在 $(T_{\mu\nu} + t_{\mu\nu})$ 里，不会严重影响我们对物理系统能动量的认识。
 赝张量之义是指不广义协变：显然，一点处局域惯性系使 $h,\p h = 0$，换言之 $G_{\mu\nu}=G_{\mu\nu}^{(1)}$，于是 $t_{\mu\nu}=0$。
 但 $t_{\mu\nu}$ 至少是 Lorentz 张量，故 $P^\lambda = \int \d[3]{x} (T^{0\lambda} + t^{0\lambda})$ 对封闭系统是 Lorentz 恒定张量。
-渐近平直给出 $h_{\mu\nu}$ 渐近为零，在离产生引力场的有限源很远的地方 $T_{\mu\nu}$ 约为零，而 $t_{\mu\nu}$ 是 $h^2$ 量级，故 $(T_{\mu\nu} + t_{\mu\nu})$ 限制在有限区域。即任取某种距离 $r$，如欧氏距离 $r^2=x^2+y^2+z^2$。于是根据场方程得 $h_{\mu\nu}=O(r^{-1})$。
-而 $t_{\mu\nu}$ 领头阶就已含 $R^{(2)}_{\mu\nu} \sim h \p^2 h + (\p h)^2$，更高阶无非继续乘 $h$，说明 $t_{\mu\nu}=O(r^{-4})$，于是 $P^\lambda\sim \int \d{r} 4\pi r^2 t^{0\lambda} \sim \int \d r/r^2$ 收敛。所以选择渐近平直惯性系很关键：若 $g_{\mu\nu}$ 渐近趋于平直度规的球坐标系表达，也就是\footnote{注意 $\Omega$ 不是立体角(solid angle)，立体角满足的是 $\d\Omega=\sin\theta \d\theta\d\phi$。欧氏度规取 $r=R$ 得球面度规 $\d\ell^2_S=R^2\d\Omega^2$。超曲面度规与投影映射的关系见 \S\ref{sec:Gauss}。}
+
+如果度规\textbf{渐近平直}(asymptotically flat)，即存在坐标系使 $g_{\mu\nu}$ 在无穷远处渐近为 $\eta_{\mu\nu}$。比如当远离所关心的孤立场源时\footnote{由定域性，总能适当忽略环境对所关心的系统的作用以建立孤立系统模型。孤立系统各不影响。此乃物理研究之根基：
+宇宙是无所不包的最大时空，但我们往往只关心某些局部区域，即宇宙子系统。
+理解子系统必须且可以使用孤立系统，否则讨论任何客体时都须考虑整个宇宙的作用，结果一事无成。}，引力场不仅可线性化而且还渐近平直，这个系称为\textbf{渐近惯性系}。操作上可以认为是无穷远观者所尽可能对钟的坐标系，场源在其中近似不动。
+在离产生引力场的有限源很远的地方 $T_{\mu\nu}$ 约为零，而 $t_{\mu\nu}$ 是 $h^2$ 量级，故 $(T_{\mu\nu} + t_{\mu\nu})$ 限制在有限区域。即任取某种距离 $r$，如欧氏距离 $r^2=x^2+y^2+z^2$。于是根据场方程得 $h_{\mu\nu}=O(r^{-1})$。
+而 $t_{\mu\nu}$ 领头阶就已含 $R^{(2)}_{\mu\nu} \sim h \p^2 h + (\p h)^2$，更高阶无非继续乘 $h$，说明 $t_{\mu\nu}=O(r^{-4})$，于是 $P^\lambda\sim \int \d{r} 4\pi r^2 t^{0\lambda} \sim \int \d r/r^2$ 收敛。所以选择渐近惯性系很关键：若 $g_{\mu\nu}$ 渐近趋于平直度规的球坐标系表达，也就是\footnote{注意 $\Omega$ 不是立体角(solid angle)，立体角满足的是 $\d\Omega=\sin\theta \d\theta\d\phi$。欧氏度规取 $r=R$ 得球面度规 $\d\ell^2_S=R^2\d\Omega^2$。超曲面度规与投影映射的关系见 \S\ref{sec:Gauss}。}
 \eq{
     \d s^2 = -\d t^2 + \d\ell^2,\quad \d\ell^2=\delta_{ij}\d x^i\d x^j=\d r^2+r^2\d\Omega^2,\quad \d\Omega^2:=\d\theta^2+\sin^2\theta\,\d\phi^2.
 }
@@ -1047,7 +1065,7 @@ $\Lambda$ 称为\textbf{宇宙学常数}(cosmological constant)。
 }
 $\D$ 称为\textbf{绝对微分}或\textbf{协变微分}，日文译为\textbf{共变}。
 类似地，对曲线族 $x^\mu(\tau,\sigma)$ 可取 $\D/\p\tau := \pdv{x^\mu}{\tau} \cd_\nu = \pdv*{\tau} + \{^\lambda_{\nu\mu}\} U^\nu$。
-同理，规定\textbf{适配体元} $\D[4] x$ 只在局域惯性右手系 $\{\xi_X\}$ 中表为 $\d[4]\xi_X$，就有 $\D[4] x=\sqrt{-g}\d[4]{x}$。
+同理，规定\textbf{适配体元} $\D[4] x$ 只在局域惯性右手系 $\{\xi_p\}$ 中表为 $\d[4]\xi_p$，就有 $\D[4] x=\sqrt{-g}\d[4]{x}$。
 协变导数的优势是无需借助于曲线及其参数，但劣势是某点的 $V^\mu{}_{;\nu}$ 要求 $V^\mu$ 在该点邻域都有定义，而沿线求导只要求曲线上的邻域有定义。
 称满足 $\Dv*{V^\mu}{\tau}=0$ 的 $V^\mu$ 在做\textbf{平行移动}(parallel transport)或\textbf{Levi-Civita 移动}。
 切矢 $U^\mu$ 沿自身平行移动的曲线称（自平行）\textbf{测地线}(geodesic)，即满足\textbf{测地线方程}
@@ -1724,12 +1742,12 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
     A_\mu'(x) = A_\mu(x) + \p_\mu \alpha(x) \im \delta(\D_\mu\Phi) = \i q\alpha \D_\mu\Phi,\quad\D_\mu := \p_\mu - \i q A_\mu.
 }
 因此，恢复局域对称的一个简单办法\footnote{如果 $\delta J_0^\mu = 0$ 也就是已经局域对称，则 $\Lag_1 = J_0^\mu A_\mu$ 已经可充当最小耦合，仍满足 $\delta\Lag_1 =J_0^\mu\delta A_\mu$，则总 Noether 流就是自由流 $J^\mu = J^\mu_0$。可构造简单的复标量场自由作用量 $\Lag_0=-\p^\mu\phi^*\p_\mu\phi-m^2\phi^*\phi$，Noether 流 $J_0^\mu = \i q(\phi^* \p^\mu \phi - \phi\p^\mu \phi^*)$ 包含一阶导，$\delta J_0^\mu \ne 0$，可预料导数替换后虽仍有 $\delta\Lag_1 = J^\mu_0\delta A_\mu$，但 $J^\mu\ne J^\mu_0$ 含有 $A_\mu$， $\Lag_1\ne J_0^\mu A_\mu$ 甚至 $\Lag_1\ne J^\mu A_\mu$（具体表达式留给读者）。旋量场则是 $\Lag_0=\bar\psi(\i\gamma^\mu\p_\mu - m)\psi$，得 $J_0^\mu = q\bar\psi\gamma^\mu\psi$，满足$\delta J_0^\mu = 0$，读者可证 $\Lag=\bar\psi(\i\gamma^\mu \D_\mu - m)\psi$ 确实有 $J^\mu=J_0^\mu$，且 $\Lag_1=J^\mu A_\mu$。故只是旋量场满足，标量场不满足。}是将 $\p$ 替换为\textbf{规范协变导数} $\D$。
-这一内部对称性导致 $A^\mu$ 存在冗余 $A_\mu+\p_\mu f$。此称\textbf{规范自由性}(gauge freedom)。$A_\mu$ 称为\textbf{规范场}。
+这一内部对称性导致 $A^\mu$ 存在规范冗余 $A_\mu+\p_\mu f$。$A_\mu$ 称为\textbf{规范场}。
 $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\textbf{4-势}，规范自由性导致 $\varphi+C,\bm A+\grad f$ 的选取自由。整体对称性催生守恒电流，规范化催生电磁场。
 另一例子是 $\pi$ 介子场的\textbf{手征对称性}，对称荷为色荷，局域化得到强相互作用色场。实际上，引力也是规范场。
 
 
-可对 $A^\mu$ 人为约定\textbf{规范固定}(gauge fixing)条件。比如\textbf{Lorenz 规范}\footnote{指丹麦物理学家 Ludvig Valentin Lorenz(1829-1891)。当然它又是 Lorentz 协变的，所以也可叫做 Lorentz 规范。二人名字的发音相同，容易混淆，需要注意 Lorentz 是荷兰的物理学家，相对论的奠基者之一。}
+可对 $A^\mu$ 人为约定规范固定条件。比如\textbf{Lorenz 规范}\footnote{指丹麦物理学家 Ludvig Valentin Lorenz(1829-1891)。当然它又是 Lorentz 协变的，所以也可叫做 Lorentz 规范。二人名字的发音相同，容易混淆，需要注意 Lorentz 是荷兰的物理学家，相对论的奠基者之一。}
 \eq{
     \p_\mu A^\mu =0.
 }
@@ -3365,7 +3383,7 @@ $\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g
 
 时空上的曲线是世界线。曲线是参数化的连续映射 $\gamma:I\to M$，取值范围 $I\subset\R$ 称为参数区间。对测地线 $\gamma$，方程 $\nabla_T T=0$ 给出仿射参数 $\lambda$，故总可默认测地线做了仿射参数化 $\gamma(\lambda)$。
 对测地线 $\gamma:I\to M$，如果不存在 $\tilde I\supsetneq I$ 的测地线 $\tilde \gamma$ 使 $\forall \lambda\in I$ 有 $\tilde \gamma(\lambda)=\gamma(\lambda)$，就是最大测地线。
-逆变矢量就是曲线产生的切矢，$p\in M$ 处全体切矢构成该点\textbf{切空间}(tangent space) $T_p M$。协变矢量就是\textbf{余切矢}(cotangent vector)，简称\textbf{余矢}(covector)。\textbf{余切空间}可记 $T_p^* M$。
+逆变矢量就是曲线产生的切矢，$p\in M$ 处全体切矢构成该点\textbf{切空间}(tangent space) $T_p M$。\textbf{余切空间}可记 $T_p^* M$。
 
 设流形 $(M,g),(N,h)$，$\dim M=m,\dim N=n$。映射 $\phi:M\to N$，可取各自坐标系写作 $y^\mu=\phi^\mu(x)$。Jacobi 矩阵 $J=(\pdv*{\phi^\alpha}{x^\mu})$ 是 $n\times m$ 矩阵，故秩 $\rank J\leqslant\min(n,m)$。若处处 $\rank J=m$，称 $\phi$ 为\textbf{浸入}(immersion)，这也使 $m\leqslant n$。若浸入 $\phi$ 诱导出的 $\phi:M\to\phi[M]$ 是同胚，则称\textbf{嵌入}(embedding)，记 $M\hookrightarrow N$。要求 $\tilde g$ 是 $C^n$ 的就称 $C^n$ 嵌入。若进一步
 \eq{
