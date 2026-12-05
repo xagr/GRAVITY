@@ -1398,38 +1398,38 @@ $h^\mu{}_\lambda Z^\nu\cd_\nu (h^\lambda{}_\sigma Z^\kappa\cd_\kappa \eta^\sigma
 从而 $\tilde R^\sigma{}_{0 \sigma 0}=\tilde R^i{}_{0 i 0} \approx \tilde\p_i\tilde\p^i{\phi}$。
 这就给出了定义 $R_{\mu\nu}={R^\sigma}_{\mu\sigma\nu}$ 的物理动机，并再次出现 $\tilde R_{00} = \nabla^2\phi$。
 
-现在将 $S=\int\sqrt{-g_{\mu\nu}\d x^\mu\d x^\nu}$ 的变分，看成\emph{任取}类时单参族 $x^\mu(\tau,s)$ 并考察 $s=0$ 处导数。
-仍固定端点 $\tau=p,q$，则 $S^\mu|_p=S^\mu|_q=0$，因此参数 $\tau$ 不能成为单参族中所有线的固有时，只约定是测地解 $x^\mu(\tau,0)$ 的固有时。
-记线元密度 $\ell:=\sqrt{-Z^\mu Z_\mu}$，只在求导后代入 $s=0$，此时 $\ell=1$。
-简记 $\cd_Z:=Z^\mu\cd_\mu,\cd_S:=S^\mu\cd_\mu$。Levi-Civita 联络下 $\cd_SZ=\cd_ZS$ 则 $\pdv*{\ell}{s}=\cd_S\ell=-Z_\mu\cd_ZS^\mu/\ell$，于是
+现讨论 $S=\int\sqrt{-g_{\mu\nu}\d x^\mu\d x^\nu}$ 的二阶变分。
+简记 $\cd_Z:=Z^\mu\cd_\mu,\cd_S:=S^\mu\cd_\mu$。Levi-Civita 联络下 $\cd_SZ=\cd_ZS$。
+注意积分内变分 $\delta$ 是微小标量偏导 $\delta = \delta x^\mu\p_\mu = \epsilon\pdv{s} = \epsilon S^\mu\p_\mu = \epsilon\cd_S$，有时也称协变变分。求导和微分的运算性质一样，索性省略了 $\epsilon$ 符号，或者也可视作\emph{任取}类时单参族 $x^\mu(\tau,s)$ ，用 $s=0$ 处导数定义变分。一阶变分为
 \begin{align*}
-    \eval{\pdv{\ell}{s}}_{s=0}&=-Z_\mu\cd_ZS^\mu,\quad
-    \eval{\pdv[2]{\ell}{s}}_{s=0}
-    =-(\cd_ZS^\mu)(\cd_ZS_\mu)-(Z_\mu\cd_ZS^\mu)^2-Z_\mu\cd_S\cd_SZ^\mu;\\
-    \eval{\dv{S}{s}}_{s=0} &= \int_p^q\d{\tau}\eval{\pdv{\ell}{s}}_{s=0} = -\eval{S_\mu Z^\mu}_p^q+\int_p^q\d\tau\,S_\mu \cd_Z Z^\mu=\int_p^q\d\tau\,S_\mu \cd_Z Z^\mu.
+    \delta S = \int\d{\tau}\delta\sqrt{-Z^\mu Z_\mu} = \int\d{\tau}\cd_S\sqrt{-Z^\mu Z_\mu} = -\int\d{\tau}\frac{Z_\mu\cd_ZS^\mu}{\sqrt{-Z^\mu Z_\mu}} \simeq \int\d{\tau}S_\mu\cd_Z Z^\mu
 \end{align*}
-它对任意 $S^\mu$ 为零，当且仅当 $\cd_Z Z=0$。极值情况尚须考察二阶导数。
-置 $B^\mu:=\cd_SS^\mu$。协变导数换序及 Riemann 张量的对称性给出
+注意 $\simeq$ 处求导后才令 $Z_\mu Z^\mu = -1$（回到正路固有时参数 $\tau$，显然 不能成为旁路固有时），并用端点固定条件 $\delta x^\mu|_{p,q}=0$ 分部积分。注意这关于 $s$ 恒等，任意阶变分都在端点为零。
+它对任意 $S^\mu$ 为零，当且仅当 $\cd_Z Z=0$。极值情况尚须考察二阶导数
+\[
+    \delta^2 S = -\int\d\tau \var(\frac{Z_\mu\cd_ZS^\mu}{\sqrt{-Z^\mu Z_\mu}}) = -\int\d\tau\bigg(\frac{(\cd_ZS)^2+Z_\mu\cd_S\cd_SZ^\mu}{\sqrt{-Z^\mu Z_\mu}}+\frac{(Z_\mu\cd_ZS^\mu)^2}{(-Z^\mu Z_\mu)^{3/2}}\bigg).
+\]
+协变导数换序及 Riemann 张量的对称性给出
 \eq{
     Z_\mu\cd_S\cd_SZ^\mu
-    =Z_\mu\cd_ZB^\mu+S_\lambda R^\lambda{}_{\mu\nu\kappa}Z^\mu Z^\nu S^\kappa.
+    =Z_\mu\cd_Z \cd_SS^\mu+S_\lambda R^\lambda{}_{\mu\nu\kappa}Z^\mu Z^\nu S^\kappa.
 }
-固定端点使 $B^\mu|_p=B^\mu|_q=0$，而基准线满足 $\cd_ZZ=0$，故 $Z_\mu\cd_ZB^\mu$ 的积分是为零的边界项。于是
+端点处 $\pdv*{S^\mu}{s}=\delta^2 x^\mu=0$，因而 $\cd_SS^\mu=\delta^2 x^\mu+\Gamma^\mu_{\nu\lambda}\delta x^\nu\delta x^\lambda=0$，而正路满足 $\cd_ZZ=0$，故 $Z_\mu\cd_Z \cd_SS^\mu$ 的积分是零边界项。于是
 \eq{
-    \eval{\dv[2]{S}{s}}_{s=0}=-\int_p^q\d\tau\left[(\cd_ZS^\mu)(\cd_ZS_\mu)
-    +(Z_\mu\cd_ZS^\mu)^2+S_\lambda R^\lambda{}_{\mu\nu\kappa}Z^\mu Z^\nu S^\kappa\right].
+    \delta^2 S \simeq -\int\d\tau\left((\cd_ZS)^2
+    +(Z_\mu\cd_ZS^\mu)^2+S_\lambda R^\lambda{}_{\mu\nu\kappa}Z^\mu Z^\nu S^\kappa\right).
 }
 做 3+1 分解 $S^\mu=\eta^\mu+fZ^\mu$，其中 $f=-S^\mu Z_\mu$。沿测地线有 $\cd_ZS^\mu=\cd_Z\eta^\mu+\p_\tau f Z^\mu$ 和 $Z_\mu\cd_ZS^\mu=-\p_\tau f$，故前两项中的 $(\p_\tau f)^2$ 正好抵消；曲率项中的类时部分则由 Riemann 张量的反称性消失。综上，二阶结果只依赖横向变分，并可写成\textbf{指标型}(index form)
 \eq{
 \tcbhighmath{
-    \eval{\dv[2]{S}{s}}_{s=0}=-\int_p^q\d\tau\left[(\cd_Z\eta^\mu)(\cd_Z\eta_\mu)
-    +\eta_\lambda R^\lambda{}_{\mu\nu\kappa}Z^\mu Z^\nu\eta^\kappa\right].
+    \delta^2 S \simeq-\int\d\tau\left((\cd_Z\eta)^2
+    +\eta_\lambda R^\lambda{}_{\mu\nu\kappa}Z^\mu Z^\nu\eta^\kappa\right).
 }
 }
 空间度规正定，故充分短的测地线段上，导数项压过有限的曲率项，于是上式小于零，类时测地线局域地使固有时极大。
 但对充分长的线段则要具体讨论。分部积分并利用端点处 $\eta^\mu=0$，可得
 \eq{
-    \eval{\dv[2]{S}{s}}_{s=0}=-\int_p^q\d\tau\,\eta_\mu\left(-\cd_Z \cd_Z \eta^\mu+R^\mu{}_{\alpha\nu\beta}Z^\alpha Z^\nu\eta^\beta\right).
+    \delta^2 S \simeq-\int\d\tau\,\eta_\mu\left(-\cd_Z \cd_Z \eta^\mu+R^\mu{}_{\alpha\nu\beta}Z^\alpha Z^\nu\eta^\beta\right).
 }
 括号为零正是测地偏离方程。因此，若存在\emph{非零} Jacobi 场在 $p$ 与 $r$ 同时为零，则称 $r$ 是 $p$ 沿 $\gamma$ 的\textbf{共轭点}(conjugate point)。共轭点尚未出现时，积分正定，$\gamma$ 在邻近类时线中严格极大（重参数化除外）；若终点恰为首个共轭点，则存在上式为零的方向，二阶变分不能判定严格极值；若共轭点已落在 $p,q$ 之间，则可构造上式大于零的变分，$\gamma$ 不再使固有时极大。可见潮汐造成的测地线聚焦，正是类时测地线失去极大性的机制。
 
@@ -1443,7 +1443,7 @@ $h^\mu{}_\lambda Z^\nu\cd_\nu (h^\lambda{}_\sigma Z^\kappa\cd_\kappa \eta^\sigma
 取 $\mathbf S A\mathbf N$ 的邻近经线。新经线加上 $\mathbf N D$ 仍等长于 $\mathbf S A \mathbf N D$ 但在 $\mathbf N$ 不 $C^1$，出现了一个拐角(kink)。在 $\mathbf N$ 附近做\textbf{圆滑化}(round out)操作，也就是用一段微小曲线 $ab$ 来圆滑地连接，组成 $C^1$ 曲线 $\mathbf SabD$。在技术上，$ab$ 可任意地小，故 $\mathbf SabD$ 仍是 $\mathbf S,D$ 间测地解 $\mathbf S A \mathbf N D$ 的邻近曲线，$\mathbf SabD$ 线长任意逼近 $\mathbf S A \mathbf N D$，但始终严格地有 $ab < a\mathbf N + \mathbf N b$，即 $\mathbf SabD<\mathbf S A \mathbf N D$。
 但注意，共轭点和“存在多条测地线”严格上无关，球面只是特例。考虑圆柱面，母线上不同两点 $a,b$ 间存在无数条测地线，即 $a$ 出发绕任意圈数再回到 $b$ 的测地线，直线是绕了零次圈的情况。但圆柱面 Riemann 曲率为零，Jacobi 场的端点为零一定导致恒为零，因而没有共轭点。这一现象纯粹来自整体拓扑。反之，考虑抛物面 $z=x^2+y^2$，对任意非顶点 $p$，不妨设 $(a,0,a^2)$，沿顶点方向测地线（经线），计算知存在唯一共轭点 $q=(c,0,c^2)$，$a\ne c$ 满足 $f(a)=f(c)$，这里 $f(x)=2\operatorname{arsinh} 2x -{\sqrt{1+4x^2}}/x$。这个函数是奇函数，并且 $x<0,x>0$ 各自单调递增，值域 $\R$，因此任意 $a\ne 0$ 有相应解 $c$，且 $ac<0$。但 $p$ 出发的邻近测地线并没到达 $q$，而是与经线交于更后的点（$q$ 的上方）。当然，交点随测地线趋于经线而趋于 $q$。共轭性只代表存在固定端点 $p,q$ 的邻近曲线，与测地解在二阶意义上线长相同。
 
-回到时空来。
+%% 回到时空来。
 
 \subsection{黑洞}\label{sec:bh}
 
