@@ -1555,7 +1555,7 @@ $U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\
 \eq{
     T^{\mu\nu} = \varepsilon U^\mu U^\nu + p h^{\mu\nu} =  \tcbhighmath{(\varepsilon+p)U^\mu U^\nu + p g^{\mu\nu}.}
 }
-原则上总可取 Laudau 标架使 $q^\mu=0$，故比较微妙。
+若存在类时本征矢（零质量粒子流就没有），原则上总可取 Laudau 标架使 $q^\mu=0$，故比较微妙。
 将下述情况称为“无热流”：若流体的确能定义 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不能定义，比如光子气，仅要求取 Laudau 标架使 $q^\mu=0$ 即可。
 无热流、无体黏滞的各向同性流体称为\textbf{理想流体}(perfect fluid)。
 只要满足这三个条件就是理想流体，能动张量就会形如上式，与其具体微观实现无关。
@@ -1576,7 +1576,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \[
     \varepsilon = \sum_n\ev{E_n\delta_n},\quad\bm q=\sum_n \ev{\bm p_n\delta_n},\quad p = \frac13\sum_n\ev{E_n\dot{\bm x}_n^2\delta_n},\quad n = \sum_n\ev{\delta_n},
 \]
-可见相对共动系的动量随机分布一阶矩构成 $\bm q$，二阶矩构成 $p$。
+可见相对共动系的动量随机分布一阶矩构成 $\bm q$，以 $E_n^{-1}$ 加权的二阶矩构成应力张量，其迹的三分之一即为压强 $p$。
 说明随机运动已经可以产生热流和应力，并不要求存在粒子间相互作用。有没有碰撞，都存在压强，由上述随机运动模型描述。若还存在其它相互作用，才会贡献额外的势能性压强。
 非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系（假定经典局域热平衡），则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是该点共动观者所测的微观质量密度的平均。
 光子气原则上不用粒子表述，而是电磁波，但形式上的确可用 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
@@ -1642,7 +1642,7 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
 质点气微观速度远小于 $c$ 时 $p \ll \varepsilon \approx 3p/2+\varrho c^2$，因此 $\varepsilon\approx \varrho c^2$，惯性系数退化为质量密度\footnote{质点气的内能只有微观动能项 $3p/2$。一般流体的内能还含有相互作用势能，这时直接要求 $p\ll\varrho c^2,\varepsilon\approx\varrho c^2$ 才能确保回到经典流体力学。}。
 宏观速度也有 $U=\gamma(1,\bm u/c)\approx (1,\bm u/c)$，且 $|\bm u|\ll c$，因此 $U^\mu\p_\mu U^i
 \approx(\frac1c\p_t+\frac{u^j}{c}\p_j)u^i/c$，这正是流体力学的\textbf{物质导数} $\D_t\bm u :=(\p_t+\bm u\cdot\grad)\bm u$ 除以 $c^2$。克氏符项是 $\Gamma^i_{\mu\nu}U^\mu U^\nu\approx\Gamma^i_{00}=-\frac12g^{ij}\partial_jg_{00}\approx\frac 1c^2\p^i\phi$。
-而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。这里取 $c\to\infty$，但在低速条件下其实只需 $u|\partial_t p|\ll|\grad p|$ 即可忽略随体导数项。
+而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。这里取 $c\to\infty$，但在低速条件下其实只需 $|\bm u||\partial_t p|/c^2\ll|\grad p|$ 即可忽略随体导数项。
 故上述方程的 Newton 极限是 $\varrho\D_t\bm u+\varrho\grad\phi+\grad p=0$，
 正是考虑了引力势梯度的经典 Euler 方程。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
 
@@ -1658,12 +1658,13 @@ $\varepsilon$ 与 $p,U^\mu,n,\mathfrak s$ 等有关，变分时需要满足若�
     \item 流场归一化 $g_{\mu\nu} U^\mu U^\nu=-1$；
     \item 粒子数守恒 $\cd_\nu(n U^\nu) = 0$，即 $\p_\nu(n U^\nu\sqrt{-g})=0$。
 \end{compactitem}
-对于给定流线，守恒⽅程可通过流线上某点的初值唯⼀地确定 $n U^\nu\sqrt{-g}$ 在同⼀流线上的值，因此受限变分满足 $\var(n U^\nu\sqrt{-g})=0$。同理 $\var(U^\mu U_\mu)=0$，$\var U^\mu=\frac 12 U_\nu \var g^{\mu\nu}$，故
+对于给定流线，守恒⽅程可通过流线上某点的初值唯⼀地确定 $n U^\nu\sqrt{-g}$ 在同⼀流线上的值，因此受限变分满足 $\var(n U^\nu\sqrt{-g})=0$。知 $\var U^\mu\propto U^\mu$。
+再由 $\var(U^\mu U_\mu)=0$ 得 $U_\mu\var U^\mu=\frac 12 U_\mu U_\nu \var g^{\mu\nu}$，代入 $\var U^\mu=aU^\mu$ 即可确定系数得 $\var U^\mu=-\frac12 U^\mu U_\alpha U_\beta\var g^{\alpha\beta}$。故
 \eq{
     \var(n\sqrt{-g})=\frac{n}{2} U_\mu U_\nu \sqrt{-g}\var g^{\mu\nu}\im \var n = \frac{n}{2}(g_{\mu\nu} + U_\mu U_\nu)\var g^{\mu\nu}.
 }
 则 $\var\varepsilon = \frac{\varepsilon+p}{2}(g_{\mu\nu} + U_\mu U_\nu)\var g^{\mu\nu}$，故 $\var S = -\frac 12\int\d[4]{x}\sqrt{-g} (pg_{\mu\nu} + (\varepsilon+p)U_\mu U_\nu)\var g^{\mu\nu}$。
-另一方法是显式将约束项加入作用量，即 Lagrange 乘子法，就可自由变分。得\textbf{Ray–Brown 作用量}
+另一方法是显式将约束项加入作用量，即 Lagrange 乘子法，就可自由变分。得\textbf{等熵势流 Ray–Brown 作用量}
 \begin{align*}
     S &= \int\d[4]{x}\sqrt{-g}\,(-\varepsilon + \kappa_1 (U^\mu U_\mu+1) + \kappa_2 \cd_\nu(n U^\nu) ) \\
     &\simeq \int\d[4]{x}\sqrt{-g}\,(-\varepsilon + \kappa_1 (U^\mu U_\mu+1) - n U^\nu\cd_\nu\kappa_2 ),
