@@ -933,7 +933,7 @@ $T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 
 }
 故曲率中克氏符乘积项为 $O(h^2)$，只剩下偏导部分 $R^{(1)}_{\mu\nu\rho\sigma} = 2h_{[\mu|[\sigma,\rho]|\nu]}$。
 在弱场意义下，若 $h_{\mu\nu,0}\approx 0$ 且场源物质与试验质点的运动均低速，则称\textbf{Newton 极限}。新理论应在这一极限下还原回 Newton 引力，才认为是成功的理论，并确定出所需的耦合常数。
-考虑测试质点 $U^\mu=\gamma(1,\dot{\bm x})$，由归一性知 $\gamma = 1/
+考虑测试质点 $U=\gamma(1,\dot{\bm x})$，由归一性知 $\gamma = 1/
 \sqrt{-g_{00}-2g_{0i}\dot x^i-g_{ij}\dot x^i\dot x^j}=1+O(h,\dot{\bm x}^2)$，故 $U^\mu\simeq\delta^\mu_0+O(h,\dot{\bm x})$。即在弱场低速极限下近似与时轴相切，$U$ 零阶上是 $\p_{t}$。
 由于 $\{^{\lambda}_{\mu\nu}\}^{(1)}=O(h)$，运动为 $\dv*{U^\mu}{\tau}=-\{_{00}^\mu\}^{(1)} + O(h^2) \approx \frac 12 \eta^{\mu\nu} h_{00,\nu} + O(h^2)$（最后一步是因为 $h_{\mu\nu,0}\approx 0$），得 $\ddot{x}^i\approx\frac 12 \delta^{ij} h_{00,j}$。引力势在 Newton 第二定律 $\ddot{x}^i=-\p^i\phi$ 中出现，故
 \eq{\label{eq:h-g-phi}
@@ -1533,9 +1533,8 @@ $N^\mu$ 沿 $U^\mu$ 分解为 $N^\mu=n U^\mu + \bm N^\mu$，$n=-N^\nu U_\nu$ 是
 T^{\mu\nu}=\varepsilon U^\mu U^\nu+2U^{(\mu}q^{\nu)}+ph^{\mu\nu}+\Pi^{\mu\nu},\quad h^{\mu\nu} = g^{\mu\nu} + U^\mu U^\nu.
 }
 其中 $\varepsilon= (-U_\alpha)(-U_\beta)T^{\alpha\beta} = T^{\mu\nu}U_\mu U_\nu$ 就是\textbf{共动能量密度}；$q^\nu=-U_\alpha h^\nu{}_{\beta}T^{\alpha\beta}$ 就是固有能流密度或热流；剩下 $P^{\mu\nu}=h^\mu{}_{\alpha}h^\nu{}_{\beta}T^{\alpha\beta}$ 是空间张量（任意指标与 $U^\mu$ 缩并为零），而三维对称张量总可迹分解 $ph^{\mu\nu}+\Pi^{\mu\nu}$，后者是无迹部分 $\pi^\mu{}_\mu=0$。
-%% 弯曲 or 平直？
 而 $h_{\mu\nu}T^{\mu\nu}=h_{\mu\nu}P^{\mu\nu}=P^\mu{}_\mu=3p$，故 $p=\frac13h_{\mu\nu}T^{\mu\nu}$。
-共动系中 $U^\mu=\delta^\mu_0$，则 $N^0=n$， $q^0=h^{0\mu}=\Pi^{0\mu}=0$，$T^{00}=\varepsilon,T^{0i}=q^i,T^{ij}=p\delta^{ij}+\Pi^{ij}$，$p=T^i{}_i/3$。
+逐点局域共动正交系中 $\tilde U^\mu=\delta^\mu_0$，则 $\tilde N^0=n$， $\tilde q^0=\tilde h^{0\mu}=\tilde \Pi^{0\mu}=0$，$\tilde T^{00}=\varepsilon,\tilde T^{0i}=\tilde q^i,\tilde T^{ij}=p\delta^{ij}+\tilde \Pi^{ij}$，$p=T^i{}_i/3$。
 各向同性就是空间旋转对称，一个三维矩阵要满足各向同性，就等价为正比于单位阵，故 $p h^{\mu\nu}$（共动系表为 $p\delta^{ij}$）就称\textbf{各向同性应力}；各向异性项 $\Pi^{\mu\nu}$ 称\textbf{剪切应力}。
 之后会证明，局域平衡的经典稀薄气体，按照相对论性能量均分定理可得气体状态方程 $p=nk_B T$。
 式右称为\textbf{平衡热力学压强}，标量场 $T$ 是温度，$k_B$ 为 Boltzmann 常数。
@@ -1601,13 +1600,13 @@ $m_n$ 可强调地称\textbf{固有质量}。
 总之，瞬时定域碰撞模型说明，虽然耦合项原则上不能退化为零，但贡献的能动张量散度为零，介质场没有储存动量。
 
 考虑弯曲时空。
-将宏观守恒 $\p_\mu T^{\mu\nu} = 0$ 施以理想流体，沿 $-U_\nu$ 缩并得到时间分量，称能量方程
+将宏观局域守恒 $\cd_\mu T^{\mu\nu} = 0$ 施以理想流体，沿 $-U_\nu$ 缩并得到时间分量，称能量方程
 \eq{
-    -U_\nu\p_\mu( (\varepsilon+p) U^\mu U^\nu)-U^\nu\p_\nu p = (\varepsilon+p) \p_\mu U^\mu + U^\mu \p_\mu \varepsilon = 0.
+    -U_\nu\cd_\mu( (\varepsilon+p) U^\mu U^\nu)-U^\nu\p_\nu p = (\varepsilon+p) \cd_\mu U^\mu + U^\mu \p_\mu \varepsilon = 0.
 }
-若额外要求粒子数守恒
+若额外要求粒子数局域守恒
 \eq{
-    \p_\mu N^\mu = \p_\mu (n U^\mu) = U^\mu\p_\mu n + n\p_\mu U^\mu = 0,
+    \cd_\mu N^\mu = \cd_\mu (n U^\mu) = U^\mu\p_\mu n + n\cd_\mu U^\mu = 0,
 }
 于是能量方程转写为 $\dv*{\varepsilon}{\tau} = \frac{\varepsilon+p}{n}\dv*{n}{\tau}$。
 对于短程相互作用、局域平衡的理想流体（广延条件），无论粒子数是否守恒，
@@ -1619,13 +1618,17 @@ k_BT\d{\mathfrak s}=p\d(\frac{1}{n})+\d(\frac{\varepsilon}{n}) = \frac{1}{n^2}(n
 由此粒子数守恒导致比熵守恒 $\dv*{\mathfrak s}{\tau}=0$，此称\textbf{绝热的}(adiabatic)。
 空间部分 $h^{\lambda}{}_\nu \p_\mu T^{\mu\nu}$ 为\textbf{相对论性 Euler 方程}
 \eq{
-(\varepsilon+p)U^\mu\p_\mu U^\lambda + (\eta^{\lambda\mu} + U^\lambda U^\mu)\p_\mu p=0.
+(\varepsilon+p)U^\mu\cd_\mu U^\lambda + (g^{\lambda\mu} + U^\lambda U^\mu)\p_\mu p=0.
 }
 \textbf{相对论性流体力学}(relativistic fluid dynamics)的基本框架就包括上述方程，以及流体模型的物态方程。
-上式对尘埃而言就是 $U^\mu\p_\mu U^\lambda = 0$，说明宏观运动的确化为单流测地线。
-$(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $\frac{\varepsilon+p}{c^2}$，微观速度远小于 $c$ 时 $p \ll \varrho c^2$，故惯性系数退化为质量密度，便回到经典 Euler 方程 $\varrho\left(\pdv{t}+\bm u\cdot\grad\right)\bm u+\grad p=0$。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
-
-Newton 极限下流体微观随机速度远小于光速，因此 $p\ll \varepsilon$，$\varepsilon$ 退化为 $\varrho$。
+上式对尘埃而言就是 $U^\mu\cd_\mu U^\lambda = 0$，说明宏观运动的确化为单流测地线。
+$(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2$。
+取 Newton 极限并考虑准静态 $h_{\mu\nu,0}\approx 0$ 条件。
+微观速度远小于 $c$ 时 $p \ll \varepsilon \approx \varrho c^2$，故惯性系数退化为质量密度 $\varrho$。
+宏观速度也有 $U=\gamma(1,\bm u)\approx (1,\bm u)$，且 $|\bm u|\ll c$，因此 $U^\mu\p_\mu U^i
+\approx(\p_t+u^j\p_j)u^i$，这正是经典流体力学中的\textbf{物质导数} $\D_t\bm u =(\p_t+\bm u\cdot\grad)\bm u$。克氏符项是 $\Gamma^i_{\mu\nu}U^\mu U^\nu\approx\Gamma^i_{00}=-\frac12g^{ij}\partial_jg_{00}\approx\p^i\phi$。
+而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。
+故上述方程的 Newton 极限是 $\varrho\D_t\bm u+\grad p+\varrho\grad\phi=0$，正是考虑了引力势梯度的经典 Euler 方程。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
 
 宏观经典流体\textbf{Fock-Dirac-Hawking 作用量}为
 \eq{
