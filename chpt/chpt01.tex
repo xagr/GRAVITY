@@ -645,7 +645,7 @@ $\int\d[4]{x}\delta^4(x)=1=\int\d[4]{x'}\delta^4(x')$。惯性变换时 $\d[4]x=
     S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n\delta_n(x)}{u_n^0(t)\sqrt{-g}}.
 }
 其中 $\delta_n(x):=\delta(\bm x-\bm x_n(t))$ 的 $t$ 仅通过 $\bm x_n$ 依赖\footnote{由于自变量加粗已表示三维，$\delta$ 函数省略上标 3。}，仍是时空场。
-可直接看出 $\Lag$ 是标量：$\d t/u^0, m$ 不变，则 $\delta'/(u'^0\sqrt{-g'}) = \int\d{t'}\delta'^4/(u'^0\sqrt{-g'}) = \int\d {t}\delta^4/(u^0\sqrt{-g})=\delta/(u^0\sqrt{-g})$。
+可直接看出 $\Lag$ 是标量：$\d\tau, m$ 不变，则 $\delta'/(u'^0\sqrt{-g'}) = \int\d{\tau'}\delta'^4/\sqrt{-g'} = \int\d{\tau}\delta^4/\sqrt{-g}=\delta/(u^0\sqrt{-g})$。
 当今主流上称这套理论为\textbf{广义相对论}。最初 Einstein 认为“广义”一词来自广义相对性原理、广义协变性，但现在看来是来自等效原理、广义不变性。为避免歧义，Wheeler 很早就提议将该理论称为\textbf{几何动力学}(geometrodynamics)以强调其本质，并且尝试将所有的相互作用都归结为几何。
 
 $g_{\mu\nu}\d x^\mu \d x^\nu$ 具有广义不变性。绝对对象 $\eta_{\mu\nu}$ 在广义变换下可变（即数值上不是张量），也就是 $\eta_{\alpha\beta}\pdv{y^\alpha}{x^\mu}\pdv{ y^\beta}{x^\nu}\ne\eta_{\mu\nu}$，故 $\eta_{\mu\nu}$ 不能出现，且必须直接定义 $g_{\mu\nu}$ 来吸收 Jacobi 矩阵。
@@ -924,7 +924,7 @@ R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G=\kappa\left(T_{\mu\nu}-\frac12 g_{\m
 }
 其中 $p^\mu_n=m_n u^\mu_n, \delta^4_n = \delta^4(x-x_n)$。
 上式积分写法可看出 $T^{\mu\nu},\Lag = T^\mu{}_\mu$ 的确是广义张量。
-平直时 $g=-1$ 且惯性系所测为 $E_n=p_n^0$，$T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的各分量为
+平直时空惯性系中 $g=-1$ 且 $E_n=p_n^0$，$T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的各分量为
 \[
     T^{00} = \sum_n E_n \delta_n,\quad T^{0i} = \sum_n p^i_n \delta_n = \sum_n E_n\dot x^i_n \delta_n,\quad T^{ij} = \sum_n p^i_n \dot x^j_n \delta_n.
 \]
@@ -1566,14 +1566,13 @@ $\varepsilon,p$ 的关系称\textbf{物态方程}，具体情况需要研究微�
 将 $\sum_n {p^\mu_n p^\nu_n}\delta_n /(p^0_n\sqrt{-g}) =: \hat T^{\mu\nu}$ 记作\textbf{微观能动张量}。
 $m_n$ 可强调地称\textbf{固有质量}。
 注意本节要区分“固有”“共动”二字，前者代表微观数据，后者代表宏观 $U^\mu$。
-\textbf{微观粒子数流}为 Lorentz 矢量
+\textbf{微观粒子数流}为逆变矢量
 \eq{
     \hat N^\mu := \sum_n \frac{p_n^\mu}{p^0_n} \frac{\delta_n}{\sqrt{-g}} = \sum_n\int\d{\tau_n} u^\mu_n\frac{\delta^4_n}{\sqrt{-g}}.
 }
-用 $\ev{}$ 表示系综平均\footnote{满足线性性，于是求和与 $\ev{}$ 可交换。若求和来自于缩并，由于 $\eta_{\mu\nu}$ 不是随机变量，所以仍可交换。}，得到宏观 Lorentz 张量 $T^{\mu\nu} = \ev{\hat T^{\mu\nu}}, N^\mu = \ev{\hat N^\mu}$。
-注意不考虑微观物质分布所产生的引力涨落，度规仅作为外场，因而 $\sqrt{-g(x)}$ 不是微观态的随机变量，可提出系综平均。
-在任意指定点选取坐标系，使其坐标基恰为宏观 $U^\mu$ 的共动正交标架，则在该点有 $g_{\mu\nu}=\eta_{\mu\nu},U^\mu=\delta^\mu_0$。同时保证 $g=-1,p_n^0=E_n,u_n^0=\gamma_n\ne 1,\dot{\boldsymbol x}_n=\boldsymbol u_n$。
-在\emph{该系}下
+用 $\ev{}$ 表示系综平均\footnote{满足线性性，于是求和与 $\ev{}$ 可交换。注意不考虑微观物质分布所产生的引力涨落，度规仅作为外场，因而 $\sqrt{-g(x)}$ 不是微观态的随机变量，可提出系综平均。若求和来自于缩并，由于 $g_{\mu\nu}$ 不是随机变量，所以仍可交换。}，得到宏观张量 $T^{\mu\nu} = \ev{\hat T^{\mu\nu}}, N^\mu = \ev{\hat N^\mu}$。
+在任意指定点选取坐标系，使其坐标基恰为宏观 $U^\mu$ 的共动正交标架，则在该点有 $g_{\mu\nu}=\eta_{\mu\nu},U^\mu=\delta^\mu_0$。同时保证 $g=-1,p_n^0=E_n,u_n^0=\gamma_n,\dot{\boldsymbol x}_n=\boldsymbol u_n$。
+在\emph{该系}的指定点处
 \[
     \varepsilon = \sum_n\ev{E_n\delta_n},\quad\bm q=\sum_n \ev{\bm p_n\delta_n},\quad p = \frac13\sum_n\ev{E_n\dot{\bm x}_n^2\delta_n},\quad n = \sum_n\ev{\delta_n},
 \]
@@ -1584,9 +1583,9 @@ $m_n$ 可强调地称\textbf{固有质量}。
 
 若质点气没有宏观应力 $P^{\mu\nu}$，也就是说共动系中
 \[
-    \sum_n\ev{\frac{p_n^i p_n^j}{E_n}\delta_n} = 0 \im \sum_n\ev{\frac{\bm p_n^2}{E_n}\delta_n} = 0 \im \text{$\bm p_n = \bm 0$ 几乎必然}.
+    \sum_n\ev{\frac{p_n^i p_n^j}{E_n}\delta_n} = 0 \im \sum_n\ev{\frac{\bm p_n^2}{E_n}\delta_n} = 0 \im \text{$\bm p_n\delta_n = \bm 0$ 几乎必然}.
 \]
-“几乎必然”是指反例的系综测度概率为零 $\mathrm{Pr}[\bm p_n\ne\bm 0]=0$。
+这里的“几乎必然”是指，在系综测度下的几乎所有微观态中，位于考察点的粒子均与宏观流场共动。
 于是进一步 $\bm q=\bm 0$。所以对质点气，实际上无应力一定会导致无热流，于是直接成为尘埃。
 也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌入进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
 故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/(u^0_n\sqrt{-g})=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/(u^0_n\sqrt{-g})$。
@@ -1597,12 +1596,13 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \]
 
 \begin{align*}
-    \im\sqrt{-g}\cd_\mu \hat T^{\mu\nu} &= \p_\mu \sum_n \dot x^\mu_n(t) p^\nu_n(t) \delta_n(x) + \Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu(t) p_n^\lambda(t)\delta_n(x)\\
-    &= \sum_n \left(\p_t(p^\nu_n \delta_n) + \dot x^i_n p^\nu_n \p_i\delta_n\right) + \Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu p_n^\lambda\delta_n\\
-    &= \sum_n \Dv{p^\nu_n}{t} \delta_n,\quad \Dv{p^\nu_n}{t} = \dot p^\nu_n + \Gamma^\nu_{\mu\lambda}\dot x_n^\mu p_n^\lambda.
+    \im\cd_\mu \hat T^{\mu\nu} &= \frac{1}{\sqrt{-g}}\p_\mu \sum_n \dot x^\mu_n(t) p^\nu_n(t) \delta_n(x) + \frac{1}{\sqrt{-g}}\Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu(t) p_n^\lambda(t)\delta_n(x)\\
+    &= \frac{1}{\sqrt{-g}}\sum_n \left(\p_t(p^\nu_n \delta_n) + \dot x^i_n p^\nu_n \p_i\delta_n\right) + \frac{1}{\sqrt{-g}}\Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu p_n^\lambda\delta_n\\
+    &= \frac{1}{\sqrt{-g}}\sum_n \Dv{p^\nu_n}{t} \delta_n,\quad \Dv{p^\nu_n}{t} = \dot p^\nu_n + \Gamma^\nu_{\mu\lambda}\dot x_n^\mu p_n^\lambda.
 \end{align*}
 式右称为\textbf{微观力密度}。
-仅当只考虑自由项时才能写 $\cd_\mu \hat T^{\mu\nu}=0$，守恒量为 Lorentz 总 4-动量 $\int\d[3]{x} \sqrt{-g}\hat T^{0\nu} = \sum_n p^\nu_n$。当然，变分也会得 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
+若只考虑自由项，则有 $\cd_\mu \hat T^{\mu\nu}=0$。当然，变分也会得 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
+注意在弯曲时空中，这并不意味着总 4-动量 $p^\nu=\int\d[3]{x}\sqrt{-g}\hat T^{0\nu}=\sum_n p^\nu_n$ 守恒，甚至它一般也不是逆变矢量。
 考虑粒子间不可穿透，发生碰撞，这可来自于某种短程斥力的硬核极限。
 碰撞事件\emph{彼此独立}，一个粒子同时至多只参与一个碰撞。
 考虑瞬时局域碰撞，每个事件记作 $(t_c,\bm x_c)$，粒子 $n$ 动量变化为 $\Dv*{p^\nu_n}{t} = \sum_{c\ni n}\Delta p_{n,c}^\nu \delta(t-t_c)$，其中 $\Delta p_{n,c}^\nu=p_n^\nu(t_c^+) - p_n^\nu(t_c^-)$，$c\ni n$ 表示粒子 $n$ 依次参与的碰撞。对参与碰撞 $c$ 的粒子 $n\in c$，均有 $\bm x_n(t_c)=\bm x_c$，并要求动量守恒 $\sum_{n\in c} \Delta p_{n,c}^\nu = \int_{I_c}\d t \sum_{n\in c}\Dv*{p^\nu_n}{t} = 0$。故
@@ -1611,7 +1611,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \]
 其中注意 $\sum_n\sum_{c\ni n}=\sum_c\sum_{n\in c}$。
 注意 $n\in c$ 可多于二体，但就算只考虑二体也没关系，因为瞬时模型其实使三体碰撞在相空间中零测，瞬时碰撞\emph{几乎}是二体碰撞。
-总之，瞬时定域碰撞模型说明，虽然耦合项原则上不能退化为零，但贡献的能动张量散度为零，介质场没有储存动量。
+总之，瞬时定域碰撞模型虽然保留了粒子的相互作用耦合，但将其完全归结为局域的动量交换，不考虑介质场对能动张量的独立贡献或储存。在此模型下，粒子自身的能动张量已经协变守恒。
 
 在适当的正则性条件下，协变导数也与系综平均交换 $\cd_\mu\langle\hat T^{\mu\nu}\rangle
 =\langle\cd_\mu\hat T^{\mu\nu}\rangle$。
