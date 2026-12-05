@@ -628,8 +628,8 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
 Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\delta^\mu_0}{\sqrt{-g_{00}}},\quad Z_\mu \xlongequal{\{x\}} \frac{g_{\mu0}}{\sqrt{-g_{00}}},
 }
 则 $\gamma_n = -g_{0\nu}u^\nu_n/\sqrt{-g_{00}}$。
-若 $g_{0i}=0$，仍有 $\gamma_n=\sqrt{-g_{00}}u_n^0$，仅当 $g_{00}=-1$ 时二者恒等。同理 $E_n=-Z_\mu p_n^\mu\ne p_n^0$。
-注意 $u_n^0\ne(1-\dot{\bm x}_n^2)^{-1/2}\ne\gamma_n$，$\gamma_n=(1-{\bm u}_n^2)^{-1/2}$ 中的 $\bm u$ 是观者所测 3-速，并非坐标 $\bm x$ 的时间求导。
+若 $g_{0i}=0$，仍有 $\gamma_n=\sqrt{-g_{00}}u_n^0$，仅当 $g_{00}=-1$ 时二者恒等。同理 $E_n=-Z_\mu p_n^\mu\not\equiv p_n^0$。
+注意 $u_n^0\not\equiv(1-\dot{\bm x}_n^2)^{-1/2}\not\equiv\gamma_n$，$\gamma_n=(1-{\bm u}_n^2)^{-1/2}$ 中的 $\bm u$ 是观者所测 3-速，并非坐标 $\bm x$ 的时间求导。
 弯曲时空中，若在某点坐标基恰是瞬时观者正交标架，则该处三者相等。
 自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{u_n^0}$。
 离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{广义函数}或\textbf{分布}(distribution)。}：
@@ -642,7 +642,7 @@ Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\del
 $\int\d[4]{x}\delta^4(x)=1=\int\d[4]{x'}\delta^4(x')$。惯性变换时 $\d[4]x=\d[4]x'$，故 $\delta^4(x)$ 是 Lorentz 标量；广义变换时 $\sqrt{-g}\d[4]x=\sqrt{-g'}\d[4]x'$，则 $\delta^4(x)/\sqrt{-g}$ 是广义标量。
 粒子系统与引力场的耦合改写为
 \eq{
-    S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n}{u_n^0(t)\sqrt{-g}} \delta_n(x).
+    S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n\delta_n(x)}{u_n^0(t)\sqrt{-g}}.
 }
 其中 $\delta_n(x):=\delta(\bm x-\bm x_n(t))$ 的 $t$ 仅通过 $\bm x_n$ 依赖\footnote{由于自变量加粗已表示三维，$\delta$ 函数省略上标 3。}，仍是时空场。
 可直接看出 $\Lag$ 是标量：$\d t/u^0, m$ 不变，则 $\delta'/(u'^0\sqrt{-g'}) = \int\d{t'}\delta'^4/(u'^0\sqrt{-g'}) = \int\d {t}\delta^4/(u^0\sqrt{-g})=\delta/(u^0\sqrt{-g})$。
@@ -1536,7 +1536,7 @@ $\d s^2=0$ 即 $t=\pm\left(r+2M\ln|r-2M|\right)+C$。
 
 连续介质模型包括如岩石的刚性(rigid)物质，即固体(solid)，亦包括如气体、液体的可流物质，即流体。考察任意微小界面，两侧的流体微元可互相挤压、拉伸，固体若欲保持坚硬，不能有沿界面方向的相对滑动。流体中，阻碍滑动的切应力远小于垂直于界面的正应力。相对论宇观下，正应力显著大到连固体也会流动，便难有固体与流体之别，都统一在流体描述下。
 流体描述是大量粒子离散系统的连续极限，对微观量进行系综平均或粗粒化，就得到宏观量。常用对称能动张量 $T^{\mu\nu}$、\textbf{粒子数流}(flux) $N^\mu$、Euler 4-速 $U^\mu$。先不具体定义，看作三种任意对象，仅要求 $T^{\mu\nu}$ 对称、$U^\mu$ 归一。
-$N^\mu$ 沿 $U^\mu$ 分解为 $N^\mu=n U^\mu + \bm N^\mu$，$n=-N^\nu U_\nu$ 是\textbf{共动数密度}，$\bm N^\mu=h^\mu{}_\nu N^\nu$ 称扩散流。
+$N^\mu$ 沿 $U^\mu$ 分解为 $N^\mu=n U^\mu + \bm N^\mu$，$n=-N^\nu U_\nu$ 是\textbf{共动数密度}，$\bm N^\mu=h^\mu{}_\nu N^\nu$ 称\textbf{扩散流}。
 无论微观动理如何，宏观能动张量总可沿宏观运动分解。按推导 \eqref{eq:projection} 的办法，或直接由最小耦合，可知投影映射仍为 $\delta^\mu_\nu + U^\mu U_\nu$，故任意对称张量分解为（考虑弯曲时空）
 \eq{
 T^{\mu\nu}=\varepsilon U^\mu U^\nu+2U^{(\mu}q^{\nu)}+ph^{\mu\nu}+\Pi^{\mu\nu},\quad h^{\mu\nu} = g^{\mu\nu} + U^\mu U^\nu.
@@ -1570,16 +1570,16 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \eq{
     \hat N^\mu := \sum_n \frac{p_n^\mu}{p^0_n} \frac{\delta_n}{\sqrt{-g}} = \sum_n\int\d{\tau_n} u^\mu_n\frac{\delta^4_n}{\sqrt{-g}}.
 }
-时间分量 $\hat N^0=\sum_n \delta_n/\sqrt{-g}$ 是 $\{x\}$ 系所测\textbf{微观数密度}；微观扩散流为 $\hat{\bm N}=\sum_n\dot{\bm x}_n\delta_n/\sqrt{-g}$。
 用 $\ev{}$ 表示系综平均\footnote{满足线性性，于是求和与 $\ev{}$ 可交换。若求和来自于缩并，由于 $\eta_{\mu\nu}$ 不是随机变量，所以仍可交换。}，得到宏观 Lorentz 张量 $T^{\mu\nu} = \ev{\hat T^{\mu\nu}}, N^\mu = \ev{\hat N^\mu}$。
 注意不考虑微观物质分布所产生的引力涨落，度规仅作为外场，因而 $\sqrt{-g(x)}$ 不是微观态的随机变量，可提出系综平均。
-在任意指定点选取\emph{共动}坐标系（注意共动系只是 $U^\mu$，仍然 $\gamma_n\ne 1$）
+在任意指定点选取坐标系，使其坐标基恰为宏观 $U^\mu$ 的共动正交标架，则在该点有 $g_{\mu\nu}=\eta_{\mu\nu},U^\mu=\delta^\mu_0$。同时保证 $g=-1,p_n^0=E_n,u_n^0=\gamma_n\ne 1,\dot{\boldsymbol x}_n=\boldsymbol u_n$。
+在\emph{该系}下
 \[
     \varepsilon = \sum_n\ev{E_n\delta_n},\quad\bm q=\sum_n \ev{\bm p_n\delta_n},\quad p = \frac13\sum_n\ev{E_n\dot{\bm x}_n^2\delta_n},\quad n = \sum_n\ev{\delta_n},
 \]
 可见相对共动系的动量随机分布一阶矩构成 $\bm q$，二阶矩构成 $p$。
 说明随机运动已经可以产生热流和应力，并不要求存在粒子间相互作用。有没有碰撞，都存在压强，由上述随机运动模型描述。若还存在其它相互作用，才会贡献额外的势能性压强。
-非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系，则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是 $\{x\}$ 所测的微观质量密度的平均。%% 到底有没有弯曲行列式
+非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系（假定经典局域热平衡），则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是该点共动观者所测的微观质量密度的平均。
 光子气原则上不用粒子表述，而是电磁波，但形式上的确可用 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
 
 若质点气没有宏观应力 $P^{\mu\nu}$，也就是说共动系中
@@ -1595,28 +1595,26 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \[
     \p_i\delta_n(x) = \eval{\pdv{\delta(\bm y)}{y^j}}_{\bm y = \bm Y} \p_i Y^j = \eval{\pdv{\delta(\bm y)}{y^i}}_{\bm y = \bm Y},\enskip\p_t\delta_n(x) = \eval{\pdv{\delta(\bm y)}{y^i}}_{\bm y = \bm Y} \p_t Y^i = -\dot{\bm x}_n(t)\cdot\grad\delta_n(x).
 \]
-\[\im\p_\mu \hat T^{\mu\nu} = \p_\mu \sum_n \dot x^\mu_n(t) p^\nu_n(t) \delta_n(x)= \sum_n \left(\p_t(p^\nu_n \delta_n) + \dot x^i_n p^\nu_n \p_i\delta_n\right) = \sum_n \dot p^\nu_n \delta_n.\]
+
+\begin{align*}
+    \im\sqrt{-g}\cd_\mu \hat T^{\mu\nu} &= \p_\mu \sum_n \dot x^\mu_n(t) p^\nu_n(t) \delta_n(x) + \Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu(t) p_n^\lambda(t)\delta_n(x)\\
+    &= \sum_n \left(\p_t(p^\nu_n \delta_n) + \dot x^i_n p^\nu_n \p_i\delta_n\right) + \Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu p_n^\lambda\delta_n\\
+    &= \sum_n \Dv{p^\nu_n}{t} \delta_n,\quad \Dv{p^\nu_n}{t} = \dot p^\nu_n + \Gamma^\nu_{\mu\lambda}\dot x_n^\mu p_n^\lambda.
+\end{align*}
 式右称为\textbf{微观力密度}。
-仅当只考虑自由项时才能写 $\p_\mu \hat T^{\mu\nu}=0$，守恒量为 Lorentz 总 4-动量 $\int\d[3]{x} \hat T^{0\nu} = \sum_n p^\nu_n$。当然，变分也会得 $\dot p^\nu_n=0$ 而给出 $\p_\mu \hat T^{\mu\nu}=0$，自洽。
+仅当只考虑自由项时才能写 $\cd_\mu \hat T^{\mu\nu}=0$，守恒量为 Lorentz 总 4-动量 $\int\d[3]{x} \sqrt{-g}\hat T^{0\nu} = \sum_n p^\nu_n$。当然，变分也会得 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
 考虑粒子间不可穿透，发生碰撞，这可来自于某种短程斥力的硬核极限。
 碰撞事件\emph{彼此独立}，一个粒子同时至多只参与一个碰撞。
-考虑瞬时局域碰撞，每个事件记作 $(t_c,\bm x_c)$，粒子 $n$ 动量变化为 $\dot p^\nu_n(t) = \sum_{c\ni n}\Delta p_{n,c}^\nu \delta(t-t_c)$，其中 $\Delta p_{n,c}^\nu=p_n^\nu(t_c^+) - p_n^\nu(t_c^-)$，$c\ni n$ 表示粒子 $n$ 依次参与的碰撞。对参与碰撞 $c$ 的粒子 $n\in c$，均有 $\bm x_n(t_c)=\bm x_c$，并要求动量守恒 $\sum_{n\in c} \Delta p_{n,c}^\nu = \int_{I_c}\d t \sum_{n\in c}\dot p^\nu_n = 0$。故
+考虑瞬时局域碰撞，每个事件记作 $(t_c,\bm x_c)$，粒子 $n$ 动量变化为 $\Dv*{p^\nu_n}{t} = \sum_{c\ni n}\Delta p_{n,c}^\nu \delta(t-t_c)$，其中 $\Delta p_{n,c}^\nu=p_n^\nu(t_c^+) - p_n^\nu(t_c^-)$，$c\ni n$ 表示粒子 $n$ 依次参与的碰撞。对参与碰撞 $c$ 的粒子 $n\in c$，均有 $\bm x_n(t_c)=\bm x_c$，并要求动量守恒 $\sum_{n\in c} \Delta p_{n,c}^\nu = \int_{I_c}\d t \sum_{n\in c}\Dv*{p^\nu_n}{t} = 0$。故
 \[
-    \p_\mu \hat T^{\mu\nu} = \sum_n\sum_{c\ni n} \Delta p_{n,c}^\nu \delta(t-t_c)\delta_n = \sum_c \delta^4_c\sum_{n\in c} \Delta p_{n,c}^\nu = 0.
+    \sqrt{-g}\cd_\mu \hat T^{\mu\nu} = \sum_n\sum_{c\ni n} \Delta p_{n,c}^\nu \delta(t-t_c)\delta_n = \sum_c \delta^4_c\sum_{n\in c} \Delta p_{n,c}^\nu = 0.
 \]
 其中注意 $\sum_n\sum_{c\ni n}=\sum_c\sum_{n\in c}$。
 注意 $n\in c$ 可多于二体，但就算只考虑二体也没关系，因为瞬时模型其实使三体碰撞在相空间中零测，瞬时碰撞\emph{几乎}是二体碰撞。
 总之，瞬时定域碰撞模型说明，虽然耦合项原则上不能退化为零，但贡献的能动张量散度为零，介质场没有储存动量。
 
-在适当的正则性条件下，协变导数也与系综平均交换
-\[
-\boxed{
-\nabla_\mu\langle\hat T^{\mu\nu}\rangle
-=\langle\nabla_\mu\hat T^{\mu\nu}\rangle.
-}
-\]
-
-考虑弯曲时空。
+在适当的正则性条件下，协变导数也与系综平均交换 $\cd_\mu\langle\hat T^{\mu\nu}\rangle
+=\langle\cd_\mu\hat T^{\mu\nu}\rangle$。
 将宏观局域守恒 $\cd_\mu T^{\mu\nu} = 0$ 施以理想流体，沿 $-U_\nu$ 缩并得到时间分量，称能量方程
 \eq{
     -U_\nu\cd_\mu( (\varepsilon+p) U^\mu U^\nu)-U^\nu\p_\nu p = (\varepsilon+p) \cd_\mu U^\mu + U^\mu \p_\mu \varepsilon = 0.
