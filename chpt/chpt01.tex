@@ -623,12 +623,15 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
 \end{center}
 将质点系推广为流体表述就能将语言统一为场论。
 考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，时间分量为 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。
-注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时，时轴坐标基记 $T=\p_{t}$，由归一性知
+注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时，时间坐标基记 $T=\p_{t}$，由归一性知
 \eq{
 Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\delta^\mu_0}{\sqrt{-g_{00}}},\quad Z_\mu \xlongequal{\{x\}} \frac{g_{\mu0}}{\sqrt{-g_{00}}},
 }
-则 $\gamma_n = -g_{0\nu}u^\nu_n/\sqrt{-g_{00}}$。即使 $g_{0i}=0$，仍有 $\gamma_n=\sqrt{-g_{00}}u_n^0$，均不等于 $u_n^0$。除非真的恰为 $Z$ 固有时而使此处 $g_{00}=-1$。同理 $E_n = -Z_\mu p^\mu_n \ne p_n^0$。
-注意弯曲时空 $\gamma_n\ne(1-\dot{\bm x}_n^2)^{-1/2}$。自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{\gamma_n}$。
+则 $\gamma_n = -g_{0\nu}u^\nu_n/\sqrt{-g_{00}}$。
+若 $g_{0i}=0$，仍有 $\gamma_n=\sqrt{-g_{00}}u_n^0$，仅当 $g_{00}=-1$ 时二者恒等。同理 $E_n=-Z_\mu p_n^\mu\ne p_n^0$。
+注意 $u_n^0\ne(1-\dot{\bm x}_n^2)^{-1/2}\ne\gamma_n$，$\gamma_n=(1-{\bm u}_n^2)^{-1/2}$ 中的 $\bm u$ 是观者所测 3-速，并非坐标 $\bm x$ 的时间求导。
+弯曲时空中，若在某点坐标基恰是瞬时观者正交标架，则该处三者相等。
+自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{u_n^0}$。
 离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{广义函数}或\textbf{分布}(distribution)。}：
 \eq{
     \int_{\R}\d{x} f(x)\delta(x-x_0):=f(x_0) \iff \delta(x)=\begin{cases}+\infty,& x=0,\\ 0,& x\ne 0;\end{cases}\quad \int_{\R}\d{x} \delta(x)=1.
@@ -639,10 +642,10 @@ Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\del
 $\int\d[4]{x}\delta^4(x)=1=\int\d[4]{x'}\delta^4(x')$。惯性变换时 $\d[4]x=\d[4]x'$，故 $\delta^4(x)$ 是 Lorentz 标量；广义变换时 $\sqrt{-g}\d[4]x=\sqrt{-g'}\d[4]x'$，则 $\delta^4(x)/\sqrt{-g}$ 是广义标量。
 粒子系统与引力场的耦合改写为
 \eq{
-    S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n}{\gamma_n(t)\sqrt{-g}} \delta_n(x).
+    S=\int\d[4]x\sqrt{-g}\,\Lag,\quad \Lag =-\sum_n \frac{m_n}{u_n^0(t)\sqrt{-g}} \delta_n(x).
 }
 其中 $\delta_n(x):=\delta(\bm x-\bm x_n(t))$ 的 $t$ 仅通过 $\bm x_n$ 依赖\footnote{由于自变量加粗已表示三维，$\delta$ 函数省略上标 3。}，仍是时空场。
-可直接看出 $\Lag$ 是标量：$\d t/\gamma, m$ 不变，则 $\delta'/(\gamma'\sqrt{-g'}) = \int\d{t'}\delta'^4/(\gamma'\sqrt{-g'}) = \int\d {t}\delta^4/(\gamma\sqrt{-g})=\delta/(\gamma\sqrt{-g})$。
+可直接看出 $\Lag$ 是标量：$\d t/u^0, m$ 不变，则 $\delta'/(u'^0\sqrt{-g'}) = \int\d{t'}\delta'^4/(u'^0\sqrt{-g'}) = \int\d {t}\delta^4/(u^0\sqrt{-g})=\delta/(u^0\sqrt{-g})$。
 当今主流上称这套理论为\textbf{广义相对论}。最初 Einstein 认为“广义”一词来自广义相对性原理、广义协变性，但现在看来是来自等效原理、广义不变性。为避免歧义，Wheeler 很早就提议将该理论称为\textbf{几何动力学}(geometrodynamics)以强调其本质，并且尝试将所有的相互作用都归结为几何。
 
 $g_{\mu\nu}\d x^\mu \d x^\nu$ 具有广义不变性。绝对对象 $\eta_{\mu\nu}$ 在广义变换下可变（即数值上不是张量），也就是 $\eta_{\alpha\beta}\pdv{y^\alpha}{x^\mu}\pdv{ y^\beta}{x^\nu}\ne\eta_{\mu\nu}$，故 $\eta_{\mu\nu}$ 不能出现，且必须直接定义 $g_{\mu\nu}$ 来吸收 Jacobi 矩阵。
@@ -915,13 +918,13 @@ $G_{\mu\nu}=\kappa T_{\mu\nu}$ 即引力场方程，但系数还未确定。还�
 \[ 
 R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G=\kappa\left(T_{\mu\nu}-\frac12 g_{\mu\nu}T\right),\quad T:=T^\mu{}_\mu.
 \]
-考虑粒子系统，由 $-\var(\gamma_n^{-1})=\frac{1}{2}\gamma_n\dot x_n^\mu \dot x_n^\nu\delta g_{\mu\nu}$，计算 $\var S=-\int\d t\sum_n m_n\var(\gamma_n^{-1})$，并将 $\int\d t$ 改写为 $\int \d[4]x$ 后读出
+考虑粒子系统，由 $-\var(1/u_n^0)=\frac{1}{2}u_n^0\dot x_n^\mu \dot x_n^\nu\delta g_{\mu\nu}$，计算 $\var S=-\int\d t\sum_n m_n\var(1/u_n^0)$，并将 $\int\d t$ 改写为 $\int \d[4]x$ 后读出
 \eq{
-    T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{E_n\sqrt{-g}} \delta_n = \frac{1}{\sqrt{-g}}\sum_n\int\d{\tau_n} p^\mu_n u^\nu_n\delta^4_n,
+    T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{p^0_n\sqrt{-g}} \delta_n = \frac{1}{\sqrt{-g}}\sum_n\int\d{\tau_n} p^\mu_n u^\nu_n\delta^4_n,
 }
-其中 $p^\mu_n=m_n u^\mu_n, E_n=\gamma_n m_n, \delta^4_n = \delta^4(x-x_n)$。
+其中 $p^\mu_n=m_n u^\mu_n, \delta^4_n = \delta^4(x-x_n)$。
 上式积分写法可看出 $T^{\mu\nu},\Lag = T^\mu{}_\mu$ 的确是广义张量。
-平直时，$T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的各分量为
+平直时 $g=-1$ 且惯性系所测为 $E_n=p_n^0$，$T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n$ 的各分量为
 \[
     T^{00} = \sum_n E_n \delta_n,\quad T^{0i} = \sum_n p^i_n \delta_n = \sum_n E_n\dot x^i_n \delta_n,\quad T^{ij} = \sum_n p^i_n \dot x^j_n \delta_n.
 \]
@@ -1560,22 +1563,23 @@ $U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\
 
 $\varepsilon,p$ 的关系称\textbf{物态方程}，具体情况需要研究微观动理。
 考虑最简单的\textbf{质点气}，即流体由大量微观有质粒子组成。
-将 $\sum_n {p^\mu_n p^\nu_n}\delta_n /(E_n\sqrt{-g}) =: \hat T^{\mu\nu}$ 记作\textbf{微观能动张量}。
+将 $\sum_n {p^\mu_n p^\nu_n}\delta_n /(p^0_n\sqrt{-g}) =: \hat T^{\mu\nu}$ 记作\textbf{微观能动张量}。
 $m_n$ 可强调地称\textbf{固有质量}。
 注意本节要区分“固有”“共动”二字，前者代表微观数据，后者代表宏观 $U^\mu$。
 \textbf{微观粒子数流}为 Lorentz 矢量
 \eq{
-    \hat N^\mu := \sum_n \frac{p_n^\mu}{E_n} \frac{\delta_n}{\sqrt{-g}} = \sum_n\int\d{\tau_n} u^\mu_n\frac{\delta^4_n}{\sqrt{-g}}.
+    \hat N^\mu := \sum_n \frac{p_n^\mu}{p^0_n} \frac{\delta_n}{\sqrt{-g}} = \sum_n\int\d{\tau_n} u^\mu_n\frac{\delta^4_n}{\sqrt{-g}}.
 }
-时间分量 $\hat N^0=\sum_n \delta_n$ 是 $\{x\}$ 系所测\textbf{微观数密度}；微观扩散流为 $\hat{\bm N}=\sum_n \delta_n\dot{\bm x}_n$。
+时间分量 $\hat N^0=\sum_n \delta_n/\sqrt{-g}$ 是 $\{x\}$ 系所测\textbf{微观数密度}；微观扩散流为 $\hat{\bm N}=\sum_n\dot{\bm x}_n\delta_n/\sqrt{-g}$。
 用 $\ev{}$ 表示系综平均\footnote{满足线性性，于是求和与 $\ev{}$ 可交换。若求和来自于缩并，由于 $\eta_{\mu\nu}$ 不是随机变量，所以仍可交换。}，得到宏观 Lorentz 张量 $T^{\mu\nu} = \ev{\hat T^{\mu\nu}}, N^\mu = \ev{\hat N^\mu}$。
-说明\emph{在共动系中}（注意共动系只是 $U^\mu$，仍然 $\gamma_n\ne 1$）
+注意不考虑微观物质分布所产生的引力涨落，度规仅作为外场，因而 $\sqrt{-g(x)}$ 不是微观态的随机变量，可提出系综平均。
+在任意指定点选取\emph{共动}坐标系（注意共动系只是 $U^\mu$，仍然 $\gamma_n\ne 1$）
 \[
     \varepsilon = \sum_n\ev{E_n\delta_n},\quad\bm q=\sum_n \ev{\bm p_n\delta_n},\quad p = \frac13\sum_n\ev{E_n\dot{\bm x}_n^2\delta_n},\quad n = \sum_n\ev{\delta_n},
 \]
 可见相对共动系的动量随机分布一阶矩构成 $\bm q$，二阶矩构成 $p$。
 说明随机运动已经可以产生热流和应力，并不要求存在粒子间相互作用。有没有碰撞，都存在压强，由上述随机运动模型描述。若还存在其它相互作用，才会贡献额外的势能性压强。
-非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系，则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是惯性系 $\{x\}$ 所测的微观质量密度的平均。
+非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系，则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是 $\{x\}$ 所测的微观质量密度的平均。%% 到底有没有弯曲行列式
 光子气原则上不用粒子表述，而是电磁波，但形式上的确可用 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
 
 若质点气没有宏观应力 $P^{\mu\nu}$，也就是说共动系中
@@ -1585,7 +1589,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 “几乎必然”是指反例的系综测度概率为零 $\mathrm{Pr}[\bm p_n\ne\bm 0]=0$。
 于是进一步 $\bm q=\bm 0$。所以对质点气，实际上无应力一定会导致无热流，于是直接成为尘埃。
 也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌入进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
-故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/\gamma_n=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/\gamma_n$。
+故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/(u^0_n\sqrt{-g})=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/(u^0_n\sqrt{-g})$。
 
 质点系的动量守恒其实是个微妙的话题。令 $\bm Y(x) = \bm x-\bm x_n(t)$，由链式法则
 \[
@@ -1603,6 +1607,14 @@ $m_n$ 可强调地称\textbf{固有质量}。
 其中注意 $\sum_n\sum_{c\ni n}=\sum_c\sum_{n\in c}$。
 注意 $n\in c$ 可多于二体，但就算只考虑二体也没关系，因为瞬时模型其实使三体碰撞在相空间中零测，瞬时碰撞\emph{几乎}是二体碰撞。
 总之，瞬时定域碰撞模型说明，虽然耦合项原则上不能退化为零，但贡献的能动张量散度为零，介质场没有储存动量。
+
+在适当的正则性条件下，协变导数也与系综平均交换
+\[
+\boxed{
+\nabla_\mu\langle\hat T^{\mu\nu}\rangle
+=\langle\nabla_\mu\hat T^{\mu\nu}\rangle.
+}
+\]
 
 考虑弯曲时空。
 将宏观局域守恒 $\cd_\mu T^{\mu\nu} = 0$ 施以理想流体，沿 $-U_\nu$ 缩并得到时间分量，称能量方程
