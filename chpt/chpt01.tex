@@ -623,7 +623,7 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
 \end{center}
 将质点系推广为流体表述就能将语言统一为场论。
 考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，时间分量为 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。
-注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时，时间坐标基记 $T=\p_{t}$，由归一性知
+注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时。时间坐标基记 $T=\p_{t}$，要求其为未来指向类时矢量。由归一性知
 \eq{
 Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\delta^\mu_0}{\sqrt{-g_{00}}},\quad Z_\mu \xlongequal{\{x\}} \frac{g_{\mu0}}{\sqrt{-g_{00}}},
 }
@@ -1555,7 +1555,7 @@ $U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\
 \eq{
     T^{\mu\nu} = \varepsilon U^\mu U^\nu + p h^{\mu\nu} =  \tcbhighmath{(\varepsilon+p)U^\mu U^\nu + p g^{\mu\nu}.}
 }
-若存在类时本征矢（零质量粒子流就没有），原则上总可取 Laudau 标架使 $q^\mu=0$，故比较微妙。
+若存在类时本征矢（反例为单向传播的零质量粒子流），总可取 Laudau 标架使 $q^\mu=0$，故比较微妙。
 将下述情况称为“无热流”：若流体的确能定义 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不能定义，比如光子气，仅要求取 Laudau 标架使 $q^\mu=0$ 即可。
 无热流、无体黏滞的各向同性流体称为\textbf{理想流体}(perfect fluid)。
 只要满足这三个条件就是理想流体，能动张量就会形如上式，与其具体微观实现无关。
@@ -1586,6 +1586,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
     \sum_n\ev{\frac{p_n^i p_n^j}{E_n}\delta_n} = 0 \im \sum_n\ev{\frac{\bm p_n^2}{E_n}\delta_n} = 0 \im \text{$\bm p_n\delta_n = \bm 0$ 几乎必然}.
 \]
 这里的“几乎必然”是指，在系综测度下的几乎所有微观态中，位于考察点的粒子均与宏观流场共动。
+%% 这里支撑是什么意思？：几乎必然性应在由粒子支撑 $\delta_n$ 诱导的测度意义下理解。
 于是进一步 $\bm q=\bm 0$。所以对质点气，实际上无应力一定会导致无热流，于是直接成为尘埃。
 也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌入进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
 故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/(u^0_n\sqrt{-g})=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/(u^0_n\sqrt{-g})$。
@@ -1642,7 +1643,7 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
 质点气微观速度远小于 $c$ 时 $p \ll \varepsilon \approx 3p/2+\varrho c^2$，因此 $\varepsilon\approx \varrho c^2$，惯性系数退化为质量密度\footnote{质点气的内能只有微观动能项 $3p/2$。一般流体的内能还含有相互作用势能，这时直接要求 $p\ll\varrho c^2,\varepsilon\approx\varrho c^2$ 才能确保回到经典流体力学。}。
 宏观速度也有 $U=\gamma(1,\bm u/c)\approx (1,\bm u/c)$，且 $|\bm u|\ll c$，因此 $U^\mu\p_\mu U^i
 \approx(\frac1c\p_t+\frac{u^j}{c}\p_j)u^i/c$，这正是流体力学的\textbf{物质导数} $\D_t\bm u :=(\p_t+\bm u\cdot\grad)\bm u$ 除以 $c^2$。克氏符项是 $\Gamma^i_{\mu\nu}U^\mu U^\nu\approx\Gamma^i_{00}=-\frac12g^{ij}\partial_jg_{00}\approx\frac 1c^2\p^i\phi$。
-而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。这里取 $c\to\infty$，但在低速条件下其实只需 $|\bm u||\partial_t p|/c^2\ll|\grad p|$ 即可忽略随体导数项。
+而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。这里取 $c\to\infty$，但在低速条件下其实只需 $|\bm u||\p_t p|/c^2\ll|\grad p|$ 即可忽略随体导数项。
 故上述方程的 Newton 极限是 $\varrho\D_t\bm u+\varrho\grad\phi+\grad p=0$，
 正是考虑了引力势梯度的经典 Euler 方程。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
 
@@ -1658,7 +1659,8 @@ $\varepsilon$ 与 $p,U^\mu,n,\mathfrak s$ 等有关，变分时需要满足若�
     \item 流场归一化 $g_{\mu\nu} U^\mu U^\nu=-1$；
     \item 粒子数守恒 $\cd_\nu(n U^\nu) = 0$，即 $\p_\nu(n U^\nu\sqrt{-g})=0$。
 \end{compactitem}
-对于给定流线，守恒⽅程可通过流线上某点的初值唯⼀地确定 $n U^\nu\sqrt{-g}$ 在同⼀流线上的值，因此受限变分满足 $\var(n U^\nu\sqrt{-g})=0$。知 $\var U^\mu\propto U^\mu$。
+并且，考虑固定物质流线及粒子数流密度的度规变分 $\var(n U^\nu\sqrt{-g})=0$，固定每个流体元的比熵 $\var\mathfrak s=0$。由前者知 $\var U^\mu\propto U^\mu$。
+%% 待商榷的说法：对于给定流线，守恒⽅程可通过流线上某点的初值唯⼀地确定 $n U^\nu\sqrt{-g}$ 在同⼀流线上的值，因此受限变分满足 $\var(n U^\nu\sqrt{-g})=0$。
 再由 $\var(U^\mu U_\mu)=0$ 得 $U_\mu\var U^\mu=\frac 12 U_\mu U_\nu \var g^{\mu\nu}$，代入 $\var U^\mu=aU^\mu$ 即可确定系数得 $\var U^\mu=-\frac12 U^\mu U_\alpha U_\beta\var g^{\alpha\beta}$。故
 \eq{
     \var(n\sqrt{-g})=\frac{n}{2} U_\mu U_\nu \sqrt{-g}\var g^{\mu\nu}\im \var n = \frac{n}{2}(g_{\mu\nu} + U_\mu U_\nu)\var g^{\mu\nu}.
