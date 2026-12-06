@@ -901,7 +901,7 @@ H^{\mu\nu}\var R_{\mu\nu}
 &=\p_\lambda(H^{\mu\nu}\var\{^\lambda_{\mu\nu}\})
 -\p_\nu(H^{\mu\nu}\var\{^\lambda_{\mu\lambda}\})=2\p_\lambda(\sqrt{-g}g^{\mu[\nu}\var\{^{\lambda]}_{\mu\nu}\}).
 \end{align*}
-故 $\sqrt{-g}g^{\mu\nu}\var R_{\mu\nu}$ 为全散度项，可在上述边界条件下消除。则
+故 $\sqrt{-g}g^{\mu\nu}\var R_{\mu\nu}$ 为全散度，积分为边界项，在前述条件下消除。则
 \eq{\tcbhighmath{\var\int\d[4]x\sqrt{-g}\, R 
 \simeq\int \d[4]x\sqrt{-g}\, \left(R_{\mu\nu}-\frac 12 g_{\mu\nu} R\right) \var g^{\mu\nu}.}}
 称 $G_{\mu\nu}=R_{\mu\nu}-\frac 12 g_{\mu\nu} R$ \textbf{Einstein 张量}。还可有 $G:=g^{\mu\nu}G_{\mu\nu}=R-\frac{1}{2}\delta^\mu_\mu R=-R\Rightarrow R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G$。这里没有引入物质场，因此自由引力场在最小耦合意义上满足 $G_{\mu\nu}=0$ 即 $R_{\mu\nu}=0$，称\textbf{真空方程}(vacuum equation)。闵氏度规显然是一个解。
@@ -1074,7 +1074,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
     +\{^\nu_{\lambda\mu}\}T^{\lambda\mu}
     +\{^\mu_{\lambda\mu}\}T^{\nu\lambda}=0.
 }
-平直时空下，类似于总电荷 $Q=\int\d[3]{x}\rho$ 的连续性方程 $\p_t\rho + \div\bm J= 0$，$\p_\mu T^{\mu\nu}=0$ 意味着总 4-动量 $p^\nu=\int\d[3]{x}T^{0\nu}$ 的守恒。在弯曲时空中，上式则代表某种\emph{局域}守恒性。
+平直时空下，类似于总电荷 $Q=\int\d[3]{x}\rho$ 的连续性方程 $\p_t\rho + \div\bm J= 0$，$\p_\mu T^{\mu\nu}=0$ 意味着总 4-动量 $p^\nu:=\int\d[3]{x}T^{0\nu}$ 的守恒。在弯曲时空中，上式则代表某种\emph{局域}守恒性。
 不同的是，$G_{\mu\nu}$ 无散性是无须运动方程即成立的\emph{离壳}恒等式，而能动张量的守恒性是物质满足其运动方程时成立的\emph{在壳}关系。二者均源自作用量的微分同胚不变性，无需用到具体的场方程。当然，通过场方程（归根结底也来自于作用量），$G_{\mu\nu}$ 的无散性与 $T_{\mu\nu}$ 的在壳守恒性是相容的。
 实际上的确可直接代数地证明 $G_{\mu\nu}$ 无散性。
 任取 $p$ 并取其局域惯性系 $\{\xi_p\}$。
@@ -1101,6 +1101,73 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
         G^{\mu\lambda}\right)_p.
 \]
 展开后代入克氏符及 $p$ 的任意性，证毕。这套思维可用于构造协变的导数，见 \S\ref{sec:cov-der}。
+
+但所谓“局域守恒”究竟什么意思？根据缩并克氏符，能动张量守恒也可写作
+\eq{
+    \p_\mu(\sqrt{-g}T^{\mu\nu})
+    =-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
+}
+它实际上只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
+\[
+    p^\nu:=\int_V\d[3]x\sqrt{-g}T^{0\nu},\quad
+    \dot p^\nu=-\int_{\p V}\sqrt{-g}T^{i\nu}\d S_i
+    -\int_V\d[3]x\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
+\]
+可见即使没有第一项的边界通量，总 4-动量也未必守恒。原因恰恰在于 $\{^\nu_{\lambda\mu}\}$ 项只可逐点为零，而非邻域内处处为零。
+
+当然，时空若具有额外的对称性，仍可能存在相应的守恒量。
+
+自然想到上述不守恒源于物质与引力场间的能动量交换，故希望构造引力场能动张量 $t^{\mu\nu}$。
+而在平直时空惯性系下它应当是 $t^{\mu\nu}=0$，作为等效原理的恢复参照。
+然而，若 $t^{\mu\nu}$ 仅由度规及其一阶导数逐点构造，则任取 $p$ 及其 $\{\xi_p\}$，有
+\[
+    \tilde t^{\alpha\beta}|_p
+    =t^{\alpha\beta}(\eta,0)=0
+    \implies
+    t^{\mu\nu}|_p=e^\mu_\alpha e^\nu_\beta
+    \tilde t^{\alpha\beta}|_p=0.
+\]
+由 $p$ 的任意性，$t^{\mu\nu}\equiv 0$。
+可见等效原理恰恰排除了这种引力场能动张量的存在。
+我们只得放弃张量性，这样逐点可消去的量并不意味着其在同一坐标系下处处为零。定义
+\[
+    \mathcal H^{\mu\alpha\nu\beta}
+    :=(-g)(g^{\mu\nu}g^{\alpha\beta}
+    -g^{\mu\beta}g^{\alpha\nu})
+    =\mathcal H^{\nu\beta\mu\alpha}
+    =-\mathcal H^{\alpha\mu\nu\beta}.
+\]
+展开 $\mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}$，
+可验证其中度规二阶导项恰与 $-2gG^{\mu\nu}$ 的相应项一致，故定义
+\eq{
+    t_{\rm LL}^{\mu\nu}
+    :=\frac{1}{\kappa}\left(
+        \frac{1}{-2g}\mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
+        -G^{\mu\nu}
+    \right).
+}
+此称\textbf{Landau-Lifshitz 引力场能动赝张量}，它对称且仅含度规一阶导数的乘积，故在一点的局域惯性系下为零，但不广义协变。
+Einstein 方程遂可改写为
+\[
+    \mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
+    =2\kappa(-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}).
+\]
+由 $\mathcal H$ 的反称性及偏导交换律，立即得总能动量的守恒性
+\eq{
+    \tcbhighmath{
+        \p_\mu((-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}))=0.
+    }
+}
+注意这里确是偏导守恒形式，故可积分。
+又由 $\mathcal H$ 的反称性，
+\[
+    P^\nu:=\int_V\d[3]x(-g)(T^{0\nu}+t_{\rm LL}^{0\nu})
+    =\frac{1}{2\kappa}\int_{\p V}
+    \mathcal H^{0i\nu\beta}{}_{,\beta}\d S_i.
+\]
+即总能动量竟可完全由边界处度规及一阶导确定。
+可见引力场虽有能动量，却不能将其以张量的形式逐点赋予时空，
+这称为\textbf{引力能量的不可定域性}(non-localizability)。
 
 逻辑上自然想到是给定场源分布后求解引力场，但实际上 $T_{\mu\nu}$ 通常包含 $g_{\mu\nu}$，换言之，$T_{\mu\nu}$ 的具体给定也需要 $g_{\mu\nu}$，$g_{\mu\nu}$ 通常同时出现于方程两边。
 故容易忽略的是，方程未知量除了 $g_{\mu\nu}$，实际上还包括描述物质场 $T_{\mu\nu}$ 的物理量。当然，拉氏理论已告诉我们，当 $\Lag$ 含有若干场耦合时，要对每个场都讨论变分，故当然得到以若干场为未知量的方程组。
@@ -1153,7 +1220,8 @@ R_{\mu\nu}^{(2)} = -\frac{1}{2} g^{\alpha\beta} g_{\mu\nu,\alpha\beta} + g^{\alp
 \eq{
     G_{\mu\nu}^{(1)} = \kappa (T_{\mu\nu} + t_{\mu\nu}),\quad t_{\mu\nu} := \frac{1}{\kappa} (G_{\mu\nu}^{(1)}-G_{\mu\nu}) = -\frac{1}{\kappa} (G_{\mu\nu}^{(2)}+\cdots) = O(h^2),
 }
-$t_{\mu\nu}$ 称为\textbf{引力场能动赝张量}。
+$t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
+与此前 Landau-Lifshitz 的定义不同，这里通过引入辅助平直度规，将引力场的非线性项统统视作场源。
 可以看到，任何弱场 $h_{\mu\nu}$ 本身就对 $h_{\mu\nu}$ 贡献了能动量分布 $t_{\mu\nu}$，这正是 Einstein 方程高度非线性的直观原因。如果 $h_{\mu\nu}$ 只携带着不足以影响自身传播的能动量 $t_{\mu\nu}$，场方程就是保留到线性阶的 $G_{\mu\nu}^{(1)} = \kappa T_{\mu\nu}$。
 取规范还可化简 $G_{\mu\nu}^{(1)}$。由 $\bar\var\bar h_{\mu\nu}=\bar\var h_{\mu\nu}+\eta_{\mu\nu}\p_\rho\epsilon^\rho=-\p_\mu\epsilon_\nu-\p_\nu\epsilon_\mu+\eta_{\mu\nu}\p_\rho\epsilon^\rho$，
 于是 $\bar\var H_\nu=\p^\mu\bar\var\bar h_{\mu\nu}=-\square\epsilon_\nu$。
@@ -1183,8 +1251,9 @@ $t_{\mu\nu}$ 称为\textbf{引力场能动赝张量}。
 
 可证线性无散性 $\p^\mu G_{\mu\nu}^{(1)}=0$，得\emph{总能动张量}守恒性 $\p^\mu(T_{\mu\nu} + t_{\mu\nu})=0$，偏导意味着这是平直意义的。
 当然，弱场时 $h_{\mu\nu}$ 很小，故把 $t_{\mu\nu}$ 包括在 $(T_{\mu\nu} + t_{\mu\nu})$ 里，不会严重影响我们对物理系统能动量的认识。
-赝张量不广义协变：显然，一点处局域惯性系使 $h,\p h = 0$，换言之 $G_{\mu\nu}=G_{\mu\nu}^{(1)}$，于是 $t_{\mu\nu}=0$。
-但 $t_{\mu\nu}$ 至少是 Lorentz 张量，故 $P^\lambda = \int \d[3]{x} (T^{0\lambda} + t^{0\lambda})$ 对封闭系统是 Lorentz 恒定张量。
+若取一点的局域惯性系并在其中重新选取辅助平直度规 $\eta$，则 $h,\p h=0$，
+故 $G_{\mu\nu}=G_{\mu\nu}^{(1)}$，于是 $t_{\mu\nu}=0$。
+但 $t_{\mu\nu}$ 至少是 Lorentz 张量，故 $P^\lambda=\int\d[3]x(T^{0\lambda}+t^{0\lambda})$ 在无边界通量时（比如封闭系统）为守恒的 Lorentz 矢量。
 
 如果度规\textbf{渐近平直}(asymptotically flat)，即存在坐标系使 $g_{\mu\nu}$ 在无穷远处渐近为 $\eta_{\mu\nu}$。比如当远离所关心的孤立场源时\footnote{由定域性，总能适当忽略环境对所关心的系统的作用以建立孤立系统模型。孤立系统各不影响。此乃物理研究之根基：
 宇宙是无所不包的最大时空，但我们往往只关心某些局部区域，即宇宙子系统。
@@ -1201,8 +1270,17 @@ $t_{\mu\nu}$ 称为\textbf{引力场能动赝张量}。
 当然，若系统产生引力波，则即使 $h_{\mu\nu}=O(r^{-1})$，其振荡也可使 $\p h,\p^2 h$ 均为 $O(r^{-1})$，从而使 $t_{\mu\nu}=O(r^{-2})$。
 若系统以非衰减的功率不断持续向外辐射，且辐射充满整个远场区域，则总能量积分将发散。但有限时段产生的引力波并不导致这一问题。
 
-
-
+实际上，展开此前 Landau-Lifshitz 的 $\mathcal H$ 可验证
+\[
+    \frac12\mathcal H^{(1)\mu\alpha\nu\beta}{}_{,\alpha\beta}
+    =G^{(1)\mu\nu}\implies (-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu})
+    -(T^{\mu\nu}_\eta+t^{\mu\nu})
+    =\frac{1}{2\kappa}
+    (\mathcal H-\mathcal H^{(1)})^{\mu\alpha\nu\beta}{}_{,\alpha\beta},
+\]
+后者是两种总能动量密度之差。其中后一定义的指标由 $\eta$ 升降。可见两种定义尽管局域上不同，但积分仅相差边界项，在适当渐近条件下二者给出相同总能动量。
+当然，这些积分一般仍依赖坐标系选取，
+但在适当渐近条件下，可赋予总能动量以不依赖坐标选择的物理含义，\S\ref{sec:AF} 再议。
 
 \subsection{协变导数、Killing 矢量}\label{sec:cov-der}
 
@@ -1267,18 +1345,17 @@ T^{\mu \nu}{}_{;\nu}&=T^{\mu \nu}{}_{,\nu}+\Gamma_{\lambda \nu}^\mu T^{\lambda \
     \square_g f=\cd_\mu\cd^\mu f=\frac{1}{\sqrt{-g}} \p_\mu\left(\sqrt{-g} g^{\mu\nu}\p_\nu f\right),
 }
 故 $g^{\mu\nu}\Gamma^\lambda_{\mu\nu}= 0$ 还可转写为 $\square_g x^\lambda=(-g)^{-1/2}\p_\mu(\sqrt{-g} g^{\mu\lambda})=-g^{\mu\nu}\Gamma^\lambda_{\mu\nu}= 0$，其中 $x^\mu$ 按函数处理，因而也称\textbf{谐和坐标}\footnote{数学上 $\square f = 0$ 的解称为谐和(harmonic)函数。}条件。
-可见 $G_{\mu\nu}$ 无散性其实就是
+$G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
 \eq{
-    \cd^\mu G_{\mu\nu}=\cd^\mu\left(R_{\mu\nu} - \frac12 g_{\mu\nu} R\right) = 0.
+    \cd^\mu G_{\mu\nu}=\cd^\mu\left(R_{\mu\nu} - \frac12 g_{\mu\nu} R\right) = 0,\quad \cd^\mu T_{\mu\nu}=0.
 }
-称\textbf{Bianchi 恒等式}。
-直接从曲率对称性出发的证明见 \S\ref{sec:curvature}。前文用到的 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$ 正是上式在局域惯性系下的表达。
-变分边界项 $g^{\mu\nu}\delta R_{\mu\nu}$ 也可转写成散度。取局域惯性系有 $\delta\tilde R_{\alpha\beta} = \tilde\p_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\tilde\p_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma}) = \cd_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\cd_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma})$。
+前者称\textbf{Bianchi 恒等式}，直接从曲率对称性出发的证明见 \S\ref{sec:curvature}。前文用到的 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$ 正是它在局域惯性系下的表达。
+变分边界项 $g^{\mu\nu}\delta R_{\mu\nu}$ 也可转写成协变散度。取局域惯性系有 $\delta\tilde R_{\alpha\beta} = \tilde\p_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\tilde\p_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma}) = \cd_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\cd_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma})$。
 注意，虽克氏符不是张量，但克氏符变分是张量（作差消去非协变项），故任意坐标系下有如下\textbf{Palatini 公式}
 \eq{
 \delta R_{\mu \nu}=2\cd_{[\lambda}\delta \Gamma_{\nu]\mu}^\lambda,
 }
-于是 $g^{\mu\nu}\var R_{\mu\nu}=2 \cd_{[\lambda}( g^{\mu\nu} \delta \Gamma_{\nu]\mu}^\lambda) =2\cd_\lambda(g^{\mu [\nu} \delta \Gamma_{\mu \nu}^{\lambda]})$，其积分为边界项。
+于是 $g^{\mu\nu}\var R_{\mu\nu}=2 \cd_{[\lambda}( g^{\mu\nu} \delta \Gamma_{\nu]\mu}^\lambda) =2\cd_\lambda(g^{\mu [\nu} \delta \Gamma_{\mu \nu}^{\lambda]})$。
 尝试用 $\var g^{\mu\nu}$ 表示 $\var\Gamma_{\mu \nu}^\lambda$。
 对 $\p_\mu g^{\sigma\lambda}+\Gamma^\sigma_{\mu\nu} g^{\nu\lambda}+\Gamma^\lambda_{\mu\nu} g^{\nu\sigma}=0$ 变分有 $\cd_\mu \delta g^{\sigma\lambda}+g^{\nu\lambda}\delta \Gamma^\sigma_{\mu\nu} +g^{\nu\sigma}\delta \Gamma^\lambda_{\mu\nu} =0$，因此
 \[\var\Gamma_{\mu \nu}^\lambda=
@@ -1605,7 +1682,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \end{align*}
 式右称为\textbf{微观力密度}。
 若只考虑自由项，则有 $\cd_\mu \hat T^{\mu\nu}=0$。当然，变分也会得 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
-注意在弯曲时空中，这并不意味着总 4-动量 $p^\nu=\int\d[3]{x}\sqrt{-g}\hat T^{0\nu}=\sum_n p^\nu_n$ 守恒，甚至它一般也不是逆变矢量。
+注意弯曲时空中这不意味着总 4-动量 $p^\nu=\int\d[3]{x}\sqrt{-g}\hat T^{0\nu}=\sum_n p^\nu_n$ 守恒，甚至它一般也不是逆变矢量。
 考虑粒子间不可穿透，发生碰撞，这可来自于某种短程斥力的硬核极限。
 碰撞事件\emph{彼此分离}，同一粒子同时至多参与一个碰撞。
 考虑瞬时局域碰撞，每个事件记作 $(t_c,\bm x_c)$，粒子 $n$ 动量变化为 $\Dv*{p^\nu_n}{t} = \sum_{c\ni n}\Delta p_{n,c}^\nu \delta(t-t_c)$，其中 $\Delta p_{n,c}^\nu=p_n^\nu(t_c^+) - p_n^\nu(t_c^-)$，$c\ni n$ 表示粒子 $n$ 依次参与的碰撞。对参与碰撞 $c$ 的粒子 $n\in c$，均有 $\bm x_n(t_c)=\bm x_c$，并要求动量守恒 $\sum_{n\in c} \Delta p_{n,c}^\nu = \int_{I_c}\d t \sum_{n\in c}\Dv*{p^\nu_n}{t} = 0$。故
@@ -2486,9 +2563,16 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 
 %\endinput
 
-\subsection{渐近平直时空}
+\subsection{渐近平直时空}\label{sec:AF}
 %共性变换
-%引力能量非定域性
+
+引力能量 non-localizability 应当区分两个层次：
+- 引力能量不可局域化：等效原理排除了仅由度规及其一阶导数构造的非零引力场能动张量。Landau–Lifshitz 赝张量的逐点取值依赖坐标系。这一点现在已经论证完毕。
+- 引力能量的全局定义：在何种条件下，赝张量的积分能够给出不依赖任意坐标选择、具有明确物理意义的能动量。这才是渐近平直时空需要解决的问题。
+此外，Landau–Lifshitz 的边界积分形式已经初步揭示了引力能量的准局域性（quasi-locality），但还不能将该积分直接视为坐标无关的准局域能量。
+严格来说，non-localizability 译为「不可定域性」比「非定域性」更准确，因为这里并非说引力具有非局域相互作用，而是说其能量无法像通常物质场的能量那样被赋予普适、协变的逐点密度。
+
+这样的编排也形成了很自然的理论递进：等效原理否定局域能量张量，赝张量恢复偏导守恒律，渐近结构赋予全局能动量以物理意义。
 
 \subsection{正则表述}\label{sec:Hamilton}
 
