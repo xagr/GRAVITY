@@ -2588,7 +2588,162 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 
 最后有一项结构性结论。无质量螺旋度 $\pm2$ 的量子若要具有 Lorentz 不变的散射振幅，就必须带有规范冗余；它与物质的一致长程耦合又被迫普适地作用于守恒能动张量。引力子自身也携带能动量，反复加入这种自耦合便把线性规范对称性推广为微分同胚不变性，低能领头作用量正是 Einstein-Hilbert 项，另允许受抑制的高曲率修正。因此，等效原理与广义协变性并非和量子论无关的附加装饰，而可视为一致的 Lorentz 不变无质量自旋 2 理论在低能处必须呈现的结构。
 
-%\endinput
+\subsection{标架表述}\label{sec:tetrad}
+
+\S\ref{sec:inertial} 已由等效原理引入标架场及余标架场。为区别于局域惯性系的时空坐标指标 $\alpha,\beta,\cdots$，今后标架指标使用大写拉丁字母 $I,J,K,\cdots$，由闵氏度规 $\eta_{IJ}$ 升降。
+注意，各点 $p$ 所选取的局域惯性系 $\{\xi_p\}$ 并不唯一，至少可相差任意 Poincaré 变换
+\eq{
+    \hat\xi_p^\alpha(x)=\Lambda^\alpha{}_\beta(p)\xi_p^\beta(x)+\rho^\alpha(p).
+}
+但余标架是逐点取 $\d\xi_p^\alpha|_p$ 拼成的，求导时固定 $p$，故平移项 $\rho^\alpha(p)$ 不起作用，而 Lorentz 变换参数可逐点选取，从而诱导出标架变换
+\eq{
+    \hat e^I{}_\mu=\Lambda^I{}_J(x)e^J{}_\mu,\quad
+    \hat e_I{}^\mu=(\Lambda^{-1})^J{}_I(x)e_J{}^\mu.
+}
+利用 Lorentz 变换的正交性，显然有
+\eq{
+    \hat g_{\mu\nu}=\eta_{IJ}\hat e^I{}_\mu\hat e^J{}_\nu
+    =\eta_{IJ}e^I{}_\mu e^J{}_\nu=g_{\mu\nu}.
+}
+此即\textbf{局域 Lorentz 不变性}，或称局域 Lorentz 规范对称性。标架的 16 个分量中有 6 个是 Lorentz 规范冗余，剩余 10 个才对应度规分量。
+注意它与广义不变性的区别：前者变换标架指标而不变换时空坐标，后者变换时空指标。二者是不同的规范自由性。
+
+任意矢量的坐标分量、标架分量由
+\eq{
+    V^I=e^I{}_\mu V^\mu,\quad V^\mu=e_I{}^\mu V^I
+}
+互换。
+但直接对 $V^I$ 求偏导将产生 $\p_\mu\Lambda^I{}_J$ 项，破坏局域 Lorentz 协变性。类似于 $U(1)$ 对称性的局域化引入电磁势 $A_\mu$，为补偿此项，须引入 Lorentz 群的规范势 $\omega_\mu{}^I{}_J$，称为\textbf{自旋联络}(spin connection)，定义标架指标的协变导数
+\eq{
+    \mathcal D_\mu V^I:=\p_\mu V^I+\omega_\mu{}^I{}_J V^J.
+}
+为使 $\mathcal D_\mu V^I$ 与 $V^I$ 具有相同的 Lorentz 变换律，须有
+\eq{
+    \hat\omega_\mu{}^I{}_J
+    =\Lambda^I{}_K\omega_\mu{}^K{}_L(\Lambda^{-1})^L{}_J
+    -(\p_\mu\Lambda^I{}_K)(\Lambda^{-1})^K{}_J.
+}
+度规适配性 $\mathcal D_\mu\eta_{IJ}=0$ 即 $\omega_{\mu IJ}=-\omega_{\mu JI}$。
+
+同一矢量的两种分量所对应的协变导数当然也应满足上述互换关系，即
+\[
+    \mathcal D_\mu V^I=e^I{}_\nu\cd_\mu V^\nu.
+\]
+将 $V^I=e^I{}_\nu V^\nu$ 代入并利用 $V^\nu$ 的任意性得
+\eq{
+    \p_\mu e^I{}_\nu+\omega_\mu{}^I{}_J e^J{}_\nu
+    -\Gamma^\lambda_{\mu\nu}e^I{}_\lambda=0.
+}
+此称\textbf{标架公设}(tetrad postulate)，从而
+\eq{
+    \Gamma^\lambda_{\mu\nu}
+    =e_I{}^\lambda(\p_\mu e^I{}_\nu+\omega_\mu{}^I{}_J e^J{}_\nu).
+}
+可见自旋联络、仿射联络本就是同一联络分别作用于标架指标、时空指标的表述。
+相应的挠率、曲率为
+\begin{align}
+    T^I{}_{\mu\nu}
+    &:=2\mathcal D_{[\mu}e^I{}_{\nu]}
+    =2\p_{[\mu}e^I{}_{\nu]}+2\omega_{[\mu}{}^I{}_J e^J{}_{\nu]},\\
+    R^I{}_{J\mu\nu}
+    &:=2\p_{[\mu}\omega_{\nu]}{}^I{}_J
+    +2\omega_{[\mu}{}^I{}_K\omega_{\nu]}{}^K{}_J,
+\end{align}
+与时空指标表述的关系为
+\eq{
+    T^\lambda{}_{\mu\nu}=e_I{}^\lambda T^I{}_{\mu\nu},\quad
+    R^\lambda{}_{\rho\mu\nu}
+    =e_I{}^\lambda e^J{}_\rho R^I{}_{J\mu\nu}.
+}
+二者均是 Lorentz 协变的，故无挠条件 $T^I{}_{\mu\nu}=0$ 当然具有局域 Lorentz 不变性。此时仿射联络就是克氏符，自旋联络由标架唯一确定：
+\eq{
+    \omega_\mu{}^I{}_J(e)
+    =e_J{}^\nu\left(\{^\lambda_{\mu\nu}\}e^I{}_\lambda-\p_\mu e^I{}_\nu\right).
+}
+利用 $R=e_I{}^\mu e_J{}^\nu R_{\mu\nu}{}^{IJ}$ 及 $|e|=\sqrt{-g}$，Einstein-Hilbert 作用量等价地表为
+\eq{
+    S_G[e]=\frac{1}{2\kappa}\int\d[4]x\,|e|\,
+    e_I{}^\mu e_J{}^\nu R_{\mu\nu}{}^{IJ}(\omega(e)).
+}
+以上仍是广义相对论，只是改用\textbf{标架表述}(tetrad formalism) 以显式体现局域 Lorentz 不变性。
+尤其旋量是 Lorentz 群（准确地说其双覆盖群）的表示，处理旋量场时标架表述尤为自然。比如 Dirac 场的协变导数为
+\eq{
+    \mathcal D_\mu\psi=\p_\mu\psi+\frac12\omega_{\mu IJ}\Sigma^{IJ},
+    \quad\Sigma^{IJ}:=\frac14[\gamma^I,\gamma^J],
+}
+而作用量中的 $\gamma^\mu(x):=e_I{}^\mu(x)\gamma^I$，从而可将局域惯性系中的 Dirac 理论推广到弯曲时空。
+
+现在重新审视引力的规范理论意义。
+前文 \S\ref{sec:gauge} 已指出，将时空平移局域化为 $\delta x^\mu=\epsilon^\mu(x)$ 就得到了无穷小微分同胚，而等效原理、广义不变性引入了引力场 $g_{\mu\nu}$。尤其在线性理论中，弱场 $h_{\mu\nu}$ 具有非齐次的规范变换律
+\[
+    \bar\var h_{\mu\nu}=-2\p_{(\mu}\epsilon_{\nu)},
+\]
+这与 $U(1)$ 局域化所引入的规范场 $A_\mu$ 颇为相似。
+但前者变换时空点，后者变换场的内部自由度。
+
+既然狭义相对论具有整体 Poincaré 不变性，且局域 Lorentz 不变性已在标架表述中得到实现，更进一步的想法是将整个 Poincaré 群作内部规范化，使平移也非平凡地作用于标架场。
+此即\textbf{Poincaré 规范理论}(Poincaré gauge theory) 的一种构造思路。
+将 $e^I{}_\mu$ 视为平移规范势，与 Lorentz 规范势 $\omega_\mu{}^{IJ}$ 合写为
+\eq{
+    \mathcal A_\mu=e^I{}_\mu P_I+\frac12\omega_\mu{}^{IJ}J_{IJ},
+}
+其中 $P_I,J_{IJ}$ 分别是平移、Lorentz 生成元。由 Poincaré 代数计算场强恰有
+\eq{
+    \mathcal F_{\mu\nu}
+    =2\p_{[\mu}\mathcal A_{\nu]}+[\mathcal A_\mu,\mathcal A_\nu]
+    =T^I{}_{\mu\nu}P_I+\frac12R_{\mu\nu}{}^{IJ}J_{IJ}.
+}
+可见\emph{标架、自旋联络分别作为平移、Lorentz 规范势，挠率、曲率则分别作为相应的规范场强}。
+
+为何这种构造须允许有挠？
+考察无穷小内部平移 $\rho^I(x)$，上述规范势的变换律给出
+\eq{
+    \delta_\rho e^I{}_\mu=\mathcal D_\mu\rho^I,\quad
+    \delta_\rho\omega_\mu{}^{IJ}=0.
+}
+因而
+\eq{
+    \delta_\rho T^I{}_{\mu\nu}
+    =2\mathcal D_{[\mu}\mathcal D_{\nu]}\rho^I
+    =R^I{}_{J\mu\nu}\rho^J.
+}
+可见有曲率时，无挠条件不再具有这种内部平移规范不变性。
+但这并不是说局域 Poincaré 不变性必然要求时空有挠，而是由于我们直接将标架视为内部平移规范势。
+
+另一方面，内部平移也不等同于时空微分同胚。尽管二者的参数可通过标架互换，即 $\rho^I=e^I{}_\mu\epsilon^\mu$，但利用 Lie 导数可验证
+\begin{align}
+    \mathcal L_\epsilon e^I{}_\mu
+    &=\mathcal D_\mu\rho^I
+    -(\epsilon^\nu\omega_\nu{}^I{}_J)e^J{}_\mu
+    +\epsilon^\nu T^I{}_{\nu\mu},\\
+    \mathcal L_\epsilon\omega_\mu{}^{IJ}
+    &=\mathcal D_\mu(\epsilon^\nu\omega_\nu{}^{IJ})
+    +\epsilon^\nu R_{\nu\mu}{}^{IJ}.
+\end{align}
+故微分同胚与相应的内部 Poincaré 变换相差曲率、挠率项。
+以上采用 Lie 导数表述，\S\ref{sec:gauge} 的等时变分为 $\bar\var=-\mathcal L_\epsilon$。
+
+局域惯性系的 Poincaré 选取自由本就为等效原理所允许，但它仅诱导出标架的局域 Lorentz 变换。将平移也作内部规范化是另一回事，并非等效原理所要求的。
+此外，规范势、场强的构造尚不决定引力动力学，也不保证任意所选作用量具有上述内部平移不变性。
+
+最小的有挠推广就是\textbf{Einstein-Cartan 理论}。其基本变量取为 $e^I{}_\mu$ 和 $\omega_\mu{}^{IJ}$，作用量仍选用对曲率线性的 Einstein-Hilbert 型：
+\eq{
+    S_{EC}[e,\omega,\Psi]=\frac{1}{2\kappa}\int\d[4]x\,|e|\,e_I{}^\mu e_J{}^\nu R_{\mu\nu}{}^{IJ}(\omega)+S_M[e,\omega,\Psi].
+}
+这里不预先令 $\omega=\omega(e)$。对 $e^I{}_\mu$ 变分得到 Einstein 型方程，对 $\omega_\mu{}^{IJ}$ 变分得到 Cartan 方程。若将物质对标架、自旋联络的变分系数分别记作能动量和自旋流，则后者的内容可概括为：$\emph{挠率的代数组合}=\kappa\times\emph{自旋流}$。
+关键在于它是代数方程，而非波动方程；也就是说，Einstein-Cartan 理论中的挠率通常不独立传播。若物质没有自旋流，例如经典标量场、电磁场或忽略自旋的尘埃，则 Cartan 方程给出 $T^I{}_{\mu\nu}=0$，理论退回广义相对论。若存在 Dirac 场，挠率只在自旋物质内部或接触处非零，并可等效为极短程的自旋-自旋接触相互作用。
+
+这也说明了等效原理在此处的地位。若坚持前文采用的强表述，即所有足够局域的实验都可退回无引力的狭义相对论，则独立挠率会留下自旋耦合，因而不再属于纯粹的 Levi-Civita 几何。若把等效原理只视为无自旋试验质点的普适自由落体规律，则 Einstein-Cartan 理论仍与通常实验相容，并在低能、低自旋密度条件下几乎不可区分于广义相对论。
+
+若不限制到曲率线性项，还可写出更一般的 Poincaré 型有挠引力作用量。保留至曲率、挠率二阶的典型形式为
+\eq{
+\begin{aligned}
+\Lag_G= & \frac{1}{2\kappa}(R-2 \Lambda)+a_1 R_{\alpha \beta \mu \nu} R^{\alpha \beta \mu \nu}+a_2 R_{\alpha \beta \mu \nu} R^{\mu \nu \alpha \beta} \\
+& +a_3 R_{\alpha \beta \mu \nu} R^{\alpha \mu \beta \nu}+b_1 R_{\alpha \beta} R^{\alpha \beta}+b_2 R_{\alpha \beta} R^{\beta \alpha} \\
+& +c_1 T_{\alpha \beta \gamma} T^{\alpha \beta \gamma}+c_2 T_{\alpha \beta \gamma} T^{\beta \gamma \alpha}+c_3 T^\beta{}_{\alpha \beta} T_\gamma{}^{\gamma \alpha}+\cdots .
+\end{aligned}
+}
+其中 $R_{\alpha\beta\mu\nu}$ 是度规适配有挠联络的 Riemann 曲率。它仍反称于前一对指标 $\alpha,\beta$ 和后一对指标 $\mu,\nu$，但通常不再具有无挠情形下的前后对换对称和第一 Bianchi 对称；Ricci 张量仍按 $R_{\alpha\beta}=R^\mu{}_{\alpha\mu\beta}$ 定义，且一般不再对称。以上指标升降均使用 $g_{\mu\nu}$。这些高阶项体现的是有效场论意义下的可能修正；在本章其余部分若无特别声明，仍回到无挠 Levi-Civita 几何。
 
 \subsection{渐近平直时空}\label{sec:AF}
 
@@ -2888,125 +3043,7 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
 
 这一定理是整体结论：ADM 能量由无穷远的边界项给出，并非局域物质能量密度的简单积分。负质量 Schwarzschild 度规仍然渐近平直，且其 ADM 能量确为参数 $M<0$；它不与定理矛盾，因为裸露的 $r=0$ 类时奇性使相应空间切片不完备，也不存在满足上述条件的正则 Cauchy 初值面。故它不能由满足主能量条件的完整、正则渐近平直初始资料演化而来。
 
-\subsection{标架表述}\label{sec:tetrad}
-
-我们希望将 Lorentz 变换局域化为某种“局域 Lorentz 不变性”，
-
-严格上来讲，与广义不变性有区别，描述局域 Lorentz 不变性须用 \S\ref{sec:tetrad} 的知识。
-这里主要是做思维上的启发，并引出广义不变性的动机
-
-引力规范理论涉及局域化，但局域化本身并不要求时空无挠。前文用度规和 Levi-Civita 联络表述引力，优点是直接体现等效原理，缺点是局域 Lorentz 对称性被藏在了坐标变换里。若要把引力同 Yang-Mills 型规范理论放在同一语言下，尤其要处理旋量场，就应改用\textbf{标架表述}(tetrad formalism)。
-
-规定时空指标使用 $\mu,\nu,\lambda$ 等小写希腊字母，标架指标使用 $I,J,K$ 等大写拉丁字母。标架指标由固定的闵氏度规 $\eta_{IJ}$ 升降。给定时空点 $p$ 处一组正交归一基 $\{e_I\}$，并取对偶基 $\{e^I\}$：
-\eq{
-    e_I=e_I{}^\mu\pdv{x^\mu},\quad e^I=e^I{}_\mu\d x^\mu,\quad
-    e_I{}^\mu e^J{}_\mu=\delta_I^J,\quad e_I{}^\mu e^I{}_\nu=\delta^\mu_\nu.
-}
-若这种选择随 $p$ 光滑变化，就称为\textbf{标架场}和。其正交归一性为
-\eq{
-\tcbhighmath{
-    g_{\mu\nu}e_I{}^\mu e_J{}^\nu=\eta_{IJ}\iff
-    g_{\mu\nu}=\eta_{IJ}e^I{}_\mu e^J{}_\nu,\quad
-    g^{\mu\nu}=\eta^{IJ}e_I{}^\mu e_J{}^\nu.
-}
-}
-记 $|e|:=$，则 $|e|=\sqrt{-g}=|\det(e^I{}_\mu)|$。可见标架给出度规，但度规不给出唯一标架：若 $\Lambda^I{}_J(x)\in\mathrm{SO}^+(1,3)$，则
-\eq{
-    \hat e^I{}_\mu=\Lambda^I{}_J(x)e^J{}_\mu,\quad
-    \eta_{IJ}\hat e^I{}_\mu\hat e^J{}_\nu=\eta_{IJ}e^I{}_\mu e^J{}_\nu=g_{\mu\nu}.
-}
-此即\textbf{局域 Lorentz 对称性}。它只作用在 $I,J$ 等标架指标上；一般坐标变换则只作用在 $\mu,\nu$ 等时空指标上。标架的 16 个分量中有 6 个正是这种 Lorentz 规范冗余，剩下 10 个才对应度规分量。
-
-对任意矢量 $V=V^\mu\p_\mu=V^I e_I$，其两种分量由
-\eq{
-    V^I=e^I{}_\mu V^\mu,\quad V^\mu=e_I{}^\mu V^I
-}
-互换。标架分量的好处是局域惯性系中的 Lorentz 结构显式出现；坏处是若直接对 $V^I$ 求偏导，$\p_\mu\Lambda^I{}_J(x)$ 会破坏局域 Lorentz 协变性。因此需引入\textbf{自旋联络}(spin connection)
-\eq{
-    \mathcal D_\mu V^I:=\p_\mu V^I+\omega_\mu{}^I{}_J V^J,\quad
-    \omega_{\mu IJ}=-\omega_{\mu JI}.
-}
-反称性等价于 $\mathcal D_\mu\eta_{IJ}=0$，即标架指标上的度规适配。为使 $\mathcal D_\mu V^I$ 与 $V^I$ 变换一致，自旋联络须按
-\eq{
-    \hat \omega_\mu{}^I{}_J
-    =\Lambda^I{}_K\omega_\mu{}^K{}_L(\Lambda^{-1})^L{}_J
-    -(\p_\mu\Lambda^I{}_K)(\Lambda^{-1})^K{}_J
-}
-变换。这与电磁势 $A_\mu$ 的规范补偿项完全同构，差别只在于 Lorentz 群非交换群。
-
-标架把“内禀的”平直空间和时空逆变矢量空间焊接起来。要求两种导数表述一致，可写作\textbf{标架公设}
-\eq{
-    0=\mathscr D_\mu e^I{}_\nu:=\p_\mu e^I{}_\nu+\omega_\mu{}^I{}_J e^J{}_\nu-\Gamma^\lambda_{\mu\nu}e^I{}_\lambda,
-}
-从而
-\eq{
-    \Gamma^\lambda_{\mu\nu}=e_I{}^\lambda\left(\p_\mu e^I{}_\nu+\omega_\mu{}^I{}_J e^J{}_\nu\right).
-}
-故仿射联络和自旋联络不是两套互不相关的结构，而是同一平行移动在时空指标、标架指标下的两种表示。相应的场强是
-\begin{align}
-    T^I{}_{\mu\nu}&:=2\mathcal D_{[\mu}e^I{}_{\nu]}
-    =2\p_{[\mu}e^I{}_{\nu]}+2\omega_{[\mu}{}^I{}_J e^J{}_{\nu]},\\
-    R^I{}_{J\mu\nu}&:=2\p_{[\mu}\omega_{\nu]}{}^I{}_J
-    +2\omega_{[\mu}{}^I{}_K\omega_{\nu]}{}^K{}_J.
-\end{align}
-它们分别称为\textbf{挠率 2-形式}和\textbf{曲率 2-形式}的分量，并与时空指标写法满足
-\eq{
-    T^\lambda{}_{\mu\nu}=e_I{}^\lambda T^I{}_{\mu\nu},\quad
-    R^\lambda{}_{\rho\mu\nu}=e_I{}^\lambda e^J{}_\rho R^I{}_{J\mu\nu}.
-}
-若额外要求 $T^I{}_{\mu\nu}=0$，则 $\omega_\mu{}^{IJ}$ 可由 $e^I{}_\mu$ 唯一解出：
-\eq{
-    \omega_\mu{}^I{}_J(e)=e_J{}^\nu\{^\lambda_{\mu\nu}\}e^I{}_\lambda-e_J{}^\nu\p_\mu e^I{}_\nu.
-}
-此即 Levi-Civita 联络的标架表述。此时
-\eq{
-    e_I{}^\mu e_J{}^\nu R_{\mu\nu}{}^{IJ}(\omega(e))=R(g),
-}
-故 Einstein-Hilbert 作用量可等价写为
-\eq{
-    S_G[e]=\frac{1}{2\kappa}\int\d[4]x\,|e|\,e_I{}^\mu e_J{}^\nu R_{\mu\nu}{}^{IJ}(\omega(e)),\quad \kappa=8\pi.
-}
-若物质场不含旋量，这只是广义相对论的改写；若含 Dirac 旋量，标架则几乎不可避免，因为旋量并非一般线性群 GL$(4)$ 的表示，而是 Lorentz 群（准确地说其双覆盖群）的表示。此时可取
-\eq{
-    \gamma^\mu(x):=e_I{}^\mu\gamma^I,\quad
-    \mathcal D_\mu\psi=\p_\mu\psi+\frac12\omega_{\mu IJ}\Sigma^{IJ}\psi,\quad
-    \Sigma^{IJ}:=\frac14[\gamma^I,\gamma^J],
-}
-于是 Dirac 作用量可表为
-\eq{
-    S_D=\int\d[4]x\,|e|\,\bar\psi\left(i\gamma^I e_I{}^\mu\mathcal D_\mu-m\right)\psi.
-}
-这正是“局域惯性系中写狭义相对论，再用联络补偿局域 Lorentz 变换”的具体实现。
-
-现在可重新审视 Poincaré 对称性。平直时空中的整体 Poincaré 群由平移和 Lorentz 变换组成。将 Lorentz 变换局域化，引入的是 $\omega_\mu{}^{IJ}$；将平移也规范化，则自然把 $e^I{}_\mu$ 看作平移部分的规范势。形式上可将 Poincaré 规范势写成
-\eq{
-    \mathcal A_\mu=e^I{}_\mu P_I+\frac12\omega_\mu{}^{IJ}J_{IJ},
-}
-其中 $P_I$ 是平移生成元，$J_{IJ}$ 是 Lorentz 生成元。其场强为
-\eq{
-    \mathcal F_{\mu\nu}=2\p_{[\mu}\mathcal A_{\nu]}+[\mathcal A_\mu,\mathcal A_\nu]
-    =T^I{}_{\mu\nu}P_I+\frac12 R^{IJ}{}_{\mu\nu}J_{IJ}.
-}
-故在\textbf{Poincaré 规范理论}中，挠率是平移场强，曲率是 Lorentz 场强。严格地说，局域平移与微分同胚之间存在重叠，不能简单理解为 $x^I\to x^I+a^I(x)$ 的坐标平移。但这种说法抓住了关键物理图像：度规理论只保留了无挠的 Levi-Civita 特例，而更一般的引力规范理论允许 $e^I{}_\mu,\omega_\mu{}^{IJ}$ 独立，从而允许挠率。
-
-最小的有挠推广就是\textbf{Einstein-Cartan 理论}。其基本变量取为 $e^I{}_\mu$ 和 $\omega_\mu{}^{IJ}$，作用量仍选用对曲率线性的 Einstein-Hilbert 型：
-\eq{
-    S_{EC}[e,\omega,\Psi]=\frac{1}{2\kappa}\int\d[4]x\,|e|\,e_I{}^\mu e_J{}^\nu R_{\mu\nu}{}^{IJ}(\omega)+S_M[e,\omega,\Psi].
-}
-这里不预先令 $\omega=\omega(e)$。对 $e^I{}_\mu$ 变分得到 Einstein 型方程，对 $\omega_\mu{}^{IJ}$ 变分得到 Cartan 方程。若将物质对标架、自旋联络的变分系数分别记作能动量和自旋流，则后者的内容可概括为：$\emph{挠率的代数组合}=\kappa\times\emph{自旋流}$。
-关键在于它是代数方程，而非波动方程；也就是说，Einstein-Cartan 理论中的挠率通常不独立传播。若物质没有自旋流，例如经典标量场、电磁场或忽略自旋的尘埃，则 Cartan 方程给出 $T^I{}_{\mu\nu}=0$，理论退回广义相对论。若存在 Dirac 场，挠率只在自旋物质内部或接触处非零，并可等效为极短程的自旋-自旋接触相互作用。
-
-这也说明了等效原理在此处的地位。若坚持前文采用的强表述，即所有足够局域的实验都可退回无引力的狭义相对论，则独立挠率会留下自旋耦合，因而不再属于纯粹的 Levi-Civita 几何。若把等效原理只视为无自旋试验质点的普适自由落体规律，则 Einstein-Cartan 理论仍与通常实验相容，并在低能、低自旋密度条件下几乎不可区分于广义相对论。
-
-若不限制到曲率线性项，还可写出更一般的 Poincaré 型有挠引力作用量。保留至曲率、挠率二阶的典型形式为
-\eq{
-\begin{aligned}
-\Lag_G= & \frac{1}{2\kappa}(R-2 \Lambda)+a_1 R_{\alpha \beta \mu \nu} R^{\alpha \beta \mu \nu}+a_2 R_{\alpha \beta \mu \nu} R^{\mu \nu \alpha \beta} \\
-& +a_3 R_{\alpha \beta \mu \nu} R^{\alpha \mu \beta \nu}+b_1 R_{\alpha \beta} R^{\alpha \beta}+b_2 R_{\alpha \beta} R^{\beta \alpha} \\
-& +c_1 T_{\alpha \beta \gamma} T^{\alpha \beta \gamma}+c_2 T_{\alpha \beta \gamma} T^{\beta \gamma \alpha}+c_3 T^\beta{}_{\alpha \beta} T_\gamma{}^{\gamma \alpha}+\cdots .
-\end{aligned}
-}
-其中 $R_{\alpha\beta\mu\nu}$ 是度规适配有挠联络的 Riemann 曲率。它仍反称于前一对指标 $\alpha,\beta$ 和后一对指标 $\mu,\nu$，但通常不再具有无挠情形下的前后对换对称和第一 Bianchi 对称；Ricci 张量仍按 $R_{\alpha\beta}=R^\mu{}_{\alpha\mu\beta}$ 定义，且一般不再对称。以上指标升降均使用 $g_{\mu\nu}$。这些高阶项体现的是有效场论意义下的可能修正；在本章其余部分若无特别声明，仍回到无挠 Levi-Civita 几何。
+\endinput
 
 %% 参考系理论
 \subsection{类时线汇的形变}\label{sec:timelike}
