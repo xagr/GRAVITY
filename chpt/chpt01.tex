@@ -2782,6 +2782,7 @@ K_{ij} &= g_{\lambda(i}{n^{\lambda}}_{;j)} = g_{\lambda(i}{n^{\lambda}}_{,j)} + 
     =-\int_{\Sigma_t}\d[3]{x}\,2h^{1/2}N_i(h^{-1/2}\Pi^{ij})_{|j}
     +2\int_{\p\Sigma_t}N_i\Pi^{ij}\d S_j.
 \]
+这里 $\d S_j$ 为坐标有向面积元，在渐近 Cartesian 坐标中可取 $\d S_j=s_j\d S_0$。
 其次，哈氏方程要求哈氏量对正则变量的泛函导数良定义，即其变分应可完全写成关于 $\var h_{ij},\var\Pi^{ij}$ 的体积分形式。然而 $H_{\mathrm{bulk}}$ 中的空间曲率含度规二阶导数，变分并分部积分后同样会产生边界项。
 
 对于渐近平直时空，考虑渐近时空平移，即 $N\to N_\infty=\text{常数}$、$N^i\to N^i_\infty=\text{常数}$。在适当渐近条件下，保持 $N_\infty,N^i_\infty$ 不变而变分正则变量，得
@@ -2882,8 +2883,8 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
 给定满足约束的初值后，还需选择时移、位移才能写出具体演化，代表切片方式和空间坐标拖曳方式的选择。这对应规范自由度，因此时移、位移不是新的物理初值。只要物质场方程满足能动量守恒，并且初始面上约束成立，则由 Bianchi 恒等式或等价的约束代数可知约束会沿演化传播，不会在后续时刻重新变成独立条件。
 由前文知，采用谐和坐标可把 Einstein 方程化为拟线性波动方程。对真空或合适的物质模型，\textbf{Choquet-Bruhat 定理}说明：给定满足约束且具有适当光滑性的初始数据，局部存在一个时空发展，且只相差规范自由度。换言之，在微分同胚意义下，这个发展唯一。Choquet-Bruhat-Geroch 定理进一步说明还存在唯一的\textbf{最大 Cauchy 发展}。至于该发展能否延伸到任意远的未来，是否形成奇点或黑洞，则属于全局动力学问题，不能仅由局部适定性保证。
 
-\textbf{正能量定理}(positive energy theorem)，也称\textbf{正质量定理}(positive mass theorem)，排除了从物理初值产生负总质量的可能。考虑四维、$\Lambda=0$ 的情形，并取满足约束方程的初始资料 $(\Sigma,h_{ij},K_{ij})$。设 $(\Sigma,h)$ 完备、无边界且渐近平直；在任一渐近平直端的渐近 Cartesian 坐标中，例如有 $h_{ij}=\delta_{ij}+O(r^{-1})$、$\p_kh_{ij}=O(r^{-2})$ 及 $K_{ij}=O(r^{-2})$，并有足够的进一步衰减使下述极限存在。记 $\rho:=T_{\mu\nu}n^\mu n^\nu$、$j_i:=-T_{\mu\nu}n^\mu V_i^\nu$，并要求 $\rho,j_i$ 可积且满足初值形式的主能量条件 $\rho\geqslant\sqrt{h^{ij}j_i j_j}$。
-正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自闵氏时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
+\textbf{正能量定理}(positive energy theorem)，也称\textbf{正质量定理}(positive mass theorem)，排除了从物理初值产生负总质量的可能。考虑四维、$\Lambda=0$ 的情形，并取满足约束方程的初始资料 $(\Sigma,h_{ij},K_{ij})$。设 $(\Sigma,h)$ 完备、无边界且渐近平直；在任一渐近平直端的渐近 Cartesian 坐标中，例如有 $h_{ij}=\delta_{ij}+O(r^{-1})$、$\p_kh_{ij}=O(r^{-2})$ 及 $K_{ij}=O(r^{-2})$，并有足够的进一步衰减使上述 ADM 能动量的极限存在。记 $\rho:=T_{\mu\nu}n^\mu n^\nu$、$j_i:=-T_{\mu\nu}n^\mu V_i^\nu$，并要求 $\rho,j_i$ 可积且满足初值形式的主能量条件 $\rho\geqslant\sqrt{h^{ij}j_i j_j}$。
+正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢或零矢量，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自闵氏时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
 
 这一定理是整体结论：ADM 能量由无穷远的边界项给出，并非局域物质能量密度的简单积分。负质量 Schwarzschild 度规仍然渐近平直，且其 ADM 能量确为参数 $M<0$；它不与定理矛盾，因为裸露的 $r=0$ 类时奇性使相应空间切片不完备，也不存在满足上述条件的正则 Cauchy 初值面。故它不能由满足主能量条件的完整、正则渐近平直初始资料演化而来。
 
