@@ -622,8 +622,7 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
     }
 \end{center}
 将质点系推广为流体表述就能将语言统一为场论。
-考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，时间分量为 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。
-以下选取坐标时间 $t=x^0$ 沿所考察的粒子世界线严格递增，因而可以用 $t$ 参数化世界线。
+考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速记 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，并要求坐标时 $t=x^0$ 能使 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}>0$，因而可用 $t$ 参数化。
 注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时。时间坐标基记 $T=\p_{t}$，要求其为未来指向类时矢量。由归一性知
 \eq{
 Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\delta^\mu_0}{\sqrt{-g_{00}}},\quad Z_\mu \xlongequal{\{x\}} \frac{g_{\mu0}}{\sqrt{-g_{00}}},
@@ -1001,7 +1000,7 @@ $\Lambda$ 称为\textbf{宇宙学常数}(cosmological constant)。
 换言之，主动观点认为坐标条件是度规的规范条件，而被动观点认为坐标条件用于约束坐标系。
 
 Einstein 曾为此困扰而企图放弃广义协变性，提出\textbf{空穴论证}(hole argument)：设某时空区域内无物质，但存在由外部物质产生的引力场。取“坐标变换函数”在穴外为恒等变换，在穴内任意，则这说明外部确定的物质分布仍无法决定穴内“引力场”。其错误在于混淆了引力场和 $g_{\mu\nu}(x)$。
-由于空穴论证中假设的坐标变换只发生在空穴中，因而 Einstein 开始讨论时空、坐标系在无物质时的存在性，这实际上是一个更大的话题，超出了对引力规范理论的讨论。最终他提出\textbf{点重合}(point coincidence)\textbf{原理}：\emph{各种可观测事件都归结为世界线的交叉点，物理理论是在预言这些交叉的分布}。物理预言在这种意义下当然具有坐标冗余性。在量子层面 Pauli 不相容似乎与之矛盾，只要将这种重合性理解为通过相互作用交换信息即可。当然，点重合其实还有更多的哲学意义未发掘，而这或许对量子引力的提出有帮助。
+由于空穴论证中假设的坐标变换只发生在空穴中，因而 Einstein 开始讨论时空、坐标系在无物质时的存在性，这实际上是一个更大的话题，超出了对引力的讨论。最终他提出\textbf{点重合}(point coincidence)\textbf{原理}：\emph{各种可观测事件都归结为世界线的交叉点，物理理论是在预言这些交叉的分布}。物理预言在这种意义下当然具有坐标冗余性。在量子层面 Pauli 不相容似乎与之矛盾，只要将这种重合性理解为通过相互作用交换信息即可。当然，点重合其实还有更多的哲学意义未发掘，而这或许对量子引力的提出有帮助。
 Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑原理}，即物质间的关系是拓扑性质的，实质上是引力场、物质场、时空都被一齐拖拽，而现实中看来，时空未动而坐标系变动。
 这其实分别就是主动和被动观点。
 
@@ -1013,7 +1012,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 \eq{
     \delta=\bar\var+\delta x^\nu\p_\nu.
 }
-做任意无穷小微分同胚，为保持广义不变性，张量按协变律进行变换，即（以下均省略 $O(\epsilon^2)$）
+做任意无穷小微分同胚，为保持广义不变，张量按协变律进行变换（以下省略 $O(\epsilon^2)$）
 \[\delta g_{\mu\nu} = (\delta^\alpha_\mu - \p_\mu \epsilon^\alpha)(\delta^\beta_\nu - \p_\nu \epsilon^\beta) g_{\alpha\beta}(x) - g_{\mu\nu}(x) = - (g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta).\]
 \eq{
     \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) \xRightarrow{\text{弱场}} \bar\var h_{\mu\nu} = - (\p_\mu \epsilon_\nu + \p_\nu \epsilon_\mu).
@@ -1025,7 +1024,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 对曲率 $R^{(1)}_{\mu\nu\rho\sigma} = 2h_{[\mu|[\sigma,\rho]|\nu]}$ 做规范变换，容易发现 $\epsilon$ 项全部消失，故具有规范不变性。
 可见，微分同胚不变性、等效原理引入的（弱）规范场是 $h_{\mu\nu}$。
 
-按 \S\ref{sec:Lag} 提过的思想，作用量的对称性带来守恒（更详细的变分计算见 \S\ref{sec:Noe}）。
+按 \S\ref{sec:Lag} 提过的思想，作用量的对称性带来守恒（更详细的计算见 \S\ref{sec:Noe}）。
 将无穷小微分同胚下度规的等时变分改写成 $\bar\var g_{\mu\nu}=-2\p_{(\mu}\epsilon_{\nu)}+2\{^\lambda_{\mu\nu}\}\epsilon_\lambda$。
 现在，我们只考虑任意\emph{紧支撑}的 $\epsilon^\mu$，作用量引力项具有微分同胚不变性，
 利用 $G^{\mu\nu}$ 对称性并分部积分有
@@ -1559,7 +1558,8 @@ $U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\
     T^{\mu\nu} = \varepsilon U^\mu U^\nu + p h^{\mu\nu} =  \tcbhighmath{(\varepsilon+p)U^\mu U^\nu + p g^{\mu\nu}.}
 }
 若存在类时本征矢（反例为单向传播的零质量粒子流），总可取 Landau 标架使 $q^\mu=0$，故比较微妙。
-将下述情况称为“无热流”：若的确能存在适合定义 Eckart 标架的 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不存在，比如光子气，仅取 Landau 标架即可。
+将下述情况称为“无热流”：若的确能存在适合定义 Eckart 标架的 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不存在，仅取 Landau 标架即可。
+光子气也可定义类时 $N^\mu$，只是光子数通常不守恒。
 无热流、无体黏滞的各向同性流体称为\textbf{理想流体}(perfect fluid)。
 只要满足这三个条件就是理想流体，能动张量就会形如上式，与其具体微观实现无关。
 无应力、无热流流体（即无压强理想流体）称为\textbf{尘埃}(dust)，能动张量表为 $T^{\mu\nu}=\varepsilon U^\mu U^\nu$。
@@ -1582,7 +1582,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 可见相对共动系的动量随机分布一阶矩构成 $\bm q$，以 $E_n^{-1}$ 加权的二阶矩构成应力张量，其迹的三分之一即为压强 $p$。
 说明随机运动已经可以产生热流和应力，并不要求存在粒子间相互作用。即使没有碰撞，只要相对于共动系存在速度弥散，就会产生压强。若还存在其它相互作用，才可能贡献额外的相互作用应力及势能。
 非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系（假定经典局域热平衡），则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是该点共动观者所测的微观质量密度的平均。
-光子气原则上不用粒子表述，而是电磁波，但形式上的确也可采用无质量粒子描述，此时由 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
+光子气原则上是电磁波，但的确也可采用无质量粒子描述，此时由 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
 
 若质点气没有宏观应力 $P^{\mu\nu}$，也就是说共动系中
 \[
@@ -1607,7 +1607,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 若只考虑自由项，则有 $\cd_\mu \hat T^{\mu\nu}=0$。当然，变分也会得 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
 注意在弯曲时空中，这并不意味着总 4-动量 $p^\nu=\int\d[3]{x}\sqrt{-g}\hat T^{0\nu}=\sum_n p^\nu_n$ 守恒，甚至它一般也不是逆变矢量。
 考虑粒子间不可穿透，发生碰撞，这可来自于某种短程斥力的硬核极限。
-碰撞事件\emph{彼此独立}，一个粒子同时至多只参与一个碰撞。
+碰撞事件\emph{彼此分离}，同一粒子同时至多参与一个碰撞。
 考虑瞬时局域碰撞，每个事件记作 $(t_c,\bm x_c)$，粒子 $n$ 动量变化为 $\Dv*{p^\nu_n}{t} = \sum_{c\ni n}\Delta p_{n,c}^\nu \delta(t-t_c)$，其中 $\Delta p_{n,c}^\nu=p_n^\nu(t_c^+) - p_n^\nu(t_c^-)$，$c\ni n$ 表示粒子 $n$ 依次参与的碰撞。对参与碰撞 $c$ 的粒子 $n\in c$，均有 $\bm x_n(t_c)=\bm x_c$，并要求动量守恒 $\sum_{n\in c} \Delta p_{n,c}^\nu = \int_{I_c}\d t \sum_{n\in c}\Dv*{p^\nu_n}{t} = 0$。故
 \[
     \sqrt{-g}\cd_\mu \hat T^{\mu\nu} = \sum_n\sum_{c\ni n} \Delta p_{n,c}^\nu \delta(t-t_c)\delta_n = \sum_c \delta^4_c\sum_{n\in c} \Delta p_{n,c}^\nu = 0.
@@ -1677,7 +1677,7 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
 \[
     \pdv{\Lag}{n} = -\pdv{\varepsilon}{n}-U^\nu\cd_\nu\kappa_2,\quad \pdv{\Lag}{U^\mu} = 2\kappa_1 U_\mu-n\cd_\mu\kappa_2,\quad \pdv{\Lag}{\cd_\mu n} = \pdv{\Lag}{\cd_\mu U^\nu} = 0. 
 \]
-于是 E-L 方程为两条 $\pdv{\varepsilon}{n}=-U^\nu\cd_\nu\kappa_2,2\kappa_1U_\mu=n\cd_\mu\kappa_2$。
+于是关于 $n,U^\mu$ 的 E-L 方程为两条 $\pdv{\varepsilon}{n}=-U^\nu\cd_\nu\kappa_2,2\kappa_1U_\mu=n\cd_\mu\kappa_2$。
 得 $\kappa_1=\frac n2\pdv{\varepsilon}{n}=\frac{\varepsilon+p}{2},\cd_\mu\kappa_2=\pdv{\varepsilon}{n}U_\mu=\frac{\varepsilon+p}{n}U_\mu$，代回 $\Lag$ 就有\textbf{Taub-Schutz 拉氏量} $\Lag_\text{在壳}=p$。
 注意上述作用量要求焓流满足势流条件。
 度规求导为（注意 $\var g_{\alpha\beta}=-g_{\alpha\mu}g_{\nu\beta} \var g^{\mu\nu}$）
@@ -2005,42 +2005,42 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 \eq{
     \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) = - (\cd_\mu \epsilon_\nu+\cd_\nu \epsilon_\mu).
 }
-类似地 $\bar\var g^{\mu\nu} = \cd^\mu \epsilon^\nu + \cd^\nu \epsilon^\mu$。现以 $\Phi$ 指代物质场，设 $\mathcal L_M$ 不含高阶导，因此
+类似地 $\bar\var g^{\mu\nu} = \cd^\mu \epsilon^\nu + \cd^\nu \epsilon^\mu$。现以 $\Psi$ 指代物质场，设 $\mathcal L_M$ 不含高阶导，因此
 \eq{
-    \pdv{\Phi^A_{,\lambda}} = \pdv{\cd_\kappa\Phi^B}{\Phi^A_{,\lambda}} \pdv{\Phi^B_{;\kappa}} = \delta^\lambda_\kappa\delta^B_A \pdv{\Phi^B_{;\kappa}} = \pdv{\Phi^A_{;\lambda}}.
+    \pdv{\Psi^A_{,\lambda}} = \pdv{\cd_\kappa\Psi^B}{\Psi^A_{,\lambda}} \pdv{\Psi^B_{;\kappa}} = \delta^\lambda_\kappa\delta^B_A \pdv{\Psi^B_{;\kappa}} = \pdv{\Psi^A_{;\lambda}}.
 }
-因而 $\pdv*{\Lag}{\Phi_{,\mu}}=\pdv*{\Lag}{\Phi_{;\mu}}$ 是张量，给出
+因而 $\pdv*{\Lag}{\Psi_{,\mu}}=\pdv*{\Lag}{\Psi_{;\mu}}$ 是张量，给出
 \[
-    \fdv{\Lag\sqrt{-g}}{\Phi}=\sqrt{-g}\pdv{\Lag}{\Phi}-\p_\mu\left(\sqrt{-g}\pdv{\Lag}{\Phi_{,\mu}}\right) = \sqrt{-g}\mathcal E,\quad \mathcal E:=\pdv{\Lag}{\Phi}-\cd_\mu\pdv{\Lag}{\Phi_{;\mu}}.
+    \fdv{\Lag\sqrt{-g}}{\Psi}=\sqrt{-g}\pdv{\Lag}{\Psi}-\p_\mu\left(\sqrt{-g}\pdv{\Lag}{\Psi_{,\mu}}\right) = \sqrt{-g}\mathcal E,\quad \mathcal E:=\pdv{\Lag}{\Psi}-\cd_\mu\pdv{\Lag}{\Psi_{;\mu}}.
 \]
 从而（注意 $\sqrt{-g}$ 不含度规导数）
 \begin{align*}
-    \delta S_M &=\int \d[4]{x} (\bar\var(\Lag_M\sqrt{-g})+\p_\mu(\Lag_M\sqrt{-g}\epsilon^\mu))=\int\d[4]{x}\bigg(\sqrt{-g}\mathcal E_M\bar\var\Phi + \frac12\sqrt{-g}T^{\mu\nu}\bar\var g_{\mu\nu} \\
-    &+ \p_\mu\left(\sqrt{-g}\pdv{\Lag_M}{\Phi_{,\mu}}\bar\var\Phi+\sqrt{-g}\pdv{\Lag_M}{g_{\alpha\beta,\mu}}\bar\var g_{\alpha\beta}+\Lag_M\sqrt{-g}\epsilon^\mu\right)\bigg),\\
-    &= \int\d[4]{x}\sqrt{-g}\left(\mathcal E_M\bar\var\Phi - T^{\mu\nu}\cd_\mu\epsilon_\nu + \cd_\mu (S^{\mu\nu}\epsilon_\nu - X^{\alpha\mu\beta}\cd_\alpha\epsilon_\beta )\right)\\
-    &= \int\d[4]{x}\sqrt{-g}\left(\mathcal E_M\bar\var\Phi - T^{\mu\nu}\cd_\mu\epsilon_\nu + \cd_\mu(B^{\mu\nu}\epsilon_\nu) \right)\\
-    &=\int \d[4]x\sqrt{-g}\left( \big(\nabla_\mu B^{\mu\nu} -\mathcal E_M\nabla^\nu\Phi\big)\epsilon_\nu  + \big( B^{\mu\nu}-T^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Phi \big) \nabla_\mu\epsilon_\nu \right),
+    \delta S_M &=\int \d[4]{x} (\bar\var(\Lag_M\sqrt{-g})+\p_\mu(\Lag_M\sqrt{-g}\epsilon^\mu))=\int\d[4]{x}\bigg(\sqrt{-g}\mathcal E_M\bar\var\Psi + \frac12\sqrt{-g}T^{\mu\nu}\bar\var g_{\mu\nu} \\
+    &+ \p_\mu\left(\sqrt{-g}\pdv{\Lag_M}{\Psi_{,\mu}}\bar\var\Psi+\sqrt{-g}\pdv{\Lag_M}{g_{\alpha\beta,\mu}}\bar\var g_{\alpha\beta}+\Lag_M\sqrt{-g}\epsilon^\mu\right)\bigg),\\
+    &= \int\d[4]{x}\sqrt{-g}\left(\mathcal E_M\bar\var\Psi - T^{\mu\nu}\cd_\mu\epsilon_\nu + \cd_\mu (S^{\mu\nu}\epsilon_\nu - X^{\alpha\mu\beta}\cd_\alpha\epsilon_\beta )\right)\\
+    &= \int\d[4]{x}\sqrt{-g}\left(\mathcal E_M\bar\var\Psi - T^{\mu\nu}\cd_\mu\epsilon_\nu + \cd_\mu(B^{\mu\nu}\epsilon_\nu) \right)\\
+    &=\int \d[4]x\sqrt{-g}\left( \big(\nabla_\mu B^{\mu\nu} -\mathcal E_M\nabla^\nu\Psi\big)\epsilon_\nu  + \big( B^{\mu\nu}-T^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Psi \big) \nabla_\mu\epsilon_\nu \right),
 \end{align*}
 其中
 \begin{align*}
-    S^{\mu\nu} &:= - \pdv{\Lag_M}{\Phi_{;\mu}} \cd^\nu\Phi + \Lag_M g^{\mu\nu} ,\quad H^{\lambda\mu\nu}:= \pdv{\Lag_M}{\Phi_{;\lambda}} J^{\mu\nu}\Phi,\quad N^{\lambda\mu\nu} := 2H^{\lambda[\mu\nu]}, \\ X^{\lambda\mu\nu} &:= \frac 12 (N^{\lambda\mu\nu} + N^{\mu\nu\lambda} + N^{\nu\mu\lambda}),\quad B^{\mu\nu} := S^{\mu\nu} + \cd_\alpha X^{\alpha\mu\nu}.
+    S^{\mu\nu} &:= - \pdv{\Lag_M}{\Psi_{;\mu}} \cd^\nu\Psi + \Lag_M g^{\mu\nu} ,\quad H^{\lambda\mu\nu}:= \pdv{\Lag_M}{\Psi_{;\lambda}} J^{\mu\nu}\Psi,\quad N^{\lambda\mu\nu} := 2H^{\lambda[\mu\nu]}, \\ X^{\lambda\mu\nu} &:= \frac 12 (N^{\lambda\mu\nu} + N^{\mu\nu\lambda} + N^{\nu\mu\lambda}),\quad B^{\mu\nu} := S^{\mu\nu} + \cd_\alpha X^{\alpha\mu\nu}.
 \end{align*}
 并注意 $g_{\alpha\beta,\mu}$ 只通过协变导数进入 $\mathcal L_M$，则
 \begin{align*}
-    \pdv{\Lag_M}{g_{\alpha\beta,\mu}} &= \pdv{\Lag_M}{\Phi_{;\lambda}}\pdv{\Phi_{;\lambda}}{g_{\alpha\beta,\mu}} = \pdv{\Lag_M}{\Phi_{;\lambda}}J^\nu{}_\rho\Phi\pdv{\Gamma^\rho_{\lambda\nu}}{g_{\alpha\beta,\mu}}\\
+    \pdv{\Lag_M}{g_{\alpha\beta,\mu}} &= \pdv{\Lag_M}{\Psi_{;\lambda}}\pdv{\Psi_{;\lambda}}{g_{\alpha\beta,\mu}} = \pdv{\Lag_M}{\Psi_{;\lambda}}J^\nu{}_\rho\Psi\pdv{\Gamma^\rho_{\lambda\nu}}{g_{\alpha\beta,\mu}}\\
     &= H^{\lambda\nu}{}_\rho \frac12g^{\rho\sigma} \left( \delta^\mu_\nu\delta_\sigma^{(\alpha}\delta_\lambda^{\beta)} +\delta^\mu_\lambda\delta_\sigma^{(\alpha}\delta_\nu^{\beta)} -\delta^\mu_\sigma\delta_\lambda^{(\alpha}\delta_\nu^{\beta)} \right)= \frac{1}{2}(H^{\mu\alpha\beta} + X^{\alpha\mu\beta}).
 \end{align*}
 且由 $X^{\alpha\mu\nu}=X^{[\alpha\mu]\nu}$ 和Ricci 张量对称可知 $\nabla_\mu\nabla_\alpha
 (X^{\alpha\mu\nu}\epsilon_\nu)=0$。
 若认为广义不变性指 $\delta S_M=0$，则还需考虑紧支撑 $\epsilon^\mu$ 才有在壳守恒性
 \begin{align*}
-    0&\simeq \int \d[4]x\sqrt{-g} \big(-\mathcal E_M\nabla^\nu\Phi +\nabla_\mu T^{\mu\nu} - \nabla_\mu(\mathcal E_M J^{\mu\nu}\Phi) \big)\epsilon_\nu\\
-    &\im \nabla_\mu T^{\mu\nu} = \mathcal E_M\nabla^\nu\Phi + \nabla_\mu(\mathcal E_M J^{\mu\nu}\Phi) \xlongequal{\text{在壳}} 0.
+    0&\simeq \int \d[4]x\sqrt{-g} \big(-\mathcal E_M\nabla^\nu\Psi +\nabla_\mu T^{\mu\nu} - \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \big)\epsilon_\nu\\
+    &\im \nabla_\mu T^{\mu\nu} = \mathcal E_M\nabla^\nu\Psi + \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \xlongequal{\text{在壳}} 0.
 \end{align*}
 上式也称\textbf{Ward 恒等式}。
 通常用更强的拉氏量不变来实现作用量不变： $\bar\var(\Lag_M\sqrt{-g})+\p_\mu(\Lag_M\sqrt{-g}\epsilon^\mu) = 0$ 对任意时空点成立。$\epsilon_\nu(x)$ 是任意的，有多任意呢？总可找到光滑 $\epsilon_\nu(x)$ 同时满足任意给定点 $p$ 处的任意 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 条件。有时也称二者可彼此独立任意指定。故对 $p$ 总可取 $\epsilon_\nu(x)$ 使要么 $\epsilon_\nu(p)=0$ 要么 $\cd_\mu\epsilon_\nu(p)=0$。则 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 的系数都在 $p$ 处为零，由于 $p$ 任意，则实际为恒等式：
 \eq{
-    \nabla_\mu B^{\mu\nu} =\mathcal E_M\nabla^\nu\Phi \xlongequal{\text{在壳}} 0,\quad T^{\mu\nu} = B^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Phi  \xlongequal{\text{在壳}} B^{\mu\nu}.
+    \nabla_\mu B^{\mu\nu} =\mathcal E_M\nabla^\nu\Psi \xlongequal{\text{在壳}} 0,\quad T^{\mu\nu} = B^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Psi  \xlongequal{\text{在壳}} B^{\mu\nu}.
 }
 后者即\textbf{Rosenfeld–Belinfante 在壳等价性定理}。这就解释了为何对（最小耦合）Hilbert 张量取 $g\to\eta$ 可得平直 Belinfante 能动张量。
 
