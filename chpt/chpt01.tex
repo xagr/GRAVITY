@@ -575,7 +575,7 @@ $\pdv*{x^\mu}{x'^\nu}$（代替 $\Lambda$）这种绝对对象可变，就应吸
 今后简称张量。张量一定是 Lorentz 张量，反之不然。
 
 Cartan 注意到，逆变矢量场总相切于一族曲线，反之也可用曲线族产生切矢（从而二者一一对应）：设曲线、曲面等的参数方程 $x^\mu(\sigma,\mu,\cdots)$，沿参数 $\sigma$ 切矢为 $T^\mu=\pdv*{x^\mu}{\sigma}$，当其它参数确定时，得到曲线族 $x^\mu(\sigma,C,\cdots)$ 只有一个参数 $\sigma$，则 $\pdv*{x^\mu}{\sigma}=\dv*{x^\mu}{\sigma}$，因此 $T^\mu$ 的确与曲线相切。
-对任意坐标分量 $\pdv*{x^\mu}{\sigma},\pdv*{x'^\mu}{\sigma}\in [T^\mu]$，它们的共同点是都有“$\pdv*{\sigma}$”，因此我们就用“$\pdv*{\sigma}$”作为定义（有时写作 $\p_\sigma$），即切矢就是对时空上的标量场（作用于坐标 $x$ 就给出分量）的求导映射，即一个具有求导性质的泛函。张量可以定义为与这些矢量缩并可得到标量的多重映射。
+对任意坐标分量 $\pdv*{x^\mu}{\sigma},\pdv*{x'^\mu}{\sigma}\in [T^\mu]$，它们的共同点是都有“$\pdv*{\sigma}$”，因此我们就用“$\pdv*{\sigma}$”作为定义，有时写作 $\p_\sigma$，即切矢就是对时空上的标量场（作用于坐标 $x$ 就给出分量）的求导映射，即一个具有求导性质的泛函。对曲线则可写单元导数 $\dv*{\sigma}$。张量可以定义为与这些矢量缩并可得到标量的多重映射。
 这构成线性代数、现代微分几何的基石，称为\textbf{映射语言}，详见 \S\ref{sec:manifold} 或 \S\ref{appx:manifold}。
 很多人因其语言之优雅，成了 Cartan 及其后世之信徒，常声称其优势在于无需借助坐标，即 Cartan 关于矢量的定义是几何的、坐标无关的。这一论断当然过分夸张。
 这种所谓“坐标无关”，我们给出准确陈述：\textbf{坐标独立性}(coordinate independence)或\textbf{坐标选择无关}，从而支撑了物理上的坐标冗余性。
@@ -632,7 +632,7 @@ Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\del
 注意 $u_n^0\not\equiv(1-\dot{\bm x}_n^2)^{-1/2}\not\equiv\gamma_n$，$\gamma_n=(1-{\bm u}_n^2)^{-1/2}$ 中的 $\bm u$ 是观者所测 3-速，并非坐标 $\bm x$ 的时间求导。
 弯曲时空中，若在某点坐标基恰是瞬时观者正交标架，则该处三者相等。
 自由质点作用量可写为 $S = -\int\d{t}\sum_n {m_n}/{u_n^0}$。
-离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{广义函数}或\textbf{分布}(distribution)。}：
+离散自由度涉及的密度表述可借助\textbf{Dirac $\delta$ 函数}\footnote{严格来说它不是函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），但我们只会借它进行形式上的积分计算，故实际上是当泛函 $\delta_{x_0}(f)=f(x_0)$ 使用，这在数学上称为\textbf{广义函数}或\textbf{分布}(distribution)。分布的乘积和测度问题一直是数学疑难。}：
 \eq{
     \int_{\R}\d{x} f(x)\delta(x-x_0):=f(x_0) \iff \delta(x)=\begin{cases}+\infty,& x=0,\\ 0,& x\ne 0;\end{cases}\quad \int_{\R}\d{x} \delta(x)=1.
 }
@@ -845,7 +845,7 @@ R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sig
 进一步的最简单缩并是求迹 $R:=R^\mu{}_\mu$，
 此即 $g_{\mu\nu,\lambda\kappa}$ 级的标量，称\textbf{Ricci 标量}。当然，还有其它的缩并方式，比如\textbf{Kretschmann 标量} $\mathcal K:=R_{\mu\nu\sigma\lambda}R^{\mu\nu\sigma\lambda}$，但不简单。
 现可给出实验操作意义的局域惯性系的定量标准。
-数学上固然要求局域惯性系严格建立在测地线上：假若在邻域 $U$ 内 $\widetilde{\{^\alpha_{\beta\delta}\}}=0$，则在线上 $\tilde R^\alpha{}_{\beta\gamma\delta}=0$，矛盾。只要邻域足够大，曲率便可测量。但观者往往又需借助时空邻域进行实验，好在只要 $U$ 尺寸数量级远小于曲率半径（分析量纲可知在 $\mathcal K^{-1/4}$ 量级），同时也远小于其测量精度时，即使时空范围未严格至测地线，但曲率也在精度范围内为零。当然，若实验范围较大或仪器精度够高，还是可以测量曲率，见 \S\ref{sec:eq-prin}。
+数学上固然要求局域惯性系严格建立在落体线上：假若在邻域 $U$ 内 $\widetilde{\{^\alpha_{\beta\delta}\}}=0$，则在线上 $\tilde R^\alpha{}_{\beta\gamma\delta}=0$，矛盾。只要邻域足够大，曲率便可测量。但观者往往又需借助时空邻域进行实验，好在只要 $U$ 尺寸数量级远小于曲率半径（分析量纲可知在 $\mathcal K^{-1/4}$ 量级），同时也远小于其测量精度时，即使时空范围未严格至落体线，但曲率也在精度范围内为零。当然，若实验范围较大或仪器精度够高，还是可以测量曲率，见 \S\ref{sec:eq-prin}。
 
 最小耦合指出自由引力作用量可取 $S=\int\d[4]{x}R\sqrt{-g}=\int\d[4]{x}\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
 必须澄清，即使 $R$ 包含 $g_{\mu\nu,\lambda\kappa}$，但实际上 $g_{\mu\nu,\lambda\kappa}$ 只以 $\p\{^\lambda_{\mu\nu}\}$ 形式出现在全散度项中：
@@ -981,8 +981,8 @@ $\Lambda$ 称为\textbf{宇宙学常数}(cosmological constant)。
 原则上，给定边界条件便可求解方程。但 $g_{\mu\nu}$ 完全确定了吗？
 显然不能：若 $g_{\mu\nu}(x)$ 是一个解，则可通过 $\{x\}\to \{x'\}$ 得到
 \[g'_{\mu\nu}(x')=g_{\sigma\lambda}(x(x')){\pdv{x^\sigma}{x'^\mu}}(x'){\pdv{x^\lambda}{x'^\nu}}(x').\]
-由广义协变性，直接用 $x$ 去替换函数 $g'_{\mu\nu}(x')$ 中的 $x'$，也即直接去掉撇号，得到的 $g'_{\mu\nu}(x)$ 本就可作为 $\{x\}$ 系下 $g_{\mu\nu}(x)$ 之外一个新解：
-\[g'_{\mu\nu}(x)=g_{\sigma\lambda}(x){\pdv{x^\sigma}{x'^\mu}}(x'(x)){\pdv{x^\lambda}{x'^\nu}}(x'(x)).\]
+由广义协变性，直接用 $x$ 去替换函数 $g'_{\mu\nu}(x')$ 中的 $x'$，也即直接去掉撇号，得到的 $g'_{\mu\nu}(x)$ 本就可作为 $\{x\}$ 系下 $g_{\mu\nu}(x)$ 之外一个新解（记 $x'=f(x)$）：
+\[g'_{\mu\nu}(x)=g_{\sigma\lambda}(f^{-1}(x))\p_\mu(f^{-1})^\sigma(x)\p_\nu(f^{-1})^\lambda(x).\]
 理解的关键在于：引力场、物质场是客体实在，度规分量 $g_{\mu\nu}(x)$ 只是一种描述方法。
 点变换和坐标变换可互相转换。前者为新旧点在同一系下的表示 $x\to\tilde x$，称\textbf{主动观点}：点变（场、运动路径也一齐拖拽）、坐标系不变；后者为同一点在不同系的表示 $\{x\}\to\{x'\}$，称\textbf{被动观点}：点不变、坐标系变。双向连续的双射称为\textbf{同胚}、双向光滑的双射称\textbf{微分同胚}(diffeomorphism)。我们的流形只考虑可逆光滑坐标变换，主动观点下这就给出微分同胚。
 从主动观点来看，微分同胚产生新度规 $\tilde g(x)$，但描述的引力场仍在物理上\emph{等价}。
@@ -1107,7 +1107,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
     \p_\mu(\sqrt{-g}T^{\mu\nu})
     =-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
 }
-它实际上只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
+它一般只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
 \[
     p^\nu:=\int_V\d[3]x\sqrt{-g}T^{0\nu},\quad
     \dot p^\nu=-\int_{\p V}\sqrt{-g}T^{i\nu}\d S_i
@@ -1116,6 +1116,40 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 可见即使没有第一项的边界通量，总 4-动量也未必守恒。原因恰恰在于 $\{^\nu_{\lambda\mu}\}$ 项只可逐点为零，而非邻域内处处为零。
 
 当然，时空若具有额外的对称性，仍可能存在相应的守恒量。
+
+记 $\delta x^\mu(x)=\epsilon\xi^\mu(x)$，这里 $\epsilon$ 只是为了分离出有限矢量 $\xi^\mu$ 的无关于 $x$ 的无穷小参数。
+如果 $\bar\var g_{\mu\nu}=0$，也就是满足该度规的所谓\textbf{Killing 方程}
+\eq{
+    \p_{(\mu}\xi_{\nu)}=\{^\lambda_{\mu\nu}\}\xi_\lambda.
+}
+则称微分同胚是\textbf{等度规变换}(isometry)。满足该方程的矢量场 $\xi^\mu$ 称为\textbf{Killing 矢量场}。
+等度规变换所构成的集合称\textbf{等度规群}。
+故直观上，Killing 矢量场表示对称变换的方向，沿着该方向移动度规场仿佛没有变化。这是主动观点。
+一个更直观的做法是注意矢量场 $V^\mu$ 总可写成 $\pdv*{x^\mu}{\sigma}$：我们曾提过，置连续切矢场 $V^\mu$，给定点 $p$，必经有唯一 $C^1$ 曲线且相切于 $V^\mu$，因为这无非是给定初始条件 $x^\mu(0)$ 并求解一阶常微分方程 $\dv*{x^\mu}{\sigma}=V^\mu(x)$，解存在且唯一。改变初始条件给出一族曲线 $x^\mu(\sigma,a)$，从而 $V^\mu=\pdv*{x^\mu}{t}$。
+这族曲线称为\textbf{积分曲线}(integral curve)或\textbf{流线}(streamline)。反之曲线族当然也能通过偏导产生矢量场。综上，矢量场与流线等价。
+以矢量场的流线为坐标线建立\textbf{适配坐标系}，比如取 $\hat x^0 = \sigma$，则该系下 $\hat V^\mu=\delta^\mu_0$，则 $\bar\var g_{\mu\nu}/\epsilon = -\pdv*{\hat g_{\mu\nu}}{\hat x^0}$。
+则 $\bar\var g=0$ 意味着 $\pdv*{\hat g_{\mu\nu}}{\hat x^0}=0$，即度规沿着 Killing 矢量场流线偏导为零。这是被动观点。
+可见，虽然找 Killing 矢量场的一般方法是求 Killing 方程通解，但还可试图寻找 $\{\hat x\}$ 使 $\hat g_{\mu\nu}$ 不显含某个 $\hat x^0$，则 $\xi=\pdv*{\hat x^0}$ 就是一个 Killing 矢量场。
+
+故时空对称性理解为 $g_{\mu\nu}$ 不显含某些坐标，这无非是对此前讨论的重申。考虑平直时空 Poincaré 对称性。取惯性系，由$\eta_{\mu\nu,\lambda}=0$ 得克氏符为零，Killing 方程立即化为 $\p_{(\mu}\xi_{\nu)}=0$。平移常矢量场 $\xi_I=\pdv*{x^I}$ 满足 $\p_\mu\xi^\nu_I=0$；另一方面，$\eta_{\mu\nu,\lambda}=0$ 已经代表沿惯性系平移不变，而前文提过 $\eta_{\mu\nu,\lambda}=0$ 且 $\Lag$ 不显含 $x$，就给出时空平移对称性 $\pdv*{\Lag}{x^\mu}=0$。
+剩余的 Lorentz 对称性则对应旋转。以 $x$-$y$ 平面为例，考虑极坐标 $(r,\phi)$ 有 $\d s^2=\d \ell^2=\d r^2+r^2\d\phi^2$，与 $\phi$ 无关，因此还有 $\xi=\pdv*{\phi}=-y\pdv{x}+x\pdv{y}$。
+读者亦可用 Killing 方程验证之，但注意此系下 $g_{\mu\nu,\lambda}$（进而克氏符）不为零。
+可预料流线 $\gamma(\phi)$ 是原点的同心圆。严格方法无非是求解微分方程组 $\dv*{x}{\phi}=-y,\dv*{y}{\phi}=x$。
+最简单的方法是借助复数 $z=x+\i y$，则 $\dv*{z}{\phi}=-y+\i x=\i z$，通解为 $z=A\e^{\i(\phi-\phi_0)}$，即 $x=A\cos(\phi-\phi_0), y=A\sin(\phi-\phi_0)$。
+设初值条件 $p=\gamma(0)$，流线上点记 $q=\gamma(\alpha)$，则
+$x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
+这正是旋转变换。
+被动观点将 $x_q^\mu$ 视作 $p$ 的新坐标 $x'^\mu_p$，因而将上式视为对同一点 $p$ 的 $\{x\}\{x'\}$ 坐标变换。
+对于 $t$-$x$ 平面，旋转改为伪转动，极坐标变换则对应 $x=r\cosh\theta, t=r\sinh\theta$。
+闵氏度规表为 $\d s^2=-r^2\d\theta^2+\d r^2$，称\textbf{Rindler 坐标系}。$\pdv*{\theta}$ 的流线为双曲线族。
+将变换的参数和物理速率联系在一起，只需根据 3-速定义证明 $u=\tanh\theta$ 即可，故 $\theta$ 正是快度。
+
+置自由落体 4-速 $T=\dv*{\tau}$，取 Killing 矢量场 $\xi$，则沿线有 $\dv{\tau}(T^\nu\xi_\nu)=T^\mu T^\nu(\p_\mu\xi_\nu-\{^\lambda_{\mu\nu}\}\xi_\lambda)=0$。
+等价说法是存在 $\{x\}$ 使 $x^1=\sigma$ 且 $\pdv*{g_{\mu\nu}}{\sigma}=0$，则该系的 $T_{0}$ 沿线守恒，准确的标量写法为 $T_\mu\pdv*{x^\mu}{\sigma}$。
+可与对称方向动量守恒相联系。
+若坐标时方向 $\xi=\p_t$ 是 Killing 矢量，则自由落体质点在此系所测的\textbf{Killing 能量} $E:=-p^\mu\xi_\mu$ 守恒。注意 $\p_t$ 不一定归一。
+也可用 E-L 方程 $\dv*{p_\mu}{\tau}=\frac 12 mg_{\alpha\beta,\mu} U^\alpha U^\beta$
+看出，显然 $g_{\alpha\beta,0}$ 给出 $p^0$ 守恒。
 
 自然想到上述不守恒源于物质与引力场间的能动量交换，故希望构造引力场能动张量 $t^{\mu\nu}$。
 而在平直时空惯性系下它应当是 $t^{\mu\nu}=0$，作为等效原理的恢复参照。
@@ -1152,7 +1186,7 @@ Einstein 方程遂可改写为
     \mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
     =2\kappa(-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}).
 \]
-由 $\mathcal H$ 的反称性及偏导交换律，立即得总能动量的守恒性
+由 $\mathcal H$ 的反称性及偏导交换律，立即得\emph{含引力场贡献的总能动量}守恒性
 \eq{
     \tcbhighmath{
         \p_\mu((-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}))=0.
@@ -1167,15 +1201,13 @@ Einstein 方程遂可改写为
 \]
 即总能动量竟可完全由边界处度规及一阶导确定。
 可见引力场虽有能动量，却不能将其以张量的形式逐点赋予时空，
-这称为\textbf{引力能量的不可定域性}(non-localizability)。
+此称\textbf{引力能量的不可定域性}(non-localizability)。
 
-逻辑上自然想到是给定场源分布后求解引力场，但实际上 $T_{\mu\nu}$ 通常包含 $g_{\mu\nu}$，换言之，$T_{\mu\nu}$ 的具体给定也需要 $g_{\mu\nu}$，$g_{\mu\nu}$ 通常同时出现于方程两边。
-故容易忽略的是，方程未知量除了 $g_{\mu\nu}$，实际上还包括描述物质场 $T_{\mu\nu}$ 的物理量。当然，拉氏理论已告诉我们，当 $\Lag$ 含有若干场耦合时，要对每个场都讨论变分，故当然得到以若干场为未知量的方程组。
-$g_{\mu\nu}$ 的独立分量有 $\binom{4+1}{2}=10$ 个。
-对于真空方程，由于自动满足 $G_{\mu\nu}$ 无散性，独立方程实际为 $10 - 4 = 6$ 个，加上 4 个坐标条件即可确定度规所有分量。
-故 $T_{\mu\nu}$ 守恒性并不自动满足，而要视作额外约束。
-%% 以尘埃为例，未知量 $g_{\mu\nu},\varrho,U^\mu$ 总共有 $10+4+1=15$ 个。
-另一方面 Einstein 方程、坐标条件和 4-速归一化提供了 $10+4+1=15$ 个独立方程。
+逻辑上自然想到是给定场源分布后求解引力场，但实际上引力场与物质的动力学是耦合的。$T_{\mu\nu}$ 的具体给定也需要 $g_{\mu\nu}$，故 $g_{\mu\nu}$ 通常同时出现于方程两边。
+并且 $T_{\mu\nu}$ 所含的物质场连同 $g_{\mu\nu}$ 才是完整的未知量。
+当然，拉氏理论已告诉我们，当 $\Lag$ 含有若干场耦合时，要对每个场都讨论变分，故须联立 Einstein 方程与物质场自身的运动方程，构成封闭的耦合方程组。
+$g_{\mu\nu}$ 的独立分量有 $\binom{4+1}{2}=10$ 个，Einstein 方程当然也有 10 个分量。但方程与未知函数数目相等并不意味着解的唯一性。由于微分同胚不变性，度规解天然具有规范自由，还需补充坐标条件以选定度规的规范代表。$T_{\mu\nu}$ 所含未知量除满足自身的运动方程外，还可能受到额外约束。
+当然，方程组的封闭性并不意味着能确定唯一的演化。为此还需考虑规范自由性、初值条件及方程的动力学结构。
 
 考虑 $R_{\mu\nu} = \{^\sigma_{\mu\nu}\}_{,\sigma}-(\ln\sqrt{-g})_{,\mu\nu}+\text{一阶导数乘积}$。
 代入克氏符 $\{^\alpha_{\mu\nu}\} = \frac{1}{2}g^{\alpha\beta}(2g_{(\mu|\beta,|\nu)} - g_{\mu\nu,\beta})$，得到包含二阶偏导数的主部
@@ -1191,13 +1223,13 @@ R_{\mu\nu}^{(2)} = -\frac{1}{2} g^{\alpha\beta} g_{\mu\nu,\alpha\beta} + g^{\alp
 考虑坐标条件。注意，坐标条件的任务本就是消除广义协变性带来的自由度，故当然不能是广义协变的等式。
 上式提示我们，采用坐标条件 $\Gamma^\lambda = 0$。则
 \eq{
-    g^{\alpha\beta} \p_\alpha \p_\beta g_{\mu\nu} = N_{\mu\nu}(g, \p g) + 2\kappa\left(T_{\mu\nu}-\frac12 g_{\mu\nu}T\right),\quad N_{\mu\nu} := 2Q_{\mu\nu}.
+    g^{\alpha\beta} \p_\alpha \p_\beta g_{\mu\nu} = N_{\mu\nu}(g, \p g) - 2\kappa\left(T_{\mu\nu}-\frac12 g_{\mu\nu}T\right),\quad N_{\mu\nu} := 2Q_{\mu\nu}.
 }
 偏微分方程常见类型有椭圆型方程（如 Poisson 方程）、抛物型方程（如热传导方程）和双曲型方程（如波动方程）。考虑到度规号差，上述方程组则属于\textbf{拟线性}(quasilinear)\textbf{波动方程}。
-双曲性带来两个重要话题。第一是适定问题，也即 Cauchy 动力学。\textbf{适定性}是指给定适当的\textbf{初值条件}（某 $\Sigma_t$ 上的 $g_{\mu\nu},g_{\mu\nu,0}$），必存在唯一的解。换言之，给定初值后，研究场方程能否确定时空度规的未来演化。首先由无散性得
+双曲性带来两个重要话题。第一是适定问题，也即 Cauchy 动力学。\textbf{适定性}是指给定适当的\textbf{初值条件}（某 $\Sigma_t$ 上的 $g_{\mu\nu},g_{\mu\nu,0}$）必存在唯一的解，且解对初值连续依赖。换言之，给定初值后，研究场方程能否确定时空度规的未来演化。首先由无散性得
 \[\p_0 G^{\mu 0} =-\p_i G^{\mu i} - \{^\mu_{\lambda\nu}\} G^{\lambda\nu} - \{^\nu_{\lambda\nu}\} G^{\mu\lambda},\]
 这不含度规的三阶及更高阶时间偏导，故 $G^{\mu 0}$ 至多只含 $g_{\mu\nu,0}$，即 $G^{\mu 0} =\kappa T^{\mu 0}$ 只能用以约束初值条件，从而动力学方程只剩 $G^{ij} =\kappa T^{ij}$，以确定 $g_{ij,00}$。剩下 $g_{0\mu,00}$ 由坐标条件确定即可，从而可代数或数值地求解方程。详见 \S\ref{sec:Hamilton}。
-第二是\textbf{引力波}。Einstein 本人在 1918 年就关注到方程的波动性，现在我们也的确在 2017 年实验观测到引力波。遗憾的是非线性方程难以求得一般解。有两条途径。
+第二是\textbf{引力波}。Einstein 本人在 1918 年就关注到方程的波动性，现在我们也的确在 2015 年实验观测到引力波。遗憾的是非线性方程难以求得一般解。有两条途径。
 一是只去研究线性近似，称为\textbf{线性引力论}。
 另一条就是寻求严格的特解，数学天才们在此得到了出色的结果。我们主要关注第一种，因为任何可观测的引力波多半强度很低，线性方程好解。最重要的是，在量子场论中，要赋予基本粒子的概念以精确的含义，只有在远离其它所有物质时才可能。对于可能的\textbf{引力子}(graviton)，这就相当于平直时空弱场。
 
@@ -1249,7 +1281,7 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 而这种引力场与自身的非线性相互作用，会进一步贡献能量动量，体现为 $t_{\mu\nu}$ 的三阶及以上项。
 完整 Einstein 方程没有线性叠加原理，故两列足够强的引力波相遇时会发生散射。
 
-可证线性无散性 $\p^\mu G_{\mu\nu}^{(1)}=0$，得\emph{总能动张量}守恒性 $\p^\mu(T_{\mu\nu} + t_{\mu\nu})=0$，偏导意味着这是平直意义的。
+可证线性无散性 $\p^\mu G_{\mu\nu}^{(1)}=0$，得守恒性 $\p^\mu(T_{\mu\nu} + t_{\mu\nu})=0$。
 当然，弱场时 $h_{\mu\nu}$ 很小，故把 $t_{\mu\nu}$ 包括在 $(T_{\mu\nu} + t_{\mu\nu})$ 里，不会严重影响我们对物理系统能动量的认识。
 若取一点的局域惯性系并在其中重新选取辅助平直度规 $\eta$，则 $h,\p h=0$，
 故 $G_{\mu\nu}=G_{\mu\nu}^{(1)}$，于是 $t_{\mu\nu}=0$。
@@ -1266,7 +1298,7 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 \eq{
     \d s^2 = -\d t^2 + \d\ell^2,\quad \d\ell^2=\delta_{ij}\d x^i\d x^j=\d r^2+r^2\d\Omega^2,\quad \d\Omega^2:=\d\theta^2+\sin^2\theta\,\d\phi^2.
 }
-注意 $g_{22,1},g_{33,1}$ 在 $r\to\infty$ 发散，那引力场的赝能量密度 $t_{00}$ 堆积在无穷远。换言之，$t_{\mu\nu}$ 会把球坐标本身愈发显著的非线性变化，混淆为引力场能量。
+注意 $g_{22,1},g_{33,1}$ 在 $r\to\infty$ 发散，那引力场的赝能量密度 $t_{00}$ 堆积在无穷远，产生虚假的能量贡献。换言之，$t_{\mu\nu}$ 会把球坐标本身愈发显著的非线性变化，混淆为引力场能量。
 当然，若系统产生引力波，则即使 $h_{\mu\nu}=O(r^{-1})$，其振荡也可使 $\p h,\p^2 h$ 均为 $O(r^{-1})$，从而使 $t_{\mu\nu}=O(r^{-2})$。
 若系统以非衰减的功率不断持续向外辐射，且辐射充满整个远场区域，则总能量积分将发散。但有限时段产生的引力波并不导致这一问题。
 
@@ -1278,9 +1310,12 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
     =\frac{1}{2\kappa}
     (\mathcal H-\mathcal H^{(1)})^{\mu\alpha\nu\beta}{}_{,\alpha\beta},
 \]
-后者是两种总能动量密度之差。其中后一定义的指标由 $\eta$ 升降。可见两种定义尽管局域上不同，但积分仅相差边界项，在适当渐近条件下二者给出相同总能动量。
-当然，这些积分一般仍依赖坐标系选取，
-但在适当渐近条件下，可赋予总能动量以不依赖坐标选择的物理含义，\S\ref{sec:AF} 再议。
+后者是两种总能动量密度之差，其中后一定义的指标由 $\eta$ 升降。可见两种定义尽管局域上不同，但积分仅相差边界项。由上述渐近衰减条件，
+$\mathcal H-\mathcal H^{(0)}-\mathcal H^{(1)}=O(r^{-2})$，
+其一阶导为 $O(r^{-3})$，
+故 $\Delta P^\nu=\lim_{r\to\infty}O(r^2\cdot r^{-3})=0$，
+即二者给出相同总能动量。
+当然，这些积分一般仍依赖坐标系选取，但在适当渐近条件下，总 4-动量将不依赖内部坐标的选取，且在渐近惯性系间按 Lorentz 矢量变换，\S\ref{sec:AF} 再议。
 
 \subsection{协变导数、Killing 矢量}\label{sec:cov-der}
 
@@ -1350,7 +1385,11 @@ $G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
     \cd^\mu G_{\mu\nu}=\cd^\mu\left(R_{\mu\nu} - \frac12 g_{\mu\nu} R\right) = 0,\quad \cd^\mu T_{\mu\nu}=0.
 }
 前者称\textbf{Bianchi 恒等式}，直接从曲率对称性出发的证明见 \S\ref{sec:curvature}。前文用到的 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$ 正是它在局域惯性系下的表达。
-变分边界项 $g^{\mu\nu}\delta R_{\mu\nu}$ 也可转写成协变散度。取局域惯性系有 $\delta\tilde R_{\alpha\beta} = \tilde\p_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\tilde\p_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma}) = \cd_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\cd_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma})$。
+无穷小微分同胚下度规的变化就是
+\eq{
+    \bar\var g_{\mu\nu}=-2\cd_{(\mu}\epsilon_{\nu)}=0.
+}
+前文 $g^{\mu\nu}\delta R_{\mu\nu}$ 也可转写成协变散度。取局域惯性系有 $\delta\tilde R_{\alpha\beta} = \tilde\p_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\tilde\p_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma}) = \cd_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\cd_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma})$。
 注意，虽克氏符不是张量，但克氏符变分是张量（作差消去非协变项），故任意坐标系下有如下\textbf{Palatini 公式}
 \eq{
 \delta R_{\mu \nu}=2\cd_{[\lambda}\delta \Gamma_{\nu]\mu}^\lambda,
@@ -1378,32 +1417,7 @@ $G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
 
 
 
-$\cd_{(\mu}\xi_{\nu)}=0$ 称为该度规的\textbf{Killing 方程}。满足该方程的矢量场 $\xi^\mu$ 称为\textbf{Killing 矢量场}。它给出 $\bar\var g_{\mu\nu}=-\cd_{(\mu}\xi_{\nu)}=0$，即\textbf{等度规变换}(isometry)。等度规变换所构成的集合称\textbf{等度规群}。
-故直观上，Killing 矢量场表示对称变换的方向，沿着该方向移动度规场仿佛没有变化。这是主动观点。
-一个更直观的做法是注意矢量场 $V^\mu$ 总可写成 $\pdv*{x^\mu}{\sigma}$：我们曾提过，置连续切矢场 $V^\mu$，给定点 $p$，必经有唯一 $C^1$ 曲线且相切于 $V^\mu$，因为这无非是给定初始条件 $x^\mu(0)$ 并求解一阶常微分方程 $\dv*{x^\mu}{\sigma}=V^\mu(x)$，解存在且唯一。改变初始条件给出一族曲线 $x^\mu(\sigma,a)$，从而 $V^\mu=\pdv*{x^\mu}{t}$。
-这族曲线称为\textbf{积分曲线}(integral curve)或\textbf{流线}(streamline)。反之曲线族当然也能通过偏导产生矢量场。综上，矢量场与流线等价。
-以矢量场的流线为坐标线建立\textbf{适配坐标系}，比如取 $\hat x^0 = \sigma$，则该系下 $\hat V^\mu=\delta^\mu_0$，则 $\bar\var g_{\mu\nu} = -\pdv*{\hat g_{\mu\nu}}{\hat x^0}$。
-则 $\bar\var g=0$ 意味着 $\pdv*{\hat g_{\mu\nu}}{\hat x^0}=0$，即度规沿着 Killing 矢量场流线偏导为零。这是被动观点。
-可见，虽然找 Killing 矢量场的一般方法是求 Killing 方程通解，但还可试图寻找 $\{\hat x\}$ 使 $\hat g_{\mu\nu}$ 不显含某个 $\hat x^0$，则 $\xi=\pdv*{\hat x^0}$ 就是一个 Killing 矢量场。
 
-故时空对称性理解为 $g_{\mu\nu}$ 不显含某些坐标，这无非是对此前讨论的重申。考虑平直时空 Poincaré 对称性。取惯性系，由$\eta_{\mu\nu,\lambda}=0$ 得克氏符为零，Killing 方程立即化为 $\p_{(\mu}\xi_{\nu)}=0$。平移常矢量场 $\xi_I=\pdv*{x^I}$ 满足 $\p_\mu\xi^\nu_I=0$；另一方面，$\eta_{\mu\nu,\lambda}=0$ 已经代表沿惯性系平移不变，而前文提过 $\eta_{\mu\nu,\lambda}=0$ 且 $\Lag$ 不显含 $x$，就给出时空平移对称性 $\pdv*{\Lag}{x^\mu}=0$。
-剩余的 Lorentz 对称性则对应旋转。以 $x$-$y$ 平面为例，考虑极坐标 $(r,\phi)$ 有 $\d s^2=\d \ell^2=\d r^2+r^2\d\phi^2$，与 $\phi$ 无关，因此还有 $\xi=\pdv*{\phi}=-y\pdv{x}+x\pdv{y}$。
-读者亦可用 Killing 方程验证之，但注意此系下 $g_{\mu\nu,\lambda}$（进而克氏符）不为零，因此方程仍为 $\cd_{(\mu}\xi_{\nu)}=0$。
-可预料流线 $\gamma(\phi)$ 是原点的同心圆。严格方法无非是求解微分方程组 $\dv*{x}{\phi}=-y,\dv*{y}{\phi}=x$。
-最简单的方法是借助复数 $z=x+\i y$，则 $\dv*{z}{\phi}=-y+\i x=\i z$，通解为 $z=A\e^{\i(\phi-\phi_0)}$，即 $x=A\cos(\phi-\phi_0), y=A\sin(\phi-\phi_0)$。
-设初值条件 $p=\gamma(0)$，流线上点记 $q=\gamma(\alpha)$，则
-$x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
-这正是旋转变换。
-被动观点将 $x_q^\mu$ 视作 $p$ 的新坐标 $x'^\mu_p$，因而将上式视为对同一点 $p$ 的 $\{x\}\{x'\}$ 坐标变换。
-对于 $t$-$x$ 平面，旋转改为伪转动，极坐标变换则对应 $x=r\cosh\theta, t=r\sinh\theta$。
-闵氏度规表为 $\d s^2=-r^2\d\theta^2+\d r^2$，称\textbf{Rindler 坐标系}。$\pdv*{\theta}$ 的流线为双曲线族。
-将变换的参数和物理速率联系在一起，只需根据 3-速定义证明 $u=\tanh\theta$ 即可，故 $\theta$ 正是快度。
-
-置测地线 $T^\mu$，取 Killing 矢量场 $\xi^\mu$，则沿线有 $T^\mu\cd_\mu(T^\nu\xi_\nu)=T^\mu T^\nu\cd_\mu\xi_\nu=0$。等价说法是存在 $\{x\}$ 使 $x^1=\sigma$ 且 $\pdv*{g_{\mu\nu}}{\sigma}=0$，则该系的 $T_{0}$ 沿线守恒，准确的标量写法为 $T_\mu\pdv*{x^\mu}{\sigma}$。
-可与对称方向动量守恒相联系。
-若坐标时方向 $\pdv*{t}$ 是 Killing 矢量，则质点测地线在此系所测的能量 $E=-p^\mu\xi_\mu$ 守恒。
-也可用 E-L 方程 $\dv*{p_\mu}{\tau}=\frac 12 mg_{\alpha\beta,\mu} U^\alpha U^\beta$
-看出，显然 $g_{\alpha\beta,0}$ 给出 $p^0$ 守恒。
 
 给定度规求解克氏符、测地线，直接用公式法很麻烦，因为对零分量的计算无法跳过。
 计算测地线总通过度规变分：$L\propto g_{\mu\nu} U^\mu U^\nu$ 计算 E-L 方程，
@@ -1609,12 +1623,13 @@ $\d s^2=0$ 即 $t=\pm\left(r+2M\ln|r-2M|\right)+C$。
 光线外向族为 $\dv*{\tilde t}{r}=\frac{r+2M}{r-2M}$，即 $t=r+4M\ln\abs{r-2M}+C_1, r=2M$。
 内向族正是 $\dv*{\tilde t}{r}=-1$ 即 $\tilde t=-r+C$。
 
-\subsection{流体力学}
+\subsection{流体力学}\label{sec:FM}
 
 连续介质模型包括如岩石等具有一定刚性(rigidity)的固体(solid)，亦包括如气体、液体等可流动的物质，即流体(fluid)。任意微小界面两侧的流体微元可互相挤压、拉伸或沿界面方向相对滑动，前两者对应垂直于界面的正应力，后者在有黏性时受到剪切应力的阻碍。
 固体能在静态下承受剪切应力而维持一定形变，普通流体则会在持续剪切应力作用下不断形变。甚至在许多物理情景下，比如黏性较弱的流动，切应力远小于正应力。
 宇观尺度下，当剪切强度相对于所考察的应力尺度可忽略时，比如引力产生的应力远大于物质所能维持的静态剪切应力，即使是固体也可能发生塑性流动或长期蠕变，若剪切应力对所考察的宏观动力学影响可忽略，也可近似为流体，便可统一采用流体描述。
 流体描述是大量粒子离散系统的连续极限，对微观量进行系综平均或粗粒化，就得到宏观量。常用对称能动张量 $T^{\mu\nu}$、\textbf{粒子数流}(flux) $N^\mu$、Euler 4-速 $U^\mu$。先不具体定义，看作三种任意对象，仅要求 $T^{\mu\nu}$ 对称、$U^\mu$ 归一。
+注意归一性当然不是能动张量守恒性导出的。
 $N^\mu$ 沿 $U^\mu$ 分解为 $N^\mu=n U^\mu + \bm N^\mu$，$n=-N^\nu U_\nu$ 是\textbf{共动数密度}，$\bm N^\mu=h^\mu{}_\nu N^\nu$ 称\textbf{扩散流}。
 无论微观动理如何，宏观能动张量总可沿宏观运动分解。按推导 \eqref{eq:projection} 的办法，或直接由最小耦合，可知投影映射仍为 $\delta^\mu_\nu + U^\mu U_\nu$，故任意对称张量分解为（考虑弯曲时空）
 \eq{
@@ -1674,15 +1689,16 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \[
     \p_i\delta_n(x) = \eval{\pdv{\delta(\bm y)}{y^j}}_{\bm y = \bm Y} \p_i Y^j = \eval{\pdv{\delta(\bm y)}{y^i}}_{\bm y = \bm Y},\enskip\p_t\delta_n(x) = \eval{\pdv{\delta(\bm y)}{y^i}}_{\bm y = \bm Y} \p_t Y^i = -\dot{\bm x}_n(t)\cdot\grad\delta_n(x).
 \]
-
 \begin{align*}
-    \im\cd_\mu \hat T^{\mu\nu} &= \frac{1}{\sqrt{-g}}\p_\mu \sum_n \dot x^\mu_n(t) p^\nu_n(t) \delta_n(x) + \frac{1}{\sqrt{-g}}\Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu(t) p_n^\lambda(t)\delta_n(x)\\
-    &= \frac{1}{\sqrt{-g}}\sum_n \left(\p_t(p^\nu_n \delta_n) + \dot x^i_n p^\nu_n \p_i\delta_n\right) + \frac{1}{\sqrt{-g}}\Gamma^\nu_{\mu\lambda}\sum_n\dot x_n^\mu p_n^\lambda\delta_n\\
-    &= \frac{1}{\sqrt{-g}}\sum_n \Dv{p^\nu_n}{t} \delta_n,\quad \Dv{p^\nu_n}{t} = \dot p^\nu_n + \Gamma^\nu_{\mu\lambda}\dot x_n^\mu p_n^\lambda.
+    \im\p_\mu(\sqrt{-g}\hat T^{\mu\nu}) &= \p_\mu \sum_n \dot x^\mu_n(t) p^\nu_n(t) \delta_n(x)= \sum_n (\p_t(p^\nu_n \delta_n) + \dot x^i_n p^\nu_n \p_i\delta_n)=\sum_n\dot p_n^\nu\delta_n.
 \end{align*}
+\eq{
+\implies\cd_\mu \hat T^{\mu\nu} = \frac{1}{\sqrt{-g}}\sum_n \Dv{p^\nu_n}{t} \delta_n,\quad \Dv{p^\nu_n}{t} = \dot p^\nu_n + \Gamma^\nu_{\mu\lambda}\dot x_n^\mu p_n^\lambda.
+}
 式右称为\textbf{微观力密度}。
-若只考虑自由项，则有 $\cd_\mu \hat T^{\mu\nu}=0$。当然，变分也会得 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
-注意弯曲时空中这不意味着总 4-动量 $p^\nu=\int\d[3]{x}\sqrt{-g}\hat T^{0\nu}=\sum_n p^\nu_n$ 守恒，甚至它一般也不是逆变矢量。
+再次强调弯曲时空中这不意味着 $\int\d[3]{x}\sqrt{-g}T^{0\nu}=\sum_n p^\nu_n$ 守恒，甚至它一般也不是逆变矢量。
+严格而言，上述推导假定世界线处度规与克氏符有良好定义，考虑点粒子自身引力导致的局部发散时，需要额外处理。
+若只考虑自由项，则有 $\cd_\mu \hat T^{\mu\nu}=0$。当然，变分也会得常微分方程 $\Dv*{p^\nu_n}{t}=0$ 而给出 $\cd_\mu \hat T^{\mu\nu}=0$，自洽。
 考虑粒子间不可穿透，发生碰撞，这可来自于某种短程斥力的硬核极限。
 碰撞事件\emph{彼此分离}，同一粒子同时至多参与一个碰撞。
 考虑瞬时局域碰撞，每个事件记作 $(t_c,\bm x_c)$，粒子 $n$ 动量变化为 $\Dv*{p^\nu_n}{t} = \sum_{c\ni n}\Delta p_{n,c}^\nu \delta(t-t_c)$，其中 $\Delta p_{n,c}^\nu=p_n^\nu(t_c^+) - p_n^\nu(t_c^-)$，$c\ni n$ 表示粒子 $n$ 依次参与的碰撞。对参与碰撞 $c$ 的粒子 $n\in c$，均有 $\bm x_n(t_c)=\bm x_c$，并要求动量守恒 $\sum_{n\in c} \Delta p_{n,c}^\nu = \int_{I_c}\d t \sum_{n\in c}\Dv*{p^\nu_n}{t} = 0$。故
@@ -2078,10 +2094,7 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 由前文的群表示 $D(\e^X) = \exp(X^\mu{}_\nu J^\nu{}_\mu)$，可知 $\bar\delta = \p_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\p_\lambda$。
 另一方面，也可证 $\cd_\lambda = \p_\lambda +\Gamma^\mu_{\lambda\nu}J^\nu{}_\mu$。
 因而总有 $\bar\delta = \cd_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\cd_\lambda$。
-故实际上，总可用协变导数改写前文提及的张量无穷小变换，比如 
-\eq{
-    \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) = - (\cd_\mu \epsilon_\nu+\cd_\nu \epsilon_\mu).
-}
+故实际上，总可用协变导数改写前文提及的张量无穷小变换，$\bar\var g_{\mu\nu} = - (\cd_\mu \epsilon_\nu+\cd_\nu \epsilon_\mu)$ 正是一例。
 类似地 $\bar\var g^{\mu\nu} = \cd^\mu \epsilon^\nu + \cd^\nu \epsilon^\mu$。现以 $\Psi$ 指代物质场，设 $\mathcal L_M$ 不含高阶导，因此
 \eq{
     \pdv{\Psi^A_{,\lambda}} = \pdv{\cd_\kappa\Psi^B}{\Psi^A_{,\lambda}} \pdv{\Psi^B_{;\kappa}} = \delta^\lambda_\kappa\delta^B_A \pdv{\Psi^B_{;\kappa}} = \pdv{\Psi^A_{;\lambda}}.
