@@ -976,7 +976,7 @@ $\Lambda$ 称为\textbf{宇宙学常数}(cosmological constant)。
 这一努力十分艰难。首先，引力是目前已知相互作用中最弱的。两个质子之间的静电斥力比它们之间的引力大 $1.2 \times 10^{36}$ 倍。另一方面，一个量子引力理论，当然要包含常数 $c,G,\hbar$。简单分析可构造出具有长度量纲的 Planck 长度 $\sqrt{\hbar G/c^3}\approx 1.6\times10^{-35}$\,m，时空涨落的特征尺度在 Planck 长度的量级。不必说，以当代实验技术难以观测。
 我们失去了部分准绳，各种量子引力理论层出不穷便也正常。目前多用极端天体、早期宇宙学观测所获数据来筛选理论。我们在 \S\ref{sec:quantum-gravity} 还会更详细讨论。
 
-\subsection{规范不变与双曲性}\label{sec:gauge}
+\subsection{规范不变、Killing 矢量与双曲性}\label{sec:gauge}
 
 原则上，给定边界条件便可求解方程。但 $g_{\mu\nu}$ 完全确定了吗？
 显然不能：若 $g_{\mu\nu}(x)$ 是一个解，则可通过 $\{x\}\to \{x'\}$ 得到
@@ -1074,7 +1074,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
     +\{^\nu_{\lambda\mu}\}T^{\lambda\mu}
     +\{^\mu_{\lambda\mu}\}T^{\nu\lambda}=0.
 }
-平直时空下，类似于总电荷 $Q=\int\d[3]{x}\rho$ 的连续性方程 $\p_t\rho + \div\bm J= 0$，$\p_\mu T^{\mu\nu}=0$ 意味着总 4-动量 $p^\nu:=\int\d[3]{x}T^{0\nu}$ 的守恒。在弯曲时空中，上式则代表某种\emph{局域}守恒性。
+平直时空下，类似于总电荷 $Q=\int\d[3]{x}\rho$ 的连续性方程 $\p_t\rho + \div\bm J= 0$，$\p_\mu T^{\mu\nu}=0$ 意味着总 4-动量 $p^\nu:=\int\d[3]{x}T^{0\nu}$ 无边界通量时（比如封闭系统）守恒。在弯曲时空中，上式则代表某种\emph{局域}守恒性。
 不同的是，$G_{\mu\nu}$ 无散性是无须运动方程即成立的\emph{离壳}恒等式，而能动张量的守恒性是物质满足其运动方程时成立的\emph{在壳}关系。二者均源自作用量的微分同胚不变性，无需用到具体的场方程。当然，通过场方程（归根结底也来自于作用量），$G_{\mu\nu}$ 的无散性与 $T_{\mu\nu}$ 的在壳守恒性是相容的。
 实际上的确可直接代数地证明 $G_{\mu\nu}$ 无散性。
 任取 $p$ 并取其局域惯性系 $\{\xi_p\}$。
@@ -1102,7 +1102,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 \]
 展开后代入克氏符及 $p$ 的任意性，证毕。这套思维可用于构造协变的导数，见 \S\ref{sec:cov-der}。
 
-但所谓“局域守恒”究竟什么意思？根据缩并克氏符，能动张量守恒也可写作
+但所谓“局域守恒”究竟什么意思？根据缩并克氏符，在壳守恒也可写作
 \eq{
     \p_\mu(\sqrt{-g}T^{\mu\nu})
     =-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
@@ -1115,14 +1115,13 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 \]
 可见即使没有第一项的边界通量，总 4-动量也未必守恒。原因恰恰在于 $\{^\nu_{\lambda\mu}\}$ 项只可逐点为零，而非邻域内处处为零。
 
-当然，时空若具有额外的对称性，仍可能存在相应的守恒量。
-
-记 $\delta x^\mu(x)=\epsilon\xi^\mu(x)$，这里 $\epsilon$ 只是为了分离出有限矢量 $\xi^\mu$ 的无关于 $x$ 的无穷小参数。
+当然，若时空具有额外的对称性，物质本身仍可能存在守恒量。
+记 $\delta x^\mu(x)=\epsilon\xi^\mu(x)$，这里无穷小参数 $\epsilon$ 无关于 $x$，只是为了分离出有限矢量 $\xi$。
 如果 $\bar\var g_{\mu\nu}=0$，也就是满足该度规的所谓\textbf{Killing 方程}
 \eq{
     \p_{(\mu}\xi_{\nu)}=\{^\lambda_{\mu\nu}\}\xi_\lambda.
 }
-则称微分同胚是\textbf{等度规变换}(isometry)。满足该方程的矢量场 $\xi^\mu$ 称为\textbf{Killing 矢量场}。
+则称微分同胚是\textbf{等度规变换}(isometry)。解 $\xi^\mu$ 称为\textbf{Killing 矢量场}。
 等度规变换所构成的集合称\textbf{等度规群}。
 故直观上，Killing 矢量场表示对称变换的方向，沿着该方向移动度规场仿佛没有变化。这是主动观点。
 一个更直观的做法是注意矢量场 $V^\mu$ 总可写成 $\pdv*{x^\mu}{\sigma}$：我们曾提过，置连续切矢场 $V^\mu$，给定点 $p$，必经有唯一 $C^1$ 曲线且相切于 $V^\mu$，因为这无非是给定初始条件 $x^\mu(0)$ 并求解一阶常微分方程 $\dv*{x^\mu}{\sigma}=V^\mu(x)$，解存在且唯一。改变初始条件给出一族曲线 $x^\mu(\sigma,a)$，从而 $V^\mu=\pdv*{x^\mu}{t}$。
@@ -1131,7 +1130,11 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 则 $\bar\var g=0$ 意味着 $\pdv*{\hat g_{\mu\nu}}{\hat x^0}=0$，即度规沿着 Killing 矢量场流线偏导为零。这是被动观点。
 可见，虽然找 Killing 矢量场的一般方法是求 Killing 方程通解，但还可试图寻找 $\{\hat x\}$ 使 $\hat g_{\mu\nu}$ 不显含某个 $\hat x^0$，则 $\xi=\pdv*{\hat x^0}$ 就是一个 Killing 矢量场。
 
-故时空对称性理解为 $g_{\mu\nu}$ 不显含某些坐标，这无非是对此前讨论的重申。考虑平直时空 Poincaré 对称性。取惯性系，由$\eta_{\mu\nu,\lambda}=0$ 得克氏符为零，Killing 方程立即化为 $\p_{(\mu}\xi_{\nu)}=0$。平移常矢量场 $\xi_I=\pdv*{x^I}$ 满足 $\p_\mu\xi^\nu_I=0$；另一方面，$\eta_{\mu\nu,\lambda}=0$ 已经代表沿惯性系平移不变，而前文提过 $\eta_{\mu\nu,\lambda}=0$ 且 $\Lag$ 不显含 $x$，就给出时空平移对称性 $\pdv*{\Lag}{x^\mu}=0$。
+可见时空对称性表现为存在坐标系使 $g_{\mu\nu}$ 不显含某些坐标。若度规是理论唯一的外部背景场，且拉氏量无额外的显式坐标依赖，则 $g_{\mu\nu,\lambda}=0$ 意味着 $\pdv*{\Lag}{x^\lambda}=0$，这与前文循环坐标的思想相通。
+考虑平直时空 Poincaré 对称性和惯性系。$\eta_{\mu\nu,\lambda}=0$ 使 Killing 方程立即化为 $\p_{(\mu}\xi_{\nu)}=0$。
+4 个平移常矢量场 $\xi_I=\pdv*{x^I}$ 满足 $\p_\mu\xi^\nu_I=0$，显然是 Killing 矢量，
+相应等度规变换无非是（沿惯性系）时空平移。
+另一方面 $\eta_{\mu\nu,\lambda}=0$ 已经给出时空平移对称性 $\pdv*{\Lag}{x^\mu}=0$。
 剩余的 Lorentz 对称性则对应旋转。以 $x$-$y$ 平面为例，考虑极坐标 $(r,\phi)$ 有 $\d s^2=\d \ell^2=\d r^2+r^2\d\phi^2$，与 $\phi$ 无关，因此还有 $\xi=\pdv*{\phi}=-y\pdv{x}+x\pdv{y}$。
 读者亦可用 Killing 方程验证之，但注意此系下 $g_{\mu\nu,\lambda}$（进而克氏符）不为零。
 可预料流线 $\gamma(\phi)$ 是原点的同心圆。严格方法无非是求解微分方程组 $\dv*{x}{\phi}=-y,\dv*{y}{\phi}=x$。
@@ -1145,13 +1148,36 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
 将变换的参数和物理速率联系在一起，只需根据 3-速定义证明 $u=\tanh\theta$ 即可，故 $\theta$ 正是快度。
 
 置自由落体 4-速 $T=\dv*{\tau}$，取 Killing 矢量场 $\xi$，则沿线有 $\dv{\tau}(T^\nu\xi_\nu)=T^\mu T^\nu(\p_\mu\xi_\nu-\{^\lambda_{\mu\nu}\}\xi_\lambda)=0$。
-等价说法是存在 $\{x\}$ 使 $x^1=\sigma$ 且 $\pdv*{g_{\mu\nu}}{\sigma}=0$，则该系的 $T_{0}$ 沿线守恒，准确的标量写法为 $T_\mu\pdv*{x^\mu}{\sigma}$。
+等价说法是存在 $\{x\}$ 使 $x^1=\sigma$ 且 $\pdv*{g_{\mu\nu}}{\sigma}=0$，则该系的 $T_1$ 沿线守恒，准确的标量写法为 $T_\mu\pdv*{x^\mu}{\sigma}$。
 可与对称方向动量守恒相联系。
-若坐标时方向 $\xi=\p_t$ 是 Killing 矢量，则自由落体质点在此系所测的\textbf{Killing 能量} $E:=-p^\mu\xi_\mu$ 守恒。注意 $\p_t$ 不一定归一。
+若坐标时方向 $\xi=\p_t$ 是 Killing 矢量，则自由落体质点\textbf{Killing 能量} $E:=-p^\mu\xi_\mu$ 守恒。注意 $\p_t$ 不一定归一。
 也可用 E-L 方程 $\dv*{p_\mu}{\tau}=\frac 12 mg_{\alpha\beta,\mu} U^\alpha U^\beta$
-看出，显然 $g_{\alpha\beta,0}$ 给出 $p^0$ 守恒。
+看出，显然 $g_{\alpha\beta,0}$ 给出 $p_0$ 守恒。
+类似地，也可给出连续物质场的积分守恒量。
+置 $J^\mu:=T^{\mu\nu}\xi_\nu$，由在壳守恒性及对称性，
+\[
+    \p_\mu(\sqrt{-g}J^\mu)
+    =\xi_\nu\p_\mu(\sqrt{-g}T^{\mu\nu})
+    +\sqrt{-g}T^{\mu\nu}\p_\mu\xi_\nu=\sqrt{-g}T^{\mu\nu}
+    (\p_{(\mu}\xi_{\nu)}-\{^\lambda_{\mu\nu}\}\xi_\lambda)=0.
+\]
+故有真正的偏导守恒形式。取固定区域 $V$，得
+\[
+    Q_\xi:=\int_V\d[3]x\sqrt{-g}T^{0\nu}\xi_\nu,\quad
+    \dot Q_\xi=-\int_{\p V}\sqrt{-g}J^i\d S_i.
+\]
+若无边界通量，则 $Q_\xi$ 守恒。
+在适配坐标系 $x^I=\sigma$ 下，
+$J^\mu=T^\mu{}_I$，故无非是沿对称方向的广义动量守恒。
+特别地，若存在类时 Killing 矢量 $\xi=\p_t$，
+则物质场的总 Killing 能量 $E=-Q_\xi=-\int_V\d[3]x\sqrt{-g}T^0{}_0$ 守恒。注意这里并未要求物质场本身沿 $\xi$ 不变。
+可见弯曲时空一般虽无物质总 4-动量守恒，
+但每个 Killing 矢量场仍可给出一个积分守恒量。
+平直时空总 4-动量守恒实质是 4 个平移 Killing 矢量场的结果。
 
-自然想到上述不守恒源于物质与引力场间的能动量交换，故希望构造引力场能动张量 $t^{\mu\nu}$。
+一般时空未必具有上述对称性，物质能动量也就未必守恒。观察 $\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$，
+自然想到这是源于物质与引力场间的能动量交换，
+故希望构造引力场能动张量 $t^{\mu\nu}$，以恢复含引力场贡献的\emph{总体}守恒性。
 而在平直时空惯性系下它应当是 $t^{\mu\nu}=0$，作为等效原理的恢复参照。
 然而，若 $t^{\mu\nu}$ 仅由度规及其一阶导数逐点构造，则任取 $p$ 及其 $\{\xi_p\}$，有
 \[
@@ -1186,7 +1212,7 @@ Einstein 方程遂可改写为
     \mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
     =2\kappa(-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}).
 \]
-由 $\mathcal H$ 的反称性及偏导交换律，立即得\emph{含引力场贡献的总能动量}守恒性
+由 $\mathcal H$ 的反称性及偏导交换律，得
 \eq{
     \tcbhighmath{
         \p_\mu((-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}))=0.
@@ -1254,7 +1280,7 @@ R_{\mu\nu}^{(2)} = -\frac{1}{2} g^{\alpha\beta} g_{\mu\nu,\alpha\beta} + g^{\alp
 }
 $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 与此前 Landau-Lifshitz 的定义不同，这里通过引入辅助平直度规，将引力场的非线性项统统视作场源。
-可以看到，任何弱场 $h_{\mu\nu}$ 本身就对 $h_{\mu\nu}$ 贡献了能动量分布 $t_{\mu\nu}$，这正是 Einstein 方程高度非线性的直观原因。如果 $h_{\mu\nu}$ 只携带着不足以影响自身传播的能动量 $t_{\mu\nu}$，场方程就是保留到线性阶的 $G_{\mu\nu}^{(1)} = \kappa T_{\mu\nu}$。
+可见任何弱场 $h_{\mu\nu}$ 本身就对 $h_{\mu\nu}$ 贡献了能动量分布 $t_{\mu\nu}$，这正是 Einstein 方程高度非线性的直观原因。如果 $h_{\mu\nu}$ 只携带着不足以影响自身传播的能动量 $t_{\mu\nu}$，场方程就是保留到线性阶的 $G_{\mu\nu}^{(1)} = \kappa T_{\mu\nu}$。
 取规范还可化简 $G_{\mu\nu}^{(1)}$。由 $\bar\var\bar h_{\mu\nu}=\bar\var h_{\mu\nu}+\eta_{\mu\nu}\p_\rho\epsilon^\rho=-\p_\mu\epsilon_\nu-\p_\nu\epsilon_\mu+\eta_{\mu\nu}\p_\rho\epsilon^\rho$，
 于是 $\bar\var H_\nu=\p^\mu\bar\var\bar h_{\mu\nu}=-\square\epsilon_\nu$。
 注意
@@ -1285,7 +1311,7 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 当然，弱场时 $h_{\mu\nu}$ 很小，故把 $t_{\mu\nu}$ 包括在 $(T_{\mu\nu} + t_{\mu\nu})$ 里，不会严重影响我们对物理系统能动量的认识。
 若取一点的局域惯性系并在其中重新选取辅助平直度规 $\eta$，则 $h,\p h=0$，
 故 $G_{\mu\nu}=G_{\mu\nu}^{(1)}$，于是 $t_{\mu\nu}=0$。
-但 $t_{\mu\nu}$ 至少是 Lorentz 张量，故 $P^\lambda=\int\d[3]x(T^{0\lambda}+t^{0\lambda})$ 在无边界通量时（比如封闭系统）为守恒的 Lorentz 矢量。
+但 $t_{\mu\nu}$ 至少是 Lorentz 张量，故 $P^\lambda=\int\d[3]x(T^{0\lambda}+t^{0\lambda})$ 在无边界通量时为守恒的 Lorentz 矢量。
 
 如果度规\textbf{渐近平直}(asymptotically flat)，即存在坐标系使 $g_{\mu\nu}$ 在无穷远处渐近为 $\eta_{\mu\nu}$。比如当远离所关心的孤立场源时\footnote{由定域性，总能适当忽略环境对所关心的系统的作用以建立孤立系统模型。孤立系统各不影响。此乃物理研究之根基：
 宇宙是无所不包的最大时空，但我们往往只关心某些局部区域，即宇宙子系统。
@@ -1317,7 +1343,7 @@ $\mathcal H-\mathcal H^{(0)}-\mathcal H^{(1)}=O(r^{-2})$，
 即二者给出相同总能动量。
 当然，这些积分一般仍依赖坐标系选取，但在适当渐近条件下，总 4-动量将不依赖内部坐标的选取，且在渐近惯性系间按 Lorentz 矢量变换，\S\ref{sec:AF} 再议。
 
-\subsection{协变导数、Killing 矢量}\label{sec:cov-der}
+\subsection{协变导数}\label{sec:cov-der}
 
 偏导不是张量。等效原理的结果显示，$A^\lambda$ 就是在 $\dv*{U^\lambda}{t}$ 上加 $\{^\lambda_{\mu\nu}\}U^\mu$ 项。
 这说明，可以认为偏导只是某种协变的导数在局域惯性系中的写法，就定义了
@@ -1414,10 +1440,6 @@ $G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
     g^{\mu [\nu} \delta \Gamma_{\mu \nu}^{\lambda]}=\frac12(g_{\mu\nu}\cd^\lambda \delta g^{\mu\nu} - \cd_\mu\delta g^{\mu\lambda})=g_{\mu\nu}\cd^{[\lambda} \delta g^{\nu]\mu}.
 }
 从而 $\p\delta g=0$ 的确与 $\var\Gamma_{\mu \nu}^\lambda$ 等价。
-
-
-
-
 
 给定度规求解克氏符、测地线，直接用公式法很麻烦，因为对零分量的计算无法跳过。
 计算测地线总通过度规变分：$L\propto g_{\mu\nu} U^\mu U^\nu$ 计算 E-L 方程，
