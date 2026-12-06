@@ -598,6 +598,7 @@ g'_{\gamma\sigma}= g_{\mu\nu}\pdv{x^\mu}{x'^\gamma}\pdv{x^\nu}{x'^\sigma}.
 注意，$\pdv*{x^\mu}{\xi^\alpha}$ 的度规对偶 $g_{\mu\nu} \pdv*{x^\mu}{\xi^\alpha} = g'_{\mu\nu} \pdv*{\xi^\mu}{x^\alpha}\ne \pdv*{\xi^\mu}{x^\alpha}$ 不等于对偶基。
 协变矢量也称\textbf{余切矢}(cotangent vector)，简称\textbf{余矢}(covector)。
 
+依据对称性、实验特征、量纲，所考虑耦合的最简单形式，称为\textbf{最小耦合}(minimal coupling)。
 广义不变性、等效原理共同决定引力耦合方式。
 任点 $p$ 存在\emph{相应}局域惯性系 $\{\xi_p\}$ 使
 $\d s^2|_p = \eta_{\alpha\beta}\d\xi_p^\alpha\d\xi_p^\beta |_p$。
@@ -1022,7 +1023,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的规范，
 则为保持规范条件，Lorentz 变换须附加\textbf{规范补偿项}(compensation)，见 \S\ref{sec:radiation}。
 对曲率 $R^{(1)}_{\mu\nu\rho\sigma} = 2h_{[\mu|[\sigma,\rho]|\nu]}$ 做规范变换，容易发现 $\epsilon$ 项全部消失，故具有规范不变性。
-可见，微分同胚不变性、等效原理引入的（弱）规范场是 $h_{\mu\nu}$。
+可见，微分同胚不变性、等效原理引入的（弱）\textbf{规范场}是 $h_{\mu\nu}$。
 
 按 \S\ref{sec:Lag} 提过的思想，作用量的对称性带来守恒（更详细的计算见 \S\ref{sec:Noe}）。
 将无穷小微分同胚下度规的等时变分改写成 $\bar\var g_{\mu\nu}=-2\p_{(\mu}\epsilon_{\nu)}+2\{^\lambda_{\mu\nu}\}\epsilon_\lambda$。
@@ -1124,9 +1125,9 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 则称微分同胚是\textbf{等度规变换}(isometry)。解 $\xi^\mu$ 称为\textbf{Killing 矢量场}。
 等度规变换所构成的集合称\textbf{等度规群}。
 故直观上，Killing 矢量场表示对称变换的方向，沿着该方向移动度规场仿佛没有变化。这是主动观点。
-一个更直观的做法是注意矢量场 $V^\mu$ 总可写成 $\pdv*{x^\mu}{\sigma}$：我们曾提过，置连续切矢场 $V^\mu$，给定点 $p$，必经有唯一 $C^1$ 曲线且相切于 $V^\mu$，因为这无非是给定初始条件 $x^\mu(0)$ 并求解一阶常微分方程 $\dv*{x^\mu}{\sigma}=V^\mu(x)$，解存在且唯一。改变初始条件给出一族曲线 $x^\mu(\sigma,a)$，从而 $V^\mu=\pdv*{x^\mu}{t}$。
+一个更直观的做法是注意矢量场 $V^\mu$ 总可写成 $\pdv*{x^\mu}{\sigma}$：我们曾提过，置光滑切矢场 $V^\mu$，给定点 $p$，必经有唯一 $C^1$ 曲线且相切于 $V^\mu$，因为这无非是给定初始条件 $x^\mu(0)$ 并求解一阶常微分方程 $\dv*{x^\mu}{\sigma}=V^\mu(x)$，解存在且唯一。改变初始条件给出一族曲线 $x^\mu(\sigma,a)$，从而 $V^\mu=\pdv*{x^\mu}{t}$。
 这族曲线称为\textbf{积分曲线}(integral curve)或\textbf{流线}(streamline)。反之曲线族当然也能通过偏导产生矢量场。综上，矢量场与流线等价。
-以矢量场的流线为坐标线建立\textbf{适配坐标系}，比如取 $\hat x^0 = \sigma$，则该系下 $\hat V^\mu=\delta^\mu_0$，则 $\bar\var g_{\mu\nu}/\epsilon = -\pdv*{\hat g_{\mu\nu}}{\hat x^0}$。
+以矢量场（非零点附近）流线为坐标线建立\textbf{适配坐标系}，比如取 $\hat x^0 = \sigma$，则该系下 $\hat V^\mu=\delta^\mu_0$，则 $\bar\var g_{\mu\nu}/\epsilon = -\pdv*{\hat g_{\mu\nu}}{\hat x^0}$。
 则 $\bar\var g=0$ 意味着 $\pdv*{\hat g_{\mu\nu}}{\hat x^0}=0$，即度规沿着 Killing 矢量场流线偏导为零。这是被动观点。
 可见，虽然找 Killing 矢量场的一般方法是求 Killing 方程通解，但还可试图寻找 $\{\hat x\}$ 使 $\hat g_{\mu\nu}$ 不显含某个 $\hat x^0$，则 $\xi=\pdv*{\hat x^0}$ 就是一个 Killing 矢量场。
 
@@ -1152,7 +1153,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
 可与对称方向动量守恒相联系。
 若坐标时方向 $\xi=\p_t$ 是 Killing 矢量，则自由落体质点\textbf{Killing 能量} $E:=-p^\mu\xi_\mu$ 守恒。注意 $\p_t$ 不一定归一。
 也可用 E-L 方程 $\dv*{p_\mu}{\tau}=\frac 12 mg_{\alpha\beta,\mu} U^\alpha U^\beta$
-看出，显然 $g_{\alpha\beta,0}$ 给出 $p_0$ 守恒。
+看出，显然 $g_{\alpha\beta,0}=0$ 给出 $p_0$ 守恒。
 类似地，也可给出连续物质场的积分守恒量。
 置 $J^\mu:=T^{\mu\nu}\xi_\nu$，由在壳守恒性及对称性，
 \[
@@ -1361,7 +1362,7 @@ $\mathcal H-\mathcal H^{(0)}-\mathcal H^{(1)}=O(r^{-2})$，
 注意中间过程均是求导再取 $p$，但结果可由 $p$ 任意性推广成张量等式，索性略去 $p$ 记号。
 故协变导数的确通过相加项来修改偏导。
 记忆技巧：先填上一个偏导，再对所有指标依次添加相应的克氏符修正项（正负取决于指标上下），并满足指标平衡。
-举例，标量：$\cd_\nu f = f_{;\nu} =f_{,\nu}$（梯度 $f_{,\nu}$ 已是张量）；逆变矢量：$V^\mu{}_{;\nu}=\cd_\nu V^\mu :={V^\mu}{}_{,\nu}+\{^\mu_{\sigma\nu}\}V^\sigma$。协变矢量：$\omega_{\mu;\nu}=\omega_{\mu,\nu}-\{^\sigma_{\mu\nu}\}\omega_\sigma$。
+举例，标量：$\cd_\nu f = f_{;\nu} =f_{,\nu}$，梯度 $f_{,\nu}$ 已是张量；逆变矢量：$V^\mu{}_{;\nu}=\cd_\nu V^\mu :={V^\mu}{}_{,\nu}+\{^\mu_{\sigma\nu}\}V^\sigma$。协变矢量：$\omega_{\mu;\nu}=\omega_{\mu,\nu}-\{^\sigma_{\mu\nu}\}\omega_\sigma$。
 给定曲线 $x^\mu(\tau)$，\textbf{沿线协变导数}为
 \eq{
     \Dv{\tau} := U^\nu \cd_\nu = U^\nu \left( \pdv{x^\nu} + \{^\lambda_{\nu\mu}\} \right) = \dv{\tau} + \{^\lambda_{\nu\mu}\} U^\nu.
@@ -1606,7 +1607,7 @@ $r=0$ 的奇点称\textbf{时空奇点}或\textbf{真奇点}，因为曲率发�
 
 由球对称性，只需研究 2 维 $\d s^2=-\left(1-{2M}/{r}\right)\,\text d t^2+\left(1-{2M}/{r}\right)^{-1}\text d r^2$。
 于 $(0,r_0)$ 释放自由落体质点 $Z^\mu$，初态 $Z^\mu(r_0)=(1-2M/r_0)^{-1/2}\delta^\mu_0$。
-取 $\xi = \p_{t}$，$Z^\mu$ 为测地线，故有单位质量的能量守恒 $E = -Z^\mu \xi_\mu$，在 Schwarzschild 系下有
+取 $\xi = \p_{t}$，$Z^\mu$ 为测地线，故有单位质量的 Killing 能量守恒 $E = -Z^\mu \xi_\mu$，在 Schwarzschild 系下有
 \eq{E = - g_{0\nu} Z^\nu = - g_{00} Z^0 = \left(1-\frac{2M}{r}\right)\dv{t}{\tau} = \sqrt{1-\frac{2M}{r_0}}.}
 故 $Z^0(r)=\sqrt{1-2M/r_0}/(1-{2M}/{r})$。
 由模长归一性并取负有 $Z^1=-\sqrt{2M/{r}-2M/{r_0}}$。
@@ -1852,7 +1853,9 @@ $R_{ij}=:\Lambda_{ij}+S_{ij}$，
 \section{进阶内容}
 
 \subsection{Noether 定理}\label{sec:Noe}
-进行无穷小变换 $\Phi(x)\to\tilde\Phi(\tilde x)$，带来变化
+
+本节完整讨论前文已有涉足的对称性理论。
+无穷小变换 $\Phi(x)\to\tilde\Phi(\tilde x)$ 带来变化
 \eq{
     \bar\var\Phi=\tilde\Phi(x)-\Phi(x)=\epsilon(x) F,\quad \delta x^\mu=\tilde x^\mu - x^\mu = \epsilon(x) \xi^\mu.
 }
@@ -1906,15 +1909,15 @@ $J^0,\bm J$ 为\emph{惯性系 $\{x\}$ 所测}\textbf{荷密度}、\textbf{流�
 \[
     \dv{Q}{t} = \int \d[4]{x} J^\mu\p_\mu\left(\pdv{t}\theta(x^0 - t)\right) = - \int \d[4]{x} J^\mu\p_\mu \delta(x^0 - t) = - \int \d[4]{x} \p_\mu (J^\mu \delta(x^0 - t)),
 \]
-注意 $\delta(x^0 - t)$ 在 $x^0\ne t$ 都为零，因此无穷远时间边界本就无贡献。由 $\bm J=o(1/\bm r^2)$ 严格得证守恒性，并显然地对应了时间平移对称性。直接证明 $\int_{x^0=0}\d[3]{x} J^0=\int_{x'^0=0}\d[3]{x'} J'^0$ 来说明 $Q$ 不变是困难的，但考虑四维就轻松了。$\{x'\}$ 系测得 $Q' = \int \d[4]{x'} J'^\mu\p'_\mu\theta(x'^0) = \int \d[4]{x} J^\mu\p_\mu\theta(x'^0)$，故其实是讨论相同 $\d[3]{x} J^0$ 在不同 $x^0=0,x'^0=0$ 的积分，应用 Gauss 定理可知相等。或显式地代入 $x'^\mu = \Lambda^\mu{}_\nu x^\nu$，则 $Q'-Q=\int\d[4]{x} \p_\mu(J^\mu f)$，其中 $f=\theta(\Lambda^0{}_\nu x^\nu)-\theta(x^0)$ 只在两同时面之间所夹的楔形区域非零，因此时间无穷远本就 $f=0$，结合空间无穷远条件得 $Q'=Q$。标量的不变性某种意义是 Lorentz 对称性的守恒量。
+注意 $\delta(x^0 - t)$ 在 $x^0\ne t$ 都为零，因此无穷远时间边界本就无贡献。由 $\bm J=o(1/\bm r^2)$ 严格得证守恒性，并显然地对应了时间平移对称性。
+但 $Q$ 真是\emph{标量}吗？答案是微妙的，并不显然，因为 $Q$ 是一个积分。
+直接证明 $\int_{x^0=0}\d[3]{x} J^0=\int_{x'^0=0}\d[3]{x'} J'^0$ 来说明 $Q$ 不变是困难的，但考虑四维就轻松了。$\{x'\}$ 系测得 $Q' = \int \d[4]{x'} J'^\mu\p'_\mu\theta(x'^0) = \int \d[4]{x} J^\mu\p_\mu\theta(x'^0)$，故其实是讨论相同 $\d[3]{x} J^0$ 在不同 $x^0=0,x'^0=0$ 的积分，应用 Gauss 定理可知相等。或显式地代入 $x'^\mu = \Lambda^\mu{}_\nu x^\nu$，则 $Q'-Q=\int\d[4]{x} \p_\mu(J^\mu f)$，其中 $f=\theta(\Lambda^0{}_\nu x^\nu)-\theta(x^0)$ 只在两同时面之间所夹的楔形区域非零，因此时间无穷远本就 $f=0$，结合空间无穷远条件得 $Q'=Q$。积分的标量性是 Lorentz 对称性和守恒性（平移对称）的结果。
 
-同理可证 $p^\nu=\int\d[3]{x}S^{0\nu}$ 是 Lorentz 矢量。
-
-纯时空变换 $\delta x^\mu=\epsilon \xi^\mu$（标量场必有 $\var\phi=0$，但一般 $\delta\Phi\ne 0$）对应\textbf{时空对称性}或\textbf{外部对称性}，纯场变换 $\delta x^\mu=0$（必有 $\bar\var=\delta$）对应\textbf{内部对称性}。
+纯时空变换 $\delta x^\mu=\epsilon \xi^\mu$（标量场必有 $\var\phi=0$，但一般 $\delta\Phi\ne 0$）对应时空对称性或\textbf{外部对称性}，纯场变换 $\delta x^\mu=0$（必有 $\bar\var=\delta$）对应\textbf{内部对称性}。
 置 $\{x\}$ 为惯性系。
 时空平移（$\xi^\mu$ 为\emph{任意}常矢量）是 $\Lambda^\mu{}_\nu=\delta^\mu_\nu$ 的 Poincaré 变换，故任意张量 $\Phi$ 都有 $\tilde\Phi(\tilde x)=\Phi(x)$，即保持 $\delta\Phi=0$。平移保持 $\delta(\d[4] x)=0$，$\delta S=0$ 给出 $\delta\Lag = \pdv{\Lag}{x^\mu}\var x^\mu = 0$，与粒子拉氏理论类似。则有\textbf{时空平移对称} $\pdv*{\Lag}{x^\mu}=0$。
 局域化方法应最终得到 $\p_\mu\var x_\nu=\xi_\nu\p_\mu \epsilon$ 项，即 $\delta S=-\int\d[4]{x} J^\mu\p_\mu \epsilon=\int\d[4]{x} S^{\mu\nu}\xi_\nu\p_\mu \epsilon$。
-对 $\Lag(\Phi,\p\Phi)$ 情形，代入 $\delta\Phi=0$ 有
+对 $\Lag(\Phi,\p\Phi)$ 情形，代入 $\delta\Phi=0$ 有\textbf{正则}(canonical)能动张量
 \eq{
     S^{\mu\nu}:=-\pdv{\Lag}{\Phi_{,\mu}}\p^\nu\Phi+\Lag\eta^{\mu\nu},\quad J^\mu=\pdv{\Lag}{\Phi_{,\mu}}\xi^\nu\p_\nu\Phi-\Lag\xi^\mu.
 }
@@ -1929,8 +1932,8 @@ $J^0,\bm J$ 为\emph{惯性系 $\{x\}$ 所测}\textbf{荷密度}、\textbf{流�
 \eq{
     p^\nu=\int\d[3]{x}S^{0\nu},
 }
-
-$\nu=0$ 对应时间变换 $\xi^0$，有总能 $p^0=H= \int\d[3]{x} \Ham$，其中\textbf{哈氏密度}为（注意 $\p^0=-\p_0$）
+同理可证它是 Lorentz 矢量。
+$\nu=0$ 对应时间变换 $\xi^0$，有总能 $p^0=H= \int\d[3]{x} \Ham$，其中能量密度或\textbf{哈氏密度}为（注意 $\p^0=-\p_0$）
 \eq{
     \Ham=S^{00}=\Pi\Phi_{,0}-\Lag,\quad \Pi = \pdv*{\Lag}{\Phi_{,0}},
 }
@@ -1938,16 +1941,7 @@ $\Pi$ 为\textbf{共轭动量密度}。
 只考虑时间平移 $\xi^\mu=\delta_0^\mu$（$\xi_\nu = \eta_{\nu 0}$）得 $J^\mu=S^{\mu 0}$，
 可见为使 $\Ham = S^{00} = J^0$（后者是 $\xi^\mu=\delta_0^\mu$ 才有），$S^{\mu\nu},J^\mu$ 定义式的符号与号差有关，但 $J^\mu=-S^{\mu\nu}\xi_\nu$ 不变。
 $\nu=i$ 对应空间变换 $\xi^i$，有总 3-动量 $p^i = \int\d[3]{x}S^{0i}$。
-
-能量密度、动量密度。
-由  看出 $S^{i0}$ 是能流密度。
-由  看出 $S^{ij}$ 是动流密度。
-$S^{\mu\nu}$ 称为\textbf{正则}(canonical)能动张量
-
-动量密度 $S^{0i}=-\Pi\p_i\Phi$ 
-能流密度 $\dot H=-\int\d[3]{x} \p_i S^{i0}$
-动流密度 $\dot p^j = -\int\d[3]{x} \p_i S^{ij}$
-$S^{\mu\nu}$ 一般不对称，故动量和能流还不能等价。
+$S^{0i}=-\Pi\p_i\Phi$ 是动量密度。$\dot H=-\int\d[3]{x} \p_i S^{i0}$ 是能流密度。注意，$S^{\mu\nu}$ 一般不对称，故动量和能流还不能等价。$\dot p^j = -\int\d[3]{x} \p_i S^{ij}$ 是动流密度。
 
 原则上满足 $\p_\mu T^{\mu\nu}=0$ 并给出相同 $p^\nu=\int\d[3]{x}T^{0\nu}=\int\d[3]{x}S^{0\nu}$ 的 $T^{\mu\nu}$ 就已经可称能动张量，故定义不唯一。附加项为 $\bar T^{\mu\nu} = T^{\mu\nu} - S^{\mu\nu}$，这要求 $\int\d[3]{x}\bar T^{0\nu} = 0,\p_\mu \bar T^{\mu\nu} = 0$。即附加项使空间中能量、动量重新分布，但不改变总值。一个简单选择是令 $X^{\sigma\mu\nu}=X^{[\sigma\mu]\nu}=o(1/\bm r^2)$，附加项可取 $\p_\sigma X^{\sigma\mu\nu}$，因为 $\p_\mu\p_\sigma X^{\sigma\mu\nu} = 0$ 且 $\int\d[3]{x} \p_\sigma X^{\sigma 0 \nu} = 0$。
 必须人为施加额外约束才能确定能动张量。
@@ -1963,9 +1957,8 @@ $\p_\mu\epsilon$ 的系数一定是欲求的在壳整体对称流。
 再考虑用变分严格理解上述过程。先确定整体变换 $\delta S=0$ 但可以离壳，则 $\fdv{\Lag}{\Phi}F=\p_\mu J^\mu $。一旦局域化，仍有$\fdv{\Lag}{\Phi}F=\p_\mu J^\mu$，故多出 $\delta S=-\int\d[4]{x} J^\mu \p_\mu\epsilon$。考虑 $\epsilon(x)=o(1/r^3)$，则 $\delta S\simeq\int\d[4]{x} \p_\mu J^\mu \epsilon=\int\d[4]{x}\fdv{\Lag}{\Phi}\epsilon F \xlongequal{\text{在壳}}0$。
 按此流程手算 $\delta S$，不用管 $\epsilon$（加起来必为零），只需盯着 $\p_\mu\epsilon$ 并全部收集起来，直接读出 $J^\mu$。最重要的是，这兼容准对称性：若整体变换下 $\Lag$ 改变了导数项 $\delta\Lag = \epsilon\p_\mu K^\mu$，局域法依然适用，此时 $\delta S = \int\d[4]{x} (-J^\mu - K^\mu)\p_\mu\epsilon$。
 无论如何，读出的系数直接是物理上真正的守恒流。
-尝试施加时空平移。上述 $\Lag$ 形式上不包含任何场宗量，不便使用公式法，考虑局域化方法。
-考虑时空平移 $\delta x^\mu=\epsilon\xi^\mu$ 及其局域化 $\epsilon\to\epsilon(x)$。
-暂时换曲线参数以避免混淆，读出\textbf{微观能动张量}：
+以粒子系统举例。其 $\Lag$ 形式上不包含任何场宗量。尝试施加时空平移 $\delta x^\mu=\epsilon\xi^\mu$ 及其局域化 $\epsilon\to\epsilon(x)$。
+暂时换曲线参数以避免混淆，直接读出平直能动张量：
 \begin{align}
     \delta S &= -\int\d{\lambda}\sum_n m_n \var(\Big(-\eta_{\mu\nu}\dv{x^\mu_n}{\lambda}\dv{x^\nu_n}{\lambda}\Big)^{1/2}) = \int\d{\lambda}\sum_n m_n \eta_{\mu\nu}u^\mu_n\var(\dv{x^\nu_n}{\lambda}) \notag\\
     &= \int\d{t}\sum_n \eta_{\mu\nu}p^\mu_n\dv{\var x^\nu_n}{t} = \int\d{t}\sum_n p^\mu_n \xi_\mu\dot\epsilon = \int\d{t}\sum_n p^\mu_n \dot x^\nu_n \xi_\mu\p_\nu\epsilon \notag\\
@@ -1995,7 +1988,7 @@ $\p_\mu\epsilon$ 的系数一定是欲求的在壳整体对称流。
 无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\p_\nu\xi^\mu + o(\epsilon)$ 给出  $D(\Lambda) = \exp(\epsilon\p_\nu\xi^\mu J^\nu{}_\mu) + o(\epsilon)$。
 
 考虑 Lorentz 变换。
-将坐标变换转述为主动变换 $x\to\tilde x$，则 Lorentz 不变性转述为 Lorentz 对称性\footnote{原则上通过坐标变换，一切单参连续变换都可解释为平移。比如模仿极坐标系，用双曲坐标系将伪转动变为平移，但为处理方便，这里直接用惯性系讨论Lorentz 变换。} $\Lag(x)=\tilde\Lag(\tilde x)$。
+将坐标变换转述为主动变换 $x\to\tilde x$，则 Lorentz 不变性转述为 Lorentz 对称性\footnote{原则上通过坐标变换，一切单参连续变换都可解释为平移。比如用双曲坐标系将伪转动变为平移，但为处理方便，这里直接用惯性系讨论 Lorentz 变换。} $\Lag(x)=\tilde\Lag(\tilde x)$。
 有限变换记 $\e^{t\omega}$。
 无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\omega^\mu{}_\nu$ 给出 $\xi^\mu = \omega^\mu{}_\nu x^\nu,\p_\mu\xi_\nu = \omega_{\nu\mu}$。
 由 \eqref{eq:Lorentz} 知 ${\eta}_{\alpha\beta}=\eta_{\mu\nu}\Lambda^{\mu}{}_{\alpha}{\Lambda^{\nu}}_{\beta}\approx \eta_{\alpha\beta} + \epsilon(\omega_{\alpha\beta} + \omega_{\beta\alpha})$，则
@@ -2113,6 +2106,7 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 
 %%
 
+现在考虑弯曲时空。
 由前文的群表示 $D(\e^X) = \exp(X^\mu{}_\nu J^\nu{}_\mu)$，可知 $\bar\delta = \p_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\p_\lambda$。
 另一方面，也可证 $\cd_\lambda = \p_\lambda +\Gamma^\mu_{\lambda\nu}J^\nu{}_\mu$。
 因而总有 $\bar\delta = \cd_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\cd_\lambda$。
@@ -2144,13 +2138,13 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 \end{align*}
 且由 $X^{\alpha\mu\nu}=X^{[\alpha\mu]\nu}$ 和Ricci 张量对称可知 $\nabla_\mu\nabla_\alpha
 (X^{\alpha\mu\nu}\epsilon_\nu)=0$。
-若认为广义不变性指 $\delta S_M=0$，则还需考虑紧支撑 $\epsilon^\mu$ 才有在壳守恒性
+若认为微分同胚不变性指 $\delta S_M=0$，则还需考虑紧支撑 $\epsilon^\mu$ 才有在壳守恒性
 \begin{align*}
     0&\simeq \int \d[4]x\sqrt{-g} \big(-\mathcal E_M\nabla^\nu\Psi +\nabla_\mu T^{\mu\nu} - \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \big)\epsilon_\nu\\
     &\im \nabla_\mu T^{\mu\nu} = \mathcal E_M\nabla^\nu\Psi + \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \xlongequal{\text{在壳}} 0.
 \end{align*}
 上式也称\textbf{Ward 恒等式}。
-通常用更强的拉氏量不变来实现作用量不变： $\bar\var(\Lag_M\sqrt{-g})+\p_\mu(\Lag_M\sqrt{-g}\epsilon^\mu) = 0$ 对任意时空点成立。$\epsilon_\nu(x)$ 是任意的，有多任意呢？总可找到光滑 $\epsilon_\nu(x)$ 同时满足任意给定点 $p$ 处的任意 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 条件。有时也称二者可彼此独立任意指定。故对 $p$ 总可取 $\epsilon_\nu(x)$ 使要么 $\epsilon_\nu(p)=0$ 要么 $\cd_\mu\epsilon_\nu(p)=0$。则 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 的系数都在 $p$ 处为零，由于 $p$ 任意，则实际为恒等式：
+拉氏形式不变性则更强： $\bar\var(\Lag_M\sqrt{-g})+\p_\mu(\Lag_M\sqrt{-g}\epsilon^\mu) = 0$ 对任意时空点成立。$\epsilon_\nu(x)$ 是任意的，有多任意呢？总可找到光滑 $\epsilon_\nu(x)$ 同时满足任意给定点 $p$ 处的任意 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 条件。有时也称二者可彼此独立任意指定。故对 $p$ 总可取 $\epsilon_\nu(x)$ 使要么 $\epsilon_\nu(p)=0$ 要么 $\cd_\mu\epsilon_\nu(p)=0$。则 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 的系数都在 $p$ 处为零，由于 $p$ 任意，则实际为恒等式：
 \eq{
     \nabla_\mu B^{\mu\nu} =\mathcal E_M\nabla^\nu\Psi \xlongequal{\text{在壳}} 0,\quad T^{\mu\nu} = B^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Psi  \xlongequal{\text{在壳}} B^{\mu\nu}.
 }
@@ -2167,18 +2161,15 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 无论具体对象如何，只要有 U(1) 对称性，其动力学的结果都将是 Maxwell 方程。
 研究表明，电子由 Dirac 旋量场描述，实标量场可描述 $\pi^0$ 介子，复标量场及其共轭可描述 $\pi^\pm$ 介子。
 故 $\pi^\pm$ 介子、电子等都带有电荷，参与电磁相互作用。故将 U(1) 对称性的守恒流称为\textbf{4-电流密度}。
-依据相互作用的对称性、实验特征、量纲，所考虑耦合项的最简单形式，称为\textbf{最小耦合}(minimal coupling)。
 考虑规范化 $\alpha\to \alpha(x)$，作用量中的一阶导有 $\delta(\p_\mu\Phi)=\i q \alpha \p_\mu\Phi + \i q \p_\mu\alpha \Phi$，$\p_\mu\alpha$ 项破坏原对称性。
-尝试加项使总作用量 $S$ 局域对称：$\delta S = \delta S_0 + \delta S_1 = 0$，即耦合项 $\Lag_1:=\Lag-\Lag_0$ 必引入矢量 $A_\mu$ 使 $\delta\Lag_1 = J^\mu_0 \p_\mu\alpha = J^\mu_0\delta A_\mu$。也就是
+尝试加项使总作用量 $S$ 局域对称：$\delta S = \delta S_0 + \delta S_1 = 0$，即最小耦合项 $\Lag_1:=\Lag-\Lag_0$ 必引入规范场 $A_\mu$ 使 $\delta\Lag_1 = J^\mu_0 \p_\mu\alpha = J^\mu_0\delta A_\mu$。也就是
 \eq{
     A_\mu'(x) = A_\mu(x) + \p_\mu \alpha(x) \im \delta(\D_\mu\Phi) = \i q\alpha \D_\mu\Phi,\quad\D_\mu := \p_\mu - \i q A_\mu.
 }
-因此，恢复局域对称的一个简单办法\footnote{如果 $\delta J_0^\mu = 0$ 也就是已经局域对称，则 $\Lag_1 = J_0^\mu A_\mu$ 已经可充当最小耦合，仍满足 $\delta\Lag_1 =J_0^\mu\delta A_\mu$，则总 Noether 流就是自由流 $J^\mu = J^\mu_0$。可构造简单的复标量场自由作用量 $\Lag_0=-\p^\mu\phi^*\p_\mu\phi-m^2\phi^*\phi$，Noether 流 $J_0^\mu = \i q(\phi^* \p^\mu \phi - \phi\p^\mu \phi^*)$ 包含一阶导，$\delta J_0^\mu \ne 0$，可预料导数替换后虽仍有 $\delta\Lag_1 = J^\mu_0\delta A_\mu$，但 $J^\mu\ne J^\mu_0$ 含有 $A_\mu$， $\Lag_1\ne J_0^\mu A_\mu$ 甚至 $\Lag_1\ne J^\mu A_\mu$（具体表达式留给读者）。旋量场则是 $\Lag_0=\bar\psi(\i\gamma^\mu\p_\mu - m)\psi$，得 $J_0^\mu = q\bar\psi\gamma^\mu\psi$，满足$\delta J_0^\mu = 0$，读者可证 $\Lag=\bar\psi(\i\gamma^\mu \D_\mu - m)\psi$ 确实有 $J^\mu=J_0^\mu$，且 $\Lag_1=J^\mu A_\mu$。故只是旋量场满足，标量场不满足。}是将 $\p$ 替换为\textbf{规范协变导数} $\D$。
-这一内部对称性导致 $A^\mu$ 存在规范冗余 $A_\mu+\p_\mu f$。$A_\mu$ 称为\textbf{规范场}。
-$\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\textbf{4-势}，规范自由性导致 $\varphi+C,\bm A+\grad f$ 的选取自由。整体对称性催生守恒电流，规范化催生电磁场。
-另一例子是 $\pi$ 介子场的\textbf{手征对称性}，对称荷为色荷，局域化得到强相互作用色场。实际上，引力也是规范场。
-
-若视之为新导数，则类似于协变导数 $\cd$，U(1) 不变性将偏导局域化为新导数。
+因此，恢复局域对称的一个简单办法\footnote{如果 $\delta J_0^\mu = 0$ 也就是已经局域对称，则 $\Lag_1 = J_0^\mu A_\mu$ 已经可充当最小耦合，仍满足 $\delta\Lag_1 =J_0^\mu\delta A_\mu$，则总 Noether 流就是自由流 $J^\mu = J^\mu_0$。可构造简单的复标量场自由作用量 $\Lag_0=-\p^\mu\phi^*\p_\mu\phi-m^2\phi^*\phi$，Noether 流 $J_0^\mu = \i q(\phi^* \p^\mu \phi - \phi\p^\mu \phi^*)$ 包含一阶导，$\delta J_0^\mu \ne 0$，可预料导数替换后虽仍有 $\delta\Lag_1 = J^\mu_0\delta A_\mu$，但 $J^\mu\ne J^\mu_0$ 含有 $A_\mu$， $\Lag_1\ne J_0^\mu A_\mu$ 甚至 $\Lag_1\ne J^\mu A_\mu$（具体表达式留给读者）。旋量场则是 $\Lag_0=\bar\psi(\i\gamma^\mu\p_\mu - m)\psi$，得 $J_0^\mu = q\bar\psi\gamma^\mu\psi$，满足$\delta J_0^\mu = 0$，读者可证 $\Lag=\bar\psi(\i\gamma^\mu \D_\mu - m)\psi$ 确实有 $J^\mu=J_0^\mu$，且 $\Lag_1=J^\mu A_\mu$。故只是旋量场满足，标量场不满足。}是将 $\p$ 替换为新的\textbf{规范协变导数} $\D$。类似于引力的协变导数 $\cd$。
+这一内部对称性导致 $A^\mu$ 存在规范冗余 $A_\mu+\p_\mu f$。
+$\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称\textbf{4-势}，规范自由性导致 $\varphi+C,\bm A+\grad f$ 的选取自由。整体对称性催生守恒电流，规范化催生电磁场。
+另一例子是 $\pi$ 介子场的\textbf{手征对称性}，对称荷为色荷，局域化得到强相互作用色场。
 
 可对 $A^\mu$ 人为约定规范固定条件。比如\textbf{Lorenz 规范}\footnote{指丹麦物理学家 Ludvig Valentin Lorenz(1829-1891)。当然它又是 Lorentz 协变的，所以也可叫做 Lorentz 规范。二人名字的发音相同，容易混淆，需要注意 Lorentz 是荷兰的物理学家，相对论的奠基者之一。}
 \eq{
@@ -2212,7 +2203,7 @@ $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\te
  F_{[\mu\nu,\lambda]}=2  A_{[[\nu,\mu],\lambda]}=2  A_{[\nu,(\mu,\lambda)]}=0,
 }
 这已给出 $\div\bm B=0$ 和 $\curl\bm E=-\p_t \bm B$。%% 也可从 $A^\mu U_\mu = 0$ 出发，由 $F_{\mu\nu} U^\mu U^\nu=0$ 通过分配律理解其反称性。
-使用 $F_{\mu\nu}$ 的最简单构造是 $F_{\mu\nu} F^{\mu\nu}=2(\bm B^2-\bm E^2)$，保持规范不变。故在地位上 $F_{\mu\nu}$ 完全类似于曲率。
+使用 $F_{\mu\nu}$ 的最简单构造是 $F_{\mu\nu} F^{\mu\nu}=2(\bm B^2-\bm E^2)$，保持规范不变。
 考虑 $\Lag= \Lag_0 + \Lag_1 + \Lag_2$，这里 $\Lag_2 = -\frac{1}{16\pi}F^{\mu\nu} F_{\mu\nu}$ 的耦合强度由实验测定并取 Gauss 几何制($4\pi\epsilon_0 = 1$)。
 以 $\bar\delta$ 表示前文 $\Phi,A_\mu$ 都变的 U(1) 变换，$\delta$ 表示单独 $A_\mu$ 任意变分，则 $\delta\Lag_0=0$。
 对称性给出 $\bar\delta(\Lag_0+\Lag_1) = 0$ 和 $\bar\delta\Lag_0 = -J_0^\mu\p_\mu\alpha$，以及 $\bar\delta(\Lag_0+\Lag_1) - \delta(\Lag_0+\Lag_1) = -J^\mu\p_\mu\alpha$。
@@ -2224,13 +2215,16 @@ $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\te
 \eq{
     -4\pi J_\nu=\p^\mu\p_\mu A_\nu-\p_\nu \p^\mu A_\mu = \p^\mu\p_\mu A_\nu =\square A_\nu.
 }
+可见电磁力与引力的规范性多么相似。
+在地位上 $A_\mu,F_{\mu\nu}$ 完全类似于度规场和引力曲率。
+但引力与电磁力的重大区别就是荷。电磁力涉及电荷，电磁场本身不带电荷，故 $A^\mu$ 的源只含 $J^\mu$ 而不包括 $A^\mu$ 自身；引力的荷是能动量，然而电磁场、引力场都携带，$h_{\mu\nu}$ 的源必须包含 $h_{\mu\nu}$ 自身的影响才能守恒。其根源是只有引力有等效原理，催生时空几何。
 
 经典场论考虑如下点电荷系统总作用量
 \begin{align}
     S &= -\frac{1}{16\pi}\int\d[4]{x}F^{\mu\nu} F_{\mu\nu} -\sum_n\int\d{\tau_n} m_n+ \sum_n q_n \int\d{x^\mu_n} A_\mu\\
     &= \int\d[4]{x} \left(-\frac{1}{16\pi}F^{\mu\nu} F_{\mu\nu}+A_\mu J^\mu\right) - \sum_n\int\d{\tau_n} m_n\notag,
 \end{align}
-其中注意由 $\delta\Lag_1=J^\mu\delta A_\mu$ 可知电流密度\footnote{若非要从量子场论理解，取标量场特解 $\phi = B\e^{\i kx}$，$J^\mu_0 = 2 q B^2 k^\mu$。振幅平方代表粒子出现的空间概率密度，退化为数密度。}
+其中注意由 $\delta\Lag_1=J^\mu\delta A_\mu$ 可知电流密度\footnote{若非要从量子场论理解，取标量场特解 $\phi = B\e^{\i kx}$，$J^\mu_0 = 2 q B^2 k^\mu$。振幅平方代表粒子的位置概率密度，退化为数密度。}
 \eq{
     J^\mu := \sum_n q_n \dot x^\mu_n \delta_n = \sum_n q_n \int\d{\tau_n} u^\mu_n\delta^4_n.
 }
@@ -2244,32 +2238,6 @@ $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称为\te
 }
 称 $q F^{\mu}{}_{\nu}u^\nu$ 为\textbf{4-Lorentz 力}。 
 可见最小耦合迫使场强成为 4-速的线性变换。
-4-Lorentz 力密度为 $\p_\mu\hat T^{\mu\nu} = \sum_n \dot p^\nu_n \delta_n = \sum_n q_n F^{\nu}{}_{\lambda}\dot x^\lambda_n \delta_n = F^{\mu}{}_{\lambda} J^\lambda$。
-矢量场的正则能动张量一般不对称，且无规范不变性。考虑用 Belinfante 张量：
-\eq{
-\tcbhighmath{
-    T_{\mu\nu}=\frac{1}{4\pi}\left(F_{\mu\sigma}F_{\nu}{}^{\sigma}-\frac{1}{4}\eta_{\mu\nu} F_{\sigma\lambda}F^{\sigma\lambda}\right),
-}
-}
-它对称且正好规范不变。
-$\{x\}$ 所测电磁场能量密度为熟知的 $T^{00}=(\bm E^2+\bm B^2)/8\pi$；能流或动量密度为 $T^{i0}=-T_{i0}$ 即熟知的 Poynting 矢量 $(\bm E\times \bm B) / 4\pi$；动流密度或应力张量为 $T^{ij}=-(E^i E^j+B^i B^j)/4\pi+T^{00}\delta^{ij}$。代入 $\p_\mu F^{\mu\nu}=-4 \pi J^\nu$ 得
-$\p^\mu T_{\mu\nu}=-F_{\nu\lambda}J^\lambda$。因此总和 $T_{\mu\nu} + \hat T_{\mu\nu}$ 满足守恒方程。
-无迹性 $T^\mu{}_\mu=0$ 恒成立。可这样理解，若电磁场呈现为光子流体，这无非意味着固有质量为零。
-
-%%
-
-Lorenz 规范下无源线性波动方程 $\square A_\mu = 0$。通解为平面波\footnote{平面波意指同相位点之集 $\bm x$ 满足 $\bm p\cdot\bm x$ 为常数，则波前为平面。常考虑指数形式。}的 Fourier 积分。
-不失一般性，考虑简单平面波 $A_\mu = \Re{C_\mu \e^{\i\theta}}$，其中 $C_\mu\in\C$ 称\textbf{偏振矢}(polarization vector)。
-考虑常偏振 $\p_\mu C^\nu = 0$。
-由 $\square A_\mu = 0$ 得 $k^\mu k_\mu = 0,\p_\mu k^\mu=\square\theta=0$，其中 \textbf{4-波矢}为 $k^\mu = \p_\mu\theta$，取积分常数为零则 $\theta = kx = k^\mu x_\mu = -\omega t+\bm k\cdot\bm x \in \R$。
-记角频率 $\omega=k^0$，由 $k^2:=k^\mu k_\mu=0$ 得 $\omega=|\bm k|$，波长为 $\lambda = \frac{1}{\nu} = \frac{2\pi}{\omega}$。
-并且 $0=\p_\nu(k^\mu k_\mu) = 2k^\mu\p_\nu \p_\mu \theta =  2k^\mu\p_\mu \p_\nu \theta = 2k^\mu \p_\mu k_\nu$。
-因此 $k^\mu$ 走类光测地线，光是一种电磁波。
-常偏振、波矢的波称\textbf{单色平面波}。
-现实中的电磁波只能近似成为单色平面波。考虑 $A_\mu = \Re{C_\mu \e^{\i\theta}}$ 但 $\p_\mu C_\nu \ll \p_\mu\theta C_\nu$，也即 $C_\mu$ 缓变，$\theta$ 快变，则 $\square A_\mu \approx 0$ 仍然成立。此称\textbf{准单色平面波}，可看做一大群光子的叠加，每个光子具有近似相同的 $k^\mu,C_\mu$。
-光线虽不能定义固有时和质量，但由能动张量分析知，电磁波的 4-动量正比于 4-波矢。进一步，可借量子理论的 de Broglie 关系定义单个光子的 $p^\mu=\hbar k^\mu$。$\hbar = 1$ 单位制下 $p^\mu,k^\mu$ 不再区分。
-%% 
-
 考虑电磁引力耦合
 \begin{align}
     S &= \int\d[4]x\sqrt{-g} \left(\frac{1}{16\pi} (R - F^{\mu\nu} F_{\mu\nu})+A_\nu J^\nu\right) - \sum_n\int\d{\tau_n} m_n\notag\\
@@ -2279,11 +2247,18 @@ $F_{\mu\nu}$ 的定义和无挠性自动给出 $F_{\mu\nu}=2\cd_{[\mu}A_{\nu]}=2
 \eq{
     \Dv{p^\mu_n}{\tau_n}=q_n F^\mu{}_{\nu}u^\nu_n,\quad\cd_\mu F^{\mu\nu}=-4 \pi J^\nu.
 }
-对自由电磁场进行 $g^{\mu\nu}$ 变分得到 Hilbert 能动张量
+对自由电磁场进行 $g^{\mu\nu}$ 变分得能动张量
 \eq{
+\tcbhighmath{
     T_{\mu\nu}=\frac{1}{4\pi}\left(F_{\mu\sigma}F_{\nu}{}^{\sigma}-\frac{1}{4}g_{\mu\nu} F_{\sigma\lambda}F^{\sigma\lambda}\right).
 }
+}
 而耦合项 $\int\d{x^\mu_n} A_\mu$ 不含度规，变分结果为零。
+注意，矢量场的正则能动张量不对称，且无规范不变性；Belinfante 张量也只是在壳才对称；直接用 Hilbert 张量即可，取平直情形，它对称且正好规范不变。
+惯性系 $\{x\}$ 所测电磁场能量密度为熟知的 $T^{00}=(\bm E^2+\bm B^2)/8\pi$；能流或动量密度为 $T^{i0}=-T_{i0}$ 即熟知的 Poynting 矢量 $(\bm E\times \bm B) / 4\pi$；动流密度或应力张量为 $-T^{ij}=(E^i E^j+B^i B^j)/4\pi-T^{00}\delta^{ij}$。代入 $\p_\mu F^{\mu\nu}=-4 \pi J^\nu$ 得
+$\p^\mu T_{\mu\nu}=-F_{\nu\lambda}J^\lambda$。
+4-Lorentz 力密度为 $\p_\mu\hat T^{\mu\nu} = \sum_n \dot p^\nu_n \delta_n = \sum_n q_n F^{\nu}{}_{\lambda}\dot x^\lambda_n \delta_n = F^{\mu}{}_{\lambda} J^\lambda$。
+因此总和 $T_{\mu\nu} + \hat T_{\mu\nu}$ 满足守恒方程。
 $g^{\mu\nu}$ 的运动方程为 $R_{\mu\nu}-\frac12 g_{\mu\nu} R=8\pi(T_{\mu\nu} + \hat T_{\mu\nu})$。守恒性为 $\cd_\mu\hat T^{\mu\nu}=F^\mu{}_{\lambda}J^\lambda=-\cd_\mu T^{\mu\nu}$。
 电荷质量呈 $\delta$ 分布，则电磁场 $T_{\mu\nu}$ 占主导，称为\textbf{Einstein-Maxwell 方程}。
 Lorenz 规范从局域惯性系出发变换为 $\cd^\mu A_\mu =0$，则引力耦合的 d'Alembert 方程为
@@ -2293,10 +2268,8 @@ Lorenz 规范从局域惯性系出发变换为 $\cd^\mu A_\mu =0$，则引力耦
 \end{align}
 其中 $\square_g=\cd^\mu\cd_\mu$ 是\textbf{Laplace-Beltrami 算子}。
 以上都是$g_{\mu\nu},F_{\mu\nu}$ 的耦合方程。
-同理得光线方程 $k^\mu\cd_\mu k^\nu=0, k_\mu k^\mu = 0$。
 
 %% 关于能量
-引力与电磁作用的重大区别就是荷。电磁作用涉及电荷，电磁场本身不带电荷，故 $A^\mu$ 的源只含 $J^\mu$ 而不包括 $A^\mu$ 自身；引力的荷是能动量，然而电磁场、引力场都携带，$h_{\mu\nu}$ 的源必须包含 $h_{\mu\nu}$ 自身的影响才能守恒。其根源是只有引力有等效原理，催生时空几何。
 
 可以看到以上弯曲时空中的电磁学方程，似乎都是将其平直情形做直接替换：
 \[
@@ -2308,13 +2281,22 @@ Lorenz 规范从局域惯性系出发变换为 $\cd^\mu A_\mu =0$，则引力耦
 或许有读者指出，具有曲率项的正确方程（如 $-4\pi J_\nu=\square_g A_\nu- R^\lambda{}_{\nu} A_\lambda$）也并不在局域惯性系中退回狭义相对论。对此，我们再次强调，一开始本书就给了最不易混淆的正确理解：将最小耦合应用于一开始的作用量上。因为作用量始终是广义不变的标量，不涉及坐标变换等麻烦的过程，最小耦合只是引入了适配体元 $\sqrt{-g}\d[4]{x}$。故其实并不需要用局域惯性系去讨论一个物理方程，而只需要讨论最原始的作用量。
 当然，并不一定要把等效原理、最小耦合奉为教条。若在量子理论中非要讨论诸如 $\cd_\mu(F^{\mu\nu}R)$ 的曲率项，可认为是适当地放弃等效原理，比如 \S\ref{sec:scalar}。但在经典理论的视角下，这些项的数量级太小，且目前实验精度无法达到，尤其是微弱的曲率，故等效原理仍被默认。总之，包括等效原理在内，最终都要接受实验的考验。
 
-\subsection{引力辐射}\label{sec:radiation}
+回顾一下。Lorenz 规范下无源线性波动方程 $\square A_\mu = 0$。通解为平面波\footnote{平面波意指同相位点之集 $\bm x$ 满足 $\bm p\cdot\bm x$ 为常数，则波前为平面。常考虑指数形式。}的 Fourier 积分。
+不失一般性，考虑简单平面波 $A_\mu = \Re{C_\mu \e^{\i\theta}}$，其中 $C_\mu\in\C$ 称\textbf{偏振矢}(polarization vector)。
+考虑常偏振 $\p_\mu C^\nu = 0$。
+由 $\square A_\mu = 0$ 得 $k^\mu k_\mu = 0,\p_\mu k^\mu=\square\theta=0$，其中 \textbf{4-波矢}为 $k^\mu = \p_\mu\theta$，取积分常数为零则 $\theta = kx = k^\mu x_\mu = -\omega t+\bm k\cdot\bm x \in \R$。
+记角频率 $\omega=k^0$，由 $k^2:=k^\mu k_\mu=0$ 得 $\omega=|\bm k|$，波长为 $\lambda = \frac{1}{\nu} = \frac{2\pi}{\omega}$。
+并且 $0=\p_\nu(k^\mu k_\mu) = 2k^\mu\p_\nu \p_\mu \theta =  2k^\mu\p_\mu \p_\nu \theta = 2k^\mu \p_\mu k_\nu$。
+因此 $k^\mu$ 走类光测地线，光是一种电磁波。
+常偏振、波矢的波称\textbf{单色平面波}。
+现实中的电磁波只能近似成为单色平面波。考虑 $A_\mu = \Re{C_\mu \e^{\i\theta}}$ 但 $\p_\mu C_\nu \ll \p_\mu\theta C_\nu$，也即 $C_\mu$ 缓变，$\theta$ 快变，则 $\square A_\mu \approx 0$ 仍然成立。此称\textbf{准单色平面波}，可看做一大群光子的叠加，每个光子具有近似相同的 $k^\mu,C_\mu$。
+光线虽不能定义固有时和质量，但由能动张量分析知，电磁波的 4-动量正比于 4-波矢。进一步，可借量子理论的 de Broglie 关系定义单个光子的 $p^\mu=\hbar k^\mu$。$\hbar = 1$ 单位制下 $p^\mu,k^\mu$ 不再区分。
+%% 
 
-考虑线性引力。
-欲把任意 $\bar h'_{\mu\nu}$ 带到谐和规范，只需选 $\square\epsilon_\nu=\p^\mu\bar h_{\mu\nu}$ 便可使 $\p^\mu\bar h'_{\mu\nu} = 0$。
-但 $\epsilon_\nu$ 解不唯一，谐和规范并未完全固定规范：若已经满足 $\p^\mu\bar h_{\mu\nu}=0$，在此基础上只要 $\square\epsilon_\nu=0$，新的扰动仍满足同一规范条件。此称\textbf{剩余}(residual)\textbf{规范自由性}。
+同理得光线方程 $k^\mu\cd_\mu k^\nu=0, k_\mu k^\mu = 0$。
+无迹性 $T^\mu{}_\mu=0$ 恒成立。可这样理解，若电磁场呈现为光子流体，这无非意味着固有质量为零。
+%%
 
-回忆一下。
 由 Lorenz 规范，$\p_\mu (C^\mu\e^{\i\theta}) = \i C^\mu\e^{\i\theta} k_\mu = 0$，则 $C^\mu,k^\mu$ 正交。此称\textbf{横向性条件}。$C^\mu$ 本有 4 个独立自由度，约束 $k_\mu C^\mu = 0$ 消耗了一个自由度，剩下 3 个。
 考虑规范变换 $A_\mu \to A_\mu + \p_\mu \Lambda$，总可选取 $\Lambda = -\frac{C^\mu k_\mu}{k^2}\e^{\i\theta}$ 来消去 $C^\mu$ 中与 $k^\mu$ 平行的分量（注意 $k^2=0$，但 $\frac{C^\mu k_\mu}{k^2}$ 是有限的）。
 此即\textbf{Coulomb 规范}，来进一步消除剩余自由性。
@@ -2331,6 +2313,12 @@ Lorenz 规范从局域惯性系出发变换为 $\cd^\mu A_\mu =0$，则引力耦
 注意 $\bm{\alpha},\bm{\beta}$ 是实数常矢量，且正交于 $\bm k$，从而 $\bm{E},\bm{B}$ 正交于 $\bm k$，因此是横波。
 可以看到 $\bm E,\bm B$ 的轨迹为椭圆。
 如果 $\bm{\alpha},\bm{\beta}$ 平行，波是平面偏振或线偏振的；如果 $\bm{\alpha} \cdot \bm{\alpha}=\bm{\beta} \cdot \bm{\beta},\bm{\alpha} \cdot \bm{\beta}=0$，波则是圆偏振的。
+
+\subsection{引力辐射}\label{sec:radiation}
+
+考虑线性引力。
+欲把任意 $\bar h'_{\mu\nu}$ 带到谐和规范，只需选 $\square\epsilon_\nu=\p^\mu\bar h_{\mu\nu}$ 便可使 $\p^\mu\bar h'_{\mu\nu} = 0$。
+但 $\epsilon_\nu$ 解不唯一，谐和规范并未完全固定规范：若已经满足 $\p^\mu\bar h_{\mu\nu}=0$，在此基础上只要 $\square\epsilon_\nu=0$，新的扰动仍满足同一规范条件。此称\textbf{剩余}(residual)\textbf{规范自由性}。
 
 真空弱场扰动满足波动方程，现在把这件事解释为\textbf{辐射}(radiation)。取远离源的真空区域 $\square\bar h_{\mu\nu}=0$，沿用谐和规范 $\p^\mu\bar h_{\mu\nu}=0$。
 考虑平面波 $\bar h_{\mu\nu}=\Re\{H_{\mu\nu}\e^{\i kx}\}$，其中\textbf{偏振张量} $H_{\mu\nu}$ 为常数对称张量。代入波动方程得 $k^\mu k_\mu=0$，故 $k^\mu$ 是类光波矢；代入谐和规范得 $k^\mu H_{\mu\nu}=0$。
@@ -2544,7 +2532,11 @@ $\omega^2/\pi^2$ 是两种螺旋度的相空间因子，指数是上能级相对
        +\frac{\kappa_g^2}{8}\left(\tau^2-2\gamma_{\rho\sigma}\gamma^{\rho\sigma}\right)
        +O(\kappa_g^3),
 \]
-其中 $\tau:=\eta^{\mu\nu}\gamma_{\mu\nu}$ 是迹。按照弱场曲率展开，亦有 $R=\kappa_gR^{(1)}[\gamma]+\kappa_g^2R^{(2)}[\gamma,\gamma]+\kappa_g^3R^{(3)}[\gamma,\gamma,\gamma]+\cdots$。因此 Einstein-Hilbert 作用量被积函数逐阶成为
+其中 $\tau:=\eta^{\mu\nu}\gamma_{\mu\nu}$ 是迹。按照弱场曲率展开，亦有 
+\[
+R=\kappa_gR^{(1)}[\gamma]+\kappa_g^2R^{(2)}[\gamma,\gamma]+\kappa_g^3R^{(3)}[\gamma,\gamma,\gamma]+\cdots.
+\]
+因此 Einstein-Hilbert 作用量被积函数逐阶成为
 \begin{align*}
     \mathscr L_{\mathrm{EH}}:=\frac{2}{\kappa_g^2}\sqrt{-g}R
     ={}&\frac{2}{\kappa_g}R^{(1)}
@@ -2599,7 +2591,18 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 %\endinput
 
 \subsection{渐近平直时空}\label{sec:AF}
-%共性变换
+
+%% 渐近平直性与渐近惯性系简介（承接前文 1316–1344 行）“度规分量的渐近行为版本”
+
+渐近平直性除了借度规分量的渐近行为描述，还可借共形几何描述时空的无穷远结构。
+若 $\omega\in C^\infty(M)$ 处处为正，以 $\widehat g_{\mu\nu}=\omega^2g_{\mu\nu}$ 替换 $g_{\mu\nu}$，称为\textbf{Weyl 变换}(Weyl transformation)或\textbf{共形变换}。正因子不改变切矢的因果类型，故光锥、因果关系以及类光测地线去掉参数后的轨迹均不变；但长度、曲率和仿射参数一般改变，测地完备性因而不是共形不变量。
+
+若物理时空 $(M,g)$ 可视为带边界流形 $\widetilde M$ 的内部，并存在 $\Omega\in C^\infty(\widetilde M)$，使 $\widetilde g=\Omega^2g$ 在 $M$ 上成立、$\Omega>0$，而 $\widetilde g$ 光滑且非退化地延伸到所添边界 $\mathscr I$，其上 $\Omega=0$、$\d\Omega\ne0$，则称 $(\widetilde M,\widetilde g,\Omega)$ 是 $(M,g)$ 的\textbf{Penrose 共形完备化}(conformal completion)。在 $\mathscr I$ 上缩放已不可逆；正则延伸的是非物理度规 $\widetilde g$，新增边界也不属于物理时空。若 $\widetilde M$ 可取为紧致流形，这一构造也称\textbf{共形紧化}(conformal compactification)。
+在渐近平直时空的正则共形完备化中，逃向所选渐近平直端的未来类光测地线，其理想未来端点组成\textbf{未来类光无穷远}(future null infinity) $\mathscr I^+$。它满足 $\widetilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$，故是 $\widetilde M$ 的类光边界，而非 $M$ 中的有限远处。$\mathscr I^+$ 接收出射光线与辐射，不应同未来类时无穷远 $i^+$ 混同，后者代表无限延伸类时世界线的理想终点。图示可见 \S\ref{sec:penrose-diagram}。
+
+% 以下是草稿
+
+%% 引力能量的不可定域性与全局定义。
 
 引力能量 non-localizability 应当区分两个层次：
 - 引力能量不可局域化：等效原理排除了仅由度规及其一阶导数构造的非零引力场能动张量。Landau–Lifshitz 赝张量的逐点取值依赖坐标系。这一点现在已经论证完毕。
@@ -2608,6 +2611,8 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 严格来说，non-localizability 译为「不可定域性」比「非定域性」更准确，因为这里并非说引力具有非局域相互作用，而是说其能量无法像通常物质场的能量那样被赋予普适、协变的逐点密度。
 
 这样的编排也形成了很自然的理论递进：等效原理否定局域能量张量，赝张量恢复偏导守恒律，渐近结构赋予全局能动量以物理意义。
+
+%% ADM、Bondi 能动量及其守恒或平衡关系（后续补充）。
 
 \subsection{正则表述}\label{sec:Hamilton}
 
@@ -3348,11 +3353,7 @@ $D^+(A)$ 只包含由 $A$ 上初值决定的未来区域，其可预言性的未
 弱形式保护远方观者，强形式保护全局决定论。
 这些猜想尚不是对所有物质模型都成立的普适定理，其准确陈述还依赖“一般性”、渐近条件以及允许延拓的可微阶数。某些高度对称或精细调节的初始数据确实能产生裸奇性，但这未必反驳强调一般初始数据的版本。
 
-上述“无穷远”借共形几何精确定义如下。若 $\omega\in C^\infty(M)$ 处处为正，以 $\widehat g_{\mu\nu}=\omega^2g_{\mu\nu}$ 替换 $g_{\mu\nu}$，称为\textbf{Weyl 变换}(Weyl transformation)或\textbf{共形变换}。正因子不改变切矢的因果类型，故光锥、因果关系以及类光测地线去掉参数后的轨迹均不变；但长度、曲率和仿射参数一般改变，测地完备性因而不是共形不变量。
-
-若物理时空 $(M,g)$ 可视为带边界流形 $\widetilde M$ 的内部，并存在 $\Omega\in C^\infty(\widetilde M)$，使 $\widetilde g=\Omega^2g$ 在 $M$ 上成立、$\Omega>0$，而 $\widetilde g$ 光滑且非退化地延伸到所添边界 $\mathscr I$，其上 $\Omega=0$、$\d\Omega\ne0$，则称 $(\widetilde M,\widetilde g,\Omega)$ 是 $(M,g)$ 的\textbf{Penrose 共形完备化}(conformal completion)。在 $\mathscr I$ 上缩放已不可逆；正则延伸的是非物理度规 $\widetilde g$，新增边界也不属于物理时空。若 $\widetilde M$ 可取为紧致流形，这一构造也称\textbf{共形紧化}(conformal compactification)。
-在渐近平直时空的正则共形完备化中，逃向所选渐近平直端的未来类光测地线，其理想未来端点组成\textbf{未来类光无穷远}(future null infinity) $\mathscr I^+$。它满足 $\widetilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$，故是 $\widetilde M$ 的类光边界，而非 $M$ 中的有限远处。$\mathscr I^+$ 接收出射光线与辐射，不应同未来类时无穷远 $i^+$ 混同，后者代表无限延伸类时世界线的理想终点。图示可见 \S\ref{sec:penrose-diagram}。
-
+借助 \S\ref{sec:AF} 所定义的未来类光无穷远，可以严格定义黑洞区域及其事件视界。
 相对于选定的 $\mathscr I^+$，记可向该无穷远发送信号的区域为\footnote{对通常正则、未来完整的 $\mathscr I^+$，也可用 $J^-_{\widetilde M}(\mathscr I^+)\cap M$；许多文献遂简写为 $J^-(\mathscr I^+)$。} $\mathcal V^+:=I^-_{\widetilde M}(\mathscr I^+)\cap M$，则\textbf{黑洞区域}(black-hole region)及其\textbf{未来黑洞视界}，也就是\textbf{未来事件视界}(future event horizon)，定义为 $\mathcal B:=M\backslash\mathcal V^+$ 和 $\mathcal H^+:=\p_M\mathcal B=\p_M\mathcal V^+$。这里因果过去在共形完备化中计算，边界却在物理时空中取。于是 $p\in\mathcal B$ 意味着从 $p$ 发出的任何未来因果信号都不能抵达所选 $\mathscr I^+$，并且 $J^+(\mathcal B)\subset\mathcal B$。
 形象地说，$\mathscr I^+$ 代表远方观者，它看不到的区域就是黑洞区域，故弱宇宙监督就是限制奇点在视界内而外部观者看不见。
 
