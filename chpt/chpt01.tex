@@ -2607,45 +2607,106 @@ Penrose 的思想是进一步用一个趋于无穷远时趋于零的因子缩放
 若 $M$ 上光滑函数 $\omega$ 处处为正，以 $\widehat g_{\mu\nu}=\omega^2g_{\mu\nu}$ 替换 $g_{\mu\nu}$，称为\textbf{Weyl 变换}或\textbf{共形变换}。正因子不改变切矢的因果类型，故光锥、因果关系以及类光测地线去掉参数后的轨迹均不变；但长度、曲率和仿射参数一般改变，测地完备性因而不是共形不变量。
 共形等价的度规具有相同的因果结构，这一等价类所确定的几何结构称为\textbf{共形结构}(conformal structure)。
 
-若物理时空 $(M,g)$ 可视为带边界流形 $\widetilde M$ 的内部，并存在 $\widetilde M$ 上光滑函数 $\Omega$，使 $\widetilde g=\Omega^2g$ 在 $M$ 上成立、$\Omega>0$，而 $\widetilde g$ 光滑且非退化地延伸到所添边界 $\mathscr I$，其上 $\Omega=0$、$\d\Omega\ne0$，则称 $(\widetilde M,\widetilde g,\Omega)$ 是 $(M,g)$ 的\textbf{Penrose 共形完备化}(conformal completion)。在 $\mathscr I$ 上缩放已不可逆；正则延伸的是非物理度规 $\widetilde g$，新增边界也不属于物理时空。
+若物理时空 $(M,g)$ 可视为带边界流形 $\widetilde M$ 的内部，并存在 $\widetilde M$ 上光滑函数 $\Omega$，使 $\tilde g=\Omega^2g$ 在 $M$ 上成立、$\Omega>0$，而 $\tilde g$ 光滑且非退化地延伸到所添边界 $\mathscr I$，其上 $\Omega=0$、$\d\Omega\ne0$，则称 $(\widetilde M,\tilde g,\Omega)$ 是 $(M,g)$ 的\textbf{Penrose 共形完备化}(conformal completion)。在 $\mathscr I$ 上缩放已不可逆；正则延伸的是非物理度规 $\tilde g$，新增边界也不属于物理时空。
 综上，共形完备化改变度规而保持因果结构，将无穷远纳入非物理流形的边界以研究渐近结构。
 若 $\widetilde M$ 可取为紧致流形，这一构造也称\textbf{共形紧化}(compactification)。
 
 设曲线 $\gamma:I\to M$，记 $a:=\inf I,b:=\sup I$。若 $p\in M$ 满足 $\lim_{t\to b^-}\gamma(t)=p$，即对 $p$ 的任意开邻域，曲线尾段均落在其中，则称 $p$ 为曲线的端点，而不只是聚点。另一端点同理。若因果线的参数沿未来方向递增，则分别称为\textbf{未来端点}(future endpoint)和\textbf{过去端点}(past endpoint)。由流形的拓扑性质，曲线两端的端点若存在则各自唯一。
 端点未必在线上，甚至曲线在 $M$ 中没有端点，却在扩充流形 $\widetilde M$ 中有端点，这正是共形完备化描述无穷远的思想。
-
-在渐近平直时空的正则共形完备化中，逃向所选渐近平直端的未来类光测地线，其理想未来端点组成\textbf{未来类光无穷远}(future null infinity) $\mathscr I^+$。它满足 $\widetilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$，故是 $\widetilde M$ 的类光边界，而非 $M$ 中的有限远处。$\mathscr I^+$ 接收出射光线与辐射，不应同未来类时无穷远 $i^+$ 混同，后者代表无限延伸类时世界线的理想终点。图示可见 \S\ref{sec:penrose-diagram}。
-
-对于渐近平直时空，依趋向无穷远的方式，可区分不同的无穷远结构：
+在渐近平直时空的共形完备化中，依曲线趋向无穷远的方式，区分如下无穷远结构（以下均相对于所选渐近平直端而言）：
 \begin{itemize}
-    \item \textbf{类光无穷远}(null infinity) $\mathscr I^\pm$：逃向无穷远的类光测地线的理想端点，分未来和过去。其上 $\widetilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$，故 $\mathscr I^\pm$ 是非物理时空的类光超曲面，分别对应出射和入射辐射。
-    \item \textbf{类时无穷远}(timelike infinity) $i^\pm$：趋向无限未来和无限过去的类时测地线的理想端点。
-    \item \textbf{空间无穷远}(spatial infinity) $i^0$：沿空间方向逃向无穷远的类空测地线的理想端点。
+    \item \textbf{类光无穷远} $\mathscr I^\pm$：逃向无穷远的类光测地线的未来、过去端点之集。$\tilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$ 于其上，故为非物理时空的类光超曲面，分别对应出射、入射辐射。
+    \item \textbf{类时无穷远} $i^\pm$：趋向无限未来、无限过去的类时测地线的理想端点。
+    \item \textbf{空间无穷远} $i^0$：沿空间方向逃向无穷远的类空测地线的理想端点。
 \end{itemize}
-在闵氏时空的共形紧化中，$\mathscr I^\pm$ 为三维超曲面，而 $i^\pm,i^0$ 各为一点。后者同样满足 $\Omega=0$，但 $\d\Omega=0$，故不属于上述正则边界 $\mathscr I$。一般渐近平直时空在这些点处未必具有良好的共形延伸。图示可见 \S\ref{sec:penrose-diagram}。
+在闵氏时空的共形紧化中，$\mathscr I^\pm$ 各为三维类光超曲面，$i^\pm,i^0$ 各为一点。后面三点同样满足 $\Omega=0$，但 $\d\Omega=0$，故并不满足此前所要求的正则边界条件。一般渐近平直时空在这些点处未必能作正则共形延伸。图示见 \S\ref{sec:penrose-diagram}。
 
-共形完备化并不唯一：任取在 $\widetilde M$ 上光滑且处处为正的 $\omega$，以 $\Omega'=\omega\Omega$ 和 $\widetilde g'=\omega^2\widetilde g$ 替换原共形因子及非物理度规，仍满足上述条件，且 $\mathscr I$ 不变。这是非物理度规的共形规范自由，并不改变物理度规 $g$。
+共形完备化并不唯一：任取在 $\widetilde M$ 上光滑且处处为正的 $\omega$，以 $\Omega'=\omega\Omega$ 和 $\tilde g'=\omega^2\tilde g$ 替换原共形因子及非物理度规，仍满足上述条件，且 $\mathscr I$ 不变。这是非物理度规的共形规范自由，并不改变物理度规 $g$。
 
-% 以下是草稿
+共形完备化本身尚不足以保证渐近平直性，比如 dS 时空（见 \S\ref{sec:dS-AdS}）也允许共形完备化。Ashtekar 对渐近平直性的定义区分两种情形：
+\begin{itemize}
+    \item \textbf{类光渐近平直性}：除上述共形完备化条件外，要求 $\mathscr I^\pm$ 各同胚于 $S^2\times\R$，且物理度规满足 Einstein 方程，$\Omega^{-2}T_{\mu\nu}$ 在 $\mathscr I^\pm$ 上具有光滑极限。由此可推出 $\widetilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$，即边界的类光性是场方程的结果，而非额外假设。
+    \item \textbf{空间渐近平直性}：Ashtekar 和 Hansen 要求存在共形完备化，使 $i^0$ 与 $M$ 中所有点类空相隔，物理度规在 $i^0$ 附近满足真空 Einstein 方程，且在 $i^0$ 处
+    \[
+        \Omega=0,\quad \p_\mu\Omega=0,\quad
+        \widetilde\nabla_\mu\widetilde\nabla_\nu\Omega=2\widetilde g_{\mu\nu}.
+    \]
+    这里 $\Omega,\widetilde g$ 在 $i^0$ 以外至少为 $C^3$，$\Omega$ 在 $i^0$ 处二阶可微，而 $\widetilde g$ 仅要求为 $C^{>0}$，即度规连续，且在适当坐标中克氏符沿类空方向具有依赖于方向的正则极限。
+\end{itemize}
+前者使共形因子具有类似 $1/r$ 的渐近行为，后者则类似 $1/r^2$。值得注意的是，空间无穷远处对度规正则性的限制不能过强：若要求 $\widetilde g$ 在 $i^0$ 处为 $C^1$，反而会使 ADM 质量为零，因为质量的信息恰恰蕴含在联络的方向依赖性中。
 
-%% 然后进一步引入 Ashtekar 的类光渐近平直性定义，以及 Ashtekar–Hansen 的空间渐近平直性定义。
+在 \S\ref{sec:gauge} 已论证引力能量的不可定域性。
+但 Landau-Lifshitz 的边界积分形式显示，一区域的总能动量可完全由其边界处的度规及一阶导数确定，而不必逐点赋予内部时空能动量密度。这启发了引力能量的\textbf{准局域性}(quasi-locality)，即将能动量赋予有限区域，借其边界的几何资料定义。当然，上述边界积分一般仍依赖坐标选取，尚不构成良好的准局域能动量定义。
+但若时空渐近平直，则无穷远处有了额外的几何结构，限制了渐近坐标系的选取，使赝张量的积分得以具有不依赖内部坐标选取的物理意义。尽管引力能动量不可逐点协变地定义，孤立系统的总能动量却可良好定义，且在渐近惯性系间按 Lorentz 矢量变换。依积分所趋向的无穷远不同，有两种定义。%% 注意，准局域能量并不是获得 ADM、Bondi 能动量所必需的中间数学步骤，而是由边界积分形式启发的另一类几何定义。因此这里点明思想即可，不必展开 Hawking、Brown–York、Wang–Yau 等准局域质量的具体构造。
 
-%% 引力能量的不可定域性与全局定义。
-%% 这一小节不应该再论证为什么引力能量不可定域，而应该解决不可定域的引力能量如何借助渐近结构获得良好的全局定义。
+\begin{itemize}
+    \item \textbf{ADM 能动量}：在空间无穷远定义。取渐近平直的类空超曲面 $\Sigma$，在渐近惯性系中，前述 Landau-Lifshitz 边界积分给出
+    \eq{
+        P_{\rm ADM}^\nu
+        =\frac{1}{2\kappa}\lim_{r\to\infty}
+        \int_{S_r}\mathcal H^{0i\nu\beta}{}_{,\beta}\d S_i.
+    }
+    特别地，能量可完全由 $\Sigma$ 的诱导度规 $h_{ij}$ 给出：
+    \eq{
+        E_{\rm ADM}
+        =\frac{1}{2\kappa}\lim_{r\to\infty}
+        \int_{S_r}(h_{ij,j}-h_{jj,i})\d S_i.
+    }
+    在适当渐近条件下，积分不依赖内部坐标的选取，且在渐近 Lorentz 变换下按 4-矢量变换。ADM 能动量包括物质、引力场及尚未逃至类光无穷远的辐射的全部贡献，故为守恒量。
 
-引力能量 non-localizability 应当区分两个层次：
-- 引力能量不可局域化：等效原理排除了仅由度规及其一阶导数构造的非零引力场能动张量。Landau–Lifshitz 赝张量的逐点取值依赖坐标系。这一点现在已经论证完毕。
-- 引力能量的全局定义：在何种条件下，赝张量的积分能够给出不依赖任意坐标选择、具有明确物理意义的能动量。这才是渐近平直时空需要解决的问题。
-此外，Landau–Lifshitz 的边界积分形式已经初步揭示了引力能量的准局域性（quasi-locality），但还不能将该积分直接视为坐标无关的准局域能量。
-严格来说，non-localizability 译为「不可定域性」比「非定域性」更准确，因为这里并非说引力具有非局域相互作用，而是说其能量无法像通常物质场的能量那样被赋予普适、协变的逐点密度。
-这样的编排也形成了很自然的理论递进：等效原理否定局域能量张量，赝张量恢复偏导守恒律，渐近结构赋予全局能动量以物理意义。
-%% 这些关于引力能量不可定域性的草稿，也可以大幅压缩，因为 sec:gauge 已经完成了大部分论证。
-%% 这样才能保持整章一贯的知识递进，而不形成循环叙述。
+    \item \textbf{Bondi 能动量}：在未来类光无穷远定义。考虑适配出射类光超曲面的推迟时间 $u$，在 $\mathscr I^+$ 附近取 Bondi 坐标 $(u,r,x^A)$，其中 $r$ 为面积半径，$x^A$ 为球面坐标。度规的渐近展开含
+    \[
+        g_{uu}=-1+\frac{2m(u,x^A)}{r}+O(r^{-2}),\qquad
+        g_{AB}=r^2q_{AB}+rC_{AB}+O(1),
+    \]
+    其中 $q_{AB}$ 为单位球面度规，$q^{AB}C_{AB}=0$。$m$ 称为 Bondi 质量面密度(mass aspect)，而 $N_{AB}:=\p_u C_{AB}$ 称为 \textbf{Bondi 新闻张量}(news tensor)，描述引力辐射。
+    在 $\mathscr I^+$ 的截面 $u=\text{常数}$ 上定义
+    \eq{
+        P_{\rm B}^\mu(u)
+        :=\frac{1}{4\pi}\int_{S^2}m(u,x^A)(1,\bm n)^\mu\d\Omega,
+    }
+    其中 $\bm n$ 为单位球面的径向单位矢量。
+    Einstein 方程给出质量面密度的演化方程
+    \[
+        \p_u m=\frac14 D_AD_BN^{AB}
+        -\frac18 N_{AB}N^{AB}
+        -4\pi\lim_{r\to\infty}r^2T_{uu},
+    \]
+    其中 $D_A$ 为 $q_{AB}$ 的协变导数。故在球面上积分得到 \textbf{Bondi 能量损失公式}
+    \eq{
+        \dv{E_{\rm B}}{u}
+        =-\int_{S^2}\left(
+        \frac{1}{32\pi}N_{AB}N^{AB}
+        +\lim_{r\to\infty}r^2T_{uu}
+        \right)\d\Omega.
+    }
+    可见即使没有物质逃向无穷远，引力辐射也能导致孤立系统的 Bondi 能量减少。
+\end{itemize}
 
-%% ADM、Bondi 能动量及其守恒或平衡关系（后续补充）:
-%% 空间无穷远与 ADM 能动量。
-%% 类光无穷远与 Bondi 能动量、辐射平衡律。
-%% 渐近对称性与 BMS 群。
+二者的区别在于趋向无穷远的方式不同。在渐近惯性系中，取定时间而使 $r\to\infty$ 是趋向空间无穷远；取定推迟时间而使 $r\to\infty$ 则是趋向未来类光无穷远。
+在适当的匹配条件下，
+\[
+    P_{\rm ADM}^\mu=\lim_{u\to-\infty}P_{\rm B}^\mu(u).
+\]
+故 ADM 能动量与某一时刻 Bondi 能动量之差，恰是此前逃向类光无穷远的辐射所携带的能动量。前者满足守恒律，后者满足平衡律。
+
+此前的 Poincare 对称性是平直时空的等度规对称性。对于渐近平直时空，虽一般无此等度规对称性，却可讨论保持无穷远几何结构的\textbf{渐近对称性}(asymptotic symmetry)。
+类光无穷远的渐近对称群称为 \textbf{Bondi-Metzner-Sachs(BMS) 群}。除 Lorentz 变换外，它还允许依赖于角度的推迟时间平移
+\[
+    u\to u+f(x^A),
+\]
+称为\textbf{超平移}(supertranslation)。普通时空平移仅对应 $f$ 的 $l=0,1$ 球谐分量，故 BMS 群比 Poincare 群更大，是无穷维群。Bondi 能动量便是与其中普通平移对称性相应的荷。
+
+\textbf{正能量定理}(positive energy theorem)，也称\textbf{正质量定理}(positive mass theorem)，排除了从物理初值产生负总质量的可能。考虑四维、$\Lambda=0$ 的情形，并取 \S\ref{sec:Hamilton} 中满足约束方程的初始资料 $(\Sigma,h_{ij},K_{ij})$。设 $(\Sigma,h)$ 完备、无边界且渐近平直；在任一渐近平直端的渐近 Cartesian 坐标中，例如有 $h_{ij}=\delta_{ij}+O(r^{-1})$、$\p_kh_{ij}=O(r^{-2})$ 及 $K_{ij}=O(r^{-2})$，并有足够的进一步衰减使下述极限存在。记 $\rho:=T_{\mu\nu}n^\mu n^\nu$、$j_i:=-T_{\mu\nu}n^\mu V_i^\nu$，并要求 $\rho,j_i$ 可积且满足初值形式的主能量条件 $\rho\geqslant\sqrt{h^{ij}j_i j_j}$。
+
+取 $G=1$。若 $S_r$ 是该端的大坐标球，$s^i$、$\d S_0$ 分别是相对于渐近背景 $\delta_{ij}$ 的外单位法矢和面积元，则 ADM 能量与动量为\footnote{第二式的号数适配本文 $K_{ij}=h_i{}^\mu h_j{}^\nu\nabla_\mu n_\nu$ 的约定；若反号定义外曲率，其被积式也整体反号。}
+\begin{align*}
+    E_{\rm ADM}&:=\frac{1}{16\pi}\lim_{r\to\infty}\int_{S_r}(\p_jh_{ij}-\p_ih_{jj})s^i\d S_0,\\
+    P_i^{\rm ADM}&:=\frac{1}{8\pi}\lim_{r\to\infty}\int_{S_r}(Kh_{ij}-K_{ij})s^j\d S_0,\qquad K:=h^{ij}K_{ij}.
+\end{align*}
+正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自闵氏时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
+
+这一定理是整体结论：ADM 能量由无穷远的边界项给出，并非局域物质能量密度的简单积分。负质量 Schwarzschild 度规仍然渐近平直，且其 ADM 能量确为参数 $M<0$；它不与定理矛盾，因为裸露的 $r=0$ 类时奇性使相应空间切片不完备，也不存在满足上述条件的正则 Cauchy 初值面。故它不能由满足主能量条件的完整、正则渐近平直初始资料演化而来。
 
 
 \subsection{正则表述}\label{sec:Hamilton}
@@ -3386,22 +3447,9 @@ $D^+(A)$ 只包含由 $A$ 上初值决定的未来区域，其可预言性的未
 
 严格说，奇性本身不是 $M$ 中的点，故“奇性位于黑洞区域外”只是一种简写。所谓裸奇性，是指任意接近某个不完备端点的正则事件仍能向 $\mathscr I^+$ 发出信号。Christodoulou 在球对称 Einstein-标量场中构造的精细调节裸奇性解，正说明宇宙监督陈述中的“一般性”不可省略。
 
-\subsection{正能量定理}
-
-\textbf{正能量定理}(positive energy theorem)，也称\textbf{正质量定理}(positive mass theorem)，排除了从物理初值产生负总质量的可能。考虑四维、$\Lambda=0$ 的情形，并取 \S\ref{sec:Hamilton} 中满足约束方程的初始资料 $(\Sigma,h_{ij},K_{ij})$。设 $(\Sigma,h)$ 完备、无边界且渐近平直；在任一渐近平直端的渐近 Cartesian 坐标中，例如有 $h_{ij}=\delta_{ij}+O(r^{-1})$、$\p_kh_{ij}=O(r^{-2})$ 及 $K_{ij}=O(r^{-2})$，并有足够的进一步衰减使下述极限存在。记 $\rho:=T_{\mu\nu}n^\mu n^\nu$、$j_i:=-T_{\mu\nu}n^\mu V_i^\nu$，并要求 $\rho,j_i$ 可积且满足初值形式的主能量条件 $\rho\geqslant\sqrt{h^{ij}j_i j_j}$。
-
-取 $G=1$。若 $S_r$ 是该端的大坐标球，$s^i$、$\d S_0$ 分别是相对于渐近背景 $\delta_{ij}$ 的外单位法矢和面积元，则 ADM 能量与动量为\footnote{第二式的号数适配本文 $K_{ij}=h_i{}^\mu h_j{}^\nu\nabla_\mu n_\nu$ 的约定；若反号定义外曲率，其被积式也整体反号。}
-\begin{align*}
-    E_{\rm ADM}&:=\frac{1}{16\pi}\lim_{r\to\infty}\int_{S_r}(\p_jh_{ij}-\p_ih_{jj})s^i\d S_0,\\
-    P_i^{\rm ADM}&:=\frac{1}{8\pi}\lim_{r\to\infty}\int_{S_r}(Kh_{ij}-K_{ij})s^j\d S_0,\qquad K:=h^{ij}K_{ij}.
-\end{align*}
-正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自闵氏时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
-
-这一定理是整体结论：ADM 能量由无穷远的边界项给出，并非局域物质能量密度的简单积分。负质量 Schwarzschild 度规仍然渐近平直，且其 ADM 能量确为参数 $M<0$；它不与定理矛盾，因为裸露的 $r=0$ 类时奇性使相应空间切片不完备，也不存在满足上述条件的正则 Cauchy 初值面。故它不能由满足主能量条件的完整、正则渐近平直初始资料演化而来。
-
 \subsection{黑洞面积定理}
 
-下面采用面积定理的标准经典假设：渐近平直端具有正则、未来完整的 $\mathscr I^+$，其外部区域满足\textbf{强渐近可预言性}(strong asymptotic predictability)\footnote{一种标准表述是：存在开集 $\widetilde U\subset\widetilde M$，使 $(\widetilde U,\widetilde g)$ 整体双曲，且 $\overline{J^-_{\widetilde M}(\mathscr I^+)\cap M}\subset\widetilde U$。“强”修饰渐近可预言性，并非强宇宙监督；无穷远类光线具有无界物理仿射参数则来自 $\mathscr I^+$ 的未来完整性。}，并且 Einstein 方程和类光能量条件成立。为作下述微分证明，先假设相关视界段分片 $C^2$、截面紧致；低正则情形最后说明。若类空 Cauchy 面 $\Sigma_2$ 位于 $\Sigma_1$ 的未来，记 $W_a:=\Sigma_a\cap\mathcal H^+$、$A_a:=\operatorname{Area}(W_a)$，则 Hawking \textbf{面积定理}(area theorem)断言
+下面采用面积定理的标准经典假设：渐近平直端具有正则、未来完整的 $\mathscr I^+$，其外部区域满足\textbf{强渐近可预言性}(strong asymptotic predictability)\footnote{一种标准表述是：存在开集 $\widetilde U\subset\widetilde M$，使 $(\widetilde U,\tilde g)$ 整体双曲，且 $\overline{J^-_{\widetilde M}(\mathscr I^+)\cap M}\subset\widetilde U$。“强”修饰渐近可预言性，并非强宇宙监督；无穷远类光线具有无界物理仿射参数则来自 $\mathscr I^+$ 的未来完整性。}，并且 Einstein 方程和类光能量条件成立。为作下述微分证明，先假设相关视界段分片 $C^2$、截面紧致；低正则情形最后说明。若类空 Cauchy 面 $\Sigma_2$ 位于 $\Sigma_1$ 的未来，记 $W_a:=\Sigma_a\cap\mathcal H^+$、$A_a:=\operatorname{Area}(W_a)$，则 Hawking \textbf{面积定理}(area theorem)断言
 \begin{equation}\label{eq:hawking-area-theorem}
     A_2\geqslant A_1
 \end{equation}
