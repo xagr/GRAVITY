@@ -623,6 +623,7 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
 \end{center}
 将质点系推广为流体表述就能将语言统一为场论。
 考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速为 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，时间分量为 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}$，其中点表示对坐标时间 $t=x^0$ 求导。
+以下选取坐标时间 $t=x^0$ 沿所考察的粒子世界线严格递增，因而可以用 $t$ 参数化世界线。
 注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时。时间坐标基记 $T=\p_{t}$，要求其为未来指向类时矢量。由归一性知
 \eq{
 Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\delta^\mu_0}{\sqrt{-g_{00}}},\quad Z_\mu \xlongequal{\{x\}} \frac{g_{\mu0}}{\sqrt{-g_{00}}},
@@ -1534,34 +1535,36 @@ $\d s^2=0$ 即 $t=\pm\left(r+2M\ln|r-2M|\right)+C$。
 
 \subsection{流体力学}
 
-连续介质模型包括如岩石的刚性(rigid)物质，即固体(solid)，亦包括如气体、液体的可流物质，即流体。考察任意微小界面，两侧的流体微元可互相挤压、拉伸，固体若欲保持坚硬，不能有沿界面方向的相对滑动。流体中，阻碍滑动的切应力远小于垂直于界面的正应力。相对论宇观下，正应力显著大到连固体也会流动，便难有固体与流体之别，都统一在流体描述下。
+连续介质模型包括如岩石等具有一定刚性(rigidity)的固体(solid)，亦包括如气体、液体等可流动的物质，即流体(fluid)。任意微小界面两侧的流体微元可互相挤压、拉伸或沿界面方向相对滑动，前两者对应垂直于界面的正应力，后者在有黏性时受到剪切应力的阻碍。
+固体能在静态下承受剪切应力而维持一定形变，普通流体则会在持续剪切应力作用下不断形变。甚至在许多物理情景下，比如黏性较弱的流动，切应力远小于正应力。
+宇观尺度下，当剪切强度相对于所考察的应力尺度可忽略时，比如引力产生的应力远大于物质所能维持的静态剪切应力，即使是固体也可能发生塑性流动或长期蠕变，若剪切应力对所考察的宏观动力学影响可忽略，也可近似为流体，便可统一采用流体描述。
 流体描述是大量粒子离散系统的连续极限，对微观量进行系综平均或粗粒化，就得到宏观量。常用对称能动张量 $T^{\mu\nu}$、\textbf{粒子数流}(flux) $N^\mu$、Euler 4-速 $U^\mu$。先不具体定义，看作三种任意对象，仅要求 $T^{\mu\nu}$ 对称、$U^\mu$ 归一。
 $N^\mu$ 沿 $U^\mu$ 分解为 $N^\mu=n U^\mu + \bm N^\mu$，$n=-N^\nu U_\nu$ 是\textbf{共动数密度}，$\bm N^\mu=h^\mu{}_\nu N^\nu$ 称\textbf{扩散流}。
 无论微观动理如何，宏观能动张量总可沿宏观运动分解。按推导 \eqref{eq:projection} 的办法，或直接由最小耦合，可知投影映射仍为 $\delta^\mu_\nu + U^\mu U_\nu$，故任意对称张量分解为（考虑弯曲时空）
 \eq{
 T^{\mu\nu}=\varepsilon U^\mu U^\nu+2U^{(\mu}q^{\nu)}+ph^{\mu\nu}+\Pi^{\mu\nu},\quad h^{\mu\nu} = g^{\mu\nu} + U^\mu U^\nu.
 }
-其中 $\varepsilon= (-U_\alpha)(-U_\beta)T^{\alpha\beta} = T^{\mu\nu}U_\mu U_\nu$ 就是\textbf{共动能量密度}；$q^\nu=-U_\alpha h^\nu{}_{\beta}T^{\alpha\beta}$ 就是固有能流密度或热流；剩下 $P^{\mu\nu}=h^\mu{}_{\alpha}h^\nu{}_{\beta}T^{\alpha\beta}$ 是空间张量（任意指标与 $U^\mu$ 缩并为零），而三维对称张量总可迹分解 $ph^{\mu\nu}+\Pi^{\mu\nu}$，后者是无迹部分 $\pi^\mu{}_\mu=0$。
+其中 $\varepsilon= (-U_\alpha)(-U_\beta)T^{\alpha\beta} = T^{\mu\nu}U_\mu U_\nu$ 就是\textbf{共动能量密度}；$q^\nu=-U_\alpha h^\nu{}_{\beta}T^{\alpha\beta}$ 就是固有能流密度或热流；剩下 $P^{\mu\nu}=h^\mu{}_{\alpha}h^\nu{}_{\beta}T^{\alpha\beta}$ 是空间张量（任意指标与 $U^\mu$ 缩并为零），而三维对称张量总可迹分解 $ph^{\mu\nu}+\Pi^{\mu\nu}$，后者是无迹部分 $\Pi^\mu{}_\mu=0$。
 而 $h_{\mu\nu}T^{\mu\nu}=h_{\mu\nu}P^{\mu\nu}=P^\mu{}_\mu=3p$，故 $p=\frac13h_{\mu\nu}T^{\mu\nu}$。
-逐点局域共动正交系中 $\tilde U^\mu=\delta^\mu_0$，则 $\tilde N^0=n$， $\tilde q^0=\tilde h^{0\mu}=\tilde \Pi^{0\mu}=0$，$\tilde T^{00}=\varepsilon,\tilde T^{0i}=\tilde q^i,\tilde T^{ij}=p\delta^{ij}+\tilde \Pi^{ij}$，$p=T^i{}_i/3$。
+逐点局域共动正交系中 $\tilde U^\mu=\delta^\mu_0$，则 $\tilde N^0=n$， $\tilde q^0=\tilde h^{0\mu}=\tilde \Pi^{0\mu}=0$，$\tilde T^{00}=\varepsilon,\tilde T^{0i}=\tilde q^i,\tilde T^{ij}=p\delta^{ij}+\tilde \Pi^{ij}$，$p=\tilde T^i{}_i/3$。
 各向同性就是空间旋转对称，一个三维矩阵要满足各向同性，就等价为正比于单位阵，故 $p h^{\mu\nu}$（共动系表为 $p\delta^{ij}$）就称\textbf{各向同性应力}；各向异性项 $\Pi^{\mu\nu}$ 称\textbf{剪切应力}。
 之后会证明，局域平衡的经典稀薄气体，按照相对论性能量均分定理可得气体状态方程 $p=nk_B T$。
 式右称为\textbf{平衡热力学压强}，标量场 $T$ 是温度，$k_B$ 为 Boltzmann 常数。
-非平衡分布会带来体黏滞(bulk viscosity)，上式不再成立，$p$ 是平衡压强加上体黏滞项 $p=nk_B T+\Pi$。
+非平衡分布可能带来体黏滞(bulk viscosity)应力，上式不再成立，各向同性应力可分解为平衡压强加体黏滞项 $p=nk_B T+\Pi$。
 
-$U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\sqrt{-N^\mu N_\mu}$，则 $\bm N^\mu=0$，理解成 $U^\mu$ 跟着整体平均运动走。另一种是 $T^{\mu\nu}$ 的类时本征矢 $T^{\mu\nu}U_\nu=-\varepsilon U^\mu$，此称\textbf{Landau 标架}，则 $q^\mu=0$，理解成 $U^\mu$ 跟着能量整体平均运动走。
-在 Laudau 共动系中 $T^{0i}=q^i=0$。
+$U^\mu$ 有两种定义办法。一种是\textbf{Eckart 标架} $U^\mu = N^\mu/\sqrt{-N^\mu N_\mu}$（$N^\mu$ 为未来指向类时矢量），则 $\bm N^\mu=0$，理解成 $U^\mu$ 跟着整体平均运动走。另一种是 $T^{\mu\nu}$ 的类时本征矢 $T^{\mu\nu}U_\nu=-\varepsilon U^\mu$，此称\textbf{Landau 标架}，则 $q^\mu=0$，理解成 $U^\mu$ 跟着能量整体平均运动走。
+在 Landau 共动系中 $T^{0i}=q^i=0$。
 若流体满足 $q^\mu=0$ 和（共动系）各向同性 $\Pi^{\mu\nu}=0$，则可表为
 \eq{
     T^{\mu\nu} = \varepsilon U^\mu U^\nu + p h^{\mu\nu} =  \tcbhighmath{(\varepsilon+p)U^\mu U^\nu + p g^{\mu\nu}.}
 }
-若存在类时本征矢（反例为单向传播的零质量粒子流），总可取 Laudau 标架使 $q^\mu=0$，故比较微妙。
-将下述情况称为“无热流”：若流体的确能定义 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不能定义，比如光子气，仅要求取 Laudau 标架使 $q^\mu=0$ 即可。
+若存在类时本征矢（反例为单向传播的零质量粒子流），总可取 Landau 标架使 $q^\mu=0$，故比较微妙。
+将下述情况称为“无热流”：若的确能存在适合定义 Eckart 标架的 $N^\mu$，则不仅 $q^\mu=0$，还要求 $\bm N^\mu=0$，于是两种标架等价；若不存在，比如光子气，仅取 Landau 标架即可。
 无热流、无体黏滞的各向同性流体称为\textbf{理想流体}(perfect fluid)。
 只要满足这三个条件就是理想流体，能动张量就会形如上式，与其具体微观实现无关。
 无应力、无热流流体（即无压强理想流体）称为\textbf{尘埃}(dust)，能动张量表为 $T^{\mu\nu}=\varepsilon U^\mu U^\nu$。
 
-$\varepsilon,p$ 的关系称\textbf{物态方程}，具体情况需要研究微观动理。
+$\varepsilon,p,n,\mathfrak s$ 等热力学量的状态关系称\textbf{物态方程}，具体情况需要研究微观动理。
 考虑最简单的\textbf{质点气}，即流体由大量微观有质粒子组成。
 将 $\sum_n {p^\mu_n p^\nu_n}\delta_n /(p^0_n\sqrt{-g}) =: \hat T^{\mu\nu}$ 记作\textbf{微观能动张量}。
 $m_n$ 可强调地称\textbf{固有质量}。
@@ -1577,16 +1580,15 @@ $m_n$ 可强调地称\textbf{固有质量}。
     \varepsilon = \sum_n\ev{E_n\delta_n},\quad\bm q=\sum_n \ev{\bm p_n\delta_n},\quad p = \frac13\sum_n\ev{E_n\dot{\bm x}_n^2\delta_n},\quad n = \sum_n\ev{\delta_n},
 \]
 可见相对共动系的动量随机分布一阶矩构成 $\bm q$，以 $E_n^{-1}$ 加权的二阶矩构成应力张量，其迹的三分之一即为压强 $p$。
-说明随机运动已经可以产生热流和应力，并不要求存在粒子间相互作用。有没有碰撞，都存在压强，由上述随机运动模型描述。若还存在其它相互作用，才会贡献额外的势能性压强。
+说明随机运动已经可以产生热流和应力，并不要求存在粒子间相互作用。即使没有碰撞，只要相对于共动系存在速度弥散，就会产生压强。若还存在其它相互作用，才可能贡献额外的相互作用应力及势能。
 非相对论流体满足 $E_n=\sqrt{m_n^2+\bm p_n^2}\approx m_n+\bm p_n^2/2m_n$，宏观动能密度为 $\sum_n\big\langle\frac{\bm p_n^2}{2m_n}\delta_n\big\rangle\approx 3p/2 = \frac{3}{2} nk_B T$，此即熟知的经典能量均分关系（假定经典局域热平衡），则 $\varepsilon\approx 3p/2+\varrho$，其中 $\varrho = \sum_n\ev{m_n\delta_n}$ 是该点共动观者所测的微观质量密度的平均。
-光子气原则上不用粒子表述，而是电磁波，但形式上的确可用 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
+光子气原则上不用粒子表述，而是电磁波，但形式上的确也可采用无质量粒子描述，此时由 $E_n=|\bm p_n|$ 得 $p=\frac13\varepsilon$，故 $T^\kappa{}_\kappa = 3p - \varepsilon = 0$。
 
 若质点气没有宏观应力 $P^{\mu\nu}$，也就是说共动系中
 \[
     \sum_n\ev{\frac{p_n^i p_n^j}{E_n}\delta_n} = 0 \im \sum_n\ev{\frac{\bm p_n^2}{E_n}\delta_n} = 0 \im \text{$\bm p_n\delta_n = \bm 0$ 几乎必然}.
 \]
-这里的“几乎必然”是指，在系综测度下的几乎所有微观态中，位于考察点的粒子均与宏观流场共动。
-%% 这里支撑是什么意思？：几乎必然性应在由粒子支撑 $\delta_n$ 诱导的测度意义下理解。
+这里的“几乎必然”是指，若宏观应力在所考察区域内为零，则在系综测度下的几乎所有微观态中，位于该区域内的粒子均与宏观流场共动。
 于是进一步 $\bm q=\bm 0$。所以对质点气，实际上无应力一定会导致无热流，于是直接成为尘埃。
 也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌入进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
 故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/(u^0_n\sqrt{-g})=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/(u^0_n\sqrt{-g})$。
@@ -1611,7 +1613,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
     \sqrt{-g}\cd_\mu \hat T^{\mu\nu} = \sum_n\sum_{c\ni n} \Delta p_{n,c}^\nu \delta(t-t_c)\delta_n = \sum_c \delta^4_c\sum_{n\in c} \Delta p_{n,c}^\nu = 0.
 \]
 其中注意 $\sum_n\sum_{c\ni n}=\sum_c\sum_{n\in c}$。
-注意 $n\in c$ 可多于二体，但就算只考虑二体也没关系，因为瞬时模型其实使三体碰撞在相空间中零测，瞬时碰撞\emph{几乎}是二体碰撞。
+注意 $n\in c$ 可多于二体，就算只考虑二体也没关系。若采用通常的稀薄气体模型，并假设微观初态服从适当的连续概率分布、没有特殊的多体碰撞关联，则瞬时三体及更高阶碰撞在相空间中零测而可忽略。瞬时碰撞\emph{几乎}是二体碰撞。
 总之，瞬时定域碰撞模型虽然保留了粒子的相互作用耦合，但将其完全归结为局域的动量交换，不考虑介质场对能动张量的独立贡献或储存。在此模型下，粒子自身的能动张量已经协变守恒。
 
 在适当的正则性条件下，协变导数也与系综平均交换 $\cd_\mu\langle\hat T^{\mu\nu}\rangle
@@ -1625,13 +1627,12 @@ $m_n$ 可强调地称\textbf{固有质量}。
     \cd_\mu N^\mu = \cd_\mu (n U^\mu) = U^\mu\p_\mu n + n\cd_\mu U^\mu = 0,
 }
 于是能量方程转写为 $\dv*{\varepsilon}{\tau} = \frac{\varepsilon+p}{n}\dv*{n}{\tau}$。
-对于短程相互作用、局域平衡的理想流体（广延条件），无论粒子数是否守恒，
-热力学第一定律都给出\textbf{Gibbs 约束}
+对满足广延性（典型微观依据是短程相互作用）、局域平衡的单组分理想流体，无论粒子数是否守恒，热力学第一定律均给出\textbf{Gibbs 约束}
 \eq{
 k_BT\d{\mathfrak s}=p\d(\frac{1}{n})+\d(\frac{\varepsilon}{n}) = \frac{1}{n^2}(n\d \varepsilon-(\varepsilon+p)\d n),
 }
 这里 $\mathfrak s$ 是\textbf{无量纲比熵}，$1/n$ 的物理意义就是每粒子体积。
-由此粒子数守恒导致比熵守恒 $\dv*{\mathfrak s}{\tau}=0$，此称\textbf{绝热的}(adiabatic)。
+结合能量方程与粒子数守恒，可得比熵守恒 $\dv*{\mathfrak s}{\tau}=0$，此称\textbf{绝热}(adiabatic)且无熵产生的流体运动。
 空间部分 $h^{\lambda}{}_\nu \cd_\mu T^{\mu\nu}$ 为\textbf{相对论性 Euler 方程}
 \eq{
 (\varepsilon+p)U^\mu\cd_\mu U^\lambda + (g^{\lambda\mu} + U^\lambda U^\mu)\p_\mu p=0.
@@ -1643,7 +1644,7 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
 质点气微观速度远小于 $c$ 时 $p \ll \varepsilon \approx 3p/2+\varrho c^2$，因此 $\varepsilon\approx \varrho c^2$，惯性系数退化为质量密度\footnote{质点气的内能只有微观动能项 $3p/2$。一般流体的内能还含有相互作用势能，这时直接要求 $p\ll\varrho c^2,\varepsilon\approx\varrho c^2$ 才能确保回到经典流体力学。}。
 宏观速度也有 $U=\gamma(1,\bm u/c)\approx (1,\bm u/c)$，且 $|\bm u|\ll c$，因此 $U^\mu\p_\mu U^i
 \approx(\frac1c\p_t+\frac{u^j}{c}\p_j)u^i/c$，这正是流体力学的\textbf{物质导数} $\D_t\bm u :=(\p_t+\bm u\cdot\grad)\bm u$ 除以 $c^2$。克氏符项是 $\Gamma^i_{\mu\nu}U^\mu U^\nu\approx\Gamma^i_{00}=-\frac12g^{ij}\partial_jg_{00}\approx\frac 1c^2\p^i\phi$。
-而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。这里取 $c\to\infty$，但在低速条件下其实只需 $|\bm u||\p_t p|/c^2\ll|\grad p|$ 即可忽略随体导数项。
+而 $(g^{i\mu} + U^i U^\mu)\p_\mu p\approx \p^i p + u^i\D_t p/c^2 \approx \p^i p$。这里取 $c\to\infty$；或者取有限 $c$（仍弱场低速）并直接默认 $|\bm u||\p_t p|/c^2\ll|\grad p|$。
 故上述方程的 Newton 极限是 $\varrho\D_t\bm u+\varrho\grad\phi+\grad p=0$，
 正是考虑了引力势梯度的经典 Euler 方程。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
 
@@ -1653,9 +1654,9 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
     S = -\int\d[4]{x}\sqrt{-g}\,\varepsilon,
 }
 }
-$\varepsilon$ 与 $p,U^\mu,n,\mathfrak s$ 等有关，变分时需要满足若干约束，称为\textbf{受限变分}(constrained variation)。理想流体约束如下：
+对单组分流体，能量密度由物态方程 $\varepsilon=\varepsilon(n,\mathfrak s)$ 确定，变分时需要满足若干约束，称为\textbf{受限变分}(constrained variation)。理想流体约束如下：
 \begin{compactitem}
-    \item 等熵 $U^\mu\cd_\mu\mathfrak s = 0$，于是根据热力学第一定律有 $\left(\pdv*{\varepsilon}{n}\right)_{\mathfrak s} = (\varepsilon + p)/n$；
+    \item 比熵守恒（绝热且无熵产生） $U^\mu\cd_\mu\mathfrak s = 0$，于是根据热力学第一定律有 $\left(\pdv*{\varepsilon}{n}\right)_{\mathfrak s} = (\varepsilon + p)/n$；
     \item 流场归一化 $g_{\mu\nu} U^\mu U^\nu=-1$；
     \item 粒子数守恒 $\cd_\nu(n U^\nu) = 0$，即 $\p_\nu(n U^\nu\sqrt{-g})=0$。
 \end{compactitem}
@@ -1666,7 +1667,8 @@ $\varepsilon$ 与 $p,U^\mu,n,\mathfrak s$ 等有关，变分时需要满足若�
     \var(n\sqrt{-g})=\frac{n}{2} U_\mu U_\nu \sqrt{-g}\var g^{\mu\nu}\im \var n = \frac{n}{2}(g_{\mu\nu} + U_\mu U_\nu)\var g^{\mu\nu}.
 }
 则 $\var\varepsilon = \frac{\varepsilon+p}{2}(g_{\mu\nu} + U_\mu U_\nu)\var g^{\mu\nu}$，故 $\var S = -\frac 12\int\d[4]{x}\sqrt{-g} (pg_{\mu\nu} + (\varepsilon+p)U_\mu U_\nu)\var g^{\mu\nu}$。
-另一方法是显式将约束项加入作用量，即 Lagrange 乘子法，就可自由变分。得\textbf{等熵势流 Ray–Brown 作用量}
+另一方法是显式将约束项加入作用量，即 Lagrange 乘子法，就可自由变分。
+为简便，只考虑比熵处处相同的势流作为理想流体，即 $\varepsilon=\varepsilon(n)$，得\textbf{等熵势流 Ray–Brown 作用量}
 \begin{align*}
     S &= \int\d[4]{x}\sqrt{-g}\,(-\varepsilon + \kappa_1 (U^\mu U_\mu+1) + \kappa_2 \cd_\nu(n U^\nu) ) \\
     &\simeq \int\d[4]{x}\sqrt{-g}\,(-\varepsilon + \kappa_1 (U^\mu U_\mu+1) - n U^\nu\cd_\nu\kappa_2 ),
@@ -1677,6 +1679,7 @@ $\varepsilon$ 与 $p,U^\mu,n,\mathfrak s$ 等有关，变分时需要满足若�
 \]
 于是 E-L 方程为两条 $\pdv{\varepsilon}{n}=-U^\nu\cd_\nu\kappa_2,2\kappa_1U_\mu=n\cd_\mu\kappa_2$。
 得 $\kappa_1=\frac n2\pdv{\varepsilon}{n}=\frac{\varepsilon+p}{2},\cd_\mu\kappa_2=\pdv{\varepsilon}{n}U_\mu=\frac{\varepsilon+p}{n}U_\mu$，代回 $\Lag$ 就有\textbf{Taub-Schutz 拉氏量} $\Lag_\text{在壳}=p$。
+注意上述作用量要求焓流满足势流条件。
 度规求导为（注意 $\var g_{\alpha\beta}=-g_{\alpha\mu}g_{\nu\beta} \var g^{\mu\nu}$）
 \[
     \pdv{\Lag}{g^{\mu\nu}} = -\kappa_1 U_\mu U_\nu = -\frac{\varepsilon+p}2 U_\mu U_\nu,
