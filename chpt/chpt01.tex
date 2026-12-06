@@ -2592,15 +2592,28 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 
 \subsection{渐近平直时空}\label{sec:AF}
 
-%% 渐近平直性与渐近惯性系简介（承接前文 1316–1344 行）“度规分量的渐近行为版本”
+在 \S\ref{sec:gauge} 已借度规分量的渐近行为描述渐近平直性，并引入渐近惯性系。但这种坐标语言存在一大缺点，就是对每一结论都要检查它是否具有在坐标变换下的不变性。
+$r\to\infty$ 真的意味着“无穷远”吗？坐标实质是任意选取的冗余变量，并不一定具有物理意义。\ref{sec:bh} 就已显示，在 Schwarzschild 系，测地线进入视界时就会仿佛走向无穷远，但消除坐标奇性后，我们发现这只是因为一个定义良好的“有限远”时空点赋予了发散坐标。或许可以尝试用积分定义距离，然而任二时空点不存在最短线，甚至这条线要按照切矢的模方分类讨论。考虑测地线的仿射参数，当仿射参数趋于无限时就称无穷远，这一尝试暂时是可行的。更微妙的是，无穷远描绘的是时空点的某种渐近趋势，而并非某种区域。我们总是尝试求极限来计算无穷远的物理量，可找到坐标无关的求极限手续并非易事，特别是求极限与求导的对易性难以证明。
+因此，人们早就开始对无穷远、渐近的概念寻求一个不用坐标语言的定义。
 
-渐近平直性除了借度规分量的渐近行为描述，还可借共形几何描述时空的无穷远结构。
+虽然孤立体系的概念在其它物理分支中都不难定义，甚至容易到使人不易察觉到正在用它。然而在广义相对论中却困难得多。
+因为广义相对论中度规 $g_{\mu\nu}$ 既是舞台又是演员。奇点定义的困难同样来源于此，见 \S\ref{sec:causal}。
+渐近平直时空的一个满意定义至少要满足两个要求：所提条件应强到使渐近平直时空具有足够丰富的结构；所提条件应弱到能涵盖足够多的时空，特别是那些从物理或直觉考虑认为应称为渐近平直的时空。经过许多学者的努力，至今已有不止一个比较满意的定义，但它们不完全等价。
+
+%% 用 tan 的性质来引入将“无穷远”映射到“附近”的思想。这样引入共形几何更加自然。
+
+%% Penrose 找到了一个共形因子，其特征是越远越小（趋于无穷远时为零），这样闵氏度规衡量是很远的点，用共形度规衡量就可以大大拉近。于是可以指着一个完备化了的流形上的某些点说，它们来表闵氏时空的无限远，便于讨论和计算。
+
 若 $\omega\in C^\infty(M)$ 处处为正，以 $\widehat g_{\mu\nu}=\omega^2g_{\mu\nu}$ 替换 $g_{\mu\nu}$，称为\textbf{Weyl 变换}(Weyl transformation)或\textbf{共形变换}。正因子不改变切矢的因果类型，故光锥、因果关系以及类光测地线去掉参数后的轨迹均不变；但长度、曲率和仿射参数一般改变，测地完备性因而不是共形不变量。
 
-若物理时空 $(M,g)$ 可视为带边界流形 $\widetilde M$ 的内部，并存在 $\Omega\in C^\infty(\widetilde M)$，使 $\widetilde g=\Omega^2g$ 在 $M$ 上成立、$\Omega>0$，而 $\widetilde g$ 光滑且非退化地延伸到所添边界 $\mathscr I$，其上 $\Omega=0$、$\d\Omega\ne0$，则称 $(\widetilde M,\widetilde g,\Omega)$ 是 $(M,g)$ 的\textbf{Penrose 共形完备化}(conformal completion)。在 $\mathscr I$ 上缩放已不可逆；正则延伸的是非物理度规 $\widetilde g$，新增边界也不属于物理时空。若 $\widetilde M$ 可取为紧致流形，这一构造也称\textbf{共形紧化}(conformal compactification)。
+若物理时空 $(M,g)$ 可视为带边界流形 $\widetilde M$ 的内部，并存在 $\Omega\in C^\infty(\widetilde M)$，使 $\widetilde g=\Omega^2g$ 在 $M$ 上成立、$\Omega>0$，而 $\widetilde g$ 光滑且非退化地延伸到所添边界 $\mathscr I$，其上 $\Omega=0$、$\d\Omega\ne0$，则称 $(\widetilde M,\widetilde g,\Omega)$ 是 $(M,g)$ 的\textbf{Penrose 共形完备化}(conformal completion)\footnote{注意共形完备化并非物理时空的延拓（\S\ref{sec:causal}），因为它不保持原有度规。}。在 $\mathscr I$ 上缩放已不可逆；正则延伸的是非物理度规 $\widetilde g$，新增边界也不属于物理时空。若 $\widetilde M$ 可取为紧致流形，这一构造也称\textbf{共形紧化}(conformal compactification)。
 在渐近平直时空的正则共形完备化中，逃向所选渐近平直端的未来类光测地线，其理想未来端点组成\textbf{未来类光无穷远}(future null infinity) $\mathscr I^+$。它满足 $\widetilde g^{\mu\nu}\p_\mu\Omega\p_\nu\Omega=0$，故是 $\widetilde M$ 的类光边界，而非 $M$ 中的有限远处。$\mathscr I^+$ 接收出射光线与辐射，不应同未来类时无穷远 $i^+$ 混同，后者代表无限延伸类时世界线的理想终点。图示可见 \S\ref{sec:penrose-diagram}。
 
+%% 共形完备化改变度规而保持因果结构，将无穷远纳入非物理流形的边界，用来研究渐近结构。
+
 % 以下是草稿
+
+%% 然后进一步引入 Ashtekar 的类光渐近平直性定义，以及 Ashtekar–Hansen 的空间渐近平直性定义。
 
 %% 引力能量的不可定域性与全局定义。
 
