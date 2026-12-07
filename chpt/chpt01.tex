@@ -1473,7 +1473,7 @@ $G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
 取单参族中的一者为\textbf{基准观者}(fiducial observer)，比如 $x^\mu(\tau,0)$，考虑一个邻近观者 $x^\mu(\tau,\Delta s)$，称为\textbf{邻居}(neighbor)。偏离矢量的大小象征基准观者与邻居的间距。
 易展开证明 $Z,S$ 的对易性
 \eq{
-    Z^\nu\cd_\nu S^\mu=S^\nu\cd_\nu Z^\mu.
+    [Z,S]^\mu:= Z^\nu\cd_\nu S^\mu - S^\nu\cd_\nu Z^\mu = 0.
 }
 $S^\mu$ 的空间投影 $\eta^\lambda=h^\lambda{}_\nu S^\nu=S^\lambda+ Z_\nu S^\nu Z^\lambda$ 当然是空间矢量。它可指代其邻居，故时常直接将 $\eta^\lambda$ 称为邻居。
 注意 $\cd_\nu Z_\mu$ 只关于指标 $\mu$ 是空间的：$Z_\mu\cd_\nu Z^\mu=\frac{1}{2}\cd_\nu(Z_\mu Z^\mu)=0$。
@@ -2602,7 +2602,7 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
     =\eta_{IJ}e^I{}_\mu e^J{}_\nu=g_{\mu\nu}.
 }
 此即\textbf{局域 Lorentz 不变性}，或称局域 Lorentz 规范对称性。标架的 16 个分量中有 6 个是 Lorentz 规范冗余，剩余 10 个才对应度规分量。
-注意它与广义不变性的区别：前者变换标架指标而不变换时空坐标，后者变换时空指标。二者是不同的规范自由性。
+注意它与微分同胚不变性的区别：前者变换标架指标而不变换时空坐标，后者变换时空指标。二者是不同的规范自由性。
 
 任意矢量的坐标分量、标架分量由
 \eq{
@@ -3051,31 +3051,22 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
 
 \subsection{类时线汇的形变}\label{sec:timelike}
 
-任意矢量 $V^\mu$ 有沿线汇的协变导数 $Z^\nu\cd_\nu V^\mu$。但若只想衡量其相对于固有系的变化，我们需要一种新的沿线导数。做法非常简单。将 $V^\mu$ 分解为 $h^\mu{}_\nu V^\nu- Z^\mu Z_\nu V^\nu$，分别求沿线协变导数，投影到各自的时轴和空间上，再合并即可
+沿用 \S\ref{sec:tidal} 的类时线汇及邻居矢量 $\eta^\mu=h^\mu{}_\nu S^\nu$，其中 $[Z,S]=0$。任意矢量 $V^\mu$ 有沿线协变导数 $Z^\nu\cd_\nu V^\mu$。但它一般不保持观者的时间与空间分解。为此，将 $V^\mu$ 分解为 $h^\mu{}_\nu V^\nu-Z^\mu Z_\nu V^\nu$，分别求沿线协变导数，投影回各自的空间和时轴，再合并即可
 \begin{align}
     \DFv{V^\mu}{\tau} &:= h^\mu{}_\lambda Z^\sigma\cd_\sigma (h^{\lambda\nu} V_\nu) -Z^\mu Z_\lambda Z^\sigma\cd_\sigma ( -Z^\lambda Z^\nu V_\nu) \notag \\
     &= Z^\nu\cd_\nu V^\mu + \left(h^\mu{}_\lambda (2 Z^{(\lambda} A^{\nu)}) -Z^\mu Z_\lambda (-2 Z^{(\lambda} A^{\nu)})\right)V_\nu\notag \\
     &= \tcbhighmath{Z^\nu\cd_\nu V^\mu + (A^\mu Z^\nu - Z^\mu A^\nu)V_\nu,}
 \end{align}
-我们看到它与协变导数相差了 $2 A^{[\mu} Z^{\nu]}$，因而有望成为一种联络。换言之，利用导数的线性性、Leibniz 法则、$\DFv{f}{\tau}=\dv{f}{\tau}$，通过缩并可将其推广到任意张量。此称\textbf{Fermi-Walker 导数}。相应平行移动称\textbf{Fermi-Walker 移动}，简称费移。
-$Z^\mu$ 一定费移。若 $V^\mu$ 费移，则 $\dv{\tau}(Z^\mu V_\mu)=\DFv{\tau}(Z^\mu V_\mu)=0$ 且 $\dv
-{\tau}(V^\mu V_\mu)=\DFv{\tau}(V^\mu V_\mu)=0$，即 $V^\mu$ 模恒定且与 $Z^\mu$ 保持夹角。不仅如此，空间投影为零还意味着 $h^\lambda{}_\sigma V^\sigma$ 在空间上保持，没有旋转。线汇的相对 3-速、相对 3-加速其实就可用 Fermi-Walker 导数写作
-\eq{
-    u^\mu:=\DFv{\tau}\eta^\mu,\quad a^\mu:=\DFv[2]{\tau}\eta^\mu.
-}
+它与协变导数相差反称项 $2A^{[\mu}Z^{\nu]}$。利用线性性、Leibniz 法则、$\DFv*{f}{\tau}=\dv*{f}{\tau}$ 及缩并，可将其推广到任意张量，成为沿线的度规相容导数。此称\textbf{Fermi-Walker 导数}。相应平行移动称\textbf{Fermi-Walker 移动}，简称费移。
+$Z^\mu$ 一定费移，且费移保持内积，故费移矢量的模及其与 $Z^\mu$ 的内积恒定。对空间矢量，费移条件就是沿线协变导数的空间投影为零。沿费移正交标架比较邻居位矢的分量，便得到前文的相对 3-速 $u^\mu=\DFv*{\eta^\mu}{\tau}$ 和相对 3-加速 $a^\mu=\DFv*[2]{\eta^\mu}{\tau}$。
 $A^\mu=0$ 时 Fermi-Walker 导数与协变导数无异，注意 $\Dv{\tau}h^{\mu\nu}=0$，从而相对 3-加速 $a^\mu = \Dv[2]{\tau}S^\mu$。
 
 相对 3-速场的变化显然代表着整个类时线汇的形变。为此我们尝试将其拆分以明晰物理意义。
 观察 $u^\mu=(\cd_\nu Z^\mu)\eta^\nu$，二者都是空间矢量，因为 $Z_\mu\cd_\nu Z^\mu=0$。
-将 $\cd_\nu Z^\mu$ 的另一指标也投影：
-\eq{
-    B_{\mu\nu} := h_\nu{}^\lambda \cd_\lambda Z_\mu = \cd_\nu Z_\mu + A_\mu Z_\nu.
-}
-这样彻底得到了空间张量。
+将 $\cd_\nu Z^\mu$ 的另一指标也投影，令 $B_{\mu\nu}:=h_\nu{}^\lambda\cd_\lambda Z_\mu=\cd_\nu Z_\mu+A_\mu Z_\nu$，便彻底得到了空间张量。
 从而 $u^\mu= B^\mu{}_\nu\eta^\nu$。若 $B_{\mu\nu}=B_{[\mu\nu]}$，则注意 $\dv{\tau}(\eta^\mu\eta_\mu)=2\eta_\mu u^\mu=2 B_{[\mu\nu]} \eta^\mu\eta^\nu = 0$，即 $\eta^\mu$ 长度不变，$B_{\mu\nu}$ 只引起转动。可称 $\omega_{\mu\nu}:=B_{[\mu\nu]}$ 为\textbf{扭转}(twist)或\textbf{涡量}(vorticity)。再考虑对称部分 $\theta_{\mu\nu}:=B_{(\mu\nu)}$。
-实对称矩阵 $(\theta^\mu{}_\nu)$ 总可通过正交变换对角化。设存在正交归一的坐标基（特征矢）使其表为 $(\theta^\mu{}_\nu)=\diag(\lambda_1,\lambda_2,\lambda_3)$，$\lambda_a$ 为特征值。
-在此基下 $u^i = \lambda_i \eta^i$（$i$ 不求和）。
-设迹 $\theta:=\theta^\mu{}_\mu = h^{\mu\nu} \theta_{\mu\nu}$。$\sigma_{\mu\nu}$ 代表无迹部分。为使 $\theta_{\mu\nu}=X_{\mu\nu}\theta+\sigma_{\mu\nu}$，无非想 $X^{\mu}{}_{\mu}=1$。最简单的做法是令 $X_{\mu\nu}=h_{\mu\nu}/3$。
+在空间正交归一标架中，$(\theta^i{}_j)$ 是实对称矩阵，总可通过正交变换写成 $\diag(\lambda_1,\lambda_2,\lambda_3)$，$\lambda_i$ 为特征值。单独考察其作用，所贡献的速度为 $u^i=\lambda_i\eta^i$（$i$ 不求和）。
+设迹 $\theta:=h^{\mu\nu}\theta_{\mu\nu}=\cd_\mu Z^\mu$，以 $\sigma_{\mu\nu}$ 代表无迹部分。因 $h^\mu{}_\mu=3$，只须令 $\sigma_{\mu\nu}=\theta_{\mu\nu}-\theta h_{\mu\nu}/3$。
 这样分解为三个部分：
 \eq{
 \tcbhighmath{
@@ -3084,11 +3075,23 @@ $A^\mu=0$ 时 Fermi-Walker 导数与协变导数无异，注意 $\Dv{\tau}h^{\mu
 }
 由于反称部分当然无迹，无需继续分解。
 可见若 $\theta\ne 0$ 而 $\sigma_{\mu\nu}=\omega_{\mu\nu}=0$，则 $u^\mu,\eta^\mu$ 将平行（也即 $\lambda_1=\lambda_2=\lambda_3 = \frac{\theta}{3}$），$\theta$ 只影响 $\eta^\mu$ 长度，相对于基准观者将有辐向伸缩，故 $\theta$ 称为\textbf{膨胀}(expansion)。
-若仅 $\sigma_{\mu\nu}\ne 0$，那么 $\lambda_1+\lambda_2+\lambda_3 = 0$，$\eta^\mu$ 分量有增有减。具体地，考察初态单位球面 $(\eta^1)^2+(\eta^2)^2+(\eta^3)^2=1$，微小时间 $\Delta\tau$ 后 $\tilde\eta^a=\eta^a+\lambda_a\eta^a\Delta\tau$（$a$ 不求和），因而变为椭球面 $\frac{(\tilde\eta^1)^2}{(1+\lambda_1\Delta\tau)^2}+\frac{(\tilde\eta^2)^2}{(1+\lambda_2\Delta\tau)^2}+\frac{(\tilde\eta^3)^2}{(1+\lambda_3\Delta\tau)^2}=1$，且其体积显然保持不变。
-因此 $\sigma_{\mu\nu}$ 正是\textbf{剪切}(shear)，象征线汇体积不变的切应形变。这些概念借鉴于弹性介质力学。
+若仅 $\sigma_{\mu\nu}\ne0$，那么 $\lambda_1+\lambda_2+\lambda_3=0$，$\eta^\mu$ 分量有增有减。考察初态单位球面 $(\eta^1)^2+(\eta^2)^2+(\eta^3)^2=1$，微小时间 $\Delta\tau$ 后有 $\tilde\eta^i=(1+\lambda_i\Delta\tau)\eta^i+O(\Delta\tau^2)$（$i$ 不求和），保留一阶位移 $\tilde\eta^i$ 就是椭球面。三半轴之积为 $1+O(\Delta\tau^2)$，故体积在一阶不变。因此 $\sigma_{\mu\nu}$ 正是\textbf{剪切}(shear)，象征不贡献体积变化率的切应形变。一般情形下，共动无穷小体积满足 $\dv*{V}{\tau}=\theta V$，膨胀才决定其变化率。这些概念借鉴于弹性介质力学。
 $\omega_{\mu\nu} = 0$ 的参考系称\textbf{无旋的}(irrotational)，$\theta_{\mu\nu} = 0$ 的参考系称\textbf{刚性的}(rigid)。
 
-%%
+刚性恰好意味着所有邻居间距不变。因为 $\dv*{(\eta^\mu\eta_\mu)}{\tau}=2\theta_{\mu\nu}\eta^\mu\eta^\nu$，刚性使右端恒零；反之，若它对任意空间矢量 $\eta^\mu$ 为零，将 $\eta$ 换为 $\eta+\eta'$ 即知 $\theta_{\mu\nu}\eta^\mu\eta'^\nu=0$，故 $\theta_{\mu\nu}=0$。
+由 $h_{\mu\nu}=g_{\mu\nu}+Z_\mu Z_\nu$，沿线求导得 $Z^\lambda\cd_\lambda h_{\mu\nu}=2A_{(\mu}Z_{\nu)}$。又因 $Z_\lambda\cd_\nu Z^\lambda=0$，可将 $2\theta_{\mu\nu}=2\cd_{(\mu}Z_{\nu)}+2A_{(\mu}Z_{\nu)}$ 改写为
+\eq{
+    2\theta_{\mu\nu}=Z^\lambda\cd_\lambda h_{\mu\nu}+2h_{\lambda(\mu}\cd_{\nu)}Z^\lambda
+    =Z^\lambda\p_\lambda h_{\mu\nu}+2h_{\lambda(\mu}\p_{\nu)}Z^\lambda.
+}
+最后一步的克氏符恰好抵消，故刚性也等价于右端为零。这种沿流线比较张量的方法，后面 \S\ref{sec:Lie} 会详细讨论。例如 Robertson-Walker 共动系（见 \S\ref{sec:cosmo-kinematics}）有 $\cd_\nu Z_\mu=(\dot a/a)h_{\mu\nu}$，故 $A^\mu=0$、$\theta=3\dot a/a$、$\sigma_{\mu\nu}=\omega_{\mu\nu}=0$，只有均匀膨胀。
+
+\S\ref{sec:bh} 已用类时 Killing 场定义稳态。对指定的参考系，这意味着存在 $f>0$ 使 $\xi^\mu=fZ^\mu$ 为 Killing 场；若它还超曲面正交，就是静态系。可把稳态条件改写为
+\eq{
+    \tcbhighmath{\mathscr R\text{ 稳态}\iff\exists f>0:\quad A_\mu=\cd_\mu\ln f,\qquad\theta_{\mu\nu}=0.}
+}
+证明只需展开 $0=\cd_{(\mu}(fZ_{\nu)})=f\cd_{(\mu}Z_{\nu)}+Z_{(\mu}\cd_{\nu)}f$。先与 $Z^\mu Z^\nu$ 缩并，得 $Z^\mu\cd_\mu f=0$；再与一个 $Z^\nu$ 缩并，得 $\cd_\mu f=fA_\mu$。代回便有 $\theta_{\mu\nu}=0$，反向代入也成立。故稳态必刚性，而静态再加上无旋（见下节），必有 $B_{\mu\nu}=0$，即邻居相对 3-速全为零。Schwarzschild 静止系就是后一例；Kerr--Newman 时空中 Boyer--Lindquist 的 $t$ 坐标线在其类时区域则给出稳态系。
+逆命题都不成立。考虑 $\d s^2=-[1+g(t)x]^2\d t^2+\d x^2+\d y^2+\d z^2$，取 $1+g(t)x>0$。其曲率为零，只是闵氏时空的加速坐标；$t$ 坐标线对应 $Z=[1+g(t)x]^{-1}\p_t$，直接计算有 $B_{\mu\nu}=0$。但其加速度 $1$-形式为 $A_\flat=g(t)[1+g(t)x]^{-1}\d x$，故 $\d A_\flat=\dot g(t)[1+g(t)x]^{-2}\d t\wedge\d x$。当 $\dot g\ne0$ 时它不闭，更不可能等于 $\d\ln f$，所以该系虽刚性无旋，却非稳态或静态。
 
 考虑测地线汇，用 $B_{\mu\nu}$ 分析潮汐的具体形式。$A^\mu=0$ 使 $B_{\mu\nu}=\cd_\nu Z_{\mu}$。对其求沿线协变导数并注意 $\cd_{\nu}\cd_{\kappa} \omega_\mu - \cd_{\kappa}\cd_{\nu} \omega_\mu = - R_{\lambda\mu\nu\kappa} \omega^\lambda$：
 \[Z^\kappa \cd_\kappa B_{\mu\nu} = Z^\kappa \cd_\nu B_{\mu\kappa} + R_{\lambda\mu\nu\kappa} Z^\lambda Z^\kappa = - B^\kappa{}_\nu B_{\mu\kappa} + R_{\lambda\mu\nu\kappa} Z^\lambda Z^\kappa.\]
@@ -3122,62 +3125,79 @@ h_{\mu\alpha} h_{\nu\beta}
 \right)R^{\alpha\beta}.
 \end{align}
 于是 Weyl 张量直接影响剪切。
-同理有
-\eq{
- Z^\kappa \cd_\kappa \omega_{\alpha\beta} = -\frac{2}{3}\theta \omega_{\mu\nu} - 2 \sigma_{\alpha[\nu} \omega_{\mu]}{}^{\alpha}.
-}
+同理有扭转演化 $Z^\kappa\cd_\kappa\omega_{\mu\nu}=-\frac23\theta\omega_{\mu\nu}-2\sigma_{\alpha[\nu}\omega_{\mu]}{}^\alpha$。
 
 \subsection{对钟条件}\label{sec:sync-clock}
 
-参考系\textbf{可全局对钟}即存在同时面族 $\d t = 0$ 与 $Z^\mu$ 正交，且观者只与同时面相交至多一次。换言之，$\exists h> 0, \phi$ 使 $Z_\mu = -h\p_\mu \phi$，从而\footnote{ \S\ref{sec:Frobenius} 的\textbf{Frobenius 定理}指出 $Z_{[\sigma}\cd_{\nu} Z_{\mu]} = 0$ 等价于超曲面正交。这是自然的，可对钟前提是的确能存在正交同时面族，无论具体实操如何。}
-\[\cd_{[\nu} Z_{\mu]} = -\p_{[\nu} h \p_{\mu]}\phi -h \cd_{[\nu} \cd_{\mu]}\phi = -\p_{[\nu} h \p_{\mu]}\phi\im Z_{[\sigma}\cd_{\nu} Z_{\mu]} = h\p_{[\nu} h \p_{(\sigma}\phi \p_{\mu)]}\phi = 0,\]
-反之不一定（不保证 $h>0$）。展开可知
-\eq{
-    Z_{[\sigma}\cd_{\nu} Z_{\mu]} = Z_{[\sigma} B_{\mu\nu]} - Z_{[\sigma}Z_{\nu} Z_{\mu]} = Z_{[\sigma} B_{[\mu\nu]]} - Z_{[(\sigma}Z_{\nu)} Z_{\mu]} = Z_{[\sigma} \omega_{\mu\nu]}.
-}
-可见 $\omega_{\mu\nu} = 0$ 推出 $ Z_{[\sigma} \omega_{\mu\nu]} = 0$；$Z_{[\sigma} \omega_{\mu\nu]} = 0$ 推出 $\omega_{\mu\nu} = Z^\sigma Z_{\nu} \omega_{\sigma\mu} + Z^\sigma Z_{\mu} \omega_{\nu\sigma} = 0$，其中注意 $Z^\sigma \omega_{\sigma\mu} = 0$。从而 $\omega_{\mu\nu} = 0\iff Z_{[\sigma}\cd_{\nu} Z_{\mu]} = 0$。$\omega_{\mu\nu} \ne 0$ 推出不存在 $h,\phi$ 使 $Z_\mu = -h\p_\mu \phi$，即有旋参考系不可全局对钟。
-即使不能确定同时面，但仍可能定义空间几何。展开膨胀部分：
-\[2\theta_{\mu\nu} =2\cd_{(\mu}Z_{\nu)}+2 A_{(\mu}Z_{\nu)}
-=2g_{\alpha(\mu}\cd_{\nu)} Z^\alpha
-+Z^\alpha\cd_\alpha h_{\mu\nu}=Z^\alpha\p_\alpha h_{\mu\nu}
-  +2h_{\alpha(\mu}\p_{\nu)} Z^\alpha = 0,\]
-其中注意 $Z_{\beta}\cd_\nu Z^\beta = 0$ 使 $g_{\alpha\mu}\cd_{\nu} Z^\alpha=h_{\alpha\mu}\cd_{\nu} Z^\alpha$；无挠性导致克氏符抵消。
-取共动坐标系 $\{t,x^i\}$，则 $Z^\mu = \delta^\mu_0/\sqrt{-g_{00}},Z_\mu = g_{\mu 0}/\sqrt{-g_{00}}$。从而
-\eq{
-    h_{\mu 0} = 0,\quad h_{ij} = g_{ij}-\frac{g_{i0}g_{j0}}{g_{00}}.
-}
-于是 $h_{\alpha\mu}\p_{\nu} Z^\alpha = h_{\alpha 0}\p_{\nu}(1/\sqrt{-g_{00}})=0$，则 $2\theta_{\mu\nu} = (1/\sqrt{-g_{00}})\p_0 h_{\mu\nu}$。从而刚性性等价于 $\pdv*{h_{\mu\nu}}{t}=0$。故在刚性系中可直接用 $h_{\mu\nu}$ 指代空间几何。
+篇首已用双程光信号给惯性系对钟。现在推广到任意类时线汇。以下仍以局部静止空间的正交性规定同时；若只任取共动坐标时，则等时面未必正交，不能与这里的对钟混为一谈。
+把篇首的发光、反射、收光三事件称为一个\textbf{雷达三点组}，发收固有时记为 $\tau_\pm$，中点时刻的约定称为\textbf{雷达对钟法}。惯性系只须如此调零一次，以后标准钟便保持同步。一般情形下，足够小的邻域仍可唯一构造这种往返光路，但所得同时性有待检验。
+关键是一个局部结论。取 $a=A(0)$，令类空曲线 $\alpha(s)$ 以弧长参数通过 $a$，切矢为 $X^\mu$。对 $b=\alpha(s)$ 作雷达三点组，在 $a$ 的局部惯性坐标中展开光线的零间隔条件，得 $\tau_\pm=-sZ_\mu X^\mu\pm s\sqrt{1+(Z_\mu X^\mu)^2}+O(s^2)$（取 $s>0$）。故雷达时的变化率为 $-Z_\mu X^\mu$，它为零当且仅当 $\alpha$ 与 $A$ 正交。这把雷达操作与局部静止空间联系起来。
+若全由 $A$ 对远处各观者发光并校钟，所得“同时线”只保证在 $A$ 处正交，不保证在其余观者处正交，称为\textbf{大步雷达法}。改由 $A$ 校准紧邻的 $B$，再由 $B$ 校准紧邻的 $C$，依次进行，并令邻居间距趋于零，所得极限曲线才处处正交，称为\textbf{小步雷达法}。有限间距的操作总是近似的。对任一单参观者族，这样局部构造同时线没有困难，因为其二维世界面内的类时线汇总超曲面正交；但不同单参族的校准结果未必相容。尤其沿闭路绕回时，若同时线回到原观者的另一个事件，就会要求同一只钟在不同时刻具有相同读数。
 
-%% Killing
+因此先问局部正交空间能否拼成同时面。记 $Z_\flat=Z_\mu\d x^\mu$。由 \S\ref{sec:Frobenius}，所需条件为 $Z_\flat\wedge\d Z_\flat=0$，即 $Z_{[\sigma}\cd_\nu Z_{\mu]}=0$。代入 $\cd_\nu Z_\mu=B_{\mu\nu}-A_\mu Z_\nu$，有
+\eq{
+    Z_{[\sigma}\cd_\nu Z_{\mu]}=Z_{[\sigma}B_{\mu\nu]}-Z_{[\sigma}A_\mu Z_{\nu]}=Z_{[\sigma}\omega_{\mu\nu]}.
+}
+因为 $\omega_{\mu\nu}$ 是空间张量，右端为零后与 $Z^\sigma$ 缩并便得 $\omega_{\mu\nu}=0$，反之显然。从而无旋恰等价于超曲面正交；局部可写成 $Z_\flat=-N\d t$，并通过选取 $t$ 的朝向使 $N>0$。但这尚不保证全局有同一个 $t$，也不保证标准钟读数同步。须区分两件事：所用的钟是标准钟还是重新调速的坐标钟，所需时间函数是局部还是全局的。
 
-Einstein 转盘模型就是一例。置闵氏时空及惯性柱坐标系 $\{t,r,\varphi,z\}$。设圆盘置于 $z=0$ 平面，盘心位于空间原点，且以角速率 $\omega$ 旋转。转盘系 $\mathscr R$ 中任一观者 $\gamma(\tau)$ 可表 $t=\gamma\tau,\varphi=\omega\gamma\tau$，其中 $\gamma=1/\sqrt{1-\omega^2r^2}$；$r,z$ 为常数。
-只当 $\omega r<1$ 时这条曲线才能表示类时观者，故取转盘系定义域为开集 $r<1/\omega$。由此知 $Z^0=\gamma,Z^2=\gamma\omega$。柱坐标下闵氏度规为 $\d s^2=-\d t^2+\d r^2+r^2\d\varphi^2+\d z^2$，则 $Z_0=-\gamma,Z_2=\gamma\omega r^2$。易得非零克氏符有 $\Gamma^1_{22}=-r,\Gamma^2_{12}=\Gamma^2_{21}=1/r$。非零 $\cd_\mu Z_{\nu}$ 有 $Z_{0;1}=-\gamma^3\omega^2 r, Z_{1;2}=-\gamma\omega r, Z_{2;1}=\gamma^3\omega r$。综上加速度为 $A^1=-\gamma^2\omega^2 r$。因此 $A_1 Z_0 = \gamma^3\omega^2 r,A_1 Z_2 = -\gamma^3\omega^3 r^3$。$B_{10}=-B_{01}=\gamma^3\omega^2 r, B_{12}=-B_{21}=-\gamma^3\omega r$。故 $\omega_{\mu\nu}=B_{[\mu\nu]} = B_{\mu\nu}$ 非零，$\theta_{\mu\nu}=B_{(\mu\nu)}=0$。该系为刚性有旋系，从而不可全局对钟。但仍可有空间几何。取共动坐标系：$\theta=\varphi-\omega t$，其余照旧，则
-\[\d s^2 = -(1-\omega^2r^2)\d t^2+\d r^2+r^2\d\theta^2+2\omega r^2\d t\d\theta+\d z^2,\]
-令 $\d t=0$ 得 $\d\ell^2 = \d r^2+\frac{r^2}{1-\omega^2 r^2}\d\theta^2+\d z^2$。
-圆盘边缘 $r=R,z=0$，从而积分得周长 ${2\pi R}/\sqrt{1-\omega^2 R^2}$。可见空间几何非欧性使周长与直径比率不再为 $\pi$。
+若整个定义域有光滑函数 $t$ 使 $Z_\flat=-\d t$，称为\textbf{固有时可同步}。沿世界线有 $\dv*{t}{\tau}=1$，即 $t=\tau+\text{常数}$，常数可因观者而异。把各标准钟在某一正交面上调零，以后每个等 $t$ 面上读数仍相同。惯性系和 Robertson-Walker 共动系均属此类。
+若只要求 $\d Z_\flat=0$，则由 Poincaré 引理，局部存在这样的 $t$，称为\textbf{局域固有时可同步}。全局同步要求 $Z_\flat$ 恰当，局部同步只要求它闭；在非单连通区域，闭形式未必恰当。对 $\cd_{[\mu}Z_{\nu]}=0$ 与 $Z^\mu$ 缩并可得 $A_\nu=0$，再用运动学分解得 $\omega_{\mu\nu}=0$；反向也成立。故局域固有时同步恰好要求测地且无旋，只有超曲面正交还不够。
+
+放宽标准钟的走时率。若全局存在光滑 $t$ 和 $N>0$ 使 $Z_\flat=-N\d t$，称为\textbf{坐标时可同步}。此时 $\d\tau=N\d t$，因而 $t$ 沿各观者严格递增，每条世界线与每个等 $t$ 面至多交一次，但不同观者在两张同时面间经历的固有时未必相同。把走时率改为标准钟的 $N^{-1}$ 倍，所得\textbf{坐标钟}才在同一面上读数相同；只调零而不调速一般做不到。
+若只要求 $Z_\flat\wedge\d Z_\flat=0$，则称为\textbf{局域坐标时可同步}，也就是无旋。这里 Frobenius 定理只保证局部有 $t,N$；全局障碍不在 $N$ 的符号，而在这些局部时间函数能否拼合。
+四种情形的区别由此明确：全局固有时同步蕴含局域固有时同步及全局坐标时同步，后两者又分别蕴含局域坐标时同步；局域固有时同步与全局坐标时同步之间并无一般的强弱次序。
+
+在上述正交共动坐标中，$g_{0i}=0$、$g_{00}=-N^2$，直接计算有 $A_\mu=h_\mu{}^\nu\cd_\nu\ln N$。例如 Schwarzschild 外区的静止系有 $N=\sqrt{1-2M/r}$，可全局同步坐标钟，却因 $A_\mu\ne0$ 而不能局域同步标准钟。一般静态系在其静态坐标域内均可同步坐标钟；能否同步标准钟，还须检查加速度。坐标钟仍可用小步雷达法校准：先用标准钟确定本地的雷达中点，再把该点与反射事件的坐标钟设为同一读数，走时率另按 $N^{-1}$ 调整。静态系还有便利：光沿同一路径往返所需坐标时相等，故大步雷达法也给出正确的等时面；一般参考系没有这一保证。
+
+即使有旋而没有正交同时面，刚性仍允许定义空间几何。取共动坐标 $\{t,x^i\}$，有 $Z^\mu=\delta^\mu_0/\sqrt{-g_{00}}$，从而
+\eq{
+    h_{\mu0}=0,\quad h_{ij}=g_{ij}-\frac{g_{i0}g_{j0}}{g_{00}}.
+}
+因 $h_{\alpha\mu}\p_\nu Z^\alpha=0$，上节的偏导表达式化为 $2\theta_{\mu\nu}=(-g_{00})^{-1/2}\p_t h_{\mu\nu}$。故刚性恰等价于 $\p_t h_{ij}=0$。
+把每条观者世界线视为一个点，得到\textbf{商空间} $\widehat\Sigma$，共动坐标的 $x^i$ 就是它的局部坐标。以下假设该商空间是光滑三维流形。$h_{\mu\nu}Z^\nu=0$ 使它不计沿世界线的位移，而刚性使它不依赖沿线选取哪个事件，因此 $h_{\mu\nu}$ 可下降为 $\widehat\Sigma$ 上的正定度规，给出该系的空间几何。这里的空间由世界线组成，未必是时空中的一张同时面；若该系还超曲面正交，局部可将二者对应。
+
+Einstein 转盘模型就是一例。取闵氏时空的惯性柱坐标 $\{t,r,\varphi,z\}$，圆盘置于 $z=0$，以恒定角速度 $\omega>0$ 绕轴旋转。各观者满足 $r,z$ 不变、$t=\gamma\tau$、$\varphi=\varphi_0+\omega\gamma\tau$，其中 $\gamma=(1-\omega^2r^2)^{-1/2}$，定义域取 $r<1/\omega$，保证世界线类时。由惯性线元 $-\d t^2+\d r^2+r^2\d\varphi^2+\d z^2$ 得 $Z_0=-\gamma$、$Z_2=\gamma\omega r^2$。非零克氏符为 $\Gamma^1_{22}=-r$、$\Gamma^2_{12}=\Gamma^2_{21}=1/r$，于是 $Z_{0;1}=-\gamma^3\omega^2r$、$Z_{1;2}=-\gamma\omega r$、$Z_{2;1}=\gamma^3\omega r$。加速度只有 $A^1=-\gamma^2\omega^2r$，代入得
+\eq{
+    B_{10}=-B_{01}=\gamma^3\omega^2r,\qquad B_{12}=-B_{21}=-\gamma^3\omega r.
+}
+故 $\theta_{\mu\nu}=0$ 而 $\omega_{\mu\nu}=B_{\mu\nu}\ne0$，转盘系刚性有旋。它其实还稳态，因为 $\gamma^{-1}Z=\p_t+\omega\p_\varphi$ 是 Killing 场，但不静态。
+取共动角坐标 $\vartheta=\varphi-\omega t$，其余不变，线元成为
+\[\d s^2=-(1-\omega^2r^2)\d t^2+\d r^2+r^2\d\vartheta^2+2\omega r^2\d t\d\vartheta+\d z^2.\]
+注意，新旧坐标的时间数值虽相同，$\p_t$ 却分别沿不转和转动的世界线，不能混为一个矢量。由 $h_{ij}=g_{ij}-g_{i0}g_{j0}/g_{00}$，商空间线元为 $\d\ell^2=\d r^2+\frac{r^2}{1-\omega^2r^2}\d\vartheta^2+\d z^2$。
+它不是在时空线元中令 $\d t=0$ 所得的切片度规；后者仍为欧氏度规，对应惯性系的同时面。径向线是以 $r$ 为弧长的空间测地线，故 $r=R,z=0$ 的圆周半径为 $R$，周长却为 $2\pi R/\sqrt{1-\omega^2R^2}$，与直径之比不再是 $\pi$。还可直接计算盘面的 Gauss 曲率 $K=-3\omega^2/(1-\omega^2r^2)^2$，确认其非欧性。这是参考系的空间几何弯曲，背景时空仍平直。
 
 \begin{wrapfigure}{l}{0.25\textwidth}\centering
     \includegraphics[width=.25\textwidth]{fig/chpt01/twist.pdf}
     \caption{转盘时空图}
 \end{wrapfigure}
 
-我们用惯性系画出转盘的世界管将更直观。
-惯性系同时面对世界管水平截取的圆周，即为所测 $2\pi R$。
-而固有系观者世界线呈螺旋状，因此若试图局部找到正交同时面，大致上呈“螺旋意面”状，但对圆心处（静止）观者不正交。可见扭转的确导致对钟失效。
-然而实际上只研究圆盘边缘。圆周在时空中划出一张 2 维圆柱世界面，同时面在其上截出一条螺旋线。观察圆周上的一个共动观者，视圆锥面为观者所在的 2 维时空。若圆盘没动，则世界线为一条母线 $A$，同时面为底部圆周 $L$；而若转动，则走螺旋线 $a$，同时面为斜率互为倒数的另一条螺旋线 $l$。
-在惯性系看来圆柱面由从 $A$ 至 $A$ 的曲面构成，因此圆周为从 $A$ 环绕一圈至 $A$ 截取所得 $L$。但在固有系，圆柱面从 $a$ 至 $a$ 拼成，则圆周为从 $a$ 环绕至 $a$ 截取所得 $l$。
-可将此圆柱沿 $A,a$ 裁剪并展平，相应螺旋线即直线，则利用平面时空图便可算得 $2\pi R/\sqrt{1-R^2\omega^2}$。
-Einstein 最初使用尺缩效应解释，但这里容易混淆，需要捋清：关键在于，狭义相对性原理使我们只能借惯性系观测“共动观者测量过程”，间接得到固有系测量结果。共动观者测量半径时将尺子与半径齐平，垂直于运动方向，尺长在惯性系看来不变，可知固有系测出来的半径也是 $R$。
-共动观者测量圆周时将尺子沿切向（尺长远短于周长从而圆弧近似直线），尺长在惯性系看来缩短为 $\sqrt{1-\omega^2R^2}$ 倍。故在惯性系看来，固有系用较短的尺子测出更长的周长。
+用惯性系画出圆盘边缘的圆柱世界面更直观。惯性观者沿母线 $A$，其同时线为水平圆周 $L$；转圈观者沿螺旋线 $a$，与它正交的同时线 $l$ 则满足 $\d t=\omega R^2\d\varphi$。圆柱展开后，两族螺旋线成为斜率互为倒数的直线。
+因此若试图局部找到正交同时面，大致上呈“螺旋意面”状，但对圆心处（静止）观者不正交。可见扭转的确导致对钟失效。
+沿 $l$ 从某一观者绕一圈回到同一观者，应使共动角 $\vartheta$ 增加 $2\pi$。这给出 $\Delta\varphi=2\pi/(1-\omega^2R^2)$，相应线长正是 $2\pi R/\sqrt{1-\omega^2R^2}$，但返回事件比出发事件晚了 $\Delta t=2\pi\omega R^2/(1-\omega^2R^2)$。因此同时线不闭，反复绕行会与同一观者相交多次，不能据此全局对钟。
+若只研究这个二维诱导时空，$R,\gamma$ 都是常数，$Z_\flat=-\gamma\d t+\gamma\omega R^2\d\varphi$ 是闭形式，却因绕圆周的积分为 $2\pi\gamma\omega R^2\ne0$ 而非恰当形式。故转圈系局域固有时可同步，剪开圆周后可同步，完整一圈却不行。这与四维转盘系有旋并不矛盾：限制到二维世界面后，径向方向已被去掉。
 
-%%
+Einstein 也用量尺解释周长。径向小尺垂直于运动方向，在惯性系看来不收缩，故盘上测得的半径仍为 $R$；切向小尺则缩短为静长的 $\sqrt{1-\omega^2R^2}$ 倍，填满同一惯性圆周须用更多尺，故盘上周长较大。
+反过来，盘上观者也认为地面切向小尺缩短，难道地面周长更大？关键是两系所取的测量事件不同。沿螺旋同时线 $l$ 排列地面小尺，走到与同一转圈观者重逢时，已绕过超过 $2\pi$ 的惯性角，有些地面尺被重复计算；其总数不能当作地面圆周的尺数。因此相互尺缩没有矛盾。
+同样，匀速转盘刚性，并不意味着它能从静止开始一直保持刚性。若半径固定，转速增大使上述空间周长增大，邻居间距不能始终不变，启动过程必有形变。实际材料的应力与破坏取决于其弹性，不能把理想刚性直接延续到启动过程。
 
-%% 瞬时观测
+还可进一步放宽要求：钟的读数不能同步，钟速却可能同步。设有光滑共动时标 $t$，沿各世界线随固有时递增；若任一单参观者族的任意两条正交同时线，在各观者上截出的坐标时差 $\Delta t$ 相同，就称为 \textbf{$Z$ 类参考系}。这并不要求每条同时线上各钟的读数相同，只要求不同观者间的钟差不随时间改变。以下在可建立共动时标的区域讨论，全局延拓仍须另查。
+令 $\xi^\mu=fZ^\mu=\p_t^\mu$，其中 $f=\dv*{\tau}{t}>0$。由 $Z^\nu\cd_\nu S^\mu=S^\nu\cd_\nu Z^\mu$ 及 $\eta^\mu=h^\mu{}_\nu S^\nu$，易得 $Z^\nu\cd_\nu\eta^\mu-\eta^\nu\cd_\nu Z^\mu=Z^\mu A_\nu\eta^\nu$，于是
+\eq{
+    \xi^\nu\cd_\nu\eta^\mu-\eta^\nu\cd_\nu\xi^\mu
+    =\bigl(fA_\nu\eta^\nu-\eta^\nu\cd_\nu f\bigr)Z^\mu.
+}
+左端的克氏符也抵消。在 $\xi^\mu=\delta^\mu_0$ 的共动系中，它就是 $\p_t\eta^\mu$。因此使所有邻居分量满足 $\p_t\eta^\mu=0$，等价于存在 $f>0$ 使 $h_\mu{}^\nu\cd_\nu\ln f=A_\mu$，也即 $H^\mu\cd_\mu\ln f=H^\mu A_\mu$ 对任意空间矢量 $H^\mu$ 成立。这就是 $Z$ 类的微分判据：共动分量不变使沿 $\xi$ 推移保持正交连接，故两条同时线截出的各段 $\Delta t$ 相同；反之，这种时差不变也使正交连接被保持。
+
+它还有一个方便的坐标表达。在上述共动系中，正交条件为 $\d t=-(g_{0i}/g_{00})\d x^i$。同一路径上相隔不同时间进行对钟，钟差相同，当且仅当 $\p_t(g_{0i}/g_{00})=0$。它只要求这个比值不随时间变，不要求 $g_{0i}=0$，也不要求空间度规不变。
+另一个等价说法是：存在共形变换使这些观者世界线成为测地线。事实上，取 $\tilde g_{\mu\nu}=f^{-2}g_{\mu\nu}$，其单位切矢为 $\tilde Z^\mu=fZ^\mu$，加速度为 $\tilde A^\mu=f^2(A^\mu-h^{\mu\nu}\cd_\nu\ln f)$，恰在上述条件下消失。这便给出了邻居分量、加速度、共动度规及共形测地性四种表述。
+
+前述四种可同步参考系均局部属于 $Z$ 类：固有时情形取 $f=1$，坐标时情形取 $f=N$；能否全局取同一个 $f,t$ 仍由全局条件决定。稳态系则已有更强的 $A_\mu=\cd_\mu\ln f$，故必属此类，转盘系就是有旋而仍可同步钟速的例子。其共动坐标中 $g_{0\vartheta}/g_{00}=-\omega r^2/(1-\omega^2r^2)$ 不随 $t$ 变，绕圈的钟差也不随出发时刻变。Kerr-Newman 的 Boyer-Lindquist 稳态系同理，见 \S\ref{chpt:BH}。更一般地，若 $\d A_\flat=0$，则局部可写 $A_\flat=\d\ln f$，也足以保证局部的 $Z$ 类性质；刚性并非这里的必要条件。
 
 \subsection{自转}
 
-讨论单一观者的\textbf{自转}时，瞬时观者场不能简写成 $Z^\mu$，必须补全完整的 $e_0^\mu=Z^\mu$ 的正交归一标架 $\{e_I(\tau)\}$，然后讨论空间标架沿线的转动。空间标架应按右手排列。
-因此原则上参考系不止是类时线汇（4-速场），还要包括连续指定的空间标架，组成 4 维标架场。
+以上所谓参考系的涡旋，描述的始终是相邻观者之间的相对运动，而非单一观者的\textbf{自转}。即使参考系无旋，其中的观者仍可自转；反之，有旋参考系中的观者也可各自保持无自转。
+因此若要完整描述观者的运动状态，尤其讨论观者自转时，仅指定其世界线及 $Z^\mu$ 是不够的，还须补全完整的 $e_0^\mu=Z^\mu$ 的正交归一标架 $\{e_I(\tau)\}$，然后讨论空间标架沿线的演化。空间标架应按右手排列。
+类似地，原则上参考系不止是类时线汇或 4-速场，如果对钟性足够好，还要包括连续指定的空间标架，组成 4 维标架场。
 
 \begin{wrapfigure}{r}{.35\textwidth}
     \centering
