@@ -1042,6 +1042,8 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 由 $\p_\mu\sqrt{-g}=\sqrt{-g}\{^\lambda_{\lambda\mu}\}$
 及 $\epsilon_\nu$ 的任意性，得 Einstein 张量的\textbf{无散性}
 \eq{
+    \p_\mu(\sqrt{-g}G^{\mu\nu})
+    +\sqrt{-g}\{^\nu_{\lambda\mu}\}G^{\lambda\mu}=0\iff
     \p_\mu G^{\mu\nu}
     +\{^\nu_{\lambda\mu}\}G^{\lambda\mu}
     +\{^\mu_{\lambda\mu}\}G^{\nu\lambda}=0.
@@ -1071,9 +1073,8 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 \end{align*}
 同理得能动张量的\textbf{在壳守恒性}
 \eq{
-    \p_\mu T^{\mu\nu}
-    +\{^\nu_{\lambda\mu}\}T^{\lambda\mu}
-    +\{^\mu_{\lambda\mu}\}T^{\nu\lambda}=0.
+    \p_\mu(\sqrt{-g}T^{\mu\nu})
+    =-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
 }
 平直时空下，类似于总电荷 $Q=\int\d[3]{x}\rho$ 的连续性方程 $\p_t\rho + \div\bm J= 0$，$\p_\mu T^{\mu\nu}=0$ 意味着总 4-动量 $p^\nu:=\int\d[3]{x}T^{0\nu}$ 无边界通量时（比如封闭系统）守恒。在弯曲时空中，上式则代表某种\emph{局域}守恒性。
 不同的是，$G_{\mu\nu}$ 无散性是无须运动方程即成立的\emph{离壳}恒等式，而能动张量的守恒性是物质满足其运动方程时成立的\emph{在壳}关系。二者均源自作用量的微分同胚不变性，无需用到具体的场方程。当然，通过场方程（归根结底也来自于作用量），$G_{\mu\nu}$ 的无散性与 $T_{\mu\nu}$ 的在壳守恒性是相容的。
@@ -1103,12 +1104,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 \]
 展开后代入克氏符及 $p$ 的任意性，证毕。这套思维可用于构造协变的导数，见 \S\ref{sec:cov-der}。
 
-但所谓“局域守恒”究竟什么意思？根据缩并克氏符，在壳守恒也可写作
-\eq{
-    \p_\mu(\sqrt{-g}T^{\mu\nu})
-    =-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
-}
-它一般只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
+但所谓“局域守恒”究竟什么意思？$\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$ 一般只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
 \[
     p^\nu:=\int_V\d[3]x\sqrt{-g}T^{0\nu},\quad
     \dot p^\nu=-\int_{\p V}\sqrt{-g}T^{i\nu}\d S_i
@@ -1176,7 +1172,7 @@ $J^\mu=T^\mu{}_I$，故无非是沿对称方向的广义动量守恒。
 但每个 Killing 矢量场仍可给出一个积分守恒量。
 平直时空总 4-动量守恒实质是 4 个平移 Killing 矢量场的结果。
 
-一般时空未必具有上述对称性，物质能动量也就未必守恒。观察 $\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$，
+一般时空未必具有上述对称性，物质能动量也就未必全局守恒。观察 $\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$，
 自然想到这是源于物质与引力场间的能动量交换，
 故希望构造引力场能动张量 $t^{\mu\nu}$，以恢复含引力场贡献的\emph{总体}守恒性。
 而在平直时空惯性系下它应当是 $t^{\mu\nu}=0$，作为等效原理的恢复参照。
@@ -2107,11 +2103,11 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 %%
 
 现在考虑弯曲时空。
-由前文的群表示 $D(\e^X) = \exp(X^\mu{}_\nu J^\nu{}_\mu)$，可知 $\bar\delta = \p_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\p_\lambda$。
+由群表示 $D(\e^X) = \exp(X^\mu{}_\nu J^\nu{}_\mu)$，可知 $\bar\delta = \p_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\p_\lambda$。
 另一方面，也可证 $\cd_\lambda = \p_\lambda +\Gamma^\mu_{\lambda\nu}J^\nu{}_\mu$。
 因而总有 $\bar\delta = \cd_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\cd_\lambda$。
 故实际上，总可用协变导数改写前文提及的张量无穷小变换，$\bar\var g_{\mu\nu} = - (\cd_\mu \epsilon_\nu+\cd_\nu \epsilon_\mu)$ 正是一例。
-类似地 $\bar\var g^{\mu\nu} = \cd^\mu \epsilon^\nu + \cd^\nu \epsilon^\mu$。现以 $\Psi$ 指代物质场，设 $\mathcal L_M$ 不含高阶导，因此
+类似地 $\bar\var g^{\mu\nu} = \cd^\mu \epsilon^\nu + \cd^\nu \epsilon^\mu$。现以 $\Psi$ 指代物质场，设 $\Lag_M$ 不含高阶导，因此
 \eq{
     \pdv{\Psi^A_{,\lambda}} = \pdv{\cd_\kappa\Psi^B}{\Psi^A_{,\lambda}} \pdv{\Psi^B_{;\kappa}} = \delta^\lambda_\kappa\delta^B_A \pdv{\Psi^B_{;\kappa}} = \pdv{\Psi^A_{;\lambda}}.
 }
@@ -2131,7 +2127,7 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 \begin{align*}
     S^{\mu\nu} &:= - \pdv{\Lag_M}{\Psi_{;\mu}} \cd^\nu\Psi + \Lag_M g^{\mu\nu} ,\quad H^{\lambda\mu\nu}:= \pdv{\Lag_M}{\Psi_{;\lambda}} J^{\mu\nu}\Psi,\quad N^{\lambda\mu\nu} := 2H^{\lambda[\mu\nu]}, \\ X^{\lambda\mu\nu} &:= \frac 12 (N^{\lambda\mu\nu} + N^{\mu\nu\lambda} + N^{\nu\mu\lambda}),\quad B^{\mu\nu} := S^{\mu\nu} + \cd_\alpha X^{\alpha\mu\nu}.
 \end{align*}
-并注意 $g_{\alpha\beta,\mu}$ 只通过协变导数进入 $\mathcal L_M$，则
+并注意 $g_{\alpha\beta,\mu}$ 只通过协变导数进入 $\Lag_M$，则
 \begin{align*}
     \pdv{\Lag_M}{g_{\alpha\beta,\mu}} &= \pdv{\Lag_M}{\Psi_{;\lambda}}\pdv{\Psi_{;\lambda}}{g_{\alpha\beta,\mu}} = \pdv{\Lag_M}{\Psi_{;\lambda}}J^\nu{}_\rho\Psi\pdv{\Gamma^\rho_{\lambda\nu}}{g_{\alpha\beta,\mu}}\\
     &= H^{\lambda\nu}{}_\rho \frac12g^{\rho\sigma} \left( \delta^\mu_\nu\delta_\sigma^{(\alpha}\delta_\lambda^{\beta)} +\delta^\mu_\lambda\delta_\sigma^{(\alpha}\delta_\nu^{\beta)} -\delta^\mu_\sigma\delta_\lambda^{(\alpha}\delta_\nu^{\beta)} \right)= \frac{1}{2}(H^{\mu\alpha\beta} + X^{\alpha\mu\beta}).
@@ -2682,7 +2678,7 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 但前者变换时空点，后者变换场的内部自由度。
 
 既然狭义相对论具有整体 Poincaré 不变性，且局域 Lorentz 不变性已在标架表述中得到实现，更进一步的想法是将整个 Poincaré 群作内部规范化，使平移也非平凡地作用于标架场。
-此即\textbf{Poincaré 规范理论}(Poincaré gauge theory) 的一种构造思路。
+此即\textbf{Poincaré 规范理论}的一种构造思路。
 将 $e^I{}_\mu$ 视为平移规范势，与 Lorentz 规范势 $\omega_\mu{}^{IJ}$ 合写为
 \eq{
     \mathcal A_\mu=e^I{}_\mu P_I+\frac12\omega_\mu{}^{IJ}J_{IJ},
@@ -2694,7 +2690,6 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
     =T^I{}_{\mu\nu}P_I+\frac12R_{\mu\nu}{}^{IJ}J_{IJ}.
 }
 可见\emph{标架、自旋联络分别作为平移、Lorentz 规范势，挠率、曲率则分别作为相应的规范场强}。
-
 为何这种构造须允许有挠？
 考察无穷小内部平移 $\rho^I(x)$，上述规范势的变换律给出
 \eq{
@@ -2710,21 +2705,32 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 可见有曲率时，无挠条件不再具有这种内部平移规范不变性。
 但这并不是说局域 Poincaré 不变性必然要求时空有挠，而是由于我们直接将标架视为内部平移规范势。
 
-另一方面，内部平移也不等同于时空微分同胚。尽管二者的参数可通过标架互换，即 $\rho^I=e^I{}_\mu\epsilon^\mu$，但利用 Lie 导数可验证
+另一方面，内部平移也不等同于时空微分同胚。尽管二者的参数可通过标架互换，即 $\rho^I=e^I{}_\mu\epsilon^\mu$，但可验证
 \begin{align}
-    \mathcal L_\epsilon e^I{}_\mu
+    \Lie_\epsilon e^I{}_\mu
     &=\mathcal D_\mu\rho^I
     -(\epsilon^\nu\omega_\nu{}^I{}_J)e^J{}_\mu
     +\epsilon^\nu T^I{}_{\nu\mu},\\
-    \mathcal L_\epsilon\omega_\mu{}^{IJ}
+    \Lie_\epsilon\omega_\mu{}^{IJ}
     &=\mathcal D_\mu(\epsilon^\nu\omega_\nu{}^{IJ})
     +\epsilon^\nu R_{\nu\mu}{}^{IJ}.
 \end{align}
+以上 $\Lie$ 符号准确含义见 \S\ref{sec:Lie}，它与 \S\ref{sec:gauge} 等时变分的关系为 $\bar\var=-\Lie_\epsilon$。
 故微分同胚与相应的内部 Poincaré 变换相差曲率、挠率项。
-以上采用 Lie 导数表述，\S\ref{sec:gauge} 的等时变分为 $\bar\var=-\mathcal L_\epsilon$。
 
 局域惯性系的 Poincaré 选取自由本就为等效原理所允许，但它仅诱导出标架的局域 Lorentz 变换。将平移也作内部规范化是另一回事，并非等效原理所要求的。
 此外，规范势、场强的构造尚不决定引力动力学，也不保证任意所选作用量具有上述内部平移不变性。
+事实上，Grignani-Nardelli 等人引入内部仿射坐标场 $q^I$，不再直接将余标架视为平移规范势 $B^I{}_\mu$，而令
+\eq{
+    e^I{}_\mu:=\mathcal D_\mu q^I+B^I{}_\mu,\quad
+    \delta_\rho q^I=-\rho^I,\quad
+    \delta_\rho B^I{}_\mu=\mathcal D_\mu\rho^I.
+}
+从而 $\delta_\rho e^I{}_\mu=0$。此时挠率
+\eq{
+    T^I{}_{\mu\nu}=2\mathcal D_{[\mu}B^I{}_{\nu]}+R^I{}_{J\mu\nu}q^J
+}
+已不等同于平移规范场强，且具有内部平移不变性。故无挠条件与完整的局域 Poincaré 不变性并不矛盾。
 
 最小的有挠推广就是\textbf{Einstein-Cartan 理论}。其基本变量取为 $e^I{}_\mu$ 和 $\omega_\mu{}^{IJ}$，作用量仍选用对曲率线性的 Einstein-Hilbert 型：
 \eq{
@@ -3043,9 +3049,6 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
 
 这一定理是整体结论：ADM 能量由无穷远的边界项给出，并非局域物质能量密度的简单积分。负质量 Schwarzschild 度规仍然渐近平直，且其 ADM 能量确为参数 $M<0$；它不与定理矛盾，因为裸露的 $r=0$ 类时奇性使相应空间切片不完备，也不存在满足上述条件的正则 Cauchy 初值面。故它不能由满足主能量条件的完整、正则渐近平直初始资料演化而来。
 
-\endinput
-
-%% 参考系理论
 \subsection{类时线汇的形变}\label{sec:timelike}
 
 任意矢量 $V^\mu$ 有沿线汇的协变导数 $Z^\nu\cd_\nu V^\mu$。但若只想衡量其相对于固有系的变化，我们需要一种新的沿线导数。做法非常简单。将 $V^\mu$ 分解为 $h^\mu{}_\nu V^\nu- Z^\mu Z_\nu V^\nu$，分别求沿线协变导数，投影到各自的时轴和空间上，再合并即可
@@ -4036,7 +4039,7 @@ Riemann 曲率恰好具有 ${n^2(n^2-1)}/{12}$ 个独立分量，用完了所有
 
 %% 最大对称
 
-\subsection{Lie 导数}
+\subsection{Lie 导数}\label{sec:Lie}
 
 %%
 
