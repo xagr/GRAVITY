@@ -559,7 +559,7 @@ Einstein 起初想寻找适用于一切参考系的所谓“广义相对性原�
         \textbf{广义不变性} \quad 拉氏形式是在任意（正时固有）坐标变换下不变的标量。
     }
 \end{center}
-这里正时固有是指 $\pdv*{x'^0}{x^0} > 0, \det(\pdv*{x'^\mu}{x^\nu}) = 1$。
+这里正时固有是指 $\pdv*{x'^0}{x^0} > 0, \det(\pdv*{x'^\mu}{x^\nu}) > 0$。
 
 广义不变性使作用量、方程具有\textbf{广义协变性}；并且能出现的绝对对象，也将在更任意的坐标变换下不变。
 $c,G,\hbar$ 这种常数可以出现。
@@ -1020,7 +1020,11 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 \eq{
     \delta=\bar\var+\delta x^\nu\p_\nu.
 }
-做任意无穷小微分同胚，为保持广义不变，张量按协变律进行变换（以下省略 $O(\epsilon^2)$）
+做任意无穷小微分同胚，矩阵是（以下省略 $O(\epsilon^2)$）
+\eq{
+    \pdv{\tilde x^\mu}{x^\nu}=\delta_\nu^\mu+\p_\nu\delta x^\mu, \quad \pdv{x^\alpha}{\tilde x^\mu} = \delta^\alpha_\mu - \p_\mu \var x^\alpha.
+}
+为保持广义不变，张量按协变律进行变换
 \[\delta g_{\mu\nu} = (\delta^\alpha_\mu - \p_\mu \epsilon^\alpha)(\delta^\beta_\nu - \p_\nu \epsilon^\beta) g_{\alpha\beta}(x) - g_{\mu\nu}(x) = - (g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta).\]
 \eq{
     \bar\var g_{\mu\nu} = - (\epsilon^\lambda\p_\lambda g_{\mu\nu} + g_{\alpha\nu} \p_\mu \epsilon^\alpha + g_{\mu\beta} \p_\nu \epsilon^\beta) \xRightarrow{\text{弱场}} \bar\var h_{\mu\nu} = - (\p_\mu \epsilon_\nu + \p_\nu \epsilon_\mu).
@@ -1871,11 +1875,7 @@ $\d[4]\tilde x=J\d[4]x$ 中的 Jacobi 行列式为
 J=\det(\pdv{\tilde x^\mu}{x^\nu})=\sum_{(\mu_0\cdots \mu_3)\in S_4}\sgn(\mu_0\cdots \mu_3)\pdv{\tilde x^{\mu_0}}{x^0}\cdots\pdv{\tilde x^{\mu_3}}{x^3}=\varepsilon_{\mu_0\cdots \mu_3}\pdv{\tilde x^{\mu_0}}{x^0}\cdots\pdv{\tilde x^{\mu_3}}{x^3},
 \]
 其中 $\varepsilon_{\pi}$ 称\textbf{Levi-Civita 符号}：若 $\pi\in S_n$，则 $\varepsilon_{\pi}=\sgn \pi$，否则为零。
-代入 $\delta x^\mu$ 有
-\eq{
-    \pdv{\tilde x^\mu}{x^\nu}=\delta_\nu^\mu+\p_\nu\delta x^\mu, \quad \pdv{x^\alpha}{\tilde x^\mu} = \delta^\alpha_\mu - \p_\mu \var x^\alpha.
-}
-零阶项 $\varepsilon_{\mu_0\cdots \mu_3} \delta_0^{\mu_0}\cdots\delta_3^{\mu_3}=\varepsilon_{0\cdots 3}=1$。一阶项为 $\varepsilon_{\mu_0\cdots \mu_3}\delta_0^{\mu_0}\cdots\p_\nu\delta x^{\mu_\nu}\cdots\delta_3^{\mu_3}=\delta_{\mu_\nu}^{\nu}\p_\nu\delta x^{\mu_\nu}=\p_\nu\delta x^\nu$。所以 $J=1+\p_\mu\delta x^\mu$，也即 $\delta(\d[4]{x})=\p_\mu\delta x^\mu\d[4]{x}$。
+代入 $\delta x^\mu$ 有零阶项 $\varepsilon_{\mu_0\cdots \mu_3} \delta_0^{\mu_0}\cdots\delta_3^{\mu_3}=\varepsilon_{0\cdots 3}=1$。一阶项为 $\varepsilon_{\mu_0\cdots \mu_3}\delta_0^{\mu_0}\cdots\p_\nu\delta x^{\mu_\nu}\cdots\delta_3^{\mu_3}=\delta_{\mu_\nu}^{\nu}\p_\nu\delta x^{\mu_\nu}=\p_\nu\delta x^\nu$。所以 $J=1+\p_\mu\delta x^\mu$，也即 $\delta(\d[4]{x})=\p_\mu\delta x^\mu\d[4]{x}$。
 这相当于将 Noether 变分挪进积分并求 $\var(\d[4]{x}\Lag) = \d[4]{x}\var\Lag + \d[4]{x}\Lag\p_\mu\delta x^\mu$。
 综上
 \begin{align*}
@@ -3162,7 +3162,7 @@ h_{(\mu}{}^{\alpha} h_{\nu)}{}^{\beta}
 -\frac{1}{3} h_{\mu\nu} h^{\alpha\beta}
 \right) X_{\alpha\beta}$ 称为对称无迹投影。目标是 $Z^\kappa \cd_\kappa \sigma_{\mu\nu}=-B_{\langle\mu|}{}^{\lambda} B_{\lambda|\nu\rangle}+R_{\lambda\langle\mu\nu\rangle\kappa} Z^\lambda Z^\kappa = Z^\kappa \cd_\kappa B_{(\mu\nu)}-\frac{h_{\mu\nu}}{3}Z^\kappa \cd_\kappa\theta$，任选一种展开。
 选前者有 $B_{\langle\mu|}{}^{\lambda} B_{\lambda|\nu\rangle} = \frac{2}{3}\theta\sigma_{\mu\nu} + \sigma_{\langle\mu|}{}^{\lambda} \sigma_{\lambda|\nu\rangle} + \omega_{\langle\mu|}{}^{\lambda} \omega_{\lambda|\nu\rangle}$ 和 $R_{\lambda\langle\mu\nu\rangle\kappa} Z^\lambda Z^\kappa = R_{\lambda\mu\nu\kappa} Z^\lambda Z^\kappa + \frac13h_{\mu\nu}R_{\alpha\beta}Z^\alpha Z^\beta$。这里由 $R_{\lambda\mu\nu\kappa}=R_{[\lambda\mu][\nu\kappa]}$ 知 $R_{\lambda\mu\nu\kappa} Z^\lambda Z^\kappa$ 是空间张量。
-可计算得 $R_{\lambda\langle\mu\nu\rangle\kappa} Z^\lambda Z^\kappa = C_{\alpha\mu\nu\beta} Z^\alpha Z^\beta + \frac12 R_{\langle \mu\nu \rangle}$，从而
+可计算得 $R_{\lambda\langle\mu\nu\rangle\kappa} Z^\lambda Z^\kappa = C_{\alpha\mu\nu\beta} Z^\alpha Z^\beta + \frac12 R_{\langle \mu\nu \rangle}$（定义见 \S\ref{sec:curvature}），从而
 \begin{align}
     Z^\kappa \cd_\kappa \sigma_{\mu\nu} &= -\frac23 \theta\sigma_{\mu\nu}
   - \sigma_\mu{}^{\lambda}\sigma_{\lambda\nu} - \omega_\mu{}^{\lambda}\omega_{\lambda\nu}
@@ -3173,7 +3173,7 @@ h_{\mu\alpha} h_{\nu\beta}
 -\frac{1}{3} h_{\mu\nu} h_{\alpha\beta}
 \right)R^{\alpha\beta}.
 \end{align}
-于是 Weyl 张量直接影响剪切。
+于是 $C_{\alpha\mu\nu\beta}$ 直接影响剪切。
 同理有扭转演化 $Z^\kappa\cd_\kappa\omega_{\mu\nu}=-\frac23\theta\omega_{\mu\nu}-2\sigma_{\alpha[\nu}\omega_{\mu]}{}^\alpha$。
 
 \subsection{对钟条件}\label{sec:sync-clock}
@@ -3958,7 +3958,6 @@ $\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g
 \subsection{流形}\label{sec:manifold}
 
 坐标系给背景集合的点连续指定唯一且不重复的若干实数，也就是同胚 $\psi:M\to\R^n$，同胚所需的连续性由 $M$ 的拓扑性质给出。把这个 $n$ 就称为维度 $\dim M$。$x^\mu(p)$ 是 $\psi(p)=(x^1(p),\cdots,x^n(p))$ 的第 $\mu$ 个数字，故 $x^\mu$ 的确可看做 $M$ 上函数。考虑多个坐标系无非是为了方便，但也有关键好处：一个坐标系可能不够覆盖 $M$，考虑多个 $\psi_i:O_i\to\R^n$ 就可使 $\bigcup_i O_i = M$，$O_i$ 称\textbf{坐标域}。这些 $O$ 可以任意小，也就是邻域，因而也可称\textbf{局域坐标系}。坐标变换就是在交叉地带 $O_i\cap O_j$ 上，考虑 $n$ 个 $n$ 元函数 $\psi_i\circ\psi_j^{-1}$。只考虑光滑可逆坐标变换，也就是微分同胚 $\psi_i\circ\psi_j^{-1}$，这些条件就构成了\textbf{光滑流形}或\textbf{微分流形}，但仍记 $M$。
-
 若流形的任意开覆盖均有有限子覆盖，则称其为\textbf{紧致}(compact)的。直观上，紧致性意味着空间既不无限延伸，也不缺失任何极限点；在欧氏空间中，紧致等价于有界且闭。
 
 时空上的曲线是世界线。曲线是参数化的连续映射 $\gamma:I\to M$，取值范围 $I\subset\R$ 称为参数区间。对测地线 $\gamma$，方程 $\nabla_T T=0$ 给出仿射参数 $\lambda$，故总可默认测地线做了仿射参数化 $\gamma(\lambda)$。
@@ -3997,13 +3996,13 @@ $\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g
 \subsection{一般仿射联络}\label{sec:connection}
 
 仿射联络满足如下自然的需求：
-\begin{itemize}
+\begin{compactitem}
     \item 能保持广义张量性；
     \item 规定 $\cd_\nu f = \p_\nu f$。
     \item 它应当具有 Leibniz 规则和线性性；
     \item 显然希望“先缩并再求导”、“先求导再缩并”结果一致。
-\end{itemize}
-设 $\{\xi\}$ 中它表为 $\tilde\cd_\mu$，保持张量性就是对任意 $(k,l)$-张量有
+\end{compactitem}
+以下均理解成先对 Jacobi 矩阵元求导后才取 $p$ 点，最后再逐点推广为张量场，省略 $p$ 符号。设 $\{\xi\}$ 中它表为 $\tilde\cd_\mu$，逐点构造法就是对任意 $(k,l)$-张量有
 \[T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}=\pdv{x^{\mu_1}}{\xi^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\xi^{\alpha_k}}\pdv{\xi^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\xi^{\beta_l}}{x^{\nu_l}}\pdv{\xi^\kappa}{x^\lambda}\tilde\cd_\kappa\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l},\]
 代入以
 \[
@@ -4011,11 +4010,11 @@ $\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g
 \]
 其中注意 $T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}$ 的指标是固定的，不带有 $\xi$ 系的指标，是张量在坐标系下的具体分量，因此对 $\tilde\cd_\kappa $ 而言是普通的标量函数：
 \[\tilde\cd_\kappa T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l} = \pdv{\xi^\kappa} T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}.\]
-定义联络系数为
+定义联络系数在逐点为
 \eq{
     \Gamma^\lambda_{\mu\nu} := \pdv{x^\lambda}{\xi^\alpha}\pdv{\xi^\kappa}{x^\mu}\tilde\cd_\kappa\pdv{\xi^\alpha}{x^\nu} \iff\pdv{\xi^\kappa}{x^\mu}\tilde\cd_\kappa\pdv{\xi^\alpha}{x^\nu}=\Gamma^\lambda_{\mu\nu}\pdv{\xi^\alpha}{x^\lambda},
 }
-从而
+从而有张量等式
 \eq{
     T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}=T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l,\lambda}+\sum_{i=1}^k \Gamma^{\mu_i}_{\lambda \sigma} T^{\mu_1\cdots\sigma\cdots\mu_k}{}_{\nu_1\cdots\nu_l}-\sum_{j=1}^l\Gamma^{\sigma}_{\lambda \nu_j} T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\sigma\cdots\nu_l}.
 }
@@ -4132,15 +4131,30 @@ $A^\mu_\alpha$ 的独立分量数为 $n^2$，而 $g_{\mu\nu}$ 的独立分量数
 若我们想构造基于 $g_{\mu\nu,\lambda\kappa}$ 的张量，我们只能使用这些进行线性组合，因为张量变换律只包括 $A^\mu_\alpha=\delta^\mu_\alpha$ 而不涉及 $C^\mu_{\alpha\beta\gamma}$。这样当所构造的张量非零时，不会消除掉所有的 $g_{\mu\nu,\lambda\kappa}$。
 Riemann 曲率恰好具有 ${n^2(n^2-1)}/{12}$ 个独立分量，用完了所有可用的 $g_{\mu\nu,\lambda\kappa}$。正如前文所述，能用 $g_{\mu\nu,\lambda\kappa}$ 线性构造出的张量有且仅有 Riemann 曲率。
 
-%% 最大对称
-
 \subsection{Lie 导数}\label{sec:Lie}
 
-%%
+等时变分是 $\bar\var\Phi = \tilde\Phi(x)-\Phi(x) = -\var x^\nu\p_\nu\Phi + \var\Phi$，而张量变换 $\tilde\Phi(\tilde x)$ 是 $\Phi(x)$ 缩并上若干无穷小变换的 Jacobi 矩阵元，它们展到一阶，零阶项全部缩并就是 $\Phi(x)$。因此 $\var\Phi = \tilde\Phi(\tilde x)-\Phi(x)$ 可以分离出若干一阶项 $\p_\nu\var x^\mu$，其系数就是生成元。
 
-沿矢量场 $v^\mu$，我们可以定义
+等度规变换就是保持 $g'_{\mu\nu}=g_{\mu\nu}$ 不变的特殊的微分同胚变换
+\[\tilde g_{\mu\nu}(x)=g_{\mu\nu}(x)\Longleftrightarrow g_{\mu \nu}(x)=\pdv{\tilde x^{ \rho}}{x^\mu} \pdv{\tilde x^{ \sigma}}{x^\nu} \tilde g_{\rho \sigma}(\tilde x),\]
+也就是 $\bar\var g=0$，
 
-$(k,l)$-张量的 Lie 导数为
+\begin{center}
+    \tcbox{
+    \textbf{Lie 导数}\quad $\Lie_\xi$ 在矢量场 $\xi=\pdv*{\sigma}$ 的适配坐标系中表为 $\pdv{\sigma}$。
+    }
+\end{center}
+不同于协变导数（沿线协变导数），它是\emph{逐点}存在坐标系表为坐标偏导（曲线参数导数），Lie 导数这里不要求逐点。
+
+这一定义实际上直接给出了任意张量等时变分与 Lie 导数的关系
+\eq{
+    \bar\var = \var - \epsilon\xi^\lambda\p_\lambda = -\epsilon\Lie_\xi.
+}
+注意这里 $\var x^\mu=\epsilon(x)\xi^\mu(x)$ 的无穷小参数仍然可以局域。在 $\p_\mu(\epsilon\xi^\nu)$ 它不能提出，但在这里是在 Lie 导数外面的。
+
+这句话表明对标量 $f$ 而言其实就是 $\xi$ 它自己作用到 $f$：$\Lie_\xi f = \xi^\mu\p_\mu f = \pdv*{f}{t}$。
+
+当然其它情况则不是：沿矢量场 $\xi$ 的 $(k,l)$-张量的 Lie 导数是
 \begin{align*}
     \Lie_\xi T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}&=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{\sigma}\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}\\
     &=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{\sigma}( T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}\pdv{\tilde{x}^{\alpha_1}}{x^{\rho_1}}\cdots\pdv{\tilde{x}^{\alpha_k}}{x^{\rho_k}}\pdv{x^{\sigma_1}}{\tilde{x}^{\beta_1}}\cdots\pdv{x^{\sigma_l}}{\tilde{x}^{\beta_l}})\\
@@ -4150,47 +4164,35 @@ $(k,l)$-张量的 Lie 导数为
 最后一步注意：
 \[\pdv{x^{\mu}}{\tilde{x}^{\alpha}}\pdv{\sigma}\pdv{\tilde x^{\alpha}}{x^{\sigma}} = - \pdv{\tilde x^{\alpha}}{x^{\sigma}}\pdv{x^{\mu}}{\tilde{x}^{\alpha}}{t} = - \pdv{x^{\mu}}{x^{\sigma}}{t}=\p_\sigma\xi^\mu.\]
 
+由于这保持张量协变变换，当然是张量场。
+
+相似地，Noether 变分的一般情况也可以写成
+\[
+\delta T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}
+=
+\sum_{i=1}^k
+(\partial_\rho\epsilon^{\alpha_i})
+T^{\alpha_1\cdots\rho\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}
+-
+\sum_{j=1}^l
+(\partial_{\beta_j}\epsilon^\rho)
+T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\rho\cdots\beta_s}.
+\]
+
+Lie 导数的无挠协变导数版本。
 
 一些特例：
-$\Lie_\xi f = \xi^\mu\p_\mu f = \pdv*{f}{t}$。
-
-对易子 $[X,Y]^\mu=$
-
-
-\eq{
-    Z^\nu\cd_\nu S^\mu=S^\nu\cd_\nu Z^\mu.
-}
-即 $Z^\mu,S^\mu$ 是对易的：$\Lie_Z S^\mu = [Z,S]^\mu = 0$。
-
-像交换性、坐标系为闭合回路 
-
 $\Lie_\xi T^{\mu\nu}=\xi^\lambda \p_\lambda T^{\mu\nu}-T^{\lambda\nu}\p_\lambda \xi^\mu - T^{\mu\lambda}\p_\lambda \xi^\nu$。$\Lie_\xi g_{\mu\nu}=\xi^\lambda \p_\lambda g_{\mu\nu}+\p_\mu \xi^\rho g_{\rho \nu}+\p_\nu\xi^\sigma g_{\mu\sigma}$
 
 \eq{\Lie_\xi g_{\mu\nu}=-2\xi_\lambda \Gamma^\lambda_{\mu\nu}+\p_{(\mu}\xi_{\nu)} =\cd_{(\mu}\xi_{\nu)}=0,}
 
-
-如果仿照等度规变换那样，满足
-\eq{\tilde T_{\mu\nu}(x)=g_{\mu\nu}(x)\Longleftrightarrow T_{\mu \nu}(x)=\pdv{\tilde x^{ \rho}}{x^\mu} \pdv{\tilde x^{ \sigma}}{x^\nu} \tilde T_{\rho \sigma}(\tilde x),}
-能保持 $T'_{\mu\nu}=T_{\mu\nu}$ 不变的特殊变换称为
-因此对任意张量 $\Phi$
+可见，无挠时，对易子也可表示成
 \eq{
-    \bar\var \Phi = \delta\Phi - \epsilon\xi^\lambda\p_\lambda\Phi = -\epsilon \Lie_\xi \Phi.
+    [X,Y]^\mu=X^\nu\cd_\nu Y^\mu-Y^\nu\cd_\nu X^\mu=\Lie_X Y^\mu.
 }
+因此两矢量（比如坐标基）的对易性还可理解为沿着两条坐标系路径可以形成为闭合回路。 
 
-
-\[
-\begin{aligned}
-\delta T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}
-={}&
-\sum_{i=1}^r
-(\partial_\rho\epsilon^{\alpha_i})
-T^{\alpha_1\cdots\rho\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}\\
-&-
-\sum_{j=1}^s
-(\partial_{\beta_j}\epsilon^\rho)
-T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\rho\cdots\beta_s}.
-\end{aligned}
-\]
+%% 最大对称
 
 显然 Killing 矢量场的常系数线性组合还是 Killing 矢量场，所以等度规群可对应于全体 Killing 矢量场所构成的线性空间。于是，我们只要找到一组基底即可，即最大的一组线性独立的 Killing 矢量场。
 
@@ -4208,4 +4210,4 @@ T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\rho\cdots\beta_s}.
 
 对于 $\R^{1,3}$，10 种独立 Killing 矢量场对应 4 种平移和 6 种平面旋转，其中平面旋转分为3 种空间旋转、3 种时空伪旋转，进而复合出任意 Poincaré 变换。
 
-%% 最大对称
+
