@@ -603,7 +603,7 @@ g'_{\gamma\sigma}= g_{\mu\nu}\pdv{x^\mu}{x'^\gamma}\pdv{x^\nu}{x'^\sigma}.
 任点 $p$ 存在\emph{相应}局域惯性系 $\{\xi_p\}$ 使
 $\d s^2|_p = \eta_{\alpha\beta}\d\xi_p^\alpha\d\xi_p^\beta |_p$。
 $\d\xi_p^\alpha|_p$ 是 $\{\xi_p\}$ 对偶坐标基在 $p$ 处的取值。
-所有 $\d\xi_p^\alpha|_p$ 可拼成整体的余标架场 $e^\alpha = e^\alpha_\mu(x)\d x^\mu$，这里 $e^\alpha|_p := \d\xi_p^\alpha|_p$ 但 $e^\alpha|_x \ne \d\xi_p^\alpha|_{x\ne p}$，分量是 $e^\alpha_\mu(p) = {\p\xi_p^\alpha}/{\p x^\mu}|_p$。
+所有 $\d\xi_p^\alpha|_p$ 可光滑地拼成余标架场 $e^\alpha = e^\alpha_\mu(x)\d x^\mu$，这里 $e^\alpha|_p := \d\xi_p^\alpha|_p$ 但 $e^\alpha|_x \ne \d\xi_p^\alpha|_{x\ne p}$，分量是 $e^\alpha_\mu(p) = {\p\xi_p^\alpha}/{\p x^\mu}|_p$。
 从而遍历时空点进行积分，无需不断重新选取 $\{\xi_p\}$，而是直接作用于从任意 $\{x\}$ 出发定义的广义协变张量 $e^\alpha_\mu$，自由落体质点的作用量写作
 \eq{
 \tcbhighmath{
@@ -802,7 +802,7 @@ $。
 -\pdv{\xi_p^\delta}\widetilde{\{^\alpha_{\beta\gamma}\}}
 \right)_p.
 \]
-至此反称化所得分量满足逐点张量变换律，故可将各点的分量光滑地拼成张量场。利用标架，将其变换至任意 $\{x\}$：
+至此反称化所得分量满足逐点张量变换律，故可将各点的分量拼成张量场。利用标架，将其变换至任意 $\{x\}$：
 \[
 R^\lambda{}_{\mu\nu\kappa}
 :=e^\lambda_\alpha e^\beta_\mu e^\gamma_\nu e^\delta_\kappa
@@ -2615,6 +2615,11 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
     V^I=e^I{}_\mu V^\mu,\quad V^\mu=e_I{}^\mu V^I
 }
 互换。
+更准确地说，每点的标架指标 $I$ 属于内部 Minkowski 向量空间 $V_x$，而时空指标 $\mu$ 属于切空间 $T_xM$。余标架给出逐点线性同构
+\[
+    e_x:T_xM\to V_x,\quad V^I=e^I{}_\mu V^\mu,
+\]
+称为\textbf{焊接形式}(soldering form)。这是引力规范理论区别于通常内部规范理论的关键：内部 Minkowski 空间与时空切空间由标架相联系，而非先验等同。
 但直接对 $V^I$ 求偏导将产生 $\p_\mu\Lambda^I{}_J$ 项，破坏局域 Lorentz 协变性。类似于 $U(1)$ 对称性的局域化引入电磁势 $A_\mu$，为补偿此项，须引入 Lorentz 群的规范势 $\omega_\mu{}^I{}_J$，称为\textbf{自旋联络}(spin connection)，定义标架指标的协变导数
 \eq{
     \mathcal D_\mu V^I:=\p_\mu V^I+\omega_\mu{}^I{}_J V^J.
@@ -2682,6 +2687,33 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 \]
 这与 $U(1)$ 局域化所引入的规范场 $A_\mu$ 颇为相似。
 但前者变换时空点，后者变换场的内部自由度。
+Kibble 的原始 Poincaré 局域化则直接引入标架，而无需额外的内部坐标场。以标量场 $\psi$ 为例，局域时空平移下
+\[
+    \bar\var_\epsilon(\p_\mu\psi)
+    =-\epsilon^\nu\p_\nu\p_\mu\psi
+    -(\p_\mu\epsilon^\nu)\p_\nu\psi.
+\]
+为使平直标架导数推广后仍按局域 Lorentz 矢量变换，引入 $e_I{}^\mu\p_\mu\psi$，要求
+\[
+    \bar\var e_I{}^\mu
+    =-\Lie_\epsilon e_I{}^\mu-\lambda^J{}_I e_J{}^\mu,
+\]
+其中 $\lambda^I{}_J$ 是无穷小内部 Lorentz 参数。
+以上 $\Lie$ 符号准确含义见 \S\ref{sec:Lie}，它与 \S\ref{sec:gauge} 等时变分的关系为 $\bar\var=-\Lie_\epsilon$。
+由此恰好抵消上述 $\p_\mu\epsilon^\nu$ 项。等价地，余标架满足
+\[
+    \bar\var e^I{}_\mu
+    =-\epsilon^\nu\p_\nu e^I{}_\mu
+    -e^I{}_\nu\p_\mu\epsilon^\nu
+    +\lambda^I{}_J e^J{}_\mu.
+\]
+在平直背景附近取 $e^I{}_\mu=\delta^I{}_\mu+b^I{}_\mu$，最低阶即有
+\[
+    \bar\var b^I{}_\mu
+    =-\p_\mu\epsilon^I+\lambda^I{}_\mu+\cdots,
+    \qquad \epsilon^I:=\delta^I{}_\nu\epsilon^\nu.
+\]
+故与 $U(1)$ 局域化的 $\delta A_\mu=-\p_\mu\alpha$ 类似，局域平移产生了标架扰动的非齐次变换。不同的是，平移生成元本身就是时空导数，因此规范势可直接吸收进 $e_I{}^\mu\p_\mu$。这里使用了平直背景标架及局域 Lorentz 协变性的要求；单独的微分同胚不变性并不强制引入标架。
 
 既然狭义相对论具有整体 Poincaré 不变性，且局域 Lorentz 不变性已在标架表述中得到实现，更进一步的想法是将整个 Poincaré 群作内部规范化，使平移也非平凡地作用于标架场。
 此即\textbf{Poincaré 规范理论}的一种构造思路。
@@ -2721,7 +2753,6 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
     &=\mathcal D_\mu(\epsilon^\nu\omega_\nu{}^{IJ})
     +\epsilon^\nu R_{\nu\mu}{}^{IJ}.
 \end{align}
-以上 $\Lie$ 符号准确含义见 \S\ref{sec:Lie}，它与 \S\ref{sec:gauge} 等时变分的关系为 $\bar\var=-\Lie_\epsilon$。
 故微分同胚与相应的内部 Poincaré 变换相差曲率、挠率项。
 
 局域惯性系的 Poincaré 选取自由本就为等效原理所允许，但它仅诱导出标架的局域 Lorentz 变换。将平移也作内部规范化是另一回事，并非等效原理所要求的。
@@ -2737,6 +2768,7 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
     T^I{}_{\mu\nu}=2\mathcal D_{[\mu}B^I{}_{\nu]}+R^I{}_{J\mu\nu}q^J
 }
 已不等同于平移规范场强，且具有内部平移不变性。故无挠条件与完整的局域 Poincaré 不变性并不矛盾。
+这里 $q^I(x)$ 是内部仿射坐标场，并非前文 Weinberg 的局域惯性坐标 $\xi_p^\alpha(x)$。后者的 Jacobi 矩阵仅在各自基点 $p$ 给出余标架，且随 $p$ 重新选取；前者则通过协变导数参与余标架的构造。可选局域平移规范 $q^I=0$，使 $e^I{}_\mu=B^I{}_\mu$，但一般不能令 $e^I=\d\xi^I$，否则度规局部退化为闵氏形式。
 
 最小的有挠推广就是\textbf{Einstein-Cartan 理论}。其基本变量取为 $e^I{}_\mu$ 和 $\omega_\mu{}^{IJ}$，作用量仍选用对曲率线性的 Einstein-Hilbert 型：
 \eq{
