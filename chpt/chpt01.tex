@@ -157,7 +157,7 @@
 \eq{\eta_{\alpha\beta}\d x'^\alpha\d x'^\beta=\eta_{\gamma\sigma}\d x^\gamma\d x^\sigma\iff \eta_{\alpha\beta}\pdv{x'^\alpha}{x^\gamma}\pdv{x'^\beta}{x^\sigma}=\eta_{\gamma\sigma},}
 可以证明（见 \eqref{eq:affine-trans} 式）变换是仿射的：
 \eq{\label{eq:Lorentz} 
-\pdv{x'^\alpha}{x^{\gamma}}{x^\epsilon}=0\iff \tcbhighmath{x'^\mu=a^\mu+ \Lambda^{\mu}{}_{\nu}x^\nu,\quad \text{$\Lambda^{\mu}{}_{\nu}$ 满足 $\eta_{\mu\nu}\Lambda^{\mu}{}_{\sigma}{\Lambda^{\nu}}_{\lambda}={\eta}_{\sigma\lambda}$}.}
+\pdv{x'^\alpha}{x^\gamma}{x^\epsilon}=0\iff \tcbhighmath{x'^\mu=a^\mu+ \Lambda^\mu{}_\nu x^\nu,\quad \text{$\Lambda^\mu{}_\nu$ 满足 $\eta_{\mu\nu}\Lambda^\mu{}_\sigma\Lambda^{\nu}{}_\lambda=\eta_{\sigma\lambda}$}.}
 }
 满足上式的变换称\textbf{Poincaré 变换}。
 置 $S,S'$ 的时空原点重合，则 $a^\mu=0$，变换仅线性。设空间轴初态重合，但 $S'$ 相对于 $S$ 沿共同 $x,x'$ 轴匀速运动，则 $y,z$ 坐标一致。设正方向速率 $u$，则 $x=ut$ 对应 $x'=0$。    
@@ -348,12 +348,12 @@ $L$ 不显含的量称\textbf{循环坐标}，比如 $\pdv*{L}{s}=0$，则变换
 \end{center}
 实际上可要求 Poincaré 不变性，但习惯上更愿意将时空平移群单独地讨论。
 \textbf{拉氏形式}就是去掉积分的拉氏量配上积分元。
-若只要求作用量是不变标量，拉氏形式不一定也不变，比如相差全微分，见 \S\ref{sec:Noe}。若拉氏形式不变，则积分当然也不变。
+若只要求作用量是不变标量，拉氏形式未必也不变，比如相差全微分，见 \S\ref{sec:Noe}。若拉氏形式不变，则积分当然也不变。
 标量可以包括与物质状态无关的量，比如常数 $c,\pi/2,\hbar$，其中 $\hbar=h/2\pi$ 是约化 Planck 常数。
 修改 Lorentz 不变性可得新理论，用于实验检验，结果显示相差不大。
 相对论、量子场论的许多结果，都在极高精度上获得验证。我们目前有充分理由认可 Lorentz 不变，直至存在实验明显证否。
 考虑自由质点。
-\textbf{质量}指其在相对静系中所测质量，是 Lorentz 不变的，但不一定守恒。记该质点质量 $m$。
+\textbf{质量}指其在相对静系中所测质量，是 Lorentz 不变的，但未必守恒。记该质点质量 $m$。
 其位形空间就是时空，世界线是路径，参数可取坐标时或线长参数。
 构建相对性理论的关键在于使用 Lorentz 不变的 $S$ 来获得运动方程。
 相关的有 $c=1,\d s,m$。由于曲线至少初始是类时的，故取 $S\propto m\int \sqrt{-\d s^2}=m\int\d\tau$。注意速率 $|\dot{\bm x}|=\sqrt{\delta_{ij}\dot{x}^i \dot{x}^j}\ll 1$ 时 $\sqrt{-\eta_{\mu\nu}\dot x^\mu \dot x^\nu}=\sqrt{1-\dot{\bm x}^2}\approx (1-\dot{\bm x}^2/{2} )$，
@@ -624,7 +624,7 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
 \end{center}
 将质点系推广为流体表述就能将语言统一为场论。
 考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速记 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，并要求坐标时 $t=x^0$ 能使 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}>0$，因而可用 $t$ 参数化。
-注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 不一定是 $Z$ 的固有时。时间坐标基记 $T=\p_{t}$，要求其为未来指向类时矢量。由归一性知
+注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 未必是 $Z$ 的固有时。时间坐标基记 $T=\p_{t}$，要求其为未来指向类时矢量。由归一性知
 \eq{
 Z^\mu=\frac{T^\mu}{\sqrt{-T_\nu T^\nu}}\xlongequal{\text{取 $\{x\}$}}\frac{\delta^\mu_0}{\sqrt{-g_{00}}},\quad Z_\mu \xlongequal{\{x\}} \frac{g_{\mu0}}{\sqrt{-g_{00}}},
 }
@@ -846,7 +846,7 @@ R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sig
 进一步的最简单缩并是求迹 $R:=R^\mu{}_\mu$，
 此即 $g_{\mu\nu,\lambda\kappa}$ 级的标量，称\textbf{Ricci 标量}。当然，还有其它的缩并方式，比如\textbf{Kretschmann 标量} $\mathcal K:=R_{\mu\nu\sigma\lambda}R^{\mu\nu\sigma\lambda}$，但不简单。
 现可给出实验操作意义的局域惯性系的定量标准。
-数学上固然要求局域惯性系严格建立在落体线上：假若在邻域 $U$ 内 $\widetilde{\{^\alpha_{\beta\delta}\}}=0$，则在线上 $\tilde R^\alpha{}_{\beta\gamma\delta}=0$，矛盾。只要邻域足够大，曲率便可测量。但观者往往又需借助时空邻域进行实验，好在只要 $U$ 尺寸数量级远小于曲率半径（分析量纲可知在 $\mathcal K^{-1/4}$ 量级），同时也远小于其测量精度时，即使时空范围未严格至落体线，但曲率也在精度范围内为零。当然，若实验范围较大或仪器精度够高，还是可以测量曲率，见 \S\ref{sec:eq-prin}。
+数学上固然要求局域惯性系严格建立在落体线上：假若在邻域 $U$ 内 $\widetilde{\{^\alpha_{\beta\delta}\}}=0$，则在线上 $\tilde R^\alpha{}_{\beta\gamma\delta}=0$，矛盾。只要邻域足够大，曲率便可测量。但观者往往又需借助时空邻域进行实验，好在只要 $U$ 尺寸数量级远小于曲率半径（分析量纲可知在 $\mathcal K^{-1/4}$ 量级），同时也远小于其测量精度时，即使时空范围未严格至落体线，但曲率也在精度范围内为零。当然，若实验范围较大或仪器精度够高，还是可以测量曲率，见 \S\ref{chpt:eq-prin}。
 
 最小耦合指出自由引力作用量可取 $S=\int\d[4]{x}R\sqrt{-g}=\int\d[4]{x}\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
 必须澄清，即使 $R$ 包含 $g_{\mu\nu,\lambda\kappa}$，但实际上 $g_{\mu\nu,\lambda\kappa}$ 只以 $\p\{^\lambda_{\mu\nu}\}$ 形式出现在全散度项中：
@@ -1007,7 +1007,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 
 
 讨论对称性时，计算上可将单参连续变换视作一系列参数为小量 $\alpha=\epsilon$ 的\textbf{无穷小变换}之累积。相较而言，有限参数的连续变换又称为\textbf{有限变换}。
-考虑单参微分同胚的无穷小变换 $\delta x^\mu:=\tilde x^\mu-x^\mu=\epsilon^\mu(x)$。场论定域性使参数往往可随时空点而变，即 $\p_\mu\epsilon\ne 0$，这种变换称\textbf{局域变换}，否则称\textbf{整体变换}。这里微分同胚就是对平移变换 $\tilde x=x+\epsilon$ 的局域化。
+考虑单参微分同胚的无穷小变换 $\delta x^\mu:=\tilde x^\mu-x^\mu=\epsilon^\mu(x)$。场论定域性使参数往往可随时空点而变，即 $\p_\mu\epsilon\ne 0$，这种变换称\textbf{局域变换}，否则称\textbf{整体变换}。这里微分同胚就是对时空平移 $\tilde x=x+\epsilon$ 的局域化。
 注意，微分同胚 $\epsilon^\mu(x)$ 是任意的，而 Lorentz 变换即使局域化也不然。
 考虑无穷小 Lorentz 变换 $\Lambda^\mu{}_\nu=\delta^\mu_\nu+\omega^\mu{}_\nu+O(\omega^2)$，给出 $\delta x^\mu=\omega^\mu{}_\nu x^\nu$。
 由 \eqref{eq:Lorentz} 知 ${\eta}_{\alpha\beta}=\eta_{\mu\nu}\Lambda^{\mu}{}_{\alpha}{\Lambda^{\nu}}_{\beta}\approx \eta_{\alpha\beta} + \omega_{\alpha\beta} + \omega_{\beta\alpha}$，得 $\omega_{\mu\nu}=-\omega_{\nu\mu}$。
@@ -1159,7 +1159,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
 置自由落体 4-速 $T=\dv*{\tau}$，取 Killing 矢量场 $\xi$，则沿线有 $\dv{\tau}(T^\nu\xi_\nu)=T^\mu T^\nu(\p_\mu\xi_\nu-\{^\lambda_{\mu\nu}\}\xi_\lambda)=0$。
 等价说法是存在 $\{x\}$ 使 $x^1=\sigma$ 且 $\pdv*{g_{\mu\nu}}{\sigma}=0$，则该系的 $T_1$ 沿线守恒，准确的标量写法为 $T_\mu\pdv*{x^\mu}{\sigma}$。
 可与对称方向动量守恒相联系。
-若坐标时方向 $\xi=\p_t$ 是 Killing 矢量，则自由落体质点\textbf{Killing 能量} $E:=-p^\mu\xi_\mu$ 守恒。注意 $\p_t$ 不一定归一。
+若坐标时方向 $\xi=\p_t$ 是 Killing 矢量，则自由落体质点\textbf{Killing 能量} $E:=-p^\mu\xi_\mu$ 守恒。注意 $\p_t$ 未必归一。
 也可用 E-L 方程 $\dv*{p_\mu}{\tau}=\frac 12 mg_{\alpha\beta,\mu} U^\alpha U^\beta$
 看出，显然 $g_{\alpha\beta,0}=0$ 给出 $p_0$ 守恒。
 类似地，也可给出连续物质场的积分守恒量。
@@ -1244,7 +1244,10 @@ Einstein 方程遂可改写为
 $g_{\mu\nu}$ 的独立分量有 $\binom{4+1}{2}=10$ 个，Einstein 方程当然也有 10 个分量。但方程与未知函数数目相等并不意味着解的唯一性。由于微分同胚不变性，度规解天然具有规范自由，还需补充坐标条件以选定度规的规范代表。$T_{\mu\nu}$ 所含未知量除满足自身的运动方程外，还可能受到额外约束。
 当然，方程组的封闭性并不意味着能确定唯一的演化。为此还需考虑规范自由性、初值条件及方程的动力学结构。
 
-考虑 $R_{\mu\nu} = \{^\sigma_{\mu\nu}\}_{,\sigma}-(\ln\sqrt{-g})_{,\mu\nu}+\text{一阶导数乘积}$。
+根据 $\{_{\sigma\mu}^\sigma\}=\p_\mu\ln\sqrt{-g}$ 有
+\eq{\label{eq:Rmn=lnSqrtG}
+    R_{\mu\nu}=\{^\sigma_{\mu\nu}\}_{,\sigma}-(\ln\sqrt{-g})_{,\mu\nu}+(\ln\sqrt{-g})_{,\kappa}\{^\kappa_{\mu\nu}\}-\{^\kappa_{\sigma\mu}\}\{^\sigma_{\kappa\nu}\}.
+}
 代入克氏符 $\{^\alpha_{\mu\nu}\} = \frac{1}{2}g^{\alpha\beta}(2g_{(\mu|\beta,|\nu)} - g_{\mu\nu,\beta})$，得到包含二阶偏导数的主部
 \[
 R_{\mu\nu}^{(2)} = -\frac{1}{2} g^{\alpha\beta} g_{\mu\nu,\alpha\beta} + g^{\alpha\beta} g_{(\mu|\beta,|\nu)\alpha} - (\ln \sqrt{-g})_{,\mu\nu}.
@@ -1491,7 +1494,7 @@ $S^\mu$ 的空间投影 $\eta^\lambda=h^\lambda{}_\nu S^\nu=S^\lambda+ Z_\nu S^\
 注意 $\cd_\nu Z_\mu$ 只关于指标 $\mu$ 是空间的：$Z_\mu\cd_\nu Z^\mu=\frac{1}{2}\cd_\nu(Z_\mu Z^\mu)=0$。
 这使 $Z^\nu\cd_\nu S^\mu$ 一定是空间矢量：$Z_\mu Z^\nu \cd_\nu S^\mu = Z_\mu S^\nu \cd_\nu Z^\mu = 0$，即使 $S^\mu$ 不一定是。从而必有 $\dv{\tau}(S^\mu Z_\mu) = S^\mu A_\mu$。
 可见 $Z^\nu\cd_\nu S^\mu$ 可以表征邻居的相对速度。
-然而，它的导数不一定是空间矢量：
+然而，它的导数未必是空间矢量：
 \begin{align}
     Z^\nu \cd_\nu(Z^\kappa \cd_\kappa S^\lambda)&= Z^\nu \cd_\nu\left(S^\kappa\cd_\kappa Z^\lambda\right) = \left(Z^\nu \cd_\nu S^\kappa\right)\cd_\kappa Z^\lambda+S^\kappa Z^\nu \cd_\nu \cd_\kappa Z^\lambda\notag\\
     &= \left(S^\nu \cd_\nu Z^\kappa\right)\cd_\kappa Z^\lambda+Z^\nu S^\kappa\left(\cd_\kappa \cd_\nu Z^\lambda+2\cd_{[\nu}\cd_{\kappa]}Z^\lambda\right)\notag\\
@@ -1501,7 +1504,7 @@ $S^\mu$ 的空间投影 $\eta^\lambda=h^\lambda{}_\nu S^\nu=S^\lambda+ Z_\nu S^\
 故需继续投影。
 尝试展开这里的 $R^\lambda{}_{\mu\nu\kappa}Z^\mu$。计算 $\cd_\nu\cd_\kappa V^\lambda$ 时注意勿先展开内部，将 $\cd_\kappa V^\lambda$ 视作整体以避开对克氏符求导，最后代入无挠性得
  $R^\lambda{}_{\mu\nu\kappa}=-2\Gamma^\lambda_{\mu[\nu,\kappa]}+2\Gamma^\lambda_{\sigma[\nu} \Gamma^\sigma_{\kappa]\mu}$，因此它正是 Riemann 张量。这是 Riemann 曲率最直观的物理动机，类似于 $F_{\mu\nu}$ 在 Lorentz 力中出现。
-第二种办法是用空间矢量 $\eta^\mu$ 求导，但 $Z^\nu\cd_\nu\eta^\sigma$ 不一定是空间矢量：
+第二种办法是用空间矢量 $\eta^\mu$ 求导，但 $Z^\nu\cd_\nu\eta^\sigma$ 未必是空间矢量：
 $Z^\nu\cd_\nu\eta^\sigma = Z^\nu\cd_\nu(h^\sigma{}_\kappa S^\kappa) = Z^\nu\cd_\nu S^\sigma + 2 Z^{(\sigma} A^{\kappa)} S_\kappa$，其中注意 $Z^\sigma\cd_\sigma h^{\mu\nu} = 2 Z^{(\mu} A^{\nu)}$，此处 $h^{\mu\nu} = g^{\nu\sigma}h^\mu{}_\sigma = g^{\mu\nu} + Z^\mu Z^\nu$。
 注意 $2 h^\mu{}_\lambda Z^{(\lambda} A^{\nu)} = Z^\nu A^\mu$，则继续投影为
 \eq{
@@ -1837,7 +1840,7 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
 \eq{\label{eq:Au=u'}
     \Lambda_{kj} u_j=-\gamma u'_k.
 }
-故只需关注 $\Lambda_{ij}$。更直观的表示可利用 $R\in\mathrm{SO}(3)$。若两坐标系仅差一个旋转变换，则仍相对静止，相对论的动力学效应不会体现。增速变换即指这类相对速度可朝任意方向的 Lorentz 变换，但保持空间坐标轴平行。二维特殊情形保持 $y'=y,z'=z$。增速变换是“时空旋转”，故任意 Lorentz 变换应可表为一个增速变换和一个空间旋转的复合（因此不一定有 $u_i=-u'_i$）。为找到 $R$，注意总可假设
+故只需关注 $\Lambda_{ij}$。更直观的表示可利用 $R\in\mathrm{SO}(3)$。若两坐标系仅差一个旋转变换，则仍相对静止，相对论的动力学效应不会体现。增速变换即指这类相对速度可朝任意方向的 Lorentz 变换，但保持空间坐标轴平行。二维特殊情形保持 $y'=y,z'=z$。增速变换是“时空旋转”，故任意 Lorentz 变换应可表为一个增速变换和一个空间旋转的复合（因此未必有 $u_i=-u'_i$）。为找到 $R$，注意总可假设
 $R_{ij}=:\Lambda_{ij}+S_{ij}$，
 其中 $\Lambda_{ij}$ 的符号取正是为迎合固有条件。由定义，$R_{ij}$ 满足
 \eq{
@@ -1987,7 +1990,7 @@ $\p_\mu\epsilon$ 的系数一定是欲求的在壳整体对称流。
     D(\Lambda) = \e^{\dot F(0)} = \exp((\ln\Lambda)^\mu{}_\nu J^\nu{}_\mu) \im
     \delta\Phi^A = (\ln\Lambda)^\mu{}_\nu  (J^\nu{}_\mu)^A{}_B \Phi^B.
 }
-这里的 $\delta$ 是指 $\Lambda$ 给出，不一定无穷小。
+这里的 $\delta$ 是指 $\Lambda$ 给出，未必无穷小。
 有限变换给出 $D(\e^{tX}) = \exp(tX^\mu{}_\nu J^\nu{}_\mu)$。
 无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\p_\nu\xi^\mu + o(\epsilon)$ 给出  $D(\Lambda) = \exp(\epsilon\p_\nu\xi^\mu J^\nu{}_\mu) + o(\epsilon)$。
 
@@ -2108,7 +2111,7 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 由群表示 $D(\e^X) = \exp(X^\mu{}_\nu J^\nu{}_\mu)$，可知 $\bar\delta = \p_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\p_\lambda$。
 另一方面，也可证 $\cd_\lambda = \p_\lambda +\Gamma^\mu_{\lambda\nu}J^\nu{}_\mu$。
 因而总有 $\bar\delta = \cd_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\cd_\lambda$。
-故实际上，总可用协变导数改写前文提及的张量无穷小变换，$\bar\var g_{\mu\nu} = - (\cd_\mu \epsilon_\nu+\cd_\nu \epsilon_\mu)$ 正是一例。
+故实际总可用协变导数改写等时变分，$\bar\var g_{\mu\nu} = - (\cd_\mu \epsilon_\nu+\cd_\nu \epsilon_\mu)$ 正是一例。任意张量的情况详见 \S\ref{sec:Lie}。
 类似地 $\bar\var g^{\mu\nu} = \cd^\mu \epsilon^\nu + \cd^\nu \epsilon^\mu$。现以 $\Psi$ 指代物质场，设 $\Lag_M$ 不含高阶导，因此
 \eq{
     \pdv{\Psi^A_{,\lambda}} = \pdv{\cd_\kappa\Psi^B}{\Psi^A_{,\lambda}} \pdv{\Psi^B_{;\kappa}} = \delta^\lambda_\kappa\delta^B_A \pdv{\Psi^B_{;\kappa}} = \pdv{\Psi^A_{;\lambda}}.
@@ -2275,7 +2278,7 @@ Lorenz 规范从局域惯性系出发变换为 $\cd^\mu A_\mu =0$，则引力耦
 \]
 故许多人将最小引力耦合理解为这种所谓的“\textbf{最小替换}”(minimal replacement)。必须指出这不一定成立，如 $-4\pi J_\nu=\square_g A_\nu- R^\lambda{}_{\nu} A_\lambda$ 就并非从 $\square A_\mu =-4\pi J_\mu$ 直接替换。
 关键在于二阶及以上导数将带来曲率效应，这不能用任何坐标系消除。能满足广义不变性的方程是很多的，不能冒然只做“最小替换”而图高枕无忧。企图从局域惯性系转化到一般坐标系的关键在于，导数内所作用的量\emph{全部}是广义不变的张量，显然 $\p^\nu(\p_\nu A_\mu)$ 括号内的 $\p_\nu A_\mu$ 并不满足。在一阶导时，可轻松保证导数作用的量是张量，故“最小替换”适用。这才是能从最小耦合推出“最小替换”的实质关键。
-也有人将等效原理及最小耦合理解为：若一个方程在平直情形时成立，则在弯曲情形也成立。这也不一定。的确，协变导数在平直时空惯性系中表为偏导数。但曲率在平直情形直接为零，因此任何额外加曲率项的方程也将符合这句话，比如 $\cd_\mu F^{\mu\nu}+\alpha \cd_\mu(F^{\mu\nu}R)=-4 \pi J^\nu$。但等效原理指的是，利用局域惯性系来描述真实引力场，这样才能排除 $\cd_\mu(F^{\mu\nu}R)$。切记，这些张量和协变导数的定义是从局域惯性系中，做广义坐标变换得来。
+也有人将等效原理及最小耦合理解为：若一个方程在平直情形时成立，则在弯曲情形也成立。这也未必。的确，协变导数在平直时空惯性系中表为偏导数。但曲率在平直情形直接为零，因此任何额外加曲率项的方程也将符合这句话，比如 $\cd_\mu F^{\mu\nu}+\alpha \cd_\mu(F^{\mu\nu}R)=-4 \pi J^\nu$。但等效原理指的是，利用局域惯性系来描述真实引力场，这样才能排除 $\cd_\mu(F^{\mu\nu}R)$。切记，这些张量和协变导数的定义是从局域惯性系中，做广义坐标变换得来。
 或许有读者指出，具有曲率项的正确方程（如 $-4\pi J_\nu=\square_g A_\nu- R^\lambda{}_{\nu} A_\lambda$）也并不在局域惯性系中退回狭义相对论。对此，我们再次强调，一开始本书就给了最不易混淆的正确理解：将最小耦合应用于一开始的作用量上。因为作用量始终是广义不变的标量，不涉及坐标变换等麻烦的过程，最小耦合只是引入了适配体元 $\sqrt{-g}\d[4]{x}$。故其实并不需要用局域惯性系去讨论一个物理方程，而只需要讨论最原始的作用量。
 当然，并不一定要把等效原理、最小耦合奉为教条。若在量子理论中非要讨论诸如 $\cd_\mu(F^{\mu\nu}R)$ 的曲率项，可认为是适当地放弃等效原理，比如 \S\ref{sec:scalar}。但在经典理论的视角下，这些项的数量级太小，且目前实验精度无法达到，尤其是微弱的曲率，故等效原理仍被默认。总之，包括等效原理在内，最终都要接受实验的考验。
 
@@ -2763,7 +2766,7 @@ $r\to\infty$ 真的意味着“无穷远”吗？坐标实质是任意选取的�
 虽然孤立体系的概念在其它物理分支中都不难定义，甚至容易到使人不易察觉到正在用它。然而在广义相对论中却困难得多。
 因为广义相对论中度规 $g_{\mu\nu}$ 既是舞台又是演员。奇点定义的困难同样来源于此，见 \S\ref{sec:causal}。
 具体来说，以度规为未知量的 Einstein 方程作为局域微分方程，并不能决定时空的整体拓扑性质。这个观点花了很长时间才理清，因为整体微分几何的流形语言是在场方程之后才发展完整的\footnote{\S\ref{sec:manifold} 对本章所需的数学细节有快速补充。}。经典广义相对论预设 4 维流形和其上的 Lorentz 度规，合称\textbf{Lorentz 流形} $(M,g)$，作为时空的数学模型。闵氏时空记作 $(\R^4,\eta)=:\R^{1,3}$。
-这里就看出微妙之处：平直性只要求 Riemann 曲率为零，即度规为闵氏，但背景不一定 $\R^4$。圆柱面的内禀曲率就可为零，故甚至可建立圆柱面时空上的狭义相对论。
+这里就看出微妙之处：平直性只要求 Riemann 曲率为零，即度规为闵氏，但背景未必 $\R^4$。圆柱面的内禀曲率就可为零，故甚至可建立圆柱面时空上的狭义相对论。
 渐近平直时空的一个满意的几何定义至少要满足两个要求：所提条件应强到使渐近平直时空具有足够丰富的结构；所提条件应弱到能涵盖足够多的时空，特别是那些从物理或直觉考虑认为应称为渐近平直的时空。经过许多学者的努力，至今已有不止一个比较满意的定义，但它们不完全等价。
 
 考虑 $x=\tan X$，则 $x$ 的整个实轴被映到有限区间 $X\in(-\pi/2,\pi/2)$，于是原来趋于无穷的过程变为趋于某点的过程。但这仍只是坐标变换，度规在所添端点处未必有良好定义，比如 $\d{x}^2=\cos^{-4}X\,\d{X}^2$。
@@ -3604,7 +3607,7 @@ $D^+(A)$ 只包含由 $A$ 上初值决定的未来区域，其可预言性的未
 时间反演同样成立：若存在闭合过去陷获面，则结论改为过去类光测地不完备。
 与 \S\ref{sec:Hawking} 的 Hawking 定理相比，这里以局部的陷获面代替整张 Cauchy 面的一致膨胀条件，而结论是类光而非类时测地不完备。
 
-人们曾怀疑黑洞奇性可能是球对称、理想流体等偏离现实的精确假设造成的。Penrose 想要一个不依赖于理想假设的奇性的稳健判据，这是他引入陷获面的原始动机。当然，代价是这个奇性依旧是测地不完备性，不一定保证曲率发散且隐藏在视界内。
+人们曾怀疑黑洞奇性可能是球对称、理想流体等偏离现实的精确假设造成的。Penrose 想要一个不依赖于理想假设的奇性的稳健判据，这是他引入陷获面的原始动机。当然，代价是这个奇性依旧是测地不完备性，未必保证曲率发散且隐藏在视界内。
 
 下面证明之。
 取光滑未来类时矢量场 $T^\mu$，并以 $-k\cdot T=1$ 归一化 $S$ 的未来类光法矢。所得归一化未来类光法丛 $\mathscr N^+(S)$ 的每条纤维含两点，是紧致 $S$ 上的二重覆盖，故亦紧致。对每个 $(q,k)\in\mathscr N^+(S)$，令相应法测地线的仿射参数在 $q$ 处取 $\lambda=0$，并令 $\dot\gamma(0)=k$。陷获条件说明初始膨胀 $\theta_0(q,k)$ 在 $\mathscr N^+(S)$ 上连续为负，因而存在常数 $w>0$ 使 $\theta_0\leqslant-w$。在首个 $S$-焦点以前，正交类光线汇无旋，故类光收敛条件与上文的类光 Raychaudhuri 方程给出 $\dv*{\theta}{\lambda}\leqslant-\theta^2/2$。由类光聚焦引理，任一法测地线若能延伸到 $\lambda=2/w$，必在不迟于此处出现 $S$-焦点。
@@ -3941,19 +3944,31 @@ Klein-Gordon 方程变为
 \]
 将 Fourier 分解代入，则对任意 $\phi_n$ 有
 \[
-    \left(\eta^{\mu\nu}\left(\p_\mu-\i\frac{\lambda_n}{L} A_\mu\right)\left(\p_\nu-\i\frac{\lambda_n}{L} A_\nu\right)-m_n^2\right)\phi_n=0,
+    \left(\eta^{\mu\nu}\left(\p_\mu-\i\frac{n\lambda}{L} A_\mu\right)\left(\p_\nu-\i\frac{n\lambda}{L} A_\nu\right)-m_n^2\right)\phi_n=0,
 \]
-可见非零模不仅有质量，且在规范场 $A_\mu$ 下带电。$\p_\mu-\lambda m_n A_\mu$ 与规范协变导数 $\p_\mu-\i ne A_\mu$ 对比得元电荷 $e=\lambda/L$。还原国际单位有 $e=\hbar\lambda/L$，以及 $\frac{c^4}{16\pi }R-\frac{1}{4\mu_0}$。
+可见非零模不仅有质量，而且带电。以下取 $\hbar=c=1$，暂恢复 Newton 常数 $G$，并沿用 Gauss 电磁单位。与规范协变导数 $D_\mu^{(n)}:=\p_\mu-\i q_nA_\mu$ 对比，得 $q_n=n\lambda/L=ne$，其中 $e:=\lambda/L$。电荷量子化源于第五维的周期性；$n$ 的正负给出相反电荷，质量则只依赖 $|n|$。
 
-$\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g$。
+弯曲的四维背景只需将上述方程改为
+\eq{
+    \frac{1}{\sqrt{-g}}D_\mu^{(n)}\left(\sqrt{-g}\,g^{\mu\nu}D_\nu^{(n)}\phi_n\right)-m_n^2\phi_n=0.
+}
+这同时计入时空联络与电磁耦合；$A_\mu=0$ 时即恢复 $(\square_g-m_n^2)\phi_n=0$。
 
-时空各点的额外维蜷缩(curled up)，从而只剩下我们经验中看到的时空本身。
+紧化半径由耦合强度确定。由前述作用量的电磁项 $-\lambda^2F_{\mu\nu}F^{\mu\nu}/(64\pi G)$，与 Gauss 制的 $-F_{\mu\nu}F^{\mu\nu}/(16\pi)$ 对比，得 $\lambda^2=4G$。若把 $e$ 鉴别为观测的元电荷，则此单位制下 $\alpha=e^2\approx1/137$，故 $L^2=4G/\alpha$。恢复单位，以 $l_P:=\sqrt{G\hbar/c^3}$ 表示 Planck 长度，有
+\eq{
+    L=\frac{2l_P}{\sqrt\alpha}\approx23.4l_P\approx3.8\times10^{-32}\,\mathrm{cm}.
+}
+这说明在此模型中，额外维度可因紧化尺度极小而难以观测。
 
-%% KK 理论
+相应地，恢复单位后的模质量为 $m_n=|n|\hbar/(cL)=|n|\sqrt\alpha\,m_P/2$，其中 $m_P:=\sqrt{\hbar c/G}$。首个非零模的能量约为 $m_1c^2\approx5.2\times10^{17}\,\mathrm{GeV}$。在 $E\ll\hbar c/L$ 时，这些重模不能被直接激发，低能有效理论可将其积分掉，保留它们对低能耦合及高阶项的修正。这为只保留与 $x^4$ 无关的零模提供了低能依据，却也说明本模型的带电模不能解释电子等轻粒子，而唯一的标量零模又是中性的。
+
+推广到更高维时，内部空间的等度规群可产生非 Abel 规范场，轻场则由内部微分算符的零模给出。零模是否带电取决于其规范表示，小质量还须另由相互作用或对称破缺等机制产生，不能简单套用上述圆周模型。获得四维手征 Fermi 子谱也是额外限制：标准的光滑紧致内空间及纯引力耦合并不能自动给出所需的手征规范相互作用，常须引入规范背景等额外结构。
+
+高维超引力本身也不能直接视为完备的量子引力理论。在超弦理论中，相应超引力作为低能有效描述，十维理论可经六维内部空间的紧化得到四维理论；规范场还可来自高维规范场或 D-膜上的开弦。虽然已超出最初“纯几何统一”的设想，按内部空间展开各模、构造低能有效理论的 Kaluza-Klein 方法仍被保留。
 
 \section{微分几何速成*}
 
-本节提供物理上最小可用的数学附录，保证直观且简洁。
+本节提供物理上最小可用的微分几何知识，保证直观且简洁。
 
 \subsection{流形}\label{sec:manifold}
 
@@ -3986,11 +4001,8 @@ $\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g
 尽管 $\exp_p v$ 可能被人为挖去而无像，抑或非单射，但由于 $p$ 处$\rank(J^\alpha{}_\mu(0))=\rank(\delta^\alpha_\mu)=\dim M$，根据逆函数定理，总存在 $0\in T_p M$ 的\emph{开邻域} $O$ 和 $p$ 的开邻域 $N$，使 $\exp_p:O\to N$ 是微分同胚。这样的 $N$ 称为法邻域。
 微分同胚使 Jacobi 矩阵非退化。
 
-
-虽然所有坐标系都能对应标架场（取坐标基即可），但因为 $e_0^\mu$ 不一定类时，故不一定能对应参考系（观者标架场）；反之，不是所有标架场都能对应坐标系。
-
-任意坐标系可给出坐标基场，任选基底场却不一定有相应坐标系。
-但我们可只任选 $p$ 处基底 $\{e_\mu\}\subset T_p M$，然后通过测地线分配坐标：$p$ 法邻域 $N$ 内任点 $q$ 的坐标设置为 $x^\mu(q):=(\exp_p^{-1}q)^\mu$，便建立了法坐标系。如此，过 $p$ 的测地线在法坐标系中就表为过原点直线。对 $p$ 而言，虽然它与远处的点不一定有唯一测地线，但一定存在法邻域 $N\ni p$，$\exp_p$ 的单射性导致 $p$ 与 $\forall q\in N$ 都有 $N$ 内唯一测地线相连。在平面 $T_p M$ 上，这无非说明 $p,q$ 直线唯一。
+虽然所有坐标系都能对应标架场（取坐标基即可），当然，$e_0^\mu$ 未必类时，故未必能对应参考系（观者标架场）；反之，不是所有标架场都能对应坐标系。
+但我们可只任选 $p$ 处基底 $\{e_\mu\}\subset T_p M$，然后通过测地线分配坐标：$p$ 法邻域 $N$ 内任点 $q$ 的坐标设置为 $x^\mu(q):=(\exp_p^{-1}q)^\mu$，便建立了法坐标系。如此，过 $p$ 的测地线在法坐标系中就表为过原点直线。对 $p$ 而言，虽然它与远处的点未必有唯一测地线，但一定存在法邻域 $N\ni p$，$\exp_p$ 的单射性导致 $p$ 与 $\forall q\in N$ 都有 $N$ 内唯一测地线相连。在平面 $T_p M$ 上，这无非说明 $p,q$ 直线唯一。
 凸邻域则说 $\forall q,r\in N$ 都有 $N$ 内唯一测地线相连。
 
 \subsection{一般仿射联络}\label{sec:connection}
@@ -4041,29 +4053,34 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
 可见 $\Dv*{V^\mu}{\tau}$ 是求 $V|_q$ 与 $q$ 处新矢量 $V|_{p\to q}$ 之差。这样 $\D V$ 表为如图。$\delta V$ 为 $V|_{p\to q}, V|_p$ 之差。由上式或图示知 $\delta V^\mu = \d V^\mu-\D V^\mu=-\Gamma^\mu_{\sigma\nu}V^\sigma\d x^\nu$，这便是克氏符项所给出的修正。$V|_{p\to q}$ 其实就是平移移动的结果。为看出这一点，只需令 $V$ 自己就处处按这种方式移动，则 $\Dv*{V^\mu}{\tau}=0$。
 切矢场是给各时空点赋予其相应的切矢，一个切矢是绑定于一点的，故任意两点 $p,q$ 处各自的切矢本无关联。然而给定某 $p,q$ 间之曲线，可通过矢量的平行移动，将两个切空间联系起来。所以 $\cd_\nu$ 称为联络。
 
-\subsection{Gauss 定理}\label{sec:Gauss}
-
 诱导度规及其标准延拓已在 \S\ref{sec:Hamilton} 定义。这里取非类光超曲面 $\Sigma:f(t,\bm x)=C$，局部选适配坐标 $\hat t=f$。拉回到 $\Sigma$ 就是令 $\hat t=C$、$\d\hat t=0$，所得线元为 $\d s^2_\Sigma=\hat g_{ij}(C,\hat{\bm x})\d\hat x^i\d\hat x^j$。
 取归一化 $n_\mu = \p_\mu\hat t/\sqrt{\pm \p_\mu\hat t \p^\mu\hat t}$，于是 $\d s^2= \hat g_{\mu\nu}\d\hat x^\mu\d\hat x^\nu = (1/\hat g^{00})\d\hat t^2+\hat h_{\mu\nu}\d\hat x^\mu\d\hat x^\nu$。
 如果 $\hat g_{0\nu} = \pm\delta_{0\nu}$（即的确有 $\p^\mu t\propto \pdv*{x^\mu}{t}$），则 $\hat g^{00}=\pm 1,\hat h_{0\nu} = 0,\hat g_{ij}=\hat h_{ij}$，度规就写成 $\d s^2=\pm\d\hat t^2+\hat h_{ij}\d\hat x^i\d\hat x^j$，此称\textbf{Gauss 法坐标系}，此系下 $g=\pm h,h=\det(h_{ij})$，于是标准延拓 $\d s^2\mp\d\hat t^2=\hat h_{ij}\d\hat x^i\d\hat x^j$ 彻底与 $\d\hat t$ 无关，取 $\hat t=C$ 就是诱导度规 $\d s^2_\Sigma$。球坐标系便是如此，所以可以看到 $g_{\mu\nu} - \p_\mu r \p_\nu r$ 并令 $r=R$ 自动截得诱导度规。
 
-对作用量的变分涉及边界项。高维 Gauss 定理指出，散度的体积分可以转化为表面积分：
+对作用量的变分涉及边界项。以下只考虑 Levi-Civita 联络。高维 Gauss 定理指出，散度的体积分可以转化为表面积分：
 \eq{
 \label{eq:Gauss}
 \int_\Omega \d[4]x\sqrt{-g}\,\cd_\lambda V^\lambda=\int_\Omega \d[4]{x} \p_\lambda(\sqrt{-g}V^\lambda) = \int_{\p\Omega} \d{\Sigma}_\lambda V^\lambda,
 }
-其中 $\d{\Sigma}_\lambda$ 为 $\p\Omega$ 诱导体元。因此一旦边界上 $V^\lambda = 0$，则这个边界项积分为零。
+其中 $\d\Sigma_\lambda$ 为边界的定向面元，\eqref{eq:Gauss} 适于任意坐标系。对非类光边界，取外向单位法矢 $n^\mu$，记 $\varepsilon:=n^\mu n_\mu=\pm1$。在前述边界为 $\hat x^0=C$ 的适配坐标中，诱导度规为 $\hat h_{ij}=\hat g_{ij}$，记 $\hat h=\det(\hat h_{ij})$，则面元可写成 $\d\hat\Sigma_\lambda=\varepsilon\hat n_\lambda\sqrt{|\hat h|}\d[3]{\hat x}$。这里 $\d[3]{\hat x}$ 只含边界坐标 $\hat x^i$，并不要求 $\hat g_{0\nu}=\pm\delta_{0\nu}$；不同边界片的 $\varepsilon$ 可以不同。因此一旦边界上 $V^\lambda=0$，边界积分就为零。
 
-代入 $\Gamma_{ \sigma\mu}^\sigma=\p_\mu\ln\sqrt{-g}$ 有
-\eq{\label{eq:Rmn=lnSqrtG}
-    R_{\mu\nu}=\Gamma^\sigma_{\mu\nu,\sigma}-(\ln\sqrt{-g})_{,\mu\nu}+(\ln\sqrt{-g})_{,\kappa}\Gamma^\kappa_{\mu\nu}-\Gamma^\kappa_{\sigma\mu}\Gamma^\sigma_{\kappa\nu}.
-}
+证明只需普通的多元 Gauss 定理。由 $\Gamma^\mu_{\mu\lambda}=\p_\lambda\ln\sqrt{-g}$，有 $\sqrt{-g}\,\cd_\lambda V^\lambda=\p_\lambda(\sqrt{-g}V^\lambda)$，即 \eqref{eq:Gauss} 的第一个等号。在一个坐标域内，令 $W^\lambda:=\sqrt{-g}V^\lambda$，对其使用普通 Gauss 定理：
+\[
+    \int_\Omega\d[4]x\,\p_\lambda W^\lambda
+    =\int_{\p\Omega}W^\lambda\d S_\lambda
+    =\int_{\p\Omega}V^\lambda\d\Sigma_\lambda,
+    \qquad \d\Sigma_\lambda:=\sqrt{-g}\,\d S_\lambda.
+\]
+其中 $\d S_\lambda$ 是坐标空间的外向面元。因 $W^\lambda$ 是权重为一的矢量密度，变量替换时的 Jacobi 因子与面元的变换恰好抵消，故边界通量无关于坐标选择。若区域不能由一个坐标域覆盖，就分片计算；公共界面的外向相反，通量两两抵消，只剩外边界。
 
-$=\pm n_\lambda \sqrt{|h|}\d[3]{x}$
-
-%%
-
-更多介绍见 \S\ref{appx:form}。
+再在一个非类光边界片附近取适配坐标，使边界为 $\hat x^0=C$、区域内部为 $\hat x^0<C$。由逆矩阵的余子式公式，$\hat g^{00}=\hat h/\hat g$，故 $\sqrt{-\hat g}=\sqrt{|\hat h|}/\sqrt{|\hat g^{00}|}$。法矢归一化后，其号差为 $\varepsilon=\operatorname{sgn}\hat g^{00}$；外向条件 $\hat n^0>0$ 给出 $\hat n_\lambda=\varepsilon\delta^0_\lambda/\sqrt{|\hat g^{00}|}$。普通坐标面元只有 $\d\hat S_0=\d[3]{\hat x}$ 非零，因而
+\[
+    \d\hat\Sigma_\lambda
+    =\sqrt{-\hat g}\,\delta^0_\lambda\d[3]{\hat x}
+    =\frac{\delta^0_\lambda}{\sqrt{|\hat g^{00}|}}\sqrt{|\hat h|}\d[3]{\hat x}
+    =\varepsilon\hat n_\lambda\sqrt{|\hat h|}\d[3]{\hat x}.
+\]
+这就得到上述边界适配坐标中的表达，证毕。关于积分的更多介绍见 \S\ref{appx:form}。
 
 \subsection{曲率的性质}\label{sec:curvature}
 
@@ -4071,7 +4088,7 @@ $=\pm n_\lambda \sqrt{|h|}\d[3]{x}$
 由球面度规可计算球面曲率不为零。
 可见度规在非欧或非闵时，内禀曲率非零而使测地间隔变化。但内禀曲率其实只由度规和坐标系计算而来，甚至无需嵌入某个高维背景来定义度规和曲率——对于四维时空，我们就只能抛弃嵌入思想来想象它。内禀曲率只反应内禀的弯曲程度而与曲面本身无关：球面在内禀意义下弯曲，但圆柱面在内禀意义下平直（借柱坐标发现柱面度规平直），尽管它在直观上弯曲。数学上，描述圆柱面这种对象的弯曲程度就需要嵌入思想，称为\textbf{外}(extrinsic)\textbf{曲率}。一个直观理解是，凡能连续地展平的曲面，尽管外曲率可不为零，但内禀曲率为零；真正不可连续展平的曲面内禀曲率、外曲率都非零。读者可观察纸塑地球仪是如何尝试将平面纸张大致贴合球面的。
 
-只需默认无挠性并运用取局域惯性系的技巧（$\tilde R^\lambda{}_{\mu\nu\kappa}=-2\tilde \Gamma^\lambda_{\mu[\nu,\kappa]}$），就可证明曲率具有若干性质：
+以下取度规适配的无挠联络。运用局域惯性系的技巧（$\tilde R^\lambda{}_{\mu\nu\kappa}=-2\tilde \Gamma^\lambda_{\mu[\nu,\kappa]}$），可证明曲率具有若干性质：
 \begin{itemize}
     \item $2\cd_{[\nu}\cd_{\kappa]} \omega_\mu = - R^\lambda{}_{\mu\nu\kappa} \omega_\lambda$，因为无挠性导致 $\cd_{[\nu}\cd_{\kappa]}(V^\mu \omega_\mu)=0$。
     \item ${R^\lambda}_{\mu\nu\kappa}={R^\lambda}_{\mu[\nu\kappa]}$，根据定义即知；
@@ -4086,6 +4103,14 @@ $=\pm n_\lambda \sqrt{|h|}\d[3]{x}$
 由 ${R^\lambda}_{\mu\nu\kappa}={R^\lambda}_{\mu[\nu\kappa]}$ 知 Ricci 恒等式还可写作 $R^\lambda{}_{\mu\nu\kappa}+R^\lambda{}_{\nu\kappa\mu}+R^\lambda{}_{\kappa\mu\nu}=0$。若存在相同指标，则总与另三条性质重复，故常考虑指标各不相同的非平凡 Ricci 恒等式。类似地 Bianchi 恒等式还可写作 $R^\lambda{}_{ \mu \sigma\nu ; \kappa}+R^\lambda{}_{ \mu \nu\kappa;\sigma}+R^\lambda{}_{ \mu \kappa\sigma;\nu}=0$。
 对其缩并 $\lambda,\sigma$ 再用 $g^{\mu\kappa}$ 升指标，且注意 $g^{\mu\kappa} R_{\lambda \mu\nu\kappa}=g^{\mu\kappa} R_{\mu\lambda\kappa \nu}=R^{\kappa}{}_{\lambda\kappa \nu}=R_{\lambda\nu}$，则 $\cd^{\mu} R_{\mu\nu}+ \cd^\lambda R_{\lambda\nu}-\p_\nu R=0\Rightarrow\cd^{\mu} R_{\mu\nu}=\frac 12\p_\nu R$，即得 Bianchi 恒等式。
 
+对一般张量，协变导数的对易子在每个指标上各作用一次，上指标取正号，下指标取负号。例如
+\eq{\label{eq:curvature-commutator-twoform}
+    [\cd_\mu,\cd_\nu]A_{\rho\sigma}
+    =-R^\lambda{}_{\rho\mu\nu}A_{\lambda\sigma}
+    -R^\lambda{}_{\sigma\mu\nu}A_{\rho\lambda}.
+}
+这可由对偶矢量的公式及乘积法则直接得到，\S\ref{sec:Lie} 将用它检验 Killing 方程的相容性。
+
 直观上，$n$ 维时空的 Riemann 曲率的分量有 $n^4$ 之多，但以上性质使其分量往往重复或为零。
 将 $(R_{\mu\nu\lambda\kappa})$ 划分为整体以 $A=\mu\nu$ 和 $B=\lambda\kappa$ 为行列指标的对称矩阵 $(R_{AB})$，由于 $A$ 或 $B$ 内部有反称性，因此 $A$ 或 $B$ 各有 $N=\binom{n}{2}$ 种取法，再由 $A,B$ 间的对称性得总共 $\binom{N+1}{2}$ 个独立分量。最后考虑 Ricci 恒等式。一种约束就会消去一个独立自由度，故最终 Riemann 曲率的独立分量数为 $\binom{N+1}{2}-\binom{n}{4}={n^2(n^2-1)}/{12}$。$n=4$ 时即 20。
 
@@ -4096,15 +4121,24 @@ $R_{\mu\nu}$ 是 ${R^\lambda}_{\mu\nu\kappa}$ 唯一非平凡缩并，另两种�
 
 即使真空 $R_{\mu\nu}=0$，也可以 $R_{\lambda\mu\nu\kappa}\ne 0$。这是因为 $R_{\mu\nu}$ 是 $R_{\lambda\mu\nu\kappa}$ 的迹，但无迹部分 $C_{\alpha\mu\nu\beta}$ 本就满足 $C^\lambda{}_{\mu\lambda\kappa}=0$，自然不受物质影响。尝试具体的迹分解。
 通过反证法易得无迹部分唯一，故可先设置试解，再确定待定系数。
-无迹部分需要保持相同的指标对称性，考虑 $C_{\alpha\mu\nu\beta} = R_{\alpha\mu\nu\beta} - X(g_{\alpha[\nu} R_{\beta]\mu} - g_{\mu[\nu} R_{\beta]\alpha}) + Y R g_{\alpha[\nu} g_{\beta]\mu}$。要求 $g^{\alpha\nu}C_{\alpha\mu\nu\beta} = R_{\mu\beta} - X((n-2)R_{\mu\beta}+g_{\mu\beta} R) + Y(n-1)R_{\mu\beta} = 0$ 可确定 $X,Y$，有
+无迹部分需要保持相同的指标对称性，考虑 $C_{\alpha\mu\nu\beta} = R_{\alpha\mu\nu\beta} - X(g_{\alpha[\nu} R_{\beta]\mu} - g_{\mu[\nu} R_{\beta]\alpha}) + Y R g_{\alpha[\nu} g_{\beta]\mu}$。要求 $g^{\alpha\nu}C_{\alpha\mu\nu\beta} = R_{\mu\beta} - \frac X2((n-2)R_{\mu\beta}+g_{\mu\beta} R) + \frac Y2(n-1)R g_{\mu\beta} = 0$ 可确定 $X,Y$，对 $n\geqslant3$ 有
 \eq{
     C_{\alpha\mu\nu\beta} := R_{\alpha\mu\nu\beta} - \frac{2}{n-2}(g_{\alpha[\nu} R_{\beta]\mu} - g_{\mu[\nu} R_{\beta]\alpha}) + \frac{2}{(n-1)(n-2)} R g_{\alpha[\nu} g_{\beta]\mu}.
 }
 此称\textbf{Weyl 张量}。四维时空里 $C_{\alpha\mu\nu\beta} = R_{\alpha\mu\nu\beta} - (g_{\alpha[\nu} R_{\beta]\mu} - g_{\mu[\nu} R_{\beta]\alpha}) + \frac13 R g_{\alpha[\nu} g_{\beta]\mu}$。故 $R_{\mu\nu}=0$ 时 $C_{\alpha\mu\nu\beta}=R_{\alpha\mu\nu\beta}$。
 能从 $g_{\mu\nu},R^\lambda{}_{\mu\nu\kappa}$ 缩并出的非平凡标量非常之多，诸如 $R_{\mu\nu\sigma\lambda}R^{\mu\nu\sigma\lambda},C_{\mu\nu\sigma\lambda}C^{\mu\nu\sigma\lambda}$ 等，$R$ 是其中最简单的。
 
-%% 最大对称空间
-
+曲率还可用二维截面描述。取同一点处张成非退化平面的切矢 $u,v$，定义该平面的\textbf{截面曲率}
+\eq{\label{eq:sectional-curvature-chpt01}
+    K(u,v):=\frac{R_{\mu\nu\rho\sigma}u^\mu v^\nu u^\rho v^\sigma}
+    {(u\cdot u)(v\cdot v)-(u\cdot v)^2}.
+}
+更换平面的基时，分子、分母同乘基变换行列式的平方，故此量只依赖平面。由曲率的代数对称性，将 $u,v$ 分别换成两矢量之和，可从这些取值还原全部混合分量。因此一点处所有非退化平面的截面曲率相等，当且仅当
+\eq{\label{eq:space-form-curvature-chpt01}
+    R_{\mu\nu\rho\sigma}=K(g_{\mu\rho}g_{\nu\sigma}-g_{\mu\sigma}g_{\nu\rho}),\qquad
+    R_{\mu\nu}=(n-1)Kg_{\mu\nu},\quad R=n(n-1)K.
+}
+若 $K$ 还无关于点，就称\textbf{常曲率空间}。事实上，$n\geqslant3$ 时将后两式代入缩并 Bianchi 恒等式，即得 $(n-1)(n-2)\p_\mu K=0$，故在连通区域内 $K$ 必为常数，此称\textbf{Schur 定理}。二维时曲率本就只有一个独立分量，$K=R/2$ 却仍可随点而变。常曲率与最大对称性的关系留待 \S\ref{sec:Lie} 证明。
 
 需要注意，在高维空间中也总存在\textbf{测地系}\footnote{数学上，这说明 Gauss 假设总能导出高维几何的局部平直性。}使得 $g_{\mu\nu}=\eta_{\mu\nu}$ 且 $g_{\mu\nu,\lambda}=0$。注意这并不显然，我们在四维时空中是用等效原理理解它的。考虑 $x^\mu(x')$ 形式的光滑函数（而非反之）以迎合度规的协变变换。
 以某点 $p$ 为某系 $\{x\}$ 原点，并不妨设变换不改原点，则总能展为
@@ -4133,81 +4167,92 @@ Riemann 曲率恰好具有 ${n^2(n^2-1)}/{12}$ 个独立分量，用完了所有
 
 \subsection{Lie 导数}\label{sec:Lie}
 
-等时变分是 $\bar\var\Phi = \tilde\Phi(x)-\Phi(x) = -\var x^\nu\p_\nu\Phi + \var\Phi$，而张量变换 $\tilde\Phi(\tilde x)$ 是 $\Phi(x)$ 缩并上若干无穷小变换的 Jacobi 矩阵元，它们展到一阶，零阶项全部缩并就是 $\Phi(x)$。因此 $\var\Phi = \tilde\Phi(\tilde x)-\Phi(x)$ 可以分离出若干一阶项 $\p_\nu\var x^\mu$，其系数就是生成元。
-
-等度规变换就是保持 $g'_{\mu\nu}=g_{\mu\nu}$ 不变的特殊的微分同胚变换
-\[\tilde g_{\mu\nu}(x)=g_{\mu\nu}(x)\Longleftrightarrow g_{\mu \nu}(x)=\pdv{\tilde x^{ \rho}}{x^\mu} \pdv{\tilde x^{ \sigma}}{x^\nu} \tilde g_{\rho \sigma}(\tilde x),\]
-也就是 $\bar\var g=0$，
-
 \begin{center}
     \tcbox{
-    \textbf{Lie 导数}\quad $\Lie_\xi$ 在矢量场 $\xi=\pdv*{\sigma}$ 的适配坐标系中表为 $\pdv{\sigma}$。
+    \textbf{Lie 导数}\quad $\Lie_\xi$ 在矢量场 $\xi=\pdv{s}$ 的适配坐标系中就是对张量分量求 $\pdv{s}$。
     }
 \end{center}
-不同于协变导数（沿线协变导数），它是\emph{逐点}存在坐标系表为坐标偏导（曲线参数导数），Lie 导数这里不要求逐点。
-
-这一定义实际上直接给出了任意张量等时变分与 Lie 导数的关系
-\eq{
-    \bar\var = \var - \epsilon\xi^\lambda\p_\lambda = -\epsilon\Lie_\xi.
+这里取 $\xi\ne0$ 的邻域，沿用 \S\ref{sec:gauge} 的适配坐标。与协变导数逐点选取局域惯性系不同，这里用同一坐标系比较整段流线上的分量。
+令 $\var x^\mu=\epsilon\xi^\mu$，其中 $\epsilon$ 为常数小参数。在适配系中，这只是 $s\to s+\epsilon$，Jacobi 矩阵为单位阵，故任意张量都有 $\var T=0$，从而 $\bar\var T=-\epsilon\pdv{s} T$。回到任意坐标系，便得
+\eq{\label{eq:Lie-equal-time}
+    \bar\var T=\var T-\epsilon\xi^\lambda\p_\lambda T=-\epsilon\Lie_\xi T.
 }
-注意这里 $\var x^\mu=\epsilon(x)\xi^\mu(x)$ 的无穷小参数仍然可以局域。在 $\p_\mu(\epsilon\xi^\nu)$ 它不能提出，但在这里是在 Lie 导数外面的。
+局域性已包含在任意矢量场 $\xi(x)$ 中。若另令 $\epsilon=\epsilon(x)$，则应写 $\bar\var T=-\Lie_{\epsilon\xi}T$，一般不能把这个函数提出 Lie 导数。
 
-这句话表明对标量 $f$ 而言其实就是 $\xi$ 它自己作用到 $f$：$\Lie_\xi f = \xi^\mu\p_\mu f = \pdv*{f}{t}$。
-
-当然其它情况则不是：沿矢量场 $\xi$ 的 $(k,l)$-张量的 Lie 导数是
+对标量，上述定义直接看出 $\xi$ 就是这一求导，$\Lie_\xi f=\xi^\mu\p_\mu f=\xi(f)$ 就是沿流线的变化率。一般张量则含变换矩阵，须计入流线间的相对变化项 $\p\xi$。
+具体求任意坐标系的表达。记适配坐标为 $\tilde x^\alpha$，$\tilde x^0=s$，该系中的张量分量记为 $\tilde T$。将适配系中的分量偏导变换到任意 $\{x\}$，得到 $(k,l)$-张量的 Lie 导数：
 \begin{align*}
-    \Lie_\xi T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}&=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{\sigma}\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}\\
-    &=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{\sigma}( T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}\pdv{\tilde{x}^{\alpha_1}}{x^{\rho_1}}\cdots\pdv{\tilde{x}^{\alpha_k}}{x^{\rho_k}}\pdv{x^{\sigma_1}}{\tilde{x}^{\beta_1}}\cdots\pdv{x^{\sigma_l}}{\tilde{x}^{\beta_l}})\\
-    &=\pdv{\sigma}T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}-\sum_{i=1}^k \pdv{x^{\mu_i}}{x^{\sigma}}{t} T^{\mu_1\cdots\sigma\cdots\mu_k}{}_{\nu_1\cdots\nu_l} + \sum_{j=1}^l \pdv{x^{\sigma}}{x^{\nu_i}}{t} T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\sigma\cdots\nu_l}\\
-    &=\xi^\lambda T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l,\lambda}-\sum_{i=1}^k \xi^{\mu_i}{}_{,\sigma} T^{\mu_1\cdots\sigma\cdots\mu_k}{}_{\nu_1\cdots\nu_l} + \sum_{j=1}^l \xi^{\sigma}{}_{,\nu_i} T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\sigma\cdots\nu_l},
+    \Lie_\xi T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}&=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{s}\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}\\
+    &=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{s}(T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}\pdv{\tilde{x}^{\alpha_1}}{x^{\rho_1}}\cdots\pdv{\tilde{x}^{\alpha_k}}{x^{\rho_k}}\pdv{x^{\sigma_1}}{\tilde{x}^{\beta_1}}\cdots\pdv{x^{\sigma_l}}{\tilde{x}^{\beta_l}})\\
+    &=\pdv{s}T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}-\sum_{i=1}^k\pdv{x^{\mu_i}}{x^\lambda}{s}T^{\mu_1\cdots\lambda\cdots\mu_k}{}_{\nu_1\cdots\nu_l}+\sum_{j=1}^l\pdv{x^\lambda}{x^{\nu_j}}{s}T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\lambda\cdots\nu_l}\\
+    &=\xi^\lambda T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l,\lambda}-\sum_{i=1}^k\xi^{\mu_i}{}_{,\lambda}T^{\mu_1\cdots\lambda\cdots\mu_k}{}_{\nu_1\cdots\nu_l}+\sum_{j=1}^l\xi^\lambda{}_{,\nu_j}T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\lambda\cdots\nu_l}.
 \end{align*}
-最后一步注意：
-\[\pdv{x^{\mu}}{\tilde{x}^{\alpha}}\pdv{\sigma}\pdv{\tilde x^{\alpha}}{x^{\sigma}} = - \pdv{\tilde x^{\alpha}}{x^{\sigma}}\pdv{x^{\mu}}{\tilde{x}^{\alpha}}{t} = - \pdv{x^{\mu}}{x^{\sigma}}{t}=\p_\sigma\xi^\mu.\]
-
-由于这保持张量协变变换，当然是张量场。
-
-相似地，Noether 变分的一般情况也可以写成
+第三行用到 Jacobi 矩阵的互逆关系。对它求参数导数，有
 \[
-\delta T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}
-=
-\sum_{i=1}^k
-(\partial_\rho\epsilon^{\alpha_i})
-T^{\alpha_1\cdots\rho\cdots\alpha_r}{}_{\beta_1\cdots\beta_s}
--
-\sum_{j=1}^l
-(\partial_{\beta_j}\epsilon^\rho)
-T^{\alpha_1\cdots\alpha_r}{}_{\beta_1\cdots\rho\cdots\beta_s}.
+    \pdv{x^\mu}{\tilde x^\alpha}\pdv{s}\pdv{\tilde x^\alpha}{x^\nu}
+    =-\pdv{\tilde x^\alpha}{x^\nu}\pdv{x^\mu}{\tilde x^\alpha}{s}
+    =-\pdv{x^\nu}\pdv{x^\mu}{s}
+    =-\p_\nu\xi^\mu.
 \]
+这里 $\pdv{s}$ 固定其余适配坐标，$\pdv{x^\nu}$ 则对 $x^\nu$ 求导；反向变换相应给出 $\pdv{\tilde x^\alpha}{x^\nu}\pdv{s}\pdv{x^\mu}{\tilde x^\alpha}=\p_\nu\xi^\mu$。因此上指标取负号，下指标取正号。最后一行再用 $\pdv{s}=\xi^\lambda\p_\lambda$，求和项中的 $\lambda$ 分别占原来 $\mu_i,\nu_j$ 的位置。这些 Jacobi 矩阵项恰好与 Noether 变分、等时变分相反，故也可直接由 \eqref{eq:Lie-equal-time} 得到。推导中保持了张量变换律，所得仍是同型张量；右端在 $\xi=0$ 处也有定义，因而不受适配坐标存在范围的限制。
 
-Lie 导数的无挠协变导数版本。
+Lie 导数不依赖度规或联络，保持常系数线性，满足张量积的乘积法则，并与缩并交换。例如 $\Lie_\xi(fT)=\xi(f)T+f\Lie_\xi T$。
+若选定任意无挠联络，可把上式中所有偏导同时换成协变导数：
+\[
+    \Lie_\xi T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}=\xi^\lambda T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}-\sum_{i=1}^k\xi^{\mu_i}{}_{;\lambda}T^{\mu_1\cdots\lambda\cdots\mu_k}{}_{\nu_1\cdots\nu_l}+\sum_{j=1}^l\xi^\lambda{}_{;\nu_j}T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\lambda\cdots\nu_l}.
+\]
+展开协变导数，利用 $\Gamma^\rho_{\mu\nu}=\Gamma^\rho_{\nu\mu}$，各指标上的联络项恰好两两抵消。特别地，$(\Lie_\xi V)^\mu=\xi^\nu\cd_\nu V^\mu-V^\nu\cd_\nu\xi^\mu$，而 $(\Lie_\xi\omega)_\mu=\xi^\nu\cd_\nu\omega_\mu+\omega_\nu\cd_\mu\xi^\nu$。若再取度规适配联络，就有 $\Lie_\xi g_{\mu\nu}=2\cd_{(\mu}\xi_{\nu)}$。所以 \S\ref{sec:gauge} 的 Killing 方程正是 $\Lie_\xi g=0$。一般的 Lie 导数不与升降指标交换，因为度规本身也有 Lie 导数；沿 Killing 场则可以。
 
-一些特例：
-$\Lie_\xi T^{\mu\nu}=\xi^\lambda \p_\lambda T^{\mu\nu}-T^{\lambda\nu}\p_\lambda \xi^\mu - T^{\mu\lambda}\p_\lambda \xi^\nu$。$\Lie_\xi g_{\mu\nu}=\xi^\lambda \p_\lambda g_{\mu\nu}+\p_\mu \xi^\rho g_{\rho \nu}+\p_\nu\xi^\sigma g_{\mu\sigma}$
+矢量场的情形尤其直观。把矢量视为作用于函数的微分算符，二阶偏导项在对易子中抵消，得 $[X,Y]^\mu=X^\nu\p_\nu Y^\mu-Y^\nu\p_\nu X^\mu=(\Lie_XY)^\mu$。因此 $\Lie_XY$ 衡量沿 $X$ 拖曳时 $Y$ 的变化。先沿 $X$ 移动参数 $s$ 再沿 $Y$ 移动参数 $t$，所得终点减去反序移动的终点，其最低阶差为 $st[X,Y]^\mu$。若 $[X,Y]=0$，两族流局部交换，形成闭合的坐标网格；坐标基矢的对易性正是如此。作为算符，对易子还满足 Jacobi 恒等式，并有 $[\Lie_X,\Lie_Y]=\Lie_{[X,Y]}$。
 
-\eq{\Lie_\xi g_{\mu\nu}=-2\xi_\lambda \Gamma^\lambda_{\mu\nu}+\p_{(\mu}\xi_{\nu)} =\cd_{(\mu}\xi_{\nu)}=0,}
-
-可见，无挠时，对易子也可表示成
-\eq{
-    [X,Y]^\mu=X^\nu\cd_\nu Y^\mu-Y^\nu\cd_\nu X^\mu=\Lie_X Y^\mu.
+现在把上述比较写成映射形式。沿 $\xi$ 的积分曲线移动参数 $s$，得到单参微分同胚 $\phi_s$，也称 $\xi$ 的\textbf{流映射}。它满足 $\phi_0=\mathrm{id}$、$\phi_{s+t}=\phi_s\circ\phi_t$ 及 $\phi_s^{-1}=\phi_{-s}$；这里只要求在所讨论的邻域及足够小的参数范围内成立。
+沿用 \S\ref{sec:Hamilton} 的推前、拉回。切矢作用于函数就是 $v(f)=\d f(v)$，推前满足 $((\phi_s)_*v)(f)=v(f\circ\phi_s)$；对偶矢量与切矢的配对相应保持不变。由于 $\phi_s$ 可逆，任何类型的张量都可拉回：上指标用逆映射的推前，下指标用原映射的拉回。例如 $(\phi_s^*V)_p=(\phi_{-s})_*V_{\phi_s(p)}$，而 $(\phi_s^*\omega)_p(v)=\omega_{\phi_s(p)}((\phi_s)_*v)$。
+因此 $\phi_s(p)$ 处的张量可搬回 $p$，与原张量在同一点相减，给出
+\eq{\label{eq:Lie-flow-limit}
+    (\Lie_\xi T)_p
+    =\left.\dv{}{s}(\phi_s^*T)_p\right|_{s=0}
+    =\lim_{s\to0}\frac{(\phi_s^*T)_p-T_p}{s}.
 }
-因此两矢量（比如坐标基）的对易性还可理解为沿着两条坐标系路径可以形成为闭合回路。 
+适配坐标中 $\phi_s$ 只是 $\sigma\to\sigma+s$，这就恢复了开头的分量偏导；任意坐标中展开拉回的 Jacobi 矩阵，则恢复上述分量表达式。主动变换后的场是 $\widetilde T=\phi_{-\epsilon}^*T$，故等时变分带负号，与 \eqref{eq:Lie-equal-time} 一致。这里用流映射搬运张量，并非沿线平行移动。
 
-%% 最大对称
+由群性质还有 $\dv*{(\phi_s^*T)}{s}=\phi_s^*(\Lie_\xi T)$，故 $\Lie_\xi T=0$ 当且仅当 $\phi_s^*T=T$。对度规而言，这就把 Killing 方程与有限等度规变换联系起来。Killing 场的常系数线性组合仍是 Killing 场，而 $\Lie_{[X,Y]}g=[\Lie_X,\Lie_Y]g=0$，故它们在对易子下封闭，构成 Killing 场的 Lie 代数。其流给出由恒等变换连续生成的局部等度规变换；要使流对所有实参数都存在，还须场的完备性。
 
-显然 Killing 矢量场的常系数线性组合还是 Killing 矢量场，所以等度规群可对应于全体 Killing 矢量场所构成的线性空间。于是，我们只要找到一组基底即可，即最大的一组线性独立的 Killing 矢量场。
+进一步讨论对称性的最大数目。以下设空间连通、维数 $n\geqslant2$，并取度规适配的无挠联络。对 Killing 方程求导，将三个指标循环轮换，再用 \S\ref{sec:curvature} 的协变导数对易式及 Ricci 循环恒等式，得
+\eq{\label{eq:Killing-second-derivative}
+    \cd_\mu\cd_\nu\xi_\rho=R_{\rho\nu\mu\lambda}\xi^\lambda.
+}
+因此二阶导数已由 $\xi$ 本身确定。记 $A_{\mu\nu}:=\cd_\mu\xi_\nu=-A_{\nu\mu}$，沿任意曲线取切矢 $u^\mu$，则
+\[
+    \cd_u\xi_\nu=u^\mu A_{\mu\nu},\qquad
+    \cd_u A_{\nu\rho}=u^\mu R_{\rho\nu\mu\lambda}\xi^\lambda.
+\]
+这是一组关于 $(\xi,A)$ 的线性常微分方程。给定一点处的 $(\xi_p,A_p)$，沿线解唯一；若两 Killing 场在该点的这些资料相同，它们便在整个连通区域内相同。$\xi_p$ 有 $n$ 个独立分量，反称的 $A_p$ 有 $n(n-1)/2$ 个，故独立 Killing 场至多有 $n(n+1)/2$ 个。这里独立指矢量场的\emph{常系数}线性无关，并非每一点处的切矢线性无关。
+达到这一上界的空间称\textbf{最大对称空间}。若只要求每一点附近都有如此多的 Killing 场，则称局部最大对称空间。
 
-可证 $n$ 维空间的独立 Killing 矢量场的总数最多为 $\binom{n+1}{2}=\frac{n(n+1)}2$，细节待。
+上界达到时，$\xi\mapsto(\xi_p,A_p)$ 不仅单射，而且满射。因此可任意指定 $\xi_p$ 以移动该点，也可令 $\xi_p=0$、任取反称的 $A_p$ 以旋转或伪旋转其切空间，分别表现为空间的局部均匀性与各向同性。等度规变换保持由度规确定的曲率，故 $\Lie_\xi R_{\mu\nu\rho\sigma}=0$。在 $\xi_p=0$ 处便有
+\[
+    0=A_\mu{}^\lambda R_{\lambda\nu\rho\sigma}
+    +A_\nu{}^\lambda R_{\mu\lambda\rho\sigma}
+    +A_\rho{}^\lambda R_{\mu\nu\lambda\sigma}
+    +A_\sigma{}^\lambda R_{\mu\nu\rho\lambda}.
+\]
+为提取任意 $A$ 所给的限制，取 $A_\alpha{}^\beta=\delta_\alpha^r g^{s\beta}-\delta_\alpha^s g^{r\beta}$，缩并 $r,\mu$ 并降下 $s$。由曲率的反称性及循环恒等式，得到 $(n-1)R_{\mu\nu\rho\sigma}=g_{\mu\rho}R_{\nu\sigma}-g_{\mu\sigma}R_{\nu\rho}$。再缩并 $\nu,\sigma$，得 $nR_{\mu\rho}=Rg_{\mu\rho}$，从而曲率必为 \eqref{eq:space-form-curvature-chpt01}，其中 $K=R/[n(n-1)]$。$n\geqslant3$ 时 Schur 定理已保证 $K$ 为常数；二维时，由 $\Lie_\xi R=\xi^\mu\p_\mu R=0$ 及 $\xi_p$ 的任意性，同样得到 $\p_\mu K=0$。
 
-具有这一数目的空间称为\textbf{最大对称空间}。对于最大对称空间可轻松找到 Killing 矢量场，之后验证即可。
+反之，常曲率是否一定给出如此多的对称性？此时 \eqref{eq:Killing-second-derivative} 与 $A$ 的定义组成
+\eq{\label{eq:Killing-transport-constant-curvature}
+    \cd_\mu\xi_\nu=A_{\mu\nu},\qquad
+    \cd_\mu A_{\nu\rho}=K(g_{\mu\rho}\xi_\nu-g_{\mu\nu}\xi_\rho).
+}
+检验其相容性，只需交换两次协变导数。对 $\xi$ 自动得到对偶矢量的曲率公式；对 $A$ 则有
+\[
+    [\cd_\mu,\cd_\nu]A_{\rho\sigma}
+    =K(g_{\nu\sigma}A_{\mu\rho}-g_{\nu\rho}A_{\mu\sigma}
+    -g_{\mu\sigma}A_{\nu\rho}+g_{\mu\rho}A_{\nu\sigma}),
+\]
+恰好就是 \eqref{eq:curvature-commutator-twoform}，没有额外约束。因此在足够小的单连通邻域内，这组一阶线性方程可由任意 $(\xi_p,A_p)$ 一致地积分，所得 $A$ 仍反称，故 $\xi$ 满足 Killing 方程。共有 $n(n+1)/2$ 个独立初值，证得\emph{常曲率等价于局部最大对称}。
 
-有理由相信简单的 $\mathbb{E}^n, \R^{1,3}$ 等具有最大对称性。
+平直空间中，\eqref{eq:Killing-second-derivative} 直接成为 $\p_\mu\p_\nu\xi_\rho=0$，故全部解为 $\xi_\mu=a_\mu+b_{\mu\nu}x^\nu$，其中 $a_\mu,b_{\mu\nu}$ 为常数且 $b_{\mu\nu}=-b_{\nu\mu}$。这也证明前文列举的平移、旋转与伪旋转已穷尽平直空间的连续对称性。欧氏平面、欧氏三维空间及闵氏时空的独立 Killing 场数目分别为 $3,6,10$。
 
-先以 $\mathbb{E}^2$ 为例。用某自然坐标系，Killing 方程即 $\p_{(\mu}\xi_{\nu)}=0$，独立解个数为 3。
+非零常曲率同样可以达到上界。在适当号差的 $(n+1)$ 维平直空间中，取二次曲面 $X\cdot X=1/K$，必要时取其一个连通分支。环境的任意反称线性变换 $\delta X^A=B^A{}_BX^B$ 都保持此曲面及其诱导度规，因而给出切向 Killing 场，共有 $n(n+1)/2$ 个独立参数。若某个 $B$ 在曲面的开片上给出零场，则它同时湮灭一点的位置矢量及所有切矢，而这些矢量张成环境空间，故 $B=0$，这些场确实独立。由上述必要性知诱导度规为常曲率；其单位法矢为 $\sqrt{|K|}X$，由 Gauss 方程又得曲率恰为 $K$。正定度规下，$K>0$、$K<0$ 分别给球面与双曲空间；Lorentz 度规下则分别给 dS 与 AdS 时空，见 \S\ref{sec:dS-AdS}。
 
-由于系数与坐标有关，因此 $\xi_3$ 独立于 $\xi_1,\xi_2$。
-
-对于 $\mathbb E^3$，很明显 6 种独立 Killing 矢量场对应3种平移、3种平面旋转。
-
-对于 $\R^{1,3}$，10 种独立 Killing 矢量场对应 4 种平移和 6 种平面旋转，其中平面旋转分为3 种空间旋转、3 种时空伪旋转，进而复合出任意 Poincaré 变换。
-
-
+整体上仍须注意拓扑。常曲率只保证局部最大对称，例如把欧氏坐标周期化得到平坦环面，周期性迫使上述 $b_{\mu\nu}=0$，只余 $n$ 个平移 Killing 场。另须区分 Killing 场的数目与其流的完备性，局部解未必生成整个空间上的有限变换。对于四维真空 Einstein 方程，最大对称解满足 $R_{\mu\nu}=3Kg_{\mu\nu}=\Lambda g_{\mu\nu}$，故 $K=\Lambda/3$：闵氏、dS、AdS 分别对应零、正、负宇宙常数。
