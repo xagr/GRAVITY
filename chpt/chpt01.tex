@@ -1110,6 +1110,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
         G^{\mu\lambda}\right)_p.
 \]
 展开后代入克氏符及 $p$ 的任意性，证毕。这套思维可用于构造协变的导数，见 \S\ref{sec:cov-der}。
+微分同胚不变性与曲率几何性质给出同一结论，本质原因是引力作用量正是由该曲率标量构造的。
 
 但所谓“局域守恒”究竟什么意思？$\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$ 一般只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
 \[
@@ -1324,7 +1325,7 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 对于定常的孤立系统，在适当的渐近惯性系中，场方程给出典型的远场渐近衰减行为 $h_{\mu\nu}=O(r^{-1})$ 且 $\p h=O(r^{-2}),\p^2 h=O(r^{-3})$，这里 $r$ 是任取的距离，比如欧氏距离 $r^2=x^2+y^2+z^2$。
 而 $t_{\mu\nu}$ 领头阶就已含 $R^{(2)}_{\mu\nu} \sim h \p^2 h + (\p h)^2$，更高阶无非继续乘 $h$，说明 $t_{\mu\nu}=O(r^{-4})$，于是 $P^\lambda\sim \int \d{r} 4\pi r^2 t^{0\lambda} \sim \int \d r/r^2$ 收敛。
 故 $(T_{\mu\nu} + t_{\mu\nu})$ 在远处足够快地衰减。
-所以选择渐近惯性系很关键：若 $g_{\mu\nu}$ 渐近趋于平直度规的球坐标系表达，也就是\footnote{注意 $\Omega$ 不是立体角(solid angle)，立体角满足的是 $\d\Omega=\sin\theta \d\theta\d\phi$。欧氏度规取 $r=R$ 得球面度规 $\d\ell^2_S=R^2\d\Omega^2$。超曲面度规与投影映射的关系见 \S\ref{sec:Gauss}。}
+所以选择渐近惯性系很关键：若 $g_{\mu\nu}$ 渐近趋于平直度规的球坐标系表达\footnote{注意 $\Omega$ 不是立体角(solid angle)，立体角满足的是 $\d\Omega=\sin\theta \d\theta\d\phi$。球面诱导度规及其与投影的关系见 \S\ref{sec:Hamilton}。}
 \eq{
     \d s^2 = -\d t^2 + \d\ell^2,\quad \d\ell^2=\delta_{ij}\d x^i\d x^j=\d r^2+r^2\d\Omega^2,\quad \d\Omega^2:=\d\theta^2+\sin^2\theta\,\d\phi^2.
 }
@@ -1414,10 +1415,10 @@ $G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
 \eq{
     \cd^\mu G_{\mu\nu}=\cd^\mu\left(R_{\mu\nu} - \frac12 g_{\mu\nu} R\right) = 0,\quad \cd^\mu T_{\mu\nu}=0.
 }
-前者称\textbf{Bianchi 恒等式}，直接从曲率对称性出发的证明见 \S\ref{sec:curvature}。前文用到的 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$ 正是它在局域惯性系下的表达。
+前者称（缩并）\textbf{Bianchi 恒等式}，直接从曲率对称性出发的证明见 \S\ref{sec:curvature}。前文用到的 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$ 正是它在局域惯性系下的表达。
 无穷小微分同胚下度规的变化就是
 \eq{
-    \bar\var g_{\mu\nu}=-2\cd_{(\mu}\epsilon_{\nu)}=0.
+    \bar\var g_{\mu\nu}=-2\cd_{(\mu}\epsilon_{\nu)}.
 }
 前文 $g^{\mu\nu}\delta R_{\mu\nu}$ 也可转写成协变散度。取局域惯性系有 $\delta\tilde R_{\alpha\beta} = \tilde\p_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\tilde\p_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma}) = \cd_\sigma(\delta\tilde\Gamma^\sigma_{\alpha\beta})-\cd_\beta(\delta\tilde \Gamma^\sigma_{\alpha\sigma})$。
 注意，虽克氏符不是张量，但克氏符变分是张量（作差消去非协变项），故任意坐标系下有如下\textbf{Palatini 公式}
@@ -1708,7 +1709,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 \]
 这里的“几乎必然”是指，若宏观应力在所考察区域内为零，则在系综测度下的几乎所有微观态中，位于该区域内的粒子均与宏观流场共动。
 于是进一步 $\bm q=\bm 0$。所以对质点气，实际上无应力一定会导致无热流，于是直接成为尘埃。
-也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌入进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
+也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
 故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/(u^0_n\sqrt{-g})=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/(u^0_n\sqrt{-g})$。
 
 质点系的动量守恒其实是个微妙的话题。令 $\bm Y(x) = \bm x-\bm x_n(t)$，由链式法则
@@ -2796,7 +2797,7 @@ Penrose 的思想是进一步用一个趋于无穷远时趋于零的因子缩放
     \]
     这里 $\Omega,\widetilde g$ 在 $i^0$ 以外至少为 $C^3$，$\Omega$ 在 $i^0$ 处二阶可微，而 $\widetilde g$ 仅要求为 $C^{>0}$，即度规连续，且在适当坐标中克氏符沿类空方向具有依赖于方向的正则极限。
 \end{itemize}
-前者使共形因子具有类似 $1/r$ 的渐近行为，后者则类似 $1/r^2$。值得注意的是，空间无穷远处对度规正则性的限制不能过强：若要求 $\widetilde g$ 在 $i^0$ 处为 $C^1$，反而会使 ADM 质量为零，因为质量的信息恰恰蕴含在联络的方向依赖性中。
+前者使共形因子具有类似 $1/r$ 的渐近行为，后者则类似 $1/r^2$。值得注意的是，空间无穷远处对度规正则性的限制不能过强：若要求 $\widetilde g$ 在 $i^0$ 处为 $C^1$，反而会使后面的 ADM 质量为零，因为质量的信息恰恰蕴含在联络的方向依赖性中。
 
 在 \S\ref{sec:gauge} 已论证引力能量的不可定域性。
 但 Landau-Lifshitz 的边界积分形式显示，一区域的总能动量可完全由其边界处的度规及一阶导数确定，而不必逐点赋予内部时空能动量密度。这启发了引力能量的\textbf{准局域性}(quasi-locality)，即将能动量赋予有限区域，借其边界的几何资料定义。当然，上述边界积分一般仍依赖坐标选取，尚不构成良好的准局域能动量定义。
@@ -2809,7 +2810,7 @@ Penrose 的思想是进一步用一个趋于无穷远时趋于零的因子缩放
         =\frac{1}{2\kappa}\lim_{r\to\infty}
         \int_{S_r}\mathcal H^{0i\nu\beta}{}_{,\beta}\d S_i.
     }
-    特别地，能量可完全由 $\Sigma$ 的诱导度规 $h_{ij}$ 给出：
+    特别地，能量可完全由 $\Sigma$ 上的度规 $h_{ij}$（时空度规在 $\Sigma$ 切向上的限制，见 \S\ref{sec:Hamilton}）给出：
     \eq{
         E_{\rm ADM}
         =\frac{1}{2\kappa}\lim_{r\to\infty}
@@ -2863,45 +2864,83 @@ Penrose 的思想是进一步用一个趋于无穷远时趋于零的因子缩放
 
 \subsection{正则表述}\label{sec:Hamilton}
 
-Wheeler 的几何动力学主要是指广义相对论的\textbf{哈氏正则表述}。首先需要进行时空整体 3+1 分解，也称\textbf{Arnowitt-Deser-Misner(ADM) 分解}，
-需要假设时空有良好因果性质，使得能定义一张类空超曲面 $X^{\mu}=X^{\mu}(t,\bm x)$。对超曲面任一点 $(t,\bm x)$ 赋予类时单位法矢 $n^{\mu}$ 和坐标切矢
-\[ V_{i}^{\mu} := \pdv*{X^{\mu}}{x^{i}} = {X^{\mu}}_{,i}, \]
-$(n^{\mu},V_{i}^{\mu})$ 构成适配超曲面的标架场，满足 $g_{\mu\nu}n^{\mu}V_{i}^{\nu}=0$。
-投影张量\footnote{注意此 $h_{\mu\nu}$ 不是线性扰动。超曲面度规与投影映射的关系见 \S\ref{sec:Gauss}。}为 $h_{\mu\nu}=g_{\mu\nu}+n_{\mu}n_{\nu}$，则时空度规在切向标架的投影为 $\tilde h_{ij} = g_{\mu\nu}V_{i}^{\mu}V_{j}^{\nu} = h_{\mu\nu}V_{i}^{\mu}V_{j}^{\nu}$。
-也就是 $h_{\mu\nu}$ 在坐标系 $\{X\}$ 的空间值。
-设超曲面在时空中作连续变形。定义\textbf{变形矢量}为
-\[ N^{\mu} := \pdv*{X^{\mu}}{t} \equiv \dot{X}^{\mu}, \]
-它可分解为 $N^{\mu}=Nn^{\mu}+N^{i}V_{i}^{\mu}$。
-通常把类时分量 $N$ 称为\textbf{时移}(lapse)，把类空分量 $N^{i}$ 称为\textbf{位移}(shift)。 
+Wheeler 的几何动力学主要是指广义相对论的\textbf{哈氏正则表述}。首先把时空按类空超曲面分层，再指定不同切片上的点如何对应，称为\textbf{Arnowitt-Deser-Misner(ADM) 分解}。
+
+为明确张量随点变换的方向，考虑光滑映射 $\phi:M\to N$，坐标写作 $y^\alpha=\phi^\alpha(x)$，两边维数可以不同。沿曲线求导，链式法则给出 $(\phi_*v)^\alpha=\p_\mu\phi^\alpha\,v^\mu$，把源点的切矢送到像点，称为\textbf{推前}(push-forward)，记作 $\phi_*$。
+对偶矢量则沿反方向变换：把目标空间的 $\omega=\omega_\alpha(y)\d y^\alpha$ 中的 $y$ 换成 $\phi(x)$，有 $(\phi^*\omega)_\mu(x)=\omega_\alpha(\phi(x))\p_\mu\phi^\alpha(x)$，称为\textbf{拉回}(pull-back)，记作 $\phi^*$。一般协变张量在像点取值，每个下指标各乘一个这样的 Jacobi 矩阵；标量则只是 $\phi^*F=F\circ\phi$。星号表示沿映射搬运张量。
+这些操作不要求 $\phi$ 可逆；但一般映射只把切矢逐点推到像点，未必给出整个目标空间上的矢量场。若 $\phi$ 是微分同胚，就可借助逆映射双向搬运任意类型的张量场。\S\ref{sec:gauge} 的主动度规变换正是 $g'=(f^{-1})^*g$：新点 $x$ 处的场来自旧点 $f^{-1}(x)$，所以出现的是逆映射的拉回。
+
+拉回的另一个例子是曲面上的度规。设 $\iota:\Sigma\hookrightarrow M$ 是光滑\textbf{嵌入}(embedding)，即映射到其像是同胚，且微分处处秩为 $\dim\Sigma$；一般定义见 \S\ref{sec:manifold}。取曲面坐标 $y^i$，嵌入写作 $x^\mu=X^\mu(y)$，则背景度规的拉回 $\bar g:=\iota^*g$ 称为\textbf{诱导度规}(induced metric)，分量为 $\bar g_{ij}(y)=g_{\mu\nu}(X(y))\p_iX^\mu\p_jX^\nu$。它就是把背景度规的两个作用对象都\textbf{限制}(restrict)为曲面切矢，故曲面上的长度仍按背景度规计算。例如欧氏线元在球坐标系表为 $\d\ell^2=\d r^2+r^2\d\Omega^2$，它在 $r=R$ 的球面上诱导出 $\d\ell_S^2=R^2\d\Omega^2$。
+这种限制只确定切向分量。若在曲面各点将其扩为作用于整个背景空间的对称张量，扩法有无穷多种。对非类光超曲面，取单位法矢 $n^\mu n_\mu=\varepsilon=\pm1$，按 \eqref{eq:projection} 有投影 $h^\mu{}_\nu=\delta^\mu_\nu-\varepsilon n^\mu n_\nu$。再要求扩展后的张量与法矢缩并为零，就唯一得到 $h_{\mu\nu}=g_{\mu\nu}-\varepsilon n_\mu n_\nu$，称为诱导度规的\textbf{标准延拓}，满足 $\iota^*h=\iota^*g=\bar g$。这里扩展的是同一点的作用方向，并不指定曲面之外的值。$h_{\mu\nu}$ 作为四维张量是退化的，$\bar g$ 在非类光超曲面上却非退化；类光超曲面的拉回仍有定义，但已退化，不能使用上述单位法矢公式。
+
+局部取梯度类时的函数 $t$，其等值面为 $\Sigma_t$。若要求整体分解，可假设时空整体双曲，取 $M\simeq\R\times\Sigma$ 上的光滑 Cauchy 分层；所需因果条件见 \S\ref{sec:global-hyperbolicity}。以下先讨论局部几何。
+分层并不指定时间流线，还须选取演化矢量 $t^\mu$，满足 $t^\mu\nabla_\mu t=1$，其流将 $\Sigma_t$ 映到 $\Sigma_{t+s}$。沿流线保持空间坐标 $x^i$ 不变，便有适配坐标 $\{t,x^i\}$。两项选择分别回答何为“同一时刻”和何为“同一空间位置”。
+以 $\iota_t:\Sigma\hookrightarrow M$ 表示切片，像为 $\Sigma_t$。坐标写作 $X^\mu=X^\mu(t,\bm x)$，推前给出切矢 $V_i^\mu:=((\iota_t)_*\p_i)^\mu=\p_iX^\mu$，另记 $t^\mu:=\p_tX^\mu$。未来指向单位法矢 $n^\mu$ 满足 $n_\mu n^\mu=-1$、$n_\mu V_i^\mu=0$，故 $(n^\mu,V_i^\mu)$ 构成适配标架。
+诱导度规的标准延拓\footnote{注意此 $h_{\mu\nu}$ 不是线性扰动。}为 $h_{\mu\nu}=g_{\mu\nu}+n_{\mu}n_{\nu}$，其切片分量为 $\tilde h_{ij}=(\iota_t^*g)_{ij}=g_{\mu\nu}(X)V_i^\mu V_j^\nu=h_{\mu\nu}(X)V_i^\mu V_j^\nu$。
+演化矢量分解为 $t^\mu=Nn^\mu+\beta^\mu$，其中 $\beta^\mu:=N^iV_i^\mu$。$N>0$ 称为\textbf{时移}(lapse)，$N^i$ 称为\textbf{位移}(shift)。由归一化得 $n_\mu=-N\nabla_\mu t$、$N=(-g^{\mu\nu}\nabla_\mu t\nabla_\nu t)^{-1/2}$。因此带有时标的分层已决定时移，改变流线只改变位移。沿法线有 $\d\tau=N\d t$；沿一般时间流线则未必如此。
 做坐标变换有
 \begin{align*}
-    \tilde g_{ti} &= N^{\mu}V_{i}^{\nu}g_{\mu\nu} = g_{\mu\nu}(Nn^{\mu}+N^{j}V_{j}^{\mu})V_{i}^{\nu} = N^{j}g_{\mu\nu}V_{j}^{\mu}V_{i}^{\nu} = N^{j}\tilde h_{ji} = N_{i},\\
-    \tilde g_{tt} &= N^{\mu}N^{\nu}g_{\mu\nu} = N^{\mu}N^{\nu}(h_{\mu\nu}-n_{\mu}n_{\nu}) = (Nn^{\mu}+N^{i}V_{i}^{\mu})(Nn^{\nu}+N^{j}V_{j}^{\nu})h_{\mu\nu}-N^{2} \\
+    \tilde g_{ti} &= t^{\mu}V_{i}^{\nu}g_{\mu\nu} = g_{\mu\nu}(Nn^{\mu}+N^{j}V_{j}^{\mu})V_{i}^{\nu} = N^{j}g_{\mu\nu}V_{j}^{\mu}V_{i}^{\nu} = N^{j}\tilde h_{ji} = N_{i},\\
+    \tilde g_{tt} &= t^{\mu}t^{\nu}g_{\mu\nu} = t^{\mu}t^{\nu}(h_{\mu\nu}-n_{\mu}n_{\nu}) = (Nn^{\mu}+N^{i}V_{i}^{\mu})(Nn^{\nu}+N^{j}V_{j}^{\nu})h_{\mu\nu}-N^{2} \\
     &= N^{i}V_{i}^{\mu}N^{j}V_{j}^{\nu}h_{\mu\nu}-N^{2} = N^{i}N_{i}-N^{2}.
 \end{align*}
 因此时空度规总可写成
 \eq{ \d s^{2} = -(N^{2}-N_{i}N^{i})\d t^{2} + 2N_{i}\d x^{i}\d t + \tilde h_{ij}\d x^{i}\d x^{j},\quad N_{i} = \tilde h_{ij}N^{j}. }
-以下省略撇号，注意区分。行列式为
-\[ g = (N^{i}N_{i}-N^{2})h - (hh^{ij})N_{i}N_{j} = -N^{2}h, \]
-度规逆为
+以下省略波浪号，记 $h=\det(h_{ij})$，则 $g=-N^2h$。度规逆中的 $h^{ij}$ 指切片度规的逆：
 \[ (g^{\mu\nu}) = \begin{pmatrix} -1/N^{2} & N^{i}/N^{2} \\ N^{j}/N^{2} & h^{ij}-N^{i}N^{j}/N^{2} \end{pmatrix} = h^{\mu\nu}-n^{\mu}n^{\nu} , \]
 由此可得坐标基下单位法矢 $n^{\mu}$ 和 $h^{\mu0}$ 的表达式：
 \[ n^{\mu} = \left(\frac{1}{N}, -\frac{N^{i}}{N}\right),\quad h^{\mu0} = 0. \]
-由此全时空被一系列类空超曲面分层。
+若 $N^iN_i<N^2$，时间流线类时，对应观者 $Z^\mu=t^\mu/\sqrt{N^2-N^iN_i}$，沿线有 $\d\tau=\sqrt{N^2-N^iN_i}\d t$。只有位移为零时，观者的静止空间 $Z^\perp$ 才与切片的切向方向 $n^\perp$ 重合。ADM 分解本身也允许 $t^\mu$ 类空，但这时其流线不能视为观者。
+惯性系及 Robertson-Walker 共动系有 $N=1,N^i=0$；Schwarzschild 外区静态坐标有 $N=\sqrt{1-2M/r},N^i=0$；旋转黑洞的常用稳态坐标则一般有非零位移，见 \S\ref{sec:bh}。局部改沿法线拖曳坐标总能令位移为零，却未必保持原有坐标对称性。
 
-外曲率定义为 $K_{\mu\nu}:=h_\mu{}^\rho h_\nu{}^\sigma\nabla_\rho n_\sigma$；对超曲面法矢它是对称的，于是
+张量每个上指标与 $n_\mu$、每个下指标与 $n^\mu$ 缩并均为零，就称为相对于此分层的\textbf{空间张量}。等价地，对所有指标施以投影 $h^\mu{}_\nu$ 后张量不变；记这一操作为 $P$。空间张量仍是四维张量，但与切片上的三维张量一一对应。
+具体地，适配坐标中取 $E_i=\p_i$、$E^i=\d x^i+N^i\d t$，有 $E^i(E_j)=\delta^i_j$、$E^i(n)=0$。例如 $T=T^i{}_jE_i\otimes E^j$，限制到切片后便是相应的三维张量，反之由此式唯一恢复该面上的四维空间张量，并未指定它在其他切片上的值。
+非零位移时 $\d x^i(n)=-N^i/N$，故 $\d x^i$ 本身不是空间对偶矢量。类似地，$\beta^0=0$，却有 $\beta_0=N^iN_i$、$\beta_\flat=N_iE^i$。四维 $h_{\mu\nu}$ 退化，而其切片限制 $h_{ij}$ 正定可逆；升降空间指标用后者。
+
+空间张量的\textbf{空间协变导数}须将导数指标和全部张量指标一并投影。例如
+\eq{\label{eq:ADM-spatial-derivative}
+    D_\lambda T^\mu{}_\nu:=h_\lambda{}^\rho h^\mu{}_\alpha h_\nu{}^\beta\nabla_\rho T^\alpha{}_\beta.
+}
+更高阶张量同理。若张量只定义在一张切片上，可任意光滑延拓后求导；导数方向切于该面，故结果与离面延拓无关。只投影导数指标还不够，因为切向矢量沿面求导也可能产生法向分量。
+由 $\nabla g=0$ 和 $h^\mu{}_\nu n^\nu=0$ 得 $Dh=0$；无挠性也被保留，所以 $D$ 正是切片度规的 Levi-Civita 导数。以下亦记 $D_kT^i{}_j=T^i{}_{j|k}$，其联络为 ${}^{(3)}\Gamma^k_{ij}=\frac12h^{kl}(h_{li,j}+h_{lj,i}-h_{ij,l})$。
+
+\textbf{外曲率}定义为 $K_{\mu\nu}:=h_\mu{}^\rho h_\nu{}^\sigma\nabla_\rho n_\sigma$。它度量沿切片移动时法矢相对于平行移动的变化。由 $n_\mu=-N\nabla_\mu t$ 可见反称部分投影后为零，故 $K_{\mu\nu}$ 对称。它也只含沿面导数，因而一张孤立的类空超曲面已足以定义外曲率，无须先指定分层。
+在适配坐标中 $n_\mu=(-N,0,0,0)$，故 $K_{ij}=N\Gamma^0_{ij}$。直接计算有
 \begin{align*}
 K_{ij} &= g_{\lambda(i}{n^{\lambda}}_{;j)} = g_{\lambda(i}{n^{\lambda}}_{,j)} + g_{\lambda(i}\Gamma_{j)\kappa}^{\lambda}n^{\kappa} = g_{0(i}{n^{0}}_{,j)} + g_{k(i}{n^{k}}_{,j)} + \frac{1}{2}\pdv{g_{ij}}{x^{\kappa}}n^{\kappa} \\
 &= -\frac{1}{N}N_{(i,j)} + h_{k(i,j)}\frac{N^{k}}{N} + \frac{1}{2N}\pdv{h_{ij}}{t} - \frac{1}{2}\pdv{h_{ij}}{x^{k}}\frac{N^{k}}{N} = \frac{1}{N}\left(\frac{1}{2}\pdv{h_{ij}}{t} - N_{(i|j)}\right),
 \end{align*}
-其中下标竖线“|”代表在超曲面内的协变导数，即\textbf{空间协变导数}，而空间联络系数为
-\[ ^{(3)}\Gamma_{ij}^{l} = \frac{1}{2}h^{kl}(h_{ki,j}+h_{kj,i}-h_{ij,k}). \]
-外曲率的迹为
-\[ K=h^{\mu\nu}\nabla_\mu n_\nu=\nabla_\mu n^\mu=h^{ij}K_{ij}, \]
-其中用到 $n^{\mu}n_{\mu;\nu}=0$ 和 $h^{\mu0}=0$。
-由微分几何中的 \textbf{Gauss-Codazzi 关系}可推得
-\[ R = {}^{(3)}R + K^{ij}K_{ij} - K^{2} + \text{全微分项}, \]
-其中 $^{(3)}R$ 是3维超曲面内禀曲率的 Ricci 标量，内禀曲率由空间联络系数按投影法计算。
+外曲率的迹为 $K=h^{ij}K_{ij}=\nabla_\mu n^\mu$，其中用到 $n^\mu\nabla_\nu n_\mu=0$。
+
+再看\textbf{时间导数}。不同切片上的张量不能直接相减，须先沿 $t^\mu$ 的流拉回同一切片，再求变化率。Lie 导数的定义见 \S\ref{sec:Lie}。流保持切片间的切向对应，所以空间矢量的 $\Lie_tV$ 仍为空间矢量；但法矢未必被保持，空间对偶矢量的 Lie 导数一般不再空间化。因此统一定义 $\dot T:=P\Lie_tT$，并记 $\widetilde{\Lie}_XT:=P\Lie_XT$。
+例如 $\Lie_tE_i=0$、$\Lie_tE^i=(\p_tN^i)\d t$，后者投影为零，故 $\dot T^i{}_j=\p_tT^i{}_j$。这正是固定流线标签 $x^i$ 的分量时间导数。也可把每条流线视为抽象空间 $\Sigma$ 的一个点，各切片上的张量拉回后，就是同一 $\Sigma$ 上随 $t$ 变化的张量族；这里并不要求各时刻的度规相同。
+对空间张量，$\widetilde{\Lie}_tT=N\widetilde{\Lie}_nT+\widetilde{\Lie}_\beta T$；展开 Lie 导数时含 $\nabla N$ 的额外项均被空间投影消去。对切片上的分量，后一项就是三维 Lie 导数，以下省去其波浪号。
+令 $a_\mu:=n^\nu\nabla_\nu n_\mu$，由 $n_\flat=-N\d t$ 得 $a_\mu=D_\mu\ln N$ 及 $\nabla_\mu n_\nu=K_{\mu\nu}-n_\mu a_\nu$。于是 $\Lie_nh_{\mu\nu}=2K_{\mu\nu}$，上述外曲率公式便有几何形式
+\eq{\label{eq:ADM-h-evolution}
+    (\p_t-\Lie_\beta)h_{ij}=2NK_{ij},\qquad
+    (\Lie_\beta h)_{ij}=D_iN_j+D_jN_i.
+}
+
+空间曲率由 $[D_i,D_j]V^k={}^{(3)}R^k{}_{lij}V^l$ 定义。对切向矢量 $X,V$，分解 $\nabla_XV=D_XV+K(X,V)n$，再将两次导数换序并分别取切向、法向分量，得 \textbf{Gauss-Codazzi 关系}
+\begin{align}
+    R_{ijkl}&={}^{(3)}R_{ijkl}+K_{ik}K_{jl}-K_{il}K_{jk},\label{eq:ADM-Gauss}\\
+    R_{nijk}&=D_kK_{ij}-D_jK_{ik}.\label{eq:ADM-Codazzi}
+\end{align}
+这里 $R_{ijkl}:=R_{\mu\nu\rho\sigma}V_i^\mu V_j^\nu V_k^\rho V_l^\sigma$，$R_{nijk}$ 则将第一切矢换成 $n^\mu$。可见空间曲率一般不等于时空曲率的直接投影，差别由外曲率给出。
+对 $\nabla_\mu n_\nu$ 再沿法向求导并换序，得到另一个曲率分量
+\[
+    R_{ninj}=-N^{-1}(\p_t-\Lie_\beta)K_{ij}+K_i{}^kK_{kj}+N^{-1}D_iD_jN.
+\]
+再用 $R_{ij}=h^{kl}R_{kilj}-R_{ninj}$ 缩并，便有
+\eq{\label{eq:ADM-K-geometry}
+    (\p_t-\Lie_\beta)K_{ij}
+    =D_iD_jN+N\bigl(R_{ij}-{}^{(3)}R_{ij}+2K_i{}^kK_{kj}-KK_{ij}\bigr).
+}
+其中 $R_{ij}:=R_{\mu\nu}V_i^\mu V_j^\nu$ 是四维 Ricci 张量的投影，不能与 ${}^{(3)}R_{ij}$ 混淆。这里 $(\Lie_\beta K)_{ij}=N^kD_kK_{ij}+K_{kj}D_iN^k+K_{ik}D_jN^k$。这些关系纯属几何，尚未使用 Einstein 方程。
+进一步缩并，并将法向导数整理成散度，得
+\[
+    R={}^{(3)}R+K^{ij}K_{ij}-K^2+2\nabla_\mu(Kn^\mu-a^\mu).
+\]
 因此，引力作用量改写为
 \[ S_G \simeq \frac{1}{16\pi }\int \d[4]{x}Nh^{1/2} [K^{ij}K_{ij}-K^{2}+{}^{(3)}R-2\Lambda]. \]
 这里 $\simeq$ 表示相差边界项。对有边界的时空，严格来说需在 Einstein-Hilbert 作用量中补充适当的边界项（如固定边界诱导度规时的 Gibbons-Hawking-York 项），才能建立良好的变分原理。以下暂只考虑决定内部动力学的体积分部分，渐近平直时空的哈氏量还需另议边界贡献。
@@ -3010,11 +3049,26 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
     T_{j}^{n} &:= g_{\mu\nu}n^{\mu}T_{j}^{\nu} = g_{00}n^{0}T_{j}^{0} + g_{i0}n^{i}T_{j}^{0} + g_{0i}n^{0}T_{j}^{i} + g_{ki}n^{k}T_{j}^{i} \\
     &= -(N^{2}-N_{i}N^{i})\frac{1}{N}T_{j}^{0} - N_{i}\frac{N^{i}}{N}T_{j}^{0} + \frac{N_{i}}{N}T_{j}^{i} - h_{ki}\frac{N^{k}}{N}T_{j}^{i} = -NT_{j}^{0}.
 \end{align*}
-进一步，总作用量对 $h_{ij}$ 变分即得经典几何动力学中的演化方程，演化方程可以写成正则的形式，正则共轭量为 $h_{ij}$ 和 $\Pi^{ij}$ 及物质场的正则共轭量。在演化中，这些正则共轭量 $h_{ij}$ 和 $\Pi^{ij}$ 并不独立，必须满足能量约束、动量约束。
-在全时空上，演化方程和约束方程等价于 Einstein 方程组，它们包含了经典几何动力学的全部信息。引力场的正则量子化就是在上述 ADM 分解的基础上，将 Poisson 括号改为量子对易子，将经典约束方程改为量子态所必须满足的量子约束方程。在ADM形式、量子引力中，常取 $16\pi G=c=1$ 单位制，可使方程更简化。
+这些约束也可直接从几何看出。将 \eqref{eq:ADM-Gauss} 双重缩并，有 $h^{ik}h^{jl}R_{ijkl}=R+2R_{nn}=2G_{nn}$；再缩并 \eqref{eq:ADM-Codazzi}，得到
+\eq{\label{eq:ADM-Einstein-projections}
+    2G_{nn}={}^{(3)}R+K^2-K^{ij}K_{ij},\qquad
+    G_{ni}=D_jK_i{}^j-D_iK.
+}
+因此能量约束和动量约束恰是 Einstein 方程的法向--法向及法向--切向投影。右端只有 $h_{ij},K_{ij}$ 及其空间导数，所以它们限制每张切片上的数据，而不决定下一时刻的变化。
+其余六个方程给出演化。记 $\rho:=T_{nn}$、$S_{ij}:=T_{\mu\nu}V_i^\mu V_j^\nu$、$S:=h^{ij}S_{ij}$，则 $T=-\rho+S$。将 Einstein 方程的反迹形式代入 \eqref{eq:ADM-K-geometry}，得
+\eq{\label{eq:ADM-K-evolution}
+    (\p_t-\Lie_\beta)K_{ij}
+    =D_iD_jN+N\left[-{}^{(3)}R_{ij}+2K_i{}^kK_{kj}-KK_{ij}
+    +\Lambda h_{ij}+8\pi\left(S_{ij}+\frac{\rho-S}{2}h_{ij}\right)\right].
+}
+它与 \eqref{eq:ADM-h-evolution} 构成关于 $(h_{ij},K_{ij})$ 的一阶时间演化系统；真空且 $\Lambda=0$ 时去掉宇宙常数和物质项即可。改用 $\Pi^{ij}$ 就是前面的哈氏方程，亦可由总作用量对 $h_{ij}$ 变分得到。
+反过来，约束与演化是否足够？令 $E_{\mu\nu}:=G_{\mu\nu}+\Lambda g_{\mu\nu}-8\pi T_{\mu\nu}$、$E:=g^{\mu\nu}E_{\mu\nu}$。约束给出 $E_{nn}=E_{ni}=0$，演化给出 $E_{ij}-\frac12h_{ij}E=0$。因 $E=h^{ij}E_{ij}$，取空间迹便得 $E=\frac32E$，故 $E=0$，进而所有投影均为零。这就证明了约束与演化合起来等价于完整 Einstein 方程。
+引力场的正则量子化就是在上述 ADM 分解的基础上，将 Poisson 括号改为量子对易子，将经典约束方程改为量子态所必须满足的量子约束方程。在 ADM 形式、量子引力中，常取 $16\pi G=c=1$ 单位制，可使方程更简化。
 
+这种“约束加演化”的结构在电动力学中已经出现。取 \S\ref{sec:ED} 的闵氏时空无源 Maxwell 方程，旋度方程确定 $\p_t\bm E,\p_t\bm B$，散度方程则要求 $\div\bm E=\div\bm B=0$。对旋度方程再取散度，立即有 $\p_t(\div\bm E)=\p_t(\div\bm B)=0$，故约束只需在初始面施加。在一张惯性等时面上给定光滑且满足约束的初值，就能唯一确定电磁场，解对初值连续依赖；未来事件 $p$ 处的场只依赖初始面与 $J^-(p)$ 相交部分的数据，因果记号见 \S\ref{sec:causal}。
+引力的区别在于，连承载场的时空几何也要由初值求出。
 \textbf{初值问题}就是反过来问：在某个类空超曲面 $\Sigma$ 上给定怎样的初始数据，才能唯一地确定一个四维时空的发展？
-初始数据不能任意指定。纯引力场的一组初始数据可取为 $(\Sigma,h_{ij},\Pi^{ij})$。若有物质场，还需同时给出物质场 $\psi$ 及其正则共轭量。它们必须满足能量约束和动量约束。
+此时先给定抽象三维流形 $\Sigma$、其上的正定度规 $h_{ij}$ 和对称张量 $K_{ij}$，尚未预设四维背景。求得时空后，才要求它们实现为嵌入超曲面的诱导度规与外曲率。等价地，一组初始数据可取为 $(\Sigma,h_{ij},\Pi^{ij})$。若有物质场，还需同时给出物质场 $\psi$ 及其正则共轭量，并满足相应物质约束。
 若改用外曲率表示初始数据，由 $\Pi^{ij}=h^{1/2}(K^{ij}-h^{ij}K)$，可把约束等价写作
 \[
     {}^{(3)}R-K^{ij}K_{ij}+K^2-2\Lambda-16\pi T_{nn}=0,\quad (K_i{}^j-\delta_i{}^jK)_{|j}-8\pi T_i^n=0.
@@ -3025,26 +3079,16 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
     {}^{(3)}R-K^{ij}K_{ij}+K^2=0,\quad
     (K_i{}^j-\delta_i{}^jK)_{|j}=0.
 \]
-特别地，若取时间对称初值 $K_{ij}=0$，则动量约束自动满足，能量约束退化为
-\[
-    {}^{(3)}R=0.
-\]
+特别地，若取时间对称初值 $K_{ij}=0$，则动量约束自动满足，能量约束退化为 ${}^{(3)}R=0$。
 平直初值 $h_{ij}=\delta_{ij},K_{ij}=0$ 就给出平直时空的一组初值；非平凡的标量平坦三维度规则可作为黑洞等引力场初值的出发点。
-更一般地，常把外曲率分解为迹和无迹部分
-\[
-    K_{ij}=A_{ij}+\frac{1}{3}h_{ij}K,\quad h^{ij}A_{ij}=0.
-\]
+更一般地，常把外曲率分解为迹和无迹部分 $K_{ij}=A_{ij}+\frac13h_{ij}K$，其中 $h^{ij}A_{ij}=0$。
 于是约束成为
 \[
     {}^{(3)}R-A^{ij}A_{ij}+\frac{2}{3}K^2-2\Lambda-16\pi T_{nn}=0,\quad (A_i{}^j)_{|j}-\frac{2}{3}K_{|i}-8\pi T_i^n=0.
 \]
-若进一步选取常平均曲率切片 $K=\text{常数}$，且物质动量密度为零，动量约束只要求 $A_{ij}$ 横向无迹。再配合共形分解
-\[
-    h_{ij}=\phi^4\tilde h_{ij},
-\]
-以及 $A_{ij}$ 的相应共形权重，能量约束便成为关于共形因子 $\phi$ 的椭圆型方程。自由指定一部分几何数据，再由约束方程解出剩余部分，此即 Lichnerowicz-York 共形方法的基本思想。
-给定满足约束的初值后，还需选择时移、位移才能写出具体演化，代表切片方式和空间坐标拖曳方式的选择。这对应规范自由度，因此时移、位移不是新的物理初值。只要物质场方程满足能动量守恒，并且初始面上约束成立，则由 Bianchi 恒等式或等价的约束代数可知约束会沿演化传播，不会在后续时刻重新变成独立条件。
-由前文知，采用谐和坐标可把 Einstein 方程化为拟线性波动方程。对真空或合适的物质模型，\textbf{Choquet-Bruhat 定理}说明：给定满足约束且具有适当光滑性的初始数据，局部存在一个时空发展，且只相差规范自由度。换言之，在微分同胚意义下，这个发展唯一。Choquet-Bruhat-Geroch 定理进一步说明还存在唯一的\textbf{最大 Cauchy 发展}。至于该发展能否延伸到任意远的未来，是否形成奇点或黑洞，则属于全局动力学问题，不能仅由局部适定性保证。
+若进一步选取常平均曲率切片 $K=\text{常数}$，且物质动量密度为零，动量约束只要求 $A_{ij}$ 横向无迹。再配合共形分解 $h_{ij}=\phi^4\tilde h_{ij}$ 及 $A_{ij}$ 的相应共形权重，能量约束便成为关于共形因子 $\phi$ 的椭圆型方程。自由指定一部分几何数据，再由约束方程解出剩余部分，此即 Lichnerowicz-York 共形方法的基本思想。
+给定满足约束的初值后，还需选择时移、位移才能写出具体演化，代表切片方式和空间坐标拖曳方式的选择。这对应规范自由度，因此时移、位移不是新的物理初值。按上述方程演化时，只要物质场方程满足能动量守恒，并且初始面上约束成立，则由 Bianchi 恒等式或等价的约束代数可知约束会沿演化传播，不会在后续时刻重新变成独立条件。
+适定性的含义及谐和坐标下的拟线性波动方程见 \S\ref{sec:gauge}。对真空或合适的物质模型，\textbf{Choquet-Bruhat 定理}保证满足约束且具有适当光滑性的初值有局部时空发展，解在适当规范下对初值连续依赖，局部几何唯一到微分同胚。Choquet-Bruhat-Geroch 定理进一步给出在等距意义下唯一的\textbf{最大 Cauchy 发展}：同一初值的任何其他 Cauchy 发展都可等距嵌入其中，且保持初始面的嵌入。发展与延拓的定义见 \S\ref{sec:global-hyperbolicity}。这不保证解能光滑演化到任意远的未来，奇点或黑洞的形成仍属全局动力学问题。
 
 \textbf{正能量定理}(positive energy theorem)，也称\textbf{正质量定理}(positive mass theorem)，排除了从物理初值产生负总质量的可能。考虑四维、$\Lambda=0$ 的情形，并取满足约束方程的初始资料 $(\Sigma,h_{ij},K_{ij})$。设 $(\Sigma,h)$ 完备、无边界且渐近平直；在任一渐近平直端的渐近 Cartesian 坐标中，例如有 $h_{ij}=\delta_{ij}+O(r^{-1})$、$\p_kh_{ij}=O(r^{-2})$ 及 $K_{ij}=O(r^{-2})$，并有足够的进一步衰减使上述 ADM 能动量的极限存在。记 $\rho:=T_{\mu\nu}n^\mu n^\nu$、$j_i:=-T_{\mu\nu}n^\mu V_i^\nu$，并要求 $\rho,j_i$ 可积且满足初值形式的主能量条件 $\rho\geqslant\sqrt{h^{ij}j_i j_j}$。
 正能量定理断言每个渐近平直端的 ADM 四动量 $P^\mu_{\rm ADM}=(E_{\rm ADM},P^i_{\rm ADM})$ 必为未来因果矢或零矢量，亦即 $E_{\rm ADM}\geqslant\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}\geqslant0$。因此不变 ADM 质量 $m_{\rm ADM}:=\sqrt{E_{\rm ADM}^2-\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$ 非负。刚性部分进一步说明，若 $E_{\rm ADM}=\sqrt{\delta^{ij}P_i^{\rm ADM}P_j^{\rm ADM}}$，则二者均为零，初值来自闵氏时空中的类空超曲面。特别地，时间对称资料 $K_{ij}=0$ 时，这就化为 Riemannian 正质量定理。Schoen-Yau 的证明以极小曲面和 Jang 方程为核心，Witten 的证明则使用旋量恒等式。
@@ -3062,6 +3106,9 @@ $T_{nn}$ 是能动张量在超曲面的法线方向的分量。 于是，引力�
 它与协变导数相差反称项 $2A^{[\mu}Z^{\nu]}$。利用线性性、Leibniz 法则、$\DFv*{f}{\tau}=\dv*{f}{\tau}$ 及缩并，可将其推广到任意张量，成为沿线的度规相容导数。此称\textbf{Fermi-Walker 导数}。相应平行移动称\textbf{Fermi-Walker 移动}，简称费移。
 $Z^\mu$ 一定费移，且费移保持内积，故费移矢量的模及其与 $Z^\mu$ 的内积恒定。对空间矢量，费移条件就是沿线协变导数的空间投影为零。沿费移正交标架比较邻居位矢的分量，便得到前文的相对 3-速 $u^\mu=\DFv*{\eta^\mu}{\tau}$ 和相对 3-加速 $a^\mu=\DFv*[2]{\eta^\mu}{\tau}$。
 $A^\mu=0$ 时 Fermi-Walker 导数与协变导数无异，注意 $\Dv{\tau}h^{\mu\nu}=0$，从而相对 3-加速 $a^\mu = \Dv[2]{\tau}S^\mu$。
+
+这里的时间变化与 \S\ref{sec:Hamilton} 的 $\dot T=P\Lie_tT$ 不同。费移导数沿单个观者的固有时求导，以其静止空间中的费移正交标架比较分量；后者沿选定时间流线比较各切片上的场，以坐标时 $t$ 和随流拖曳的空间基底比较分量。位移非零时，切片也未必是该观者的静止空间。
+即使令观者沿切片法线 $Z=n$，两者也不只相差走时率。对空间矢量 $V^\mu$，展开 Lie 导数即得 $\DFv*{V^\mu}{\tau}=\widetilde{\Lie}_nV^\mu+K^\mu{}_\nu V^\nu$。多出的外曲率项正反映拖曳基底相对于费移基底的形变。因此坐标分量不变，并不意味着观者测得的相对速度为零。
 
 相对 3-速场的变化显然代表着整个类时线汇的形变。为此我们尝试将其拆分以明晰物理意义。
 观察 $u^\mu=(\cd_\nu Z^\mu)\eta^\nu$，二者都是空间矢量，因为 $Z_\mu\cd_\nu Z^\mu=0$。
@@ -3194,11 +3241,13 @@ Einstein 也用量尺解释周长。径向小尺垂直于运动方向，在惯�
 
 前述四种可同步参考系均局部属于 $Z$ 类：固有时情形取 $f=1$，坐标时情形取 $f=N$；能否全局取同一个 $f,t$ 仍由全局条件决定。稳态系则已有更强的 $A_\mu=\cd_\mu\ln f$，故必属此类，转盘系就是有旋而仍可同步钟速的例子。其共动坐标中 $g_{0\vartheta}/g_{00}=-\omega r^2/(1-\omega^2r^2)$ 不随 $t$ 变，绕圈的钟差也不随出发时刻变。Kerr-Newman 的 Boyer-Lindquist 稳态系同理，见 \S\ref{chpt:BH}。更一般地，若 $\d A_\flat=0$，则局部可写 $A_\flat=\d\ln f$，也足以保证局部的 $Z$ 类性质；刚性并非这里的必要条件。
 
-\subsection{自转}
+\subsection{自转}\label{sec:spin}
 
 以上所谓参考系的涡旋，描述的始终是相邻观者之间的相对运动，而非单一观者的\textbf{自转}。即使参考系无旋，其中的观者仍可自转；反之，有旋参考系中的观者也可各自保持无自转。
-因此若要完整描述观者的运动状态，尤其讨论观者自转时，仅指定其世界线及 $Z^\mu$ 是不够的，还须补全完整的 $e_0^\mu=Z^\mu$ 的正交归一标架 $\{e_I(\tau)\}$，然后讨论空间标架沿线的演化。空间标架应按右手排列。
+因此若要完整描述观者的运动状态，仅指定其世界线及 $Z^\mu$ 是不够的，还须配备满足 $e_0^\mu=Z^\mu$ 的正交归一标架 $\{e_I(\tau)\}$，讨论空间轴沿线的演化。空间标架应按右手排列。
 类似地，原则上参考系不止是类时线汇或 4-速场，还要包括连续指定的空间标架，组成 4 维标架场。
+保持空间轴不转，一般不能直接采用平移。若将空间矢量 $w^\mu$ 平移，则 $\dv*{(Z_\mu w^\mu)}{\tau}=A_\mu w^\mu$，在加速世界线上一般不能保持其为空间矢量。\S\ref{sec:timelike} 引入的费移正好解决了这一点。费移方程是沿线的一阶线性常微分方程，故给定初值后解存在且唯一；又因它保持内积且 $Z^\mu$ 本身费移，任一初始正交归一标架便唯一确定沿线的费移标架。
+物理上，理想的无力矩\textbf{陀螺}（回转仪）以自转轴给出不转方向，其轴沿世界线费移。这里将陀螺视作试验仪器，忽略其尺度及自旋对轨道的影响。观者可用陀螺检验自己的空间轴是否转动。
 
 \begin{wrapfigure}{r}{.35\textwidth}
     \centering
@@ -3207,24 +3256,23 @@ Einstein 也用量尺解释周长。径向小尺垂直于运动方向，在惯�
 \end{wrapfigure}
 
 Newton 力学的空间转动运动为 $\dot{\bm w}=\bm\omega\times\bm w$，分量写法为 $\dot{w}^i = -\Omega^{ik}w_k$，其中 $\Omega^{ik}:=\omega_{j}\varepsilon^{jik} = -\varepsilon^{ijk}\omega_{j}$。
-类比之，若存在反称 $\Omega_{\mu\nu}$ 使得类时线上的矢量 $V^\mu$ 满足
-\eq{
-\Dv*{V^\mu}{\tau}=-\Omega^{\mu\nu} V_\nu,
-}
-则称 $V^\mu$ 以角速度 $\Omega_{\mu\nu}$ \textbf{转动}。
+类比之，若存在反称 $\Omega_{\mu\nu}$ 使得类时线上的矢量 $V^\mu$ 满足 $\Dv*{V^\mu}{\tau}=-\Omega^{\mu\nu}V_\nu$，则称 $V^\mu$ 以角速度 $\Omega_{\mu\nu}$ \textbf{转动}。
+反称性保证转动保持模平方；两个矢量若以同一个 $\Omega_{\mu\nu}$ 转动，其内积也保持不变。反之，非零且模平方恒定的光滑矢量总可如此表示：记 $B^\mu=\Dv*{V^\mu}{\tau}$，则 $B_\mu V^\mu=0$；取 $N_\mu V^\mu=1$，令 $\Omega^{\mu\nu}=N^\mu B^\nu-B^\mu N^\nu$ 即可。
 $\Omega_{\mu\nu}$ 的选取具有规范自由度，假设 $\Omega_{\mu\nu}'=\Omega_{\mu\nu}+L_{\mu\nu}$ 也满足上式，这无非是要求 $L^{\mu\nu}V_\nu=0$ 而已。类比 Newton 力学中，叠加 $\bm\omega'=\bm\omega+\bm\lambda$ 无非要求 $\bm\lambda\times\bm w =\bm 0$，即转轴 $\bm\lambda$ 与 $\bm w$ 重合，矢量 $\bm w$ 绕自身转相当于不转。
-因此我们看到，严格来说无转动是指 $\Dv*{V^\mu}{\tau}=0$，但在规范自由意义下总可选择 $\Omega_{\mu\nu}=0$。
+因此无转动是指 $\Dv*{V^\mu}{\tau}=0$，此时可在规范自由内选取 $\Omega_{\mu\nu}=0$；任取的角速度代表却未必为零。
 费移矢量（比如4-速 $Z^\mu$）的角速度为 $\tilde\Omega^{\mu\nu} := 2A^{[\mu}Z^{\nu]}$，只发生在 $Z^\mu,A^\mu$ 平面。如果规范意义下 $\Omega^{\mu\nu}=\tilde\Omega^{\mu\nu}$，就称\textbf{时空伪转动}。
 取固有标架，$\Omega_{\mu\nu}$ 有独立的三个时空分量 $\Omega_{0i}$ 和三个空间分量 $\Omega_{ij}$。
 对于时空伪转动，$\Omega^{0i}=\tilde\Omega^{0i} = - A^i,\Omega^{ij}=\tilde\Omega^{ij}=0$。
 满足 $\Omega^{0i}=0$ 的 $\Omega_{\mu\nu}$ 则称\textbf{空间转动}。$\tilde\Omega^{\mu\nu}=0$ 等价于 $A^\mu=0$。
 
-考察非零空间矢量 $w^\mu$ 的转动，取固有系以 $e_1^\mu=w^\mu/\sqrt{w^\nu w_\nu}$ 为第一空间轴，于是 $w^\mu=(0,w,0,0)$。于是 $\Dv*{w^\mu}{\tau}=-\Omega^{\mu\nu}w_\nu$ 给出 $L^{\mu\nu}w_\nu=0$，即 $L^{\mu1}=0$，因而 $\Omega^{01},\Omega^{12},\Omega^{13}$ 彻底确定，没有规范自由。$\Omega^{02},\Omega^{03},\Omega^{23}$ 均可任意选取。
+考察非零空间矢量 $w^\mu$ 的转动，取固有标架以 $e_1^\mu=w^\mu/\sqrt{w^\nu w_\nu}$ 为第一空间轴，于是其分量为 $(0,w,0,0)$。保持转动方程不变的条件 $L^{\mu\nu}w_\nu=0$ 就是 $L^{\mu1}=0$，因而 $\Omega^{01},\Omega^{12},\Omega^{13}$ 彻底确定，没有规范自由。$\Omega^{02},\Omega^{03},\Omega^{23}$ 均可任意选取。
 另一方面，$Z_\mu w^\mu=0$ 沿线恒定给出 $0=A_\mu w^\mu-Z_\mu\Omega^{\mu\nu}w_\nu$，即 $0=(A^1+\Omega^{01})w$，故 $\Omega^{01}=-A^1=\tilde\Omega^{01}$。定义 $\hat\Omega_{\mu\nu}:=\Omega_{\mu\nu}-\tilde\Omega_{\mu\nu}$，则 $\hat\Omega^{01}=0$。再选取 $\Omega^{02}=\tilde\Omega^{02}, \Omega^{03}=\tilde\Omega^{03}$ 便有 $\hat\Omega^{0i}=0$。
 又因 $\tilde\Omega^{ij}=0$，所以 $\hat\Omega^{ij}=\Omega^{ij}$。故在此规范下$\hat\Omega_{\mu\nu}$ 是纯空间反称张量，且 $\DFv*{w^\mu}{\tau}=-\hat\Omega^{\mu\nu}w_\nu$，所描述的正是 $w^\mu$ 相对于费移标架的空间转动。
-$w^\mu$ 费移就是无空间转动 $\hat\Omega^{\mu\nu}=0$，$\hat\Omega_{ij}=\omega^k\varepsilon_{kij}$ 给出空间角速度。
+$w^\mu$ 费移等价于可选取 $\hat\Omega^{\mu\nu}=0$。令 $\hat\Omega_{ij}=\omega^k\varepsilon_{kij}$，便有 $\DFv*{w^i}{\tau}=(\bm\omega\times\bm w)^i$，$\omega^i=\frac12\varepsilon^{ijk}\hat\Omega_{jk}$ 就是空间角速度。
 余下任意的 $\Omega^{23}$ 则表示单凭一个矢量 $e_1^\mu$ 无法判定绕其自身方向的转动。
-总之，\emph{标架沿线费移的观者就是无自转观者}。进一步可分析测地线方程的克氏符与转动的关系，故严格来说，自由落体观者还应要求无自转。无引力时，此即要求惯性观者无自转。从而避开科氏惯性力之干扰，施加等效原理。
+
+完整标架却有\emph{共同且唯一}的角速度。事实上，令 $C_{IJ}:=e_{I\mu}\Dv*{e_J^\mu}{\tau}$，对 $e_I\cdot e_J=\eta_{IJ}$ 求导即得 $C_{IJ}=-C_{JI}$。于是 $\Omega_{IJ}=-C_{IJ}$ 给出所有基矢共同的转动方程 $\Dv*{e_I^\mu}{\tau}=-\Omega^\mu{}_\nu e_I^\nu$。若另一角速度也满足此式，两者之差便消去所有基矢，只能为零。由 $e_0=Z$ 可知 $\Omega^{0i}=-A^i$，故扣除 $\tilde\Omega$ 后，三个空间轴具有唯一的共同角速度 $\hat\Omega_{ij}$，不再有单矢量的规范自由。
+因此，\emph{标架沿线费移的观者就是无自转观者}，等价于共同的 $\omega^i=0$。一个空间轴费移却不足以判定观者无自转，因为另两轴仍可绕它转动。自由落体只要求 $A^\mu=0$，与无自转是两个独立条件；闵氏时空的惯性观者须同时满足两者。
 
 \begin{figure}[ht]\centering
     \subfloat[\centering Cynthia]{\includegraphics[height=.3\textwidth]{fig/chpt01/eggchair.jpg}}
@@ -3232,10 +3280,41 @@ $w^\mu$ 费移就是无空间转动 $\hat\Omega^{\mu\nu}=0$，$\hat\Omega_{ij}=\
     \caption{\small 设 Cynthia、Taylor 两人坐在地面的两把椅子上：Cynthia 坐底座固定的蛋壳椅；Taylor 坐底座静置的办公椅且不停自转。二者世界线都走直线，但 Taylor 不能作为惯性观者。}
 \end{figure}
 
-现在可把 $\tilde\Omega^{\mu\nu}=2A^{[\mu}Z^{\nu]}$ 与 boost 变换联系起来。取观者固有标架，沿非测地世界线前进 $\d\tau$ 后，时间轴变为 $Z^\mu(\tau+\d\tau)=Z^\mu+A^\mu\d\tau+O(\d\tau^2)$。由于 $Z_\mu A^\mu=0$，把旧时间轴推到新时间轴的 Lorentz 变换只作用于 $Z^\mu,A^\mu$ 张成的时空平面，因而在一阶近似下是纯粹的无穷小 boost 变换；在瞬时固有系中，其快度增量为 $\d\vartheta^i=A^i\d\tau$。
+现在可把 $\tilde\Omega^{\mu\nu}=2A^{[\mu}Z^{\nu]}$ 与 boost 变换联系起来。先用沿线平移识别相邻切空间，以下有限差分均在这种比较下理解。沿非测地世界线前进 $\d\tau$ 后，时间轴变为 $Z^\mu(\tau+\d\tau)=Z^\mu+A^\mu\d\tau+O(\d\tau^2)$。由于 $Z_\mu A^\mu=0$，可用仅作用于 $Z^\mu,A^\mu$ 平面的无穷小纯 boost 把旧时间轴推到新时间轴；在瞬时固有系中，其快度增量为 $\d\vartheta^i=A^i\d\tau$。
 \S\ref{sec:Noe} 讲过，无穷小变换是与恒等变换只相差参数一阶的变换；按这里对标架采用的主动变换约定，费移标架满足 $e_I^\mu(\tau+\d\tau)=[\delta^\mu_\nu-\tilde\Omega^\mu{}_\nu\d\tau]e_I{}^\nu(\tau)+O(\d\tau^2)$，出现在一阶项里的矩阵就是生成元。
 此处 $-\tilde\Omega^\mu{}_\nu$ 只有时空分量，在固有系中正是三个 boost 生成元 $\Sigma_{0i}$ 的线性组合，而不含空间转动生成元 $\Sigma_{ij}$。因此时空伪转动就是加速度引起的瞬时 boost，费移则是在相邻瞬时静止系之间不断施行这种纯 boost 而不额外加入瞬时空间转动。
-$\tilde\Omega$ 给出的是沿线的瞬时生成元，有限区间上的累积变换则形如 $\mathcal P\exp[-\int\tilde\Omega\,\d\tau]$。若加速度方向不断改变，不同时刻的 boost 一般不对易，其有限累积仍可产生\textbf{Thomas-Wigner 转动}，这与每一步均无额外空间转动并不矛盾。
+$\tilde\Omega$ 给出的是沿线的瞬时生成元，在沿线平移标架中，有限区间上的累积变换则形如 $\mathcal P\exp[-\int\tilde\Omega\,\d\tau]$。若加速度方向不断改变，不同时刻的 boost 一般不对易，其有限累积仍可产生\textbf{Thomas-Wigner 转动}，这与每一步均无额外空间转动并不矛盾。
+
+标架只定义在世界线上，要记录邻近事件，还须将它延伸为坐标系。设观者世界线为 $G(\tau)$，从 $p=G(t)$ 发出初始切矢 $w^i e_i(t)$ 的类空测地线，其中 $\delta_{ij}w^iw^j=1$，以线长 $s$ 为仿射参数。沿线事件 $q$ 的\textbf{固有坐标}定义为 $t(q)=\tau_p$、$x^i(q)=sw^i$。等价地，利用 \S\ref{sec:manifold} 的指数映射，可写成 $q=\exp_{G(t)}(x^i e_i(t))$。
+在 $x^i=0$ 处，此映射沿 $t$ 和 $x^i$ 的导数分别是 $Z$ 和 $e_i$，构成一组基底。由逆函数定理，缩小到世界线一段的足够小邻域后，坐标存在且唯一；远处正交测地线可能相交，故不保证全局可用。此构造允许观者任意加速、自转。
+由构造立即有 $\p_t|_G=Z=e_0$、$\p_i|_G=e_i$，因而 $g_{\mu\nu}|_G=\eta_{\mu\nu}$。这些等式只要求在线上成立，邻域内的坐标基一般并不正交归一。平直时空中，惯性观者的标架恒定，上述构造就退为通常的 Lorentz 坐标。
+
+固有坐标的克氏符在线上也可完全确定。以下记 $\Gamma^\rho_{\mu\nu}:=\{^\rho_{\mu\nu}\}$，各式均取在 $G$ 上。由坐标基与标架重合，$\cd_{\p_t}\p_I=\Dv*{e_I}{\tau}=-\Omega^J{}_I e_J$，故 $\Gamma^J_{0I}=-\Omega^J{}_I$。另一方面，每条上述类空测地线都有 $t=\text{常数}$、$x^i=sw^i$，代入测地线方程，在出发点给出 $\Gamma^\rho_{ij}w^iw^j=0$。初始空间方向任意，且联络无挠，故 $\Gamma^\rho_{ij}=0$。合起来便是
+\begin{align}\label{eq:proper-christoffel}
+    \Gamma^0_{00}&=\Gamma^\rho_{ij}=0, &
+    \Gamma^0_{0i}=\Gamma^0_{i0}&=A_i,\notag\\
+    \Gamma^i_{00}&=A^i, &
+    \Gamma^i_{0j}=\Gamma^i_{j0}&=-\hat\Omega^i{}_j=\varepsilon^i{}_{kj}\omega^k.
+\end{align}
+这就将轨道加速与标架自转分别落实到克氏符中。度规在线上为闵氏，并不足以使这些克氏符为零。
+考虑与观者相遇的自由粒子，世界线记为 $L(\tau_L)$，4-速为 $U$。在上述固有坐标中定义 $u^i:=\dv*{x^i}{t}$、$a^i:=\dv*[2]{x^i}{t}$；相遇处的空间矢量为 $u=u^i e_i$、$a=a^i e_i$。令 $\gamma:=\dv*{t}{\tau_L}$，则在相遇处 $\gamma=-Z\cdot U$，且 $u^\mu=h^\mu{}_\nu U^\nu/\gamma$，与前文的瞬时测量一致。这里的 $a^i$ 是对固有坐标求两次导数，不能直接用粒子为零的协变 4-加速替代。
+将粒子测地线方程改用 $t$ 参数，记 $v^\mu:=\dv*{x^\mu}{t}=(1,u^i)$，有 $\dv*{v^\mu}{t}+\Gamma^\mu_{\alpha\beta}v^\alpha v^\beta=-(\dv*{\ln\gamma}{t})v^\mu$。其时间分量在相遇处给出 $\dv*{\ln\gamma}{t}=-2A_i u^i$，再代入空间分量及 \eqref{eq:proper-christoffel}，得到
+\eq{\label{eq:proper-relative-acceleration}
+    a^i=-A^i-2\varepsilon^i{}_{jk}\omega^j u^k+2(A_j u^j)u^i.
+}
+第一项是观者轨道加速引起的惯性加速度；第二项是自转引起的\textbf{科氏加速度}；第三项是相对论修正，在 $|\bm u|\ll1$ 时可略。无自转的加速观者只有第一、三项，自由落体但自转的观者只有第二项；两者都非零时便同时出现。比如随转盘公转的观者，若不断调整座椅以保持相对陀螺不转，就没有科氏项，尽管其世界线仍在加速。这里的结果仅适用于粒子与观者相遇处，不能直接延用到离开世界线的位置；离心、角加速度及潮汐等随位置变化的效应不在此式中。
+
+现在可严格说明 \S\ref{sec:inertial} 讨论等效原理时\emph{自由落体且无自转}的意义。给定一条类时测地线和一点的正交归一标架，沿线费移便得到唯一的无自转标架；此时费移就是平移。再以它建立固有坐标，由 \eqref{eq:proper-christoffel} 得
+\eq{\label{eq:inertial-along-worldline}
+    A^\mu=0,\quad\omega^i=0
+    \quad\Longleftrightarrow\quad
+    \Gamma^\rho_{\mu\nu}\big|_G=0,
+    \qquad g_{\mu\nu}\big|_G=\eta_{\mu\nu}.
+}
+由度规相容性还有 $\p_\rho g_{\mu\nu}|_G=0$。反之，若固有坐标的克氏符沿线全零，则 $\Gamma^i_{00}=0$ 要求自由落体，$\Gamma^i_{0j}=0$ 要求无自转。因此这是同一坐标系\emph{沿整段世界线}成立的局域惯性条件，\emph{并非逐点}另换一套坐标。任意观者都可携带正交归一标架；只有自由落体且无自转时，与该标架沿线重合的固有坐标基才同时具有上述惯性性质。
+
+这也补上了 \S\ref{sec:inertial} 中等效原理的几何说明。在这种坐标系中，协变导数在线上化为偏导数，例如 \S\ref{sec:ED} 的 Maxwell 方程和 Lorentz 力方程便恢复惯性系中的形式，\eqref{eq:proper-relative-acceleration} 也给出相遇的自由粒子 $a^i=0$。坐标构造说明这种沿线惯性描述为何存在；等效原理则要求局域非引力实验服从相应的狭义相对论规律，而不能仅从坐标构造推出物理耦合方式。
+沿线的等式仍不意味着邻域内处处如此。对固定 $t$，度规可写成 $g_{\mu\nu}(t,x)=\eta_{\mu\nu}+O(|x|^2)$，二阶项保留曲率信息，因而有限实验室仍受前文所述潮汐限制。自由落体、无自转使沿线的惯性项消失，坐标选择却不能消去曲率。
 
 \section{因果结构}\label{sec:causal}
 
@@ -3250,7 +3329,7 @@ Misner, Hawking, Penrose 等人提出只需观察观者或光是否能无限延�
 然而，可人为制造不完备性，比如挖去原点 $M=\R^4\backslash\{0\}$，那 $(M,\eta)$ 当然测地不完备，却不愿意称之“奇异”，因为 $M$ 只要稍微扩展一下就可以补成 $\R^4$，$(\R^4,g)$ 是无奇性的闵氏时空。
 
 因此我们要加上一个限制，也就是时空本身也不能扩展。
-如果 $(M,g)$ 能够保持维数地同胚于 $(\widetilde{M},\tilde g)$ 的一个真子集，$g$ 也等度规地变为子集上的 $\tilde g$，就称后者是前者的\textbf{延拓}(extension)。
+如果 $(M,g)$ 能够保持维数地同胚于 $(\widetilde{M},\tilde g)$ 的一个真子集，$g$ 也等度规地变为子集上的 $\tilde g$，也称\textbf{等距嵌入}，就称后者是前者的\textbf{延拓}(extension)。详见 \S\ref{sec:manifold}。
 等度规保持子集部分的度规一致\footnote{注意共形完备化（\S\ref{sec:AF}）并非物理时空的延拓，因为它不保持原有度规。}，同胚性确保不发生奇怪粘连。
 不存在延拓的时空称\textbf{不可延拓}或\textbf{最大延拓}。由于类空线不是任何粒子的世界线，因而就算存在不完备类空测地线，时空仍然谈不上奇异。如此，
 \begin{center}
@@ -3338,7 +3417,7 @@ $N$ 内任两点间都存在 $N$ 内唯一测地线，此称\textbf{凸邻域}(c
 }
 换言之，追溯到 $p$ 的任何因果影响都必须穿过 $A$，故 $A$ 上的初值足以决定 $D^+(A)$ 中的物理。
 
-\subsection{整体双曲}
+\subsection{整体双曲}\label{sec:global-hyperbolicity}
 
 将未来依赖域的定义作时间反演，即得\textbf{过去依赖域} $D^-(A)$；再记总依赖域 $D(A):=D^+(A)\cup D^-(A)$。若非编时闭集 $\Sigma$ 满足 $D(\Sigma)=M$，则称 $\Sigma$ 是时空的\textbf{Cauchy 面}(Cauchy surface)。等价地，每条双向不可延类时线都与 $\Sigma$ 恰交一次：“至少一次”保证整条世界线的资料受 $\Sigma$ 控制，“至多一次”则来自非编时性。因此，Cauchy 面可视为不遗漏任何因果历史的完整初值面。
 
@@ -3362,7 +3441,7 @@ $D^+(A)$ 只包含由 $A$ 上初值决定的未来区域，其可预言性的未
 
 上文的 $D(\Sigma)$ 是在\emph{给定时空中}寻找受 $\Sigma$ 控制的区域。Cauchy 发展则反过来从抽象初始资料构造时空。Einstein 方程的双曲型与适定问题已在 \S\ref{sec:gauge} 讨论，ADM 初值约束、演化方程及存在唯一性见 \S\ref{sec:Hamilton}，此处只说明其整体含义。
 
-设三维流形 $\Sigma$ 上给定一组满足约束的初始资料 $\mathcal D=(\Sigma,h_{ij},K_{ij};\text{物质资料})$。若时空 $(M,g)$ 满足 Einstein 物质场方程，且存在嵌入 $\iota:\Sigma\hookrightarrow M$，使 $\iota(\Sigma)$ 是 $M$ 的 Cauchy 面，并使其投影张量、外曲率及物质资料恰为 $\mathcal D$，则称三元组 $(M,g,\iota)$ 是 $\mathcal D$ 的一个\textbf{Cauchy 发展}(Cauchy development)。因此 Cauchy 发展本身必整体双曲；只取 $\iota(\Sigma)$ 附近所得者称为\textbf{局部 Cauchy 发展}。
+设三维流形 $\Sigma$ 上给定一组满足约束的初始资料 $\mathcal D=(\Sigma,h_{ij},K_{ij};\text{物质资料})$。若时空 $(M,g)$ 满足 Einstein 物质场方程，且存在嵌入 $\iota:\Sigma\hookrightarrow M$，使 $\iota(\Sigma)$ 是 $M$ 的 Cauchy 面，$\iota^*g=h$、$\iota^*\mathcal K=K$，并使物质资料也经此对应一致，则称三元组 $(M,g,\iota)$ 是 $\mathcal D$ 的一个\textbf{Cauchy 发展}(Cauchy development)。这里 $\mathcal K$ 是像面按未来单位法矢定义的外曲率，嵌入与拉回记号沿用 \S\ref{sec:Hamilton}。因此 Cauchy 发展本身必整体双曲。若只在 $\iota(\Sigma)$ 的一个开邻域 $U$ 内构造发展，且该面仍是 $(U,g|_U)$ 的 Cauchy 面，则称为\textbf{局部 Cauchy 发展}。
 
 设 $(M,g,\iota)$ 与 $(M',g',\iota')$ 是同一初始资料的两个 Cauchy 发展。若存在保时间定向的等距嵌入 $\phi:M\hookrightarrow M'$，满足 $\phi\circ\iota=\iota'$，则称后者延拓前者。不能再作真延拓的 Cauchy 发展称为\textbf{最大 Cauchy 发展}(maximal Cauchy development)。这里“最大”只相对于仍以 $\Sigma$ 为 Cauchy 面的发展；它仍可能嵌入更大的时空，但在这种延拓中 $\Sigma$ 不再是 Cauchy 面，越过 Cauchy 视界后的区域也不再由 $\mathcal D$ 唯一决定。
 
@@ -3463,7 +3542,7 @@ $D^+(A)$ 只包含由 $A$ 上初值决定的未来区域，其可预言性的未
 任意矢量投影到屏空间后为 $X^\mu+k^\mu(n\cdot X)+n^\mu(k\cdot X)$，即投影算符为 $q^\mu{}_\nu=\delta^\mu{}_\nu+k^\mu n_\nu+n^\mu k_\nu$，即
 \[q_{\mu\nu}=g_{\mu\nu}+k_\mu n_\nu+n_\mu k_\nu.\]
 可直接验证 $q_{\mu\nu}k^\nu=q_{\mu\nu}n^\nu=0$；而对任意屏空间矢量 $X,Y$，有 $q_{\mu\nu}X^\mu Y^\nu=g_{\mu\nu}X^\mu Y^\nu$。
-因此它消去了 $k,n$ 张成的法平面。
+因此它消去了 $k,n$ 张成的法平面：作为四维张量，$q_{\mu\nu}$ 秩为 $2$ 而退化；限制到屏空间后则是正定的二维诱导度规。
 时空度规分解为 $g_{\mu\nu}=q_{\mu\nu}-(k_\mu n_\nu+n_\mu k_\nu)$，其中后一项正是类光法平面上的 Lorentz 度规。加号来自归一化 $k\cdot n=-1$；若 $k\cdot n=-C$，则应写成 $q_{\mu\nu}=g_{\mu\nu}+(k_\mu n_\nu+n_\mu k_\nu)/C$。
 例如在闵氏时空取 $k=(\p_t+\p_z)/\sqrt2$、$n=(\p_t-\p_z)/\sqrt2$，便有 $q_{\mu\nu}\d x^\mu\d x^\nu=\d x^2+\d y^2$，正是垂直于光传播方向的屏空间。
 将 $\cd_\nu k_\mu $ 投影到屏空间，得到
@@ -3886,12 +3965,12 @@ $\cd^\mu\phi\cd_\mu\phi$ 代替即可，因而算子 $\square$ 换为 $\square_g
 对测地线 $\gamma:I\to M$，如果不存在 $\tilde I\supsetneq I$ 的测地线 $\tilde \gamma$ 使 $\forall \lambda\in I$ 有 $\tilde \gamma(\lambda)=\gamma(\lambda)$，就是最大测地线。
 逆变矢量就是曲线产生的切矢，$p\in M$ 处全体切矢构成该点\textbf{切空间}(tangent space) $T_p M$。\textbf{余切空间}可记 $T_p^* M$。
 
-设流形 $(M,g),(N,h)$，$\dim M=m,\dim N=n$。映射 $\phi:M\to N$，可取各自坐标系写作 $y^\mu=\phi^\mu(x)$。Jacobi 矩阵 $J=(\pdv*{\phi^\alpha}{x^\mu})$ 是 $n\times m$ 矩阵，故秩 $\rank J\leqslant\min(n,m)$。若处处 $\rank J=m$，称 $\phi$ 为\textbf{浸入}(immersion)，这也使 $m\leqslant n$。若浸入 $\phi$ 诱导出的 $\phi:M\to\phi[M]$ 是同胚，则称\textbf{嵌入}(embedding)，记 $M\hookrightarrow N$。要求 $\tilde g$ 是 $C^n$ 的就称 $C^n$ 嵌入。若进一步
+设流形 $(M,g),(N,h)$，$\dim M=m,\dim N=n$。映射 $\phi:M\to N$，可取各自坐标系写作 $y^\mu=\phi^\mu(x)$。Jacobi 矩阵 $J=(\pdv*{\phi^\alpha}{x^\mu})$ 是 $n\times m$ 矩阵，故秩 $\rank J\leqslant\min(n,m)$。若处处 $\rank J=m$，称 $\phi$ 为\textbf{浸入}(immersion)，这也使 $m\leqslant n$。若浸入 $\phi$ 诱导出的 $\phi:M\to\phi[M]$ 是同胚，则称\textbf{嵌入}，记 $M\hookrightarrow N$。映射 $\phi$ 为 $C^r$ 的就称 $C^r$ 嵌入。若进一步
 \eq{
     g_{\mu\nu}(x) = h_{\alpha\beta}(\phi(x)) \pdv{\phi^\alpha}{x^\mu}\pdv{\phi^\beta}{x^\nu} \iff h_{\alpha\beta}(y)\d y^\alpha\d y^\beta = g_{\mu\nu}(x)\d x^\mu\d x^\nu,
 }
 则称\textbf{等距嵌入}。
-若时空 $(M,g)$ 可按 $\phi$ 等距嵌入于 $(\widetilde{M},\tilde g)$，且 $\phi[M]\subsetneq\widetilde{M}$，后者就是延拓。
+若时空 $(M,g)$ 可按 $\phi$ 等距嵌入于 $(\widetilde{M},\tilde g)$，且 $\phi[M]\subsetneq\widetilde{M}$，后者就是\textbf{延拓}。
 
 为研究邻域性质，把 $v\in T_p M$ 映射成长度 $|v|$ 的测地线，而 $\gamma_v(\lambda) : \cd_v v = 0$ 上从 $p=\gamma_v(0)$ 到 $\gamma_v(\sigma)$ 的线长为 $\int_0^\sigma\d\lambda|v| = |v|\int_0^\sigma\d\lambda = \sigma|v|$，故 $\sigma=1$。
 记 $\exp_p v := \gamma_v(1)$，称\textbf{指数映射}。
@@ -3965,23 +4044,16 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
 
 \subsection{Gauss 定理}\label{sec:Gauss}
 
-背景的嵌入子集中的长度总用背景度规衡量。
-考虑超曲面 $\Sigma:f(t,\bm x)=C$，总可取系 $\{\hat x\}$ 使 $\hat t=f=C$ 坐标面即为超曲面。度规变换为 $\d s^2=g_{\mu\nu}\d x^\mu\d x^\nu=\hat g_{\mu\nu}\d\hat x^\mu\d\hat x^\nu$，令 $\hat t=C$（使 $\d\hat t=0$）后剩下的度规 $\d s^2_\Sigma= \hat g_{ij}(C)\d\hat x^i\d\hat x^j$ 称\textbf{诱导度规}(induced metric)。
-比如欧氏度规 $\d\ell^2=\d r^2+r^2\d\Omega^2$ 诱导出球面度规 $\d\ell^2_S=R^2\d\Omega^2$。
-诱导度规本质上是将 $g_{\mu\nu}$ 的作用对象限制(restrict)于 $\Sigma$ 的结果，即对任意 $\Sigma$ 的切矢场 $w_1,w_2$ 均有 $\bar g_{\mu\nu}w_1^\mu w_2^\nu=g_{\mu\nu}w_1^\mu w_2^\nu$，若约定 $\bar g_{\mu\nu}$ 只对 $\Sigma$ 作用，那它就是诱导度规。然而，给定一个限制，其延拓无穷多。换言之，若 $\bar g_{\mu\nu}$ 仍然看作背景度规，则满足上式的 $\bar g_{\mu\nu}$ 的形式当然无穷多。
-可找到最方便的延拓。
-类光超曲面的法矢类光，暂不讨论。取单位的类时或类空法矢 $n^\mu n_\mu = \pm 1$，按推导 \eqref{eq:projection} 的办法可知投影映射为 $h^\mu{}_\nu =\delta^\mu_\nu \mp n^\mu n_\nu$，则 $h_{\mu\nu} = g_{\mu\nu} \mp n_\mu n_\nu$。满足 $\bar g_{\alpha\beta}n^\alpha = 0$ 这一漂亮性质的解只有 $\bar g_{\mu\nu} = h_{\mu\nu}$，故称为诱导度规的\textbf{标准延拓}。
+诱导度规及其标准延拓已在 \S\ref{sec:Hamilton} 定义。这里取非类光超曲面 $\Sigma:f(t,\bm x)=C$，局部选适配坐标 $\hat t=f$。拉回到 $\Sigma$ 就是令 $\hat t=C$、$\d\hat t=0$，所得线元为 $\d s^2_\Sigma=\hat g_{ij}(C,\hat{\bm x})\d\hat x^i\d\hat x^j$。
 取归一化 $n_\mu = \p_\mu\hat t/\sqrt{\pm \p_\mu\hat t \p^\mu\hat t}$，于是 $\d s^2= \hat g_{\mu\nu}\d\hat x^\mu\d\hat x^\nu = (1/\hat g^{00})\d\hat t^2+\hat h_{\mu\nu}\d\hat x^\mu\d\hat x^\nu$。
 如果 $\hat g_{0\nu} = \pm\delta_{0\nu}$（即的确有 $\p^\mu t\propto \pdv*{x^\mu}{t}$），则 $\hat g^{00}=\pm 1,\hat h_{0\nu} = 0,\hat g_{ij}=\hat h_{ij}$，度规就写成 $\d s^2=\pm\d\hat t^2+\hat h_{ij}\d\hat x^i\d\hat x^j$，此称\textbf{Gauss 法坐标系}，此系下 $g=\pm h,h=\det(h_{ij})$，于是标准延拓 $\d s^2\mp\d\hat t^2=\hat h_{ij}\d\hat x^i\d\hat x^j$ 彻底与 $\d\hat t$ 无关，取 $\hat t=C$ 就是诱导度规 $\d s^2_\Sigma$。球坐标系便是如此，所以可以看到 $g_{\mu\nu} - \p_\mu r \p_\nu r$ 并令 $r=R$ 自动截得诱导度规。
-
-严格说，$q_{\mu\nu}$ 在四维切空间上是秩为 $2$ 的退化投影张量；限制到屏空间或陷获面上后，才是正定的二维诱导度规。
 
 对作用量的变分涉及边界项。高维 Gauss 定理指出，散度的体积分可以转化为表面积分：
 \eq{
 \label{eq:Gauss}
 \int_\Omega \d[4]x\sqrt{-g}\,\cd_\lambda V^\lambda=\int_\Omega \d[4]{x} \p_\lambda(\sqrt{-g}V^\lambda) = \int_{\p\Omega} \d{\Sigma}_\lambda V^\lambda,
 }
-其中 $\d{\Sigma}_\lambda$ 为 $\p\Omega$ 诱导体元。证明见 \S\ref{appx:form}。因此一旦边界上 $V^\lambda = 0$，则这个边界项积分为零。
+其中 $\d{\Sigma}_\lambda$ 为 $\p\Omega$ 诱导体元。因此一旦边界上 $V^\lambda = 0$，则这个边界项积分为零。
 
 代入 $\Gamma_{ \sigma\mu}^\sigma=\p_\mu\ln\sqrt{-g}$ 有
 \eq{\label{eq:Rmn=lnSqrtG}
@@ -3991,6 +4063,8 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
 $=\pm n_\lambda \sqrt{|h|}\d[3]{x}$
 
 %%
+
+更多介绍见 \S\ref{appx:form}。
 
 \subsection{曲率的性质}\label{sec:curvature}
 

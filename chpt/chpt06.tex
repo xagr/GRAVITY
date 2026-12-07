@@ -614,8 +614,8 @@ $\mathrm d(\xi_\mu P^\mu)/\mathrm d\lambda
 
 带电粒子还与电场交换能量。记电荷为 $q$、电磁场强为 $F_{\mu\nu}$，其动量满足 $\cd_P P^\mu=qF^\mu{}_\nu P^\nu$，故对 $\alpha+\beta\cdot P$ 求轨道导数时，比无外力情形多出 $q\beta^\mu F_{\mu\nu}P^\nu$。一次动量项的系数现在必须满足 $\p_\nu\alpha=-q\beta^\mu F_{\mu\nu}$，Killing 条件则不变。化学势的空间变化因而还要补偿电势差。
 
-若选取沿平衡流不变的势，即 $\mathcal L_\beta A=0$，可直接在分量中计算
-$\beta^\mu F_{\mu\nu}=\mathcal L_\beta A_\nu-\p_\nu(\beta^\mu A_\mu)
+若选取沿平衡流不变的势，即 $\Lie_\beta A=0$，可直接在分量中计算
+$\beta^\mu F_{\mu\nu}=\Lie_\beta A_\nu-\p_\nu(\beta^\mu A_\mu)
 =-\p_\nu(\beta\cdot A)$。
 于是 $\p_\nu(\alpha-q\beta\cdot A)=0$。静态情形用 $\beta=\xi/T_\infty$，并乘以 $T_\infty$，得到 $N\mu-qA_t=\text{常数}$。它是包含引力红移的电化学平衡；只有没有相应电势差时，才退为 $N\mu=\text{常数}$。
 
@@ -888,12 +888,12 @@ $U^\mu\Omega_{\mu\nu}
 $\mathfrak h a_\nu=-h_\nu{}^\alpha\cd_\alpha p/n$，再代入焓微分，压强项消去。最后一个等号用理想流体沿流线的比熵守恒 $U^\mu\cd_\mu\mathfrak s=0$。这样，速度受压强驱动的方程就变成了焓加权涡量与熵梯度的关系。
 
 沿闭曲线对 $\vartheta$ 的积分称为焓加权\textbf{环流}。取一条随物质运动的闭曲线 $\mathcal C_\lambda$，即曲线上每一点都沿 $U^\mu$ 推进相同的流参数 $\lambda$。积分量 $\oint\vartheta$ 同时因场变化和曲线移动而改变，两者合起来就是 Lie 导数。Cartan 公式给
-$\mathcal L_U\vartheta=\iota_U\d\vartheta+\d(\iota_U\vartheta)
+$\Lie_U\vartheta=\iota_U\d\vartheta+\d(\iota_U\vartheta)
 =T\d\mathfrak s-\d\mathfrak h$，其中 $\iota_U\vartheta=-\mathfrak h$。闭路上 $\oint\d\mathfrak h=0$，因而
 \begin{equation}\label{eq:flu-kelvin}
  \frac{\d}{\d\lambda}\oint_{\mathcal C_\lambda}\mathfrak h U_\mu\,\d x^\mu
  =\oint_{\mathcal C_\lambda}T\,\d\mathfrak s,\qquad
- \mathcal L_U\Omega=\d T\wedge\d\mathfrak s .
+ \Lie_U\Omega=\d T\wedge\d\mathfrak s .
 \end{equation}
 第二式由第一步的一形式关系再取外微分得到：$\d^2\mathfrak h=0$，且外微分与 Lie 导数可交换。
 
@@ -941,9 +941,9 @@ $\mathcal L[\Phi(I_1,\ldots,I_k)]=\sum_A(\p\Phi/\p I_A)\mathcal L[I_A]=0$。所�
 
 带电粒子的机械动量会被电磁场改变，守恒量也要加入规范势。沿用正则动量 $\pi_\mu=P_\mu+qA_\mu$。若 $\xi$ 是 Killing 场，沿 Lorentz 力轨道有
 $\mathcal L_q(\xi^\mu P_\mu)=qP^\nu\xi^\mu F_{\mu\nu}$；对附加项 $q\xi^\mu A_\mu$ 求导，再用
-$\xi^\mu F_{\mu\nu}+\p_\nu(\xi^\mu A_\mu)=(\mathcal L_\xi A)_\nu$，得到
-$\mathcal L_q(\xi^\mu\pi_\mu)=qP^\nu(\mathcal L_\xi A)_\nu$。
-若势只在规范意义下保持对称，即 $\mathcal L_\xi A=\d\chi_\xi$，则右端为 $q\,\mathcal L_q[\chi_\xi]$，所以 $\xi^\mu\pi_\mu-q\chi_\xi$ 守恒。严格不变规范只是 $\chi_\xi=0$ 的特例。单有度规的 Killing 场，并不足以保证带电粒子的机械能守恒。\footnote{切丛中的对称性与带电气体的构造见 Sarbach、Zannias，\href{https://arxiv.org/abs/1311.3532}{Tangent bundle formulation of a charged gas}。这里直接用轨道守恒量构造分布。}
+$\xi^\mu F_{\mu\nu}+\p_\nu(\xi^\mu A_\mu)=(\Lie_\xi A)_\nu$，得到
+$\mathcal L_q(\xi^\mu\pi_\mu)=qP^\nu(\Lie_\xi A)_\nu$。
+若势只在规范意义下保持对称，即 $\Lie_\xi A=\d\chi_\xi$，则右端为 $q\,\mathcal L_q[\chi_\xi]$，所以 $\xi^\mu\pi_\mu-q\chi_\xi$ 守恒。严格不变规范只是 $\chi_\xi=0$ 的特例。单有度规的 Killing 场，并不足以保证带电粒子的机械能守恒。\footnote{切丛中的对称性与带电气体的构造见 Sarbach、Zannias，\href{https://arxiv.org/abs/1311.3532}{Tangent bundle formulation of a charged gas}。这里直接用轨道守恒量构造分布。}
 
 无碰撞也不等于没有应力。若一束粒子具有共同的 4-速度，在束自身的静系没有随机运动，就称为\textbf{冷束}。取两个反向的冷束，每束固有数密度为 $n_b$，速度为 $U_\pm^\mu=\gamma(1,\pm v,0,0)$。每束自身都是尘埃，但总能动张量须相加：
 $T^{\mu\nu}=mn_b(U_+^\mu U_+^\nu+U_-^\mu U_-^\nu)$。在总静系中，两个 $T^{0x}$ 一正一负而抵消，两个 $T^{xx}$ 却都含 $v^2$，因此

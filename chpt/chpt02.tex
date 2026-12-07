@@ -1812,10 +1812,10 @@ $D_i$ 表示用 $h_{ij}$ 的 Christoffel 符号计算的三维协变导数。截
     J_{S_2}^{(\varphi)}-J_{S_1}^{(\varphi)}
       ={}&-\int_{\Delta H}T_{\mu\nu}\hat\tau^\mu\varphi^\nu\,\d^3V\\
        &-\frac1{16\pi}\int_{\Delta H}
-          P^{ij}\mathcal L_\varphi h_{ij}\,\d^3V.
+          P^{ij}\Lie_\varphi h_{ij}\,\d^3V.
 \end{split}
 \end{equation}
-这里 $\mathcal L_\varphi h_{ij}=\varphi^k\partial_kh_{ij}+h_{kj}\partial_i\varphi^k+h_{ik}\partial_j\varphi^k$。两项分别是物质与引力的角动量通量；当 $\varphi^i$ 是整个三维度规 $h_{ij}$ 的 Killing 向量时，后一项为零。
+这里 $\Lie_\varphi h_{ij}=\varphi^k\partial_kh_{ij}+h_{kj}\partial_i\varphi^k+h_{ik}\partial_j\varphi^k$。两项分别是物质与引力的角动量通量；当 $\varphi^i$ 是整个三维度规 $h_{ij}$ 的 Killing 向量时，后一项为零。
 
 先忽略电荷，选取与 Kerr 关系一致的视界能量与势
 \begin{equation}\label{eq:horizon-kerr-energy}
@@ -1833,7 +1833,7 @@ $D_i$ 表示用 $h_{ij}$ 的 Christoffel 符号计算的三维协变导数。截
       &\quad+\frac1{16\pi}\int_{\Delta H}\left[
         N_\varrho\left(\sigma^{(\ell)}_{AB}\sigma_{(\ell)}^{AB}
           +2\zeta_A\zeta^A\right)
-        -\Omega_{\rm eff}P^{ij}\mathcal L_\varphi h_{ij}\right]\d^3V.
+        -\Omega_{\rm eff}P^{ij}\Lie_\varphi h_{ij}\right]\d^3V.
 \end{split}
 \end{equation}
 由于 $J$ 的符号采用式 \eqref{eq:dh-angular-momentum}，$t^\mu$ 中的转动项为负；不能丢掉引力角动量通量。有限过程还须保留 $\int\Omega\,\d J=\Omega_2J_2-\Omega_1J_1-\int J\,\d\Omega$。式 \eqref{eq:dh-integral-first-law} 是\textbf{第一定律的积分形式}，描述同一时空中的真实通量，允许初末截面相距有限。带电时须加入 $\Phi_{\rm eff}\d Q$ 及相应电磁通量。
