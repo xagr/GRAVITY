@@ -1007,7 +1007,14 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 
 
 讨论对称性时，计算上可将单参连续变换视作一系列参数为小量 $\alpha=\epsilon$ 的\textbf{无穷小变换}之累积。相较而言，有限参数的连续变换又称为\textbf{有限变换}。
-考虑单参微分同胚的无穷小变换 $\delta x^\mu:=x'^\mu-x^\mu=\epsilon^\mu(x)$。场论定域性使参数往往可随时空点而变，即 $\p_\mu\epsilon\ne 0$，这种变换称\textbf{局域变换}，否则称\textbf{整体变换}。这里微分同胚就是对平移变换 $x'^\mu=x^\mu+\epsilon$ 的局域化。
+考虑单参微分同胚的无穷小变换 $\delta x^\mu:=\tilde x^\mu-x^\mu=\epsilon^\mu(x)$。场论定域性使参数往往可随时空点而变，即 $\p_\mu\epsilon\ne 0$，这种变换称\textbf{局域变换}，否则称\textbf{整体变换}。这里微分同胚就是对平移变换 $\tilde x=x+\epsilon$ 的局域化。
+注意，微分同胚 $\epsilon^\mu(x)$ 是任意的，而 Lorentz 变换即使局域化也不然。
+考虑无穷小 Lorentz 变换 $\Lambda^\mu{}_\nu=\delta^\mu_\nu+\omega^\mu{}_\nu+O(\omega^2)$，给出 $\delta x^\mu=\omega^\mu{}_\nu x^\nu$。
+由 \eqref{eq:Lorentz} 知 ${\eta}_{\alpha\beta}=\eta_{\mu\nu}\Lambda^{\mu}{}_{\alpha}{\Lambda^{\nu}}_{\beta}\approx \eta_{\alpha\beta} + \omega_{\alpha\beta} + \omega_{\beta\alpha}$，得 $\omega_{\mu\nu}=-\omega_{\nu\mu}$。
+反称矩阵对角线为零，只有 $\binom{4}{2} = 6$ 个独立分量，对应 3 个时空伪转动和 3 个空间旋转。
+举例，考虑 $t$-$x$ 伪转动 $\Lambda^0{}_0 = \Lambda^1{}_1 = \cosh\theta,\Lambda^0{}_1 = \Lambda^1{}_0 = -\sinh\theta$，Taylor 展开有非零分量 $\omega^{0}{}_{1}=\omega^{1}{}_{0}=-\epsilon$。
+即使令 $\omega_{\mu\nu}\to\omega_{\mu\nu}(x)$，也只得到特殊的 $\epsilon^\mu(x)=\omega^\mu{}_\nu(x)x^\nu$，不能覆盖任意微分同胚。
+事实上，有限变换 $\tilde x^\mu=\Lambda^\mu{}_\nu(x)x^\nu$ 的 Jacobi 矩阵为 $\pdv*{\tilde x^\mu}{x^\nu}=\Lambda^\mu{}_\nu+x^\rho\p_\nu\Lambda^\mu{}_\rho$。一般不再是 Lorentz 矩阵。
 同一时空点的变化 $\bar\var\Phi(x):=\tilde\Phi(x)-\Phi(x)$ 称\textbf{等时变分}\footnote{Fréchet 变分相当于固定端点的等时变分（$\delta t=0,\var=\bar\var$）。}。
 代入 $\tilde\Phi=\bar\var\Phi+\Phi$ 可见总变化（线性主部）为 $\var \Phi:=\tilde\Phi(\tilde x)- \Phi=\tilde\Phi + \var x^\nu\p_\nu\tilde{\Phi} - \Phi=\bar\var\Phi+\var x^\nu\p_\nu\Phi$，$\var$ 称\textbf{Noether 变分}，公式记作
 \eq{
@@ -1132,7 +1139,7 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 4 个平移常矢量场 $\xi_I=\pdv*{x^I}$ 满足 $\p_\mu\xi^\nu_I=0$，显然是 Killing 矢量，
 相应等度规变换无非是（沿惯性系）时空平移。
 另一方面 $\eta_{\mu\nu,\lambda}=0$ 已经给出时空平移对称性 $\pdv*{\Lag}{x^\mu}=0$。
-剩余的 Lorentz 对称性则对应旋转。以 $x$-$y$ 平面为例，考虑极坐标 $(r,\phi)$ 有 $\d s^2=\d \ell^2=\d r^2+r^2\d\phi^2$，与 $\phi$ 无关，因此还有 $\xi=\pdv*{\phi}=-y\pdv{x}+x\pdv{y}$。
+剩余的 Lorentz 对称性\footnote{实际上，无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\omega^\mu{}_\nu$ 给出 $\xi^\mu = \omega^\mu{}_\nu x^\nu,\p_\mu\xi_\nu = \omega_{\nu\mu}$，的确有 $\omega_{(\nu\mu)} = \p_{(\mu}\xi_{\nu)}=0$。}则对应旋转。以 $x$-$y$ 平面为例，考虑极坐标 $(r,\phi)$ 有 $\d s^2=\d \ell^2=\d r^2+r^2\d\phi^2$，与 $\phi$ 无关，因此还有 $\xi=\pdv*{\phi}=-y\pdv{x}+x\pdv{y}$。
 读者亦可用 Killing 方程验证之，但注意此系下 $g_{\mu\nu,\lambda}$（进而克氏符）不为零。
 可预料流线 $\gamma(\phi)$ 是原点的同心圆。严格方法无非是求解微分方程组 $\dv*{x}{\phi}=-y,\dv*{y}{\phi}=x$。
 最简单的方法是借助复数 $z=x+\i y$，则 $\dv*{z}{\phi}=-y+\i x=\i z$，通解为 $z=A\e^{\i(\phi-\phi_0)}$，即 $x=A\cos(\phi-\phi_0), y=A\sin(\phi-\phi_0)$。
@@ -1986,13 +1993,7 @@ $\p_\mu\epsilon$ 的系数一定是欲求的在壳整体对称流。
 考虑 Lorentz 变换。
 将坐标变换转述为主动变换 $x\to\tilde x$，则 Lorentz 不变性转述为 Lorentz 对称性\footnote{原则上通过坐标变换，一切单参连续变换都可解释为平移。比如用双曲坐标系将伪转动变为平移，但为处理方便，这里直接用惯性系讨论 Lorentz 变换。} $\Lag(x)=\tilde\Lag(\tilde x)$。
 有限变换记 $\e^{t\omega}$。
-无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\omega^\mu{}_\nu$ 给出 $\xi^\mu = \omega^\mu{}_\nu x^\nu,\p_\mu\xi_\nu = \omega_{\nu\mu}$。
-由 \eqref{eq:Lorentz} 知 ${\eta}_{\alpha\beta}=\eta_{\mu\nu}\Lambda^{\mu}{}_{\alpha}{\Lambda^{\nu}}_{\beta}\approx \eta_{\alpha\beta} + \epsilon(\omega_{\alpha\beta} + \omega_{\beta\alpha})$，则
-\eq{
-    \omega_{\alpha\beta} =- \omega_{\beta\alpha},\quad \p_{(\mu}\xi_{\nu)}=0.
-}
-反称矩阵对角线为零，上式只有 $\binom{4}{2} = 6$ 个独立分量，对应 3 个时空伪转动和 3 个空间旋转。
-举例，考虑 $t$-$x$ 伪转动 $\Lambda^0{}_0 = \Lambda^1{}_1 = \cosh\theta,\Lambda^0{}_1 = \Lambda^1{}_0 = -\sinh\theta$，Taylor 展开有非零分量 $\omega^{0}{}_{1}=\omega^{1}{}_{0}=-1$。
+无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\omega^\mu{}_\nu$ 给出 $\xi^\mu = \omega^\mu{}_\nu x^\nu,\p_\mu\xi_\nu = \omega_{\nu\mu}$，其中 $\omega_{(\nu\mu)} = \p_{(\mu}\xi_{\nu)}=0$。
 有限变换给出
 \eq{
     D(\e^{t\omega}) = \exp(\frac 12 t \omega_{\mu\nu} \Sigma^{\mu\nu}),\quad \Sigma^{\mu\nu} := -2 J^{[\mu\nu]}.
@@ -2587,6 +2588,7 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 \subsection{标架表述}\label{sec:tetrad}
 
 \S\ref{sec:inertial} 已由等效原理引入标架场及余标架场。为区别于局域惯性系的时空坐标指标 $\alpha,\beta,\cdots$，今后标架指标使用大写拉丁字母 $I,J,K,\cdots$，由闵氏度规 $\eta_{IJ}$ 升降。
+\S\ref{sec:gauge} 简单讨论过 Lorentz 变换的局域化，但那也只是时空坐标变换，我们并没有讨论标架本身的对称性。
 注意，各点 $p$ 所选取的局域惯性系 $\{\xi_p\}$ 并不唯一，至少可相差任意 Poincaré 变换
 \eq{
     \hat\xi_p^\alpha(x)=\Lambda^\alpha{}_\beta(p)\xi_p^\beta(x)+\rho^\alpha(p).
@@ -3172,7 +3174,6 @@ Einstein 转盘模型就是一例。取闵氏时空的惯性柱坐标 $\{t,r,\va
 \end{wrapfigure}
 
 用惯性系画出圆盘边缘的圆柱世界面更直观。惯性观者沿母线 $A$，其同时线为水平圆周 $L$；转圈观者沿螺旋线 $a$，与它正交的同时线 $l$ 则满足 $\d t=\omega R^2\d\varphi$。圆柱展开后，两族螺旋线成为斜率互为倒数的直线。
-因此若试图局部找到正交同时面，大致上呈“螺旋意面”状，但对圆心处（静止）观者不正交。可见扭转的确导致对钟失效。
 沿 $l$ 从某一观者绕一圈回到同一观者，应使共动角 $\vartheta$ 增加 $2\pi$。这给出 $\Delta\varphi=2\pi/(1-\omega^2R^2)$，相应线长正是 $2\pi R/\sqrt{1-\omega^2R^2}$，但返回事件比出发事件晚了 $\Delta t=2\pi\omega R^2/(1-\omega^2R^2)$。因此同时线不闭，反复绕行会与同一观者相交多次，不能据此全局对钟。
 若只研究这个二维诱导时空，$R,\gamma$ 都是常数，$Z_\flat=-\gamma\d t+\gamma\omega R^2\d\varphi$ 是闭形式，却因绕圆周的积分为 $2\pi\gamma\omega R^2\ne0$ 而非恰当形式。故转圈系局域固有时可同步，剪开圆周后可同步，完整一圈却不行。这与四维转盘系有旋并不矛盾：限制到二维世界面后，径向方向已被去掉。
 
@@ -3197,7 +3198,7 @@ Einstein 也用量尺解释周长。径向小尺垂直于运动方向，在惯�
 
 以上所谓参考系的涡旋，描述的始终是相邻观者之间的相对运动，而非单一观者的\textbf{自转}。即使参考系无旋，其中的观者仍可自转；反之，有旋参考系中的观者也可各自保持无自转。
 因此若要完整描述观者的运动状态，尤其讨论观者自转时，仅指定其世界线及 $Z^\mu$ 是不够的，还须补全完整的 $e_0^\mu=Z^\mu$ 的正交归一标架 $\{e_I(\tau)\}$，然后讨论空间标架沿线的演化。空间标架应按右手排列。
-类似地，原则上参考系不止是类时线汇或 4-速场，如果对钟性足够好，还要包括连续指定的空间标架，组成 4 维标架场。
+类似地，原则上参考系不止是类时线汇或 4-速场，还要包括连续指定的空间标架，组成 4 维标架场。
 
 \begin{wrapfigure}{r}{.35\textwidth}
     \centering
