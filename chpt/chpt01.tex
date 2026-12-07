@@ -603,7 +603,7 @@ g'_{\gamma\sigma}= g_{\mu\nu}\pdv{x^\mu}{x'^\gamma}\pdv{x^\nu}{x'^\sigma}.
 任点 $p$ 存在\emph{相应}局域惯性系 $\{\xi_p\}$ 使
 $\d s^2|_p = \eta_{\alpha\beta}\d\xi_p^\alpha\d\xi_p^\beta |_p$。
 $\d\xi_p^\alpha|_p$ 是 $\{\xi_p\}$ 对偶坐标基在 $p$ 处的取值。
-所有 $\d\xi_p^\alpha|_p$ 可光滑地拼成余标架场 $e^\alpha = e^\alpha_\mu(x)\d x^\mu$，这里 $e^\alpha|_p := \d\xi_p^\alpha|_p$ 但 $e^\alpha|_x \ne \d\xi_p^\alpha|_{x\ne p}$，分量是 $e^\alpha_\mu(p) = {\p\xi_p^\alpha}/{\p x^\mu}|_p$。
+各点 $\d\xi_p^\alpha|_p$ 可光滑地拼成余标架场 $e^\alpha = e^\alpha_\mu(x)\d x^\mu$，这里 $e^\alpha|_p := \d\xi_p^\alpha|_p$ 但 $e^\alpha|_x \ne \d\xi_p^\alpha|_{x\ne p}$，分量是 $e^\alpha_\mu(p) = {\p\xi_p^\alpha}/{\p x^\mu}|_p$。
 从而遍历时空点进行积分，无需不断重新选取 $\{\xi_p\}$，而是直接作用于从任意 $\{x\}$ 出发定义的广义协变张量 $e^\alpha_\mu$，自由落体质点的作用量写作
 \eq{
 \tcbhighmath{
@@ -2675,7 +2675,7 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 以上仍是广义相对论，只是改用\textbf{标架表述}(tetrad formalism) 以显式体现局域 Lorentz 不变性。
 尤其旋量是 Lorentz 群（准确地说其双覆盖群）的表示，处理旋量场时标架表述尤为自然。比如 Dirac 场的协变导数为
 \eq{
-    \mathcal D_\mu\psi=\p_\mu\psi+\frac12\omega_{\mu IJ}\Sigma^{IJ},
+    \mathcal D_\mu\psi=\p_\mu\psi+\frac12\omega_{\mu IJ}\Sigma^{IJ}\psi,
     \quad\Sigma^{IJ}:=\frac14[\gamma^I,\gamma^J],
 }
 而作用量中的 $\gamma^\mu(x):=e_I{}^\mu(x)\gamma^I$，从而可将局域惯性系中的 Dirac 理论推广到弯曲时空。
@@ -2699,7 +2699,7 @@ Kibble 的原始 Poincaré 局域化则直接引入标架，而无需额外的�
     =-\Lie_\epsilon e_I{}^\mu-\lambda^J{}_I e_J{}^\mu,
 \]
 其中 $\lambda^I{}_J$ 是无穷小内部 Lorentz 参数。
-以上 $\Lie$ 符号准确含义见 \S\ref{sec:Lie}，它与 \S\ref{sec:gauge} 等时变分的关系为 $\bar\var=-\Lie_\epsilon$。
+对纯微分同胚，$\Lie$ 与 \S\ref{sec:gauge} 等时变分满足 $\bar\var=-\Lie_\epsilon$，其定义见 \S\ref{sec:Lie}。
 由此恰好抵消上述 $\p_\mu\epsilon^\nu$ 项。等价地，余标架满足
 \[
     \bar\var e^I{}_\mu
@@ -2728,7 +2728,7 @@ Kibble 的原始 Poincaré 局域化则直接引入标架，而无需额外的�
     =T^I{}_{\mu\nu}P_I+\frac12R_{\mu\nu}{}^{IJ}J_{IJ}.
 }
 可见\emph{标架、自旋联络分别作为平移、Lorentz 规范势，挠率、曲率则分别作为相应的规范场强}。
-为何这种构造须允许有挠？
+但这种构造与无挠条件是否相容？
 考察无穷小内部平移 $\rho^I(x)$，上述规范势的变换律给出
 \eq{
     \delta_\rho e^I{}_\mu=\mathcal D_\mu\rho^I,\quad
