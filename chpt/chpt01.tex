@@ -2262,10 +2262,10 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 或许有读者指出，具有曲率项的正确方程（如 $-4\pi J_\nu=\square_g A_\nu- R^\lambda{}_{\nu} A_\lambda$）也并不在局域惯性系中退回狭义相对论。对此，我们再次强调，一开始本书就给了最不易混淆的正确理解：将最小耦合应用于一开始的作用量上。因为作用量始终是广义不变的标量，不涉及坐标变换等麻烦的过程，最小耦合只是引入了适配体元 $\sqrt{-g}\d[4]{x}$。故其实并不需要用局域惯性系去讨论一个物理方程，而只需要讨论最原始的作用量。
 当然，并不一定要把等效原理、最小耦合奉为教条。若在量子理论中非要讨论诸如 $\cd_\mu(F^{\mu\nu}R)$ 的曲率项，可认为是适当地放弃等效原理，比如 \S\ref{sec:scalar}。但在经典理论的视角下，这些项的数量级太小，且目前实验精度无法达到，尤其是微弱的曲率，故等效原理仍被默认。总之，包括等效原理在内，最终都要接受实验的考验。
 
-考虑平直时空 Lorenz 规范下无源线性波动方程 $\square A_\mu = 0$。通解为平面波\footnote{平面波意指同相位点之集 $\bm x$ 满足 $\bm p\cdot\bm x$ 为常数，则波前为平面。常考虑指数形式。}的 Fourier 积分。
+电磁场以波的形式向外传递能量，称为\textbf{辐射}(radiation)。在平直时空的无源区域，Lorenz 规范下有 $\square A_\mu=0$。通解为平面波\footnote{平面波意指同相位点之集 $\bm x$ 满足 $\bm p\cdot\bm x$ 为常数，则波前为平面。常考虑指数形式。}的 Fourier 积分。
 不失一般性，考虑简单平面波 $A_\mu = \Re{C_\mu \e^{\i\theta}}$，其中 $C_\mu\in\C$ 称\textbf{偏振矢}(polarization vector)。
 考虑常偏振 $\p_\mu C^\nu = 0$。
-由 $\square A_\mu = 0$ 得 $k^\mu k_\mu = 0,\p_\mu k^\mu=\square\theta=0$，其中 \textbf{4-波矢}为 $k^\mu = \p_\mu\theta$，取积分常数为零则 $\theta = kx = k^\mu x_\mu = -\omega t+\bm k\cdot\bm x \in \R$。
+由 $\square A_\mu = 0$ 得 $k^\mu k_\mu = 0,\p_\mu k^\mu=\square\theta=0$，其中 \textbf{4-波矢}为 $k_\mu = \p_\mu\theta$，取积分常数为零则 $\theta = kx = k^\mu x_\mu = -\omega t+\bm k\cdot\bm x \in \R$。
 记角频率 $\omega=k^0$，由 $k^2:=k^\mu k_\mu=0$ 得 $\omega=|\bm k|$，波长为 $\lambda = \frac{1}{\nu} = \frac{2\pi}{\omega}$。
 并且 $0=\p_\nu(k^\mu k_\mu) = 2k^\mu\p_\nu \p_\mu \theta =  2k^\mu\p_\mu \p_\nu \theta = 2k^\mu \p_\mu k_\nu$。
 因此 $k^\mu$ 走类光直线，光是一种电磁波。容易推知弯曲时空下 $k^\mu\cd_\mu k^\nu=0$，符合等效原理的弯曲光线结论。
@@ -2278,17 +2278,15 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 %%
 
 由 Lorenz 规范，$\p_\mu (C^\mu\e^{\i\theta}) = \i C^\mu\e^{\i\theta} k_\mu = 0$，则 $C^\mu,k^\mu$ 正交。此称\textbf{横向性条件}。$C^\mu$ 本有 4 个独立自由度，约束 $k_\mu C^\mu = 0$ 消耗了一个自由度，剩下 3 个。
-考虑规范变换 $A_\mu \to A_\mu + \p_\mu \Lambda$，总可选取 $\Lambda = -\frac{C^\mu k_\mu}{k^2}\e^{\i\theta}$ 来消去 $C^\mu$ 中与 $k^\mu$ 平行的分量（注意 $k^2=0$，但 $\frac{C^\mu k_\mu}{k^2}$ 是有限的）。
-此即\textbf{Coulomb 规范}，来进一步消除剩余自由性。
-依然保持 $F_{\mu\nu}$ 不变。
-从而 $A^\mu$ 的 4 个分量消去 2 个纵向自由度，最终只剩下 2 个横向偏振态。
-以后均默认 $C_\mu$ 为空间矢量。
+规范变换 $A_\mu\to A_\mu+\p_\mu\Lambda$ 中，若 $\square\Lambda=0$，就仍保持 Lorenz 规范。这称为\textbf{剩余}(residual)\textbf{规范自由性}。
+对上述平面波，取 $\Lambda=\Re\{\ell\e^{\i\theta}\}$，其中 $\ell$ 为复常数，则 $C'^\mu=C^\mu+\i k^\mu\ell$，且 $k^2=0$ 保证 $\square\Lambda=0$。选 $\ell=\i C^0/\omega$ 可令 $C'^0=0$；横向性条件随之给出 $\bm k\cdot\bm C'=0$，即 $\div\bm A'=0$。这就得到前述 Coulomb 规范，且 $F_{\mu\nu}$ 不变。
+因此 $A^\mu$ 的 4 个分量中只有 2 个独立的横向偏振态。以下省略撇号，默认 $C_\mu$ 只有空间分量。
 容易计算出 $\bm{E} = \Re{\i\omega \bm{C} \e^{\i\theta}},
 \bm{B} = \Re{\i\bm{k} \times \bm{C} \e^{\i\theta}}$。
 令 $\i\omega\bm{C} = \bm{\alpha} + \i\bm{\beta}$，则
 \begin{align*}
-\bm{E} &= \Re{\i\omega \bm{C} \e^{\i\theta}} = \Re{(\bm{\alpha} + \i\bm{\beta}) \e^{\i\theta}} = \bm{\alpha} \cos \theta + \bm{\beta} \sin \theta,\\
-\bm{B} &= \Re{\i\bm{k} \times \bm{C} \e^{\i\theta}} = \Re{\frac{\bm{k}}{\omega} \times (\bm{\alpha} + \i\bm{\beta}) \e^{\i\theta}} = \frac{1}{\omega}(\bm{k} \times \bm{\alpha} \cos \theta + \bm{k} \times \bm{\beta} \sin \theta).
+\bm{E} &= \Re{\i\omega \bm{C} \e^{\i\theta}} = \Re{(\bm{\alpha} + \i\bm{\beta}) \e^{\i\theta}} = \bm{\alpha} \cos \theta - \bm{\beta} \sin \theta,\\
+\bm{B} &= \Re{\i\bm{k} \times \bm{C} \e^{\i\theta}} = \Re{\frac{\bm{k}}{\omega} \times (\bm{\alpha} + \i\bm{\beta}) \e^{\i\theta}} = \frac{1}{\omega}(\bm{k} \times \bm{\alpha} \cos \theta - \bm{k} \times \bm{\beta} \sin \theta).
 \end{align*}
 注意 $\bm{\alpha},\bm{\beta}$ 是实数常矢量，且正交于 $\bm k$，从而 $\bm{E},\bm{B}$ 正交于 $\bm k$，因此是横波。
 可以看到 $\bm E,\bm B$ 的轨迹为椭圆。
@@ -2296,18 +2294,16 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 
 \subsection{引力辐射}\label{sec:radiation}
 
-考虑线性引力。
-欲把任意 $\bar h'_{\mu\nu}$ 带到谐和规范，只需选 $\square\epsilon_\nu=\p^\mu\bar h_{\mu\nu}$ 便可使 $\p^\mu\bar h'_{\mu\nu} = 0$。
-但 $\epsilon_\nu$ 解不唯一，谐和规范并未完全固定规范：若已经满足 $\p^\mu\bar h_{\mu\nu}=0$，在此基础上只要 $\square\epsilon_\nu=0$，新的扰动仍满足同一规范条件。此称\textbf{剩余}(residual)\textbf{规范自由性}。
-
-真空弱场扰动满足波动方程，现在把这件事解释为\textbf{辐射}(radiation)。取远离源的真空区域 $\square\bar h_{\mu\nu}=0$，沿用谐和规范 $\p^\mu\bar h_{\mu\nu}=0$。
-考虑平面波 $\bar h_{\mu\nu}=\Re\{H_{\mu\nu}\e^{\i kx}\}$，其中\textbf{偏振张量} $H_{\mu\nu}$ 为常数对称张量。代入波动方程得 $k^\mu k_\mu=0$，故 $k^\mu$ 是类光波矢；代入谐和规范得 $k^\mu H_{\mu\nu}=0$。
+沿用线性引力及几何单位 $G=c=1$。对任意 $\bar h_{\mu\nu}$，选 $\square\epsilon_\nu=\p^\mu\bar h_{\mu\nu}$，便可使变换后的场满足谐和规范 $\p^\mu\bar h'_{\mu\nu}=0$。
+该解并不唯一：只要再取 $\square\epsilon_\nu=0$，就仍保持谐和规范，即剩余规范自由性。
+远离源的真空区域满足 $\square\bar h_{\mu\nu}=0$，其传播解描述引力辐射。
+考虑平面波 $\bar h_{\mu\nu}=\Re\{H_{\mu\nu}\e^{\i kx}\}$，其中 $kx:=k_\mu x^\mu=-\omega t+\bm k\cdot\bm x$，\textbf{偏振张量} $H_{\mu\nu}$ 为常数对称张量。代入波动方程得 $k^\mu k_\mu=0$，故 $k^\mu$ 是类光波矢；谐和规范则给出 $k^\mu H_{\mu\nu}=0$。
 可见引力波偏振张量横于传播方向。严格说来，这里的“横”还带有规范含义，因为 $H_{\mu\nu}$ 中仍含有非物理分量。
-剩余规范变换满足 $\square\epsilon_\mu=0$。对同一平面波，可取 $\epsilon_\mu=\Re\{E_\mu\e^{ikx}\}$，则
+对同一平面波，取 $\epsilon_\mu=\Re\{E_\mu\e^{\i kx}\}$ 就满足剩余规范条件，并给出
 \eq{
-    H'_{\mu\nu}=H_{\mu\nu}-i(k_\mu E_\nu+k_\nu E_\mu)+i\eta_{\mu\nu}k_\rho E^\rho
+    H'_{\mu\nu}=H_{\mu\nu}-\i(k_\mu E_\nu+k_\nu E_\mu)+\i\eta_{\mu\nu}k_\rho E^\rho.
 }
-是 $\bar h_{\mu\nu}$ 的偏振张量变换。还剩下 $E_\mu$ 的剩余规范自由度，进一步可取\textbf{辐射规范}(radiation gauge)：
+选取四个 $E_\mu$，可进一步采用\textbf{辐射规范}(radiation gauge)：
 \eq{
     \tcbhighmath{
     H_{0\mu}=0,\quad H^\mu{}_\mu=0,\quad k^i H_{ij}=0.
@@ -2315,15 +2311,15 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 }
 使 $h_{0\mu}=0,\p^i h_{ij}=0,h^i{}_i=0$，故也称\textbf{横向无迹}(transverse-traceless)规范或\textbf{TT 规范}。此时 $\bar h_{\mu\nu}=h_{\mu\nu}$。
 一般 Lorentz 变换不保持上述规范条件，故须附加规范补偿项：
-\eq{
+\eq{\label{eq:gw-lorentz-compensation}
     h'_{\mu\nu}(x')
     = \Lambda_\mu{}^\rho \Lambda_\nu{}^\sigma h_{\rho\sigma}(x)
-    + 2\p'_{(\mu}\xi_{\nu)}(x'),
+    - 2\p'_{(\mu}\epsilon_{\nu)}(x'),
 }
-其中 $\xi_\mu$ 选取为使 $h'_{\mu\nu}$ 仍满足 TT 规范。
-度规原本的 10 个独立分量，由谐和规范减去 4 个，再由 TT 规范减去 4 个，只剩两个独立的空间横向偏振自由度。
+其中 $\epsilon_\mu$ 选取为使 $h'_{\mu\nu}$ 仍满足 TT 规范，符号沿用前文的规范变换约定。
+原有 10 个独立分量，谐和条件给出 4 个约束，再用 4 个剩余规范自由度，只剩两个物理偏振。
 若波沿 $z$ 轴传播，设类光矢 $k^\mu=(\omega,0,0,\omega)$，则 $k_\mu=(-\omega,0,0,\omega)$。
-由于没有时间分量 $h_{0\mu} = 0$，且 $\p^\mu h_{\mu\nu} = 0$（横向条件，意味着没有 $z$ 方向的纵向振动），整个度规矩阵只有左上角的 $2 \times 2$ 空间部分是非零的。再加上 $h=0$ 和对称性，矩阵严格锁死为
+此时 $h_{0\mu}=h_{3\mu}=0$，只剩 $x,y$ 空间块。结合无迹和对称性，矩阵成为
 \eq{
     (H_{\mu\nu})=
     \begin{bmatrix}
@@ -2331,9 +2327,24 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
     0&H_+&H_\times&0\\
     0&H_\times&-H_+&0\\
     0&0&0&0
-    \end{bmatrix},\quad h_{\mu\nu}^{\mathrm{TT}}=H_{\mu\nu}\cos(\omega t-kz).
+    \end{bmatrix},\quad h_{\mu\nu}^{\mathrm{TT}}=\Re\{H_{\mu\nu}\e^{\i kx}\}.
 }
-$H_+$ 和 $H_\times$ 分别称\textbf{加偏振}(plus polarization)和\textbf{叉偏振}(cross polarization)。
+$H_+$ 和 $H_\times$ 分别是\textbf{加偏振}(plus polarization)和\textbf{叉偏振}(cross polarization)的复振幅，对应实应变 $h_A=\Re\{H_A\e^{\i kx}\}$（$A=+,\times$）。
+写 $h_{\mu\nu}^{\mathrm{TT}}=e_{\mu\nu}^{\mathrm{TT}}\e^{\i kx}+e_{\mu\nu}^{\mathrm{TT}*}\e^{-\i kx}$，则正频系数为 $e_{\mu\nu}^{\mathrm{TT}}=H_{\mu\nu}/2$。
+对一般传播方向 $\bm n=\bm k/\omega$，取横向正交单位矢量 $\bm u,\bm v$，使 $\bm u\times\bm v=\bm n$。定义单位圆偏振张量
+\begin{equation}\label{eq:gw-circular-polarization}
+    \varepsilon_{ij}^{(\pm2)}(\bm k):=\frac12
+    \left[u_i u_j-v_i v_j\pm\i(u_i v_j+v_i u_j)\right].
+\end{equation}
+令 $\varepsilon_{0\mu}^{(\lambda)}=0$。这些张量横向、无迹，且 $\varepsilon_{ij}^{(\lambda)*}\varepsilon^{(\lambda')ij}=\delta_{\lambda\lambda'}$，故可作单位偏振基：$e_{ij}^{\mathrm{TT}}=\sum_{\lambda=\pm2}e_\lambda\varepsilon_{ij}^{(\lambda)}$，其中 $e_\lambda$ 是复振幅。沿 $z$ 传播且 $\bm u,\bm v$ 沿 $x,y$ 轴时，$e_{\pm2}=(H_+\mp\i H_\times)/2$。
+将坐标轴绕 $z$ 轴转过 $\varphi$（被动旋转），即 $x'=x\cos\varphi+y\sin\varphi$、$y'=-x\sin\varphi+y\cos\varphi$，张量变换律给出
+\begin{equation}\label{eq:gw-helicity-rotation}
+    \begin{pmatrix}H'_+\\H'_\times\end{pmatrix}
+    =\begin{pmatrix}\cos2\varphi&\sin2\varphi\\-\sin2\varphi&\cos2\varphi\end{pmatrix}
+      \begin{pmatrix}H_+\\H_\times\end{pmatrix}.
+\end{equation}
+故 $e'_{\pm2}=\e^{\pm2\i\varphi}e_{\pm2}$。按此约定，被动旋转时带有 $\e^{\i\lambda\varphi}$ 相位的分量称具有\textbf{螺旋度}(helicity) $\lambda$；主动旋转波形时，相位指数的符号相反。引力波的两种物理螺旋度为 $\pm2$；电磁偏振矢的圆偏振分量只有 $\e^{\pm\i\varphi}$ 相位，螺旋度为 $\pm1$。
+
 辐射规范下的物理效应可由测地偏离直接看出。设一组近似静止的自由质点构成探测器，取中心质点的局域惯性系，则相邻质点的空间分离 $\xi^i$ 满足 $\ddot\xi^i=-R^i{}_{0j0}\xi^j=\frac12\ddot h^{\mathrm{TT}}_{ij}\xi^j$。
 因此加偏振使 $x,y$ 两方向交替伸缩，叉偏振则相当于把伸缩轴旋转 $\pi/4$，构成对角线。这类相对形变就是干涉仪探测引力波的基本对象。
 
@@ -2343,7 +2354,7 @@ $H_+$ 和 $H_\times$ 分别称\textbf{加偏振}(plus polarization)和\textbf{�
     =\frac{1}{32\pi}
       \left\langle\p_\mu h_{ij}^{\mathrm{TT}}\p_\nu h_{\mathrm{TT}}^{ij}\right\rangle .
 \end{equation}
-沿用前文 $h_{ij}^{\mathrm{TT}}=\Re\{H_{ij}\e^{\i kx}\}$ 的约定，周期平均满足 $\langle\p^\mu h_{ij}^{\mathrm{TT}}\p^\nu h_{\mathrm{TT}}^{ij}\rangle=k^\mu k^\nu H_{ij}^*H^{ij}/2$，而 $H_{ij}^*H^{ij}=2(\abs{H_+}^2+\abs{H_\times}^2)$。若把正频部分写成 $h_{\mu\nu}=e_{\mu\nu}\e^{\i kx}+e_{\mu\nu}^*\e^{-\i kx}$，则 $e_{\mu\nu}=H_{\mu\nu}/2$；取单位归一的圆偏振张量后，其螺旋度振幅为 $e_{\pm2}=(H_+\mp\i H_\times)/2$。故平面波的平均能动张量为
+沿用前文 $h_{ij}^{\mathrm{TT}}=\Re\{H_{ij}\e^{\i kx}\}$ 的约定，周期平均满足 $\langle\p^\mu h_{ij}^{\mathrm{TT}}\p^\nu h_{\mathrm{TT}}^{ij}\rangle=k^\mu k^\nu H_{ij}^*H^{ij}/2$，而 $H_{ij}^*H^{ij}=2(\abs{H_+}^2+\abs{H_\times}^2)$。故平面波的平均能动张量为
 \begin{equation}\label{eq:gw-plane-wave-stress}
     \left\langle t^{\mu\nu}_{\mathrm{GW}}\right\rangle
     =\frac{k^\mu k^\nu}{32\pi}
@@ -2353,49 +2364,98 @@ $H_+$ 和 $H_\times$ 分别称\textbf{加偏振}(plus polarization)和\textbf{�
 \end{equation}
 它与无压类光粒子束的能动张量同形；特别地，$\langle t^{00}_{\mathrm{GW}}\rangle$ 是平均能量密度，$\langle t^{0i}_{\mathrm{GW}}\rangle$ 是沿 $\bm k$ 的平均能流。
 
-最后简述辐射的发射。谐和规范下有源方程 $\square\bar h_{\mu\nu}=-16\pi T_{\mu\nu}$ 具有\textbf{推迟势}解，在远区近似为
+一般谐和规范中仍写 $h_{\mu\nu}=e_{\mu\nu}\e^{\i kx}+e_{\mu\nu}^*\e^{-\i kx}$。注意 $e_{\mu\nu}$ 是 $h$ 的正频系数，前述 $H_{\mu\nu}$ 则是 $\bar h$ 的振幅；TT 规范中有 $e_{\mu\nu}=H_{\mu\nu}/2$，一般情形须作反迹变换。记 $s:=e^\mu{}_\mu$，谐和约束为 $k^\mu e_{\mu\nu}=k_\nu s/2$。
+剩余规范变换可写为 $\delta e_{\mu\nu}=k_\mu a_\nu+k_\nu a_\mu$，常复矢量 $a_\mu$ 吸收了相位因子。令 $b=k^\mu a_\mu$，由约束及 $k^2=0$ 得 $\delta s=2b$、$e^{\mu\nu *}\delta e_{\mu\nu}=s^*b$、$\delta e^{\mu\nu *}\delta e_{\mu\nu}=2\abs{b}^2$。因此 $\mathcal I:=e^{\mu\nu *}e_{\mu\nu}-\abs{s}^2/2$ 的交叉项和二次项分别抵消，具有规范不变性。在 TT 规范中 $\mathcal I=\sum_{\lambda=\pm2}\abs{e_\lambda}^2$，故 \eqref{eq:gw-plane-wave-stress} 可推广为
+\begin{equation}\label{eq:gw-harmonic-stress}
+    \left\langle t^{\mu\nu}_{\mathrm{GW}}\right\rangle
+    =\frac{k^\mu k^\nu}{16\pi}
+      \left(e^{\rho\sigma *}e_{\rho\sigma}-\frac12\abs{e^\rho{}_\rho}^2\right).
+\end{equation}
+
+接着讨论辐射的发射。谐和规范下有源方程 $\square\bar h_{\mu\nu}=-16\pi T_{\mu\nu}$ 具有\textbf{推迟势}解
 \eq{
     \bar h_{\mu\nu}(t,\bm x)=4\int\d[3]{x'} \frac{T_{\mu\nu}(t-|\bm x-\bm x'|,\bm x')}{|\bm x-\bm x'|}.
 }
 $t-|\bm x-\bm x'|$ 的存在表明引力效应以光速传播。
-按照物质守恒律，对于限制在有限体积内的源 $T_{\mu\nu}$，上式自动满足谐和坐标条件。我们可把齐次方程（真空方程、谐和规范）的任何解，加到推迟势上。把推迟势解释为源产生的辐射，而齐次解附加项代表来自无穷远处的辐射。
+对满足 $\p_\mu T^{\mu\nu}=0$ 的局域源，分部积分可知此解自动满足谐和规范。它给出无入射波时的场；叠加满足谐和规范的齐次解，则可加入外来的自由辐射。
 
-为处理任意局域过程，固定 Fourier 约定
+为处理任意局域过程，固定 Fourier 约定：时间正变换带 $1/(2\pi)$，空间正变换不带前置因子，即
 \[
     T^{\mu\nu}(\bm k,\omega):=\frac{1}{2\pi}
-    \int\d[4]{x}\e^{\i(\omega t-\bm k\cdot\bm x)}T^{\mu\nu}(t,\bm x),
-    \qquad \abs{\bm k}=\omega>0.
+    \int\d[4]{x}\e^{\i(\omega t-\bm k\cdot\bm x)}T^{\mu\nu}(t,\bm x).
 \]
-守恒律给出 $k_\mu T^{\mu\nu}=0$。将推迟势投影到两个 TT 偏振，并以 \eqref{eq:gw-effective-stress} 计算穿过远方球面的能流，得到单位频率、单位立体角的辐射能量
+这里 $\bm k,\omega$ 可独立取值；辐射时只取 $\bm k=\omega\bm n,\omega>0$，$\bm n$ 为单位传播方向。横向投影为 $P_{ij}:=\delta_{ij}-n_i n_j$。对称张量的 TT 部分为 $A_{ij}^{\mathrm{TT}}:=\Lambda_{ij,kl}A_{kl}$，其中
+\begin{equation}\label{eq:gw-tt-projector}
+    \Lambda_{ij,kl}(\bm n):=P_{i(k}P_{l)j}-\frac12P_{ij}P_{kl}
+      =\sum_{\lambda=\pm2}\varepsilon_{ij}^{(\lambda)}\varepsilon_{kl}^{(\lambda)*}.
+\end{equation}
+其迹减去的是二维横向平面内的迹，故系数为 $1/2$。守恒律 $k_\mu T^{\mu\nu}=0$ 给出 $T^{0j}=n_iT^{ij}$、$T^{00}=n_i n_jT^{ij}$，从而
+\[
+    T^{\mu\nu *}T_{\mu\nu}-\frac12\abs{T^\mu{}_\mu}^2
+    =T^{ij*}\Lambda_{ij,kl}T^{kl}
+    =T_{ij}^{\mathrm{TT}*}T_{\mathrm{TT}}^{ij}.
+\]
+令 $r=\abs{\bm x}$、$\bm n=\bm x/r$。远区有 $\abs{\bm x-\bm x'}\simeq r-\bm n\cdot\bm x'$，推迟势的出射部分为
+\[
+    h_{ij}^{\mathrm{TT}}(t,r\bm n)\simeq\frac4r
+      \int_0^\infty\d\omega\,
+      \left[T_{ij}^{\mathrm{TT}}(\omega\bm n,\omega)\e^{-\i\omega(t-r)}
+      +T_{ij}^{\mathrm{TT}*}(\omega\bm n,\omega)\e^{\i\omega(t-r)}\right]
+\]
+将它代入 \eqref{eq:gw-effective-stress}，乘球面面积因子 $r^2$ 并对时间积分。利用 $\int\d t\,\e^{\i(\omega-\omega')t}=2\pi\delta(\omega-\omega')$ 消去不同频率的交叉项，得频段 $\d\omega$、立体角 $\d\Omega$ 内的辐射能量
 \begin{equation}\label{eq:arbitrary-source-radiated-energy}
     \d E=2\omega^2\d\omega\d\Omega
     \left[T^{\mu\nu *}(\bm k,\omega)T_{\mu\nu}(\bm k,\omega)
     -\frac12\abs{T^\mu{}_\mu(\bm k,\omega)}^2\right].
 \end{equation}
-方括号正是两个物理偏振的振幅平方和，故非负。对角频率为 $\omega$ 的单色源，可写
-\[
-    T^{\mu\nu}(\bm k,\omega')
-    =\delta(\omega'-\omega)\widetilde T^{\mu\nu}(\bm k,\omega).
-\]
-在观测时长 $\mathcal T$ 内用 $\delta(0)=\mathcal T/(2\pi)$，上式化为任意单色源的辐射功率
+方括号是两偏振振幅的模方之和，故非负。单色源的正频部分写为 $T^{\mu\nu}(\bm k,\omega')=\delta(\omega'-\omega)\widetilde T^{\mu\nu}(\bm k,\omega)$，负频部分由实源条件确定。在观测时长 $\mathcal T$ 内用 $\delta(0)=\mathcal T/(2\pi)$，上式化为任意单色源的辐射功率
 \begin{equation}\label{eq:arbitrary-source-radiated-power}
     \d P=\frac{\omega^2\d\Omega}{\pi}
     \left[\widetilde T^{\mu\nu *}\widetilde T_{\mu\nu}
     -\frac12\abs{\widetilde T^\mu{}_\mu}^2\right].
 \end{equation}
 
-对慢速、局域源做多极展开。质量单极矩 $M=\int\d[3]{x} T^{00}$ 是总质量能量，孤立系统中守恒，故不辐射。偶极矩(dipole) $D^i=\int\d[3]{x} T^{00}x^i$ 等于总质量乘以质心位置，其一阶导是总动量，二阶导在孤立系统中为零，也不产生真正的偶极辐射。角动量守恒同样排除最低阶的流偶极辐射。而引力场本身的自耦合又使强场情形必须回到非线性的 Einstein 方程。故引力波的最低非零辐射通常来自\textbf{四极矩}(quadrupole)
+对慢速、局域源做多极展开。质量单极矩 $M=\int\d[3]{x}T^{00}$ 是总质量能量，孤立系统中守恒，故不辐射。质量偶极矩 $D^i=\int\d[3]{x}T^{00}x^i$ 是总质量乘以质心位置，其一阶导为总动量，二阶导为零，也不辐射。角动量守恒同样排除最低阶的流偶极辐射。电偶极矩则按电荷加权，不受质心守恒限制，故电磁波可有偶极辐射。引力波的最低非零辐射通常来自\textbf{四极矩}(quadrupole)
 \eq{
     I^{ij}:=\int\d[3]{x} T^{00}x^i x^j,\quad
     Q^{ij}:=I^{ij}-\frac13\delta^{ij}I^k{}_k.
 }
-远区辐射场可粗略写为
-\eq{
-    h_{ij}^{\mathrm{TT}}(t,\bm x)\simeq \frac{2}{r}\,\ddot Q_{ij}^{\mathrm{TT}}(t-r).
-}
-代回 \eqref{eq:gw-effective-stress} 并对方向积分，得到熟悉的四极辐射功率 $P=\frac{1}{5}\langle\dddot Q_{ij}\dddot Q^{ij}\rangle$。
+对局域源，利用 $\p_\mu T^{\mu\nu}=0$ 分部积分，略去边界项，得
+\begin{align*}
+    \dot I^{ij}
+      &=-\int\d[3]{x}\,x^i x^j\p_kT^{k0}
+        =\int\d[3]{x}\,(x^iT^{j0}+x^jT^{i0}),\\
+    \ddot I^{ij}
+      &=-\int\d[3]{x}\,(x^i\p_kT^{kj}+x^j\p_kT^{ki})
+        =2\int\d[3]{x}\,T^{ij}.
+\end{align*}
+若源由自身引力束缚，须先用守恒总源 $T^{\mu\nu}+t^{\mu\nu}$ 作上述化简，再在领头非相对论阶用静质量密度近似能量密度。其它束缚源也须先计入维系束缚的应力，才能使用守恒律。
 
-另一极限是若干粒子在一个很短的区域内散射，而其入射、出射段近似匀速直线。记各粒子的 4-动量为 $p_N^\mu$，初态取 $\eta_N=-1$、末态取 $\eta_N=+1$。将各半无限世界线的点粒子能动张量作上述 Fourier 变换，在软频极限得到
+设源尺度为 $L$。若 $\omega L\ll1$，即源远小于波长，可取 $\e^{-\i\bm k\cdot\bm x}\simeq1$。写单色分量 $I^{ij}(t)=\widetilde I^{ij}(\omega)\e^{-\i\omega t}+\widetilde I^{ij*}(\omega)\e^{\i\omega t}$，便有 $\widetilde T^{ij}(\bm k,\omega)\simeq-\omega^2\widetilde I^{ij}/2$。通常 $\omega\sim v/L$，故慢速源满足此条件。在 $r\gg L,\omega^{-1}$ 的波区，推迟势给出
+\eq{
+    h_{ij}^{\mathrm{TT}}(t,\bm x)\simeq \frac{2}{r}\,\ddot I_{ij}^{\mathrm{TT}}(t-r)
+      =\frac{2}{r}\,\ddot Q_{ij}^{\mathrm{TT}}(t-r).
+}
+TT 投影消掉纯迹，故 $I_{ij}$ 与 $Q_{ij}$ 的辐射相同。由 \eqref{eq:arbitrary-source-radiated-power} 得 $\dv*{P}{\Omega}=\omega^6\widetilde I_{ij}^{\mathrm{TT}*}\widetilde I_{\mathrm{TT}}^{ij}/(4\pi)$。
+方向积分满足 $\int\d\Omega\,n_i n_j=4\pi\delta_{ij}/3$，四阶式为
+\[
+    \int\d\Omega\,n_i n_j n_k n_l
+      =\frac{4\pi}{15}(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
+\]
+代入 TT 投影，对不依赖方向的对称张量 $A_{ij}$ 得
+\begin{equation}\label{eq:gw-tt-angular-integral}
+    \int\d\Omega\,A_{ij}^{\mathrm{TT}*}A_{\mathrm{TT}}^{ij}
+      =\frac{8\pi}{5}\left(A_{ij}^*A^{ij}-\frac13\abs{A_i{}^i}^2\right).
+\end{equation}
+因此单色源的总功率为
+\begin{equation}\label{eq:gw-quadrupole-frequency-power}
+    P_\omega=\frac{2\omega^6}{5}
+      \left(\widetilde I_{ij}^*\widetilde I^{ij}
+        -\frac13\abs{\widetilde I_i{}^i}^2\right).
+\end{equation}
+由于 $\widetilde I_{ij}$ 是正频系数，周期平均有 $\langle\dddot Q_{ij}\dddot Q^{ij}\rangle=2\omega^6\widetilde Q_{ij}^*\widetilde Q^{ij}$，故上式等价于时域公式 $P=\frac15\langle\dddot Q_{ij}\dddot Q^{ij}\rangle$。
+
+再考虑粒子碰撞，入射、出射段近似匀速直线。设碰撞历时为 $\Delta t$，\textbf{软频}指 $\omega\Delta t\ll1$，即波的周期远长于碰撞过程。记各粒子的 4-动量为 $p_N^\mu$，初态取 $\eta_N=-1$、末态取 $\eta_N=+1$。将各半无限世界线的点粒子能动张量作上述 Fourier 变换，得软频极限
 \[
     T^{\mu\nu}(\bm k,\omega)\simeq-\frac{\i}{2\pi}
     \sum_N\eta_N\frac{p_N^\mu p_N^\nu}{p_N\cdot k}.
@@ -2406,40 +2466,57 @@ $t-|\bm x-\bm x'|$ 的存在表明引力效应以光速传播。
     \sum_{N,M}\frac{\eta_N\eta_M}{(p_N\cdot k)(p_M\cdot k)}
     \left[(p_N\cdot p_M)^2-\frac12m_N^2m_M^2\right].
 \end{equation}
-这只依赖外线动量而不依赖碰撞区细节，是经典软引力辐射的普适部分。
+它只依赖入射、出射粒子的动量（称为外线动量），不依赖碰撞细节。
+
+具体取质心系中的非相对论二体弹性碰撞。记约化质量为 $\mu$，碰撞前、后的相对速度为 $\bm v,\bm v'$，速率均为 $v$，夹角为 $\theta$。因 $v\ll1$，有 $p_N\cdot k\simeq-m_N\omega$，故
+\[
+    T^{ij}(\bm k,\omega)\simeq\frac{\i}{2\pi\omega}S^{ij},
+    \qquad S^{ij}:=\sum_N\eta_N\frac{p_N^i p_N^j}{m_N}
+       =\mu(v'^i v'^j-v^i v^j).
+\]
+弹性条件给出 $S_i{}^i=0$、$S_{ij}S^{ij}=2\mu^2v^4\sin^2\theta$。作 TT 投影，代入 \eqref{eq:arbitrary-source-radiated-energy} 并用 \eqref{eq:gw-tt-angular-integral} 对引力波方向积分，得单次碰撞的\textbf{制动辐射}(bremsstrahlung)能谱 $\dv*{E}{\omega}=8\mu^2v^4\sin^2\theta/(5\pi)$。其中 $\theta$ 是粒子散射角。该谱只在软频范围内近似平坦，不能外推到 $\omega\gtrsim1/\Delta t$。
+
+对于稀薄气体，令 $\omega_c$ 为典型粒子的碰撞频率。$\omega\gg\omega_c$ 时，可忽略相继碰撞的辐射干涉，直接相加能量；$\omega\ll\omega_c$ 时则须用流体描述。以 $a,b$ 标记粒子种类，$n_a$ 为数密度，$\mu_{ab}$ 为约化质量，$v_{ab}$ 为相对速率，$\d\sigma_{ab}/\d\Omega_{\mathrm{sc}}$ 为质心系的微分碰撞截面。碰撞率含通量因子 $n_an_bv_{ab}$，乘以单次辐射能谱并作热平均，得单位体积谱功率 $\mathcal J(\omega):=\d P/(\d V\,\d\omega)$：
+\begin{equation}\label{eq:gw-gas-emissivity}
+    \mathcal J(\omega)=\frac{8}{5\pi}\sum_{a\leq b}
+        \frac{\mu_{ab}^2n_an_b}{1+\delta_{ab}}
+        \left\langle v_{ab}^5
+          \int\d\Omega_{\mathrm{sc}}\,
+          \dv{\sigma_{ab}}{\Omega_{\mathrm{sc}}}\sin^2\theta
+        \right\rangle.
+\end{equation}
+求和中每种粒子对只取一次；$a=b$ 时再除以 $2$，避免同一入射对重复计数。截面积分也约定每个物理末态只计一次。尖括号按归一化的相对速度热分布取平均，碰撞率的速度因子已计入 $v_{ab}^5$。此式要求主要碰撞满足 $v_{ab}\ll1$、$\omega\Delta t\ll1$ 和 $\omega_c\ll\omega$。
 
 %%
 
 \subsection{引力的量子理论}\label{sec:quantum-gravity}
 
-迄今尚无经实验证实的完整紫外量子引力理论，不过弱引力场可以作为量子化场论。以下只借线性引力领略这种理论至少应有的结构。把波矢为 $k^\mu$ 的平面波解释成引力子组成的相干态，则单个引力子的 4-动量为 $p^\mu=\hbar k^\mu$。因为 $k^\mu k_\mu=0$，它同光子一样是无质量粒子。
+迄今尚无经实验证实的完整量子引力理论，但弱场的低能量子理论可以建立。先把经典平面波理解为引力子的\textbf{相干态}，其场平均值呈现经典波。单个引力子的 4-动量为 $p^\mu=\hbar k^\mu$；因 $k^\mu k_\mu=0$，它同光子一样无质量。
 为显示耦合量纲，本小节暂保留 $G,\hbar$，仍取 $c=1$，只在需要时恢复 $c$。
+由前节 \eqref{eq:gw-helicity-rotation}，两种物理圆偏振绕传播方向旋转时的相位为 $\e^{\pm2\i\varphi}$。按照量子场论 Wigner 分类法，它们对应\textbf{自旋 2 无质量}粒子的螺旋度 $\pm2$ 态，自旋沿运动方向的分量为 $\pm2\hbar$。
 
-相比电磁波的偏振矢，二阶偏振张量在绕传播方向旋转角 $\varphi$ 时按 $2\varphi$ 变化，按照量子场论 Wigner 分类法，这是自旋 2 无质量粒子，这两种偏振态对应于\textbf{螺旋度}(helicity)为 $+2$ 和 $-2$ 的量子态。其自旋在运动方向上的分量为 $\pm 2\hbar$。
-由前文，自旋 1 光子 $A^\mu$ 可发生偶极辐射，而自旋 2 引力子 $h_{\mu\nu}$ 没有偶极辐射，只能从四极辐射开始。
-
-单色平面波中引力子均为 $p^\mu=\hbar k^\mu$，则对粒子求和的能动张量形如
-\[
-    T^{\mu\nu} = \frac{p^\mu p^\nu}{\hbar\omega} \mathscr N,
-\]
-$\mathscr N$ 就是惯性系 $\{x\}$ 所测数密度。将它与 \eqref{eq:gw-plane-wave-stress} 比较，立即得到
+单色波中各引力子的动量相同，按粒子束计，平均能动量为 $\langle t^{\mu\nu}_{\mathrm{GW}}\rangle=p^\mu p^\nu\mathscr N/(\hbar\omega)$，其中 $\mathscr N$ 为惯性系 $\{x\}$ 所测数密度。与 \eqref{eq:gw-plane-wave-stress}、\eqref{eq:gw-harmonic-stress} 比较并恢复 $G$，得
 \eq{
     \mathscr N_{\pm2}=\frac{\omega}{16\pi\hbar G}\abs{e_{\pm2}}^2,
     \quad \mathscr N=\mathscr N_{+2}+\mathscr N_{-2}=\frac{\omega}{16\pi\hbar G}(e^{\mu\nu *}e_{\mu\nu}-\frac12\abs{e^\mu{}_\mu}^2).
 }
-后者是以一般谐和规范下的复偏振张量 $e_{\mu\nu}$ 表示的总数密度；在 TT 规范中迹项消失。这里把经典波的能量除以单个量子的能量 $\hbar\omega$，正是由波强度过渡到引力子数目的最简单办法。
-
+后式适用于一般谐和规范；在 TT 规范中迹项消失。这就是把经典波的能量除以单个量子的能量 $\hbar\omega$。
 同理，将 \eqref{eq:arbitrary-source-radiated-power} 除以单个引力子的能量 $\hbar\omega$，便得到向立体角 $\d\Omega$ 发射引力子的速率
 \begin{equation}
     \d\Gamma=\frac{G\omega\,\d\Omega}{\pi\hbar}
     \left[\widetilde T^{\mu\nu *}\widetilde T_{\mu\nu}
     -\frac12\abs{\widetilde T^\mu{}_\mu}^2\right].
 \end{equation}
-经典源中 $\widetilde T^{\mu\nu}$ 是普通 Fourier 振幅；量子跃迁中则必须替换为 $\langle b|\widehat T^{\mu\nu}|a\rangle$。以非相对论原子为例，若 $\omega=(E_a-E_b)/\hbar>0$，定义质量四极矩矩阵元
+经典的 $\widetilde T^{\mu\nu}$ 是 Fourier 振幅；量子跃迁时应换成 $\langle b|\widehat T^{\mu\nu}(\bm k)|a\rangle$，其中
+\[
+    \widehat T^{\mu\nu}(\bm k):=\int\d[3]{x}\,
+      \e^{-\i\bm k\cdot\bm x}\widehat T^{\mu\nu}(0,\bm x)
+\]
+是空间 Fourier 变换。跃迁矩阵元的时间因子为 $\e^{-\i\omega t}$，$\omega=(E_a-E_b)/\hbar>0$。以非相对论原子为例，质量四极矩矩阵元为
 \[
     D_{ij}(a\to b):=m_e\int\d[3]{x}\,\psi_b^*(\bm x)x_i x_j\psi_a(\bm x).
 \]
-角积分后得到
+按前节的四极近似，在 \eqref{eq:gw-quadrupole-frequency-power} 中以 $D_{ij}$ 替换 $\widetilde I_{ij}$，恢复 $G$ 并除以 $\hbar\omega$，得
 \[
     \Gamma(a\to b)=\frac{2G\omega^5}{5\hbar}
     \left[D_{ij}^*D_{ij}-\frac13\abs{D_i{}^i}^2\right].
@@ -2452,42 +2529,44 @@ $\mathscr N$ 就是惯性系 $\{x\}$ 所测数密度。将它与 \eqref{eq:gw-pl
 \]
 其寿命远超宇宙年龄，说明单个微观系统的引力子自发辐射实际上不可观测。
 
-还可考虑本来就会发生的粒子碰撞，并询问额外发射软引力子的概率。设 $\mathcal P_c$ 是不分辨引力辐射时碰撞发生的概率；把 \eqref{eq:soft-graviton-radiated-energy} 乘以 $\mathcal P_c$，再除以 $\hbar\omega$，便有
+还可问一次粒子碰撞额外发射软引力子的概率。设 $\mathcal P_c$ 为不含软引力子修正的最低阶碰撞概率；将 \eqref{eq:soft-graviton-radiated-energy} 恢复 $G$，乘以 $\mathcal P_c$ 再除以 $\hbar\omega$，得最低阶结果
 \begin{equation}
     \d\mathcal P=\frac{G\omega\,\d\omega\d\Omega}{2\pi^2\hbar}\mathcal P_c
     \sum_{N,M}\frac{\eta_N\eta_M}{(p_N\cdot k)(p_M\cdot k)}
     \left[(p_N\cdot p_M)^2-\frac12m_N^2m_M^2\right].
 \end{equation}
-因 $p_N\cdot k\propto\omega$，故 $\d\mathcal P\propto\d\omega/\omega$。若把瞬时碰撞近似误用到任意高频，$\omega\to\infty$ 会产生对数紫外发散；实际碰撞历时 $\Delta t$ 给出截止 $\omega\lesssim1/\Delta t$。在 $\omega\to0$ 处则出现红外发散，表示无限多个任意软的引力子不能逐个分辨。虚引力子的发射与再吸收使“严格零辐射”概率带有相反发散；把实验分辨率以下的所有实软引力子一并求和后，可观测的含并概率有限。可见即使只接受最初等的引力子解释，也已不可避免地同时需要实引力子与虚引力子。
+因 $p_N\cdot k\propto\omega$，有 $\d\mathcal P\propto\d\omega/\omega$。高频端的对数发散仍来自误用瞬时碰撞近似，实际应在 $\omega\sim1/\Delta t$ 前截断。低频端的\textbf{红外发散}则是除以量子能量 $\hbar\omega$ 后出现的，说明不能用最低阶公式计数任意多的软引力子。
+逐阶计算时，中间过程中的虚引力子修正含相反的红外发散。把实验分辨率以下、无法区分的实软引力子末态一并求和，发散抵消，可观测概率有限。因此量子解释还必须同时包含实引力子和虚引力子。
 
 量子解释还把吸收、自发发射和受激发射联系起来。设一个足够大且对引力波不透明的温度为 $T$ 的空腔达到热平衡。引力子有两个螺旋度，故单位体积内角频率介于 $\omega$ 与 $\omega+\d\omega$ 的数目满足与光子相同的 Planck 分布
 \eq{
     n(\omega)\d\omega=\frac{\omega^2\d\omega}{\pi^2}
     \left[\exp\left(\frac{\hbar\omega}{k_BT}\right)-1\right]^{-1}.
 }
-若 $A(\omega)$ 是腔壁吸收单个引力子的速率，$E(\omega)\d\omega$ 是单位体积在该频段的总发射率，细致平衡要求 $A(\omega)n(\omega)=E(\omega)$。将总发射分为自发项 $S$ 与受激项 $I$，可写为
+若 $A(\omega)$ 为腔壁吸收单个引力子的速率，$E(\omega)\d\omega$ 为单位体积在该频段的总发射率，热平衡要求 $A(\omega)n(\omega)=E(\omega)$。Bose 统计使平均占据数为 $f$ 的模式有发射因子 $1+f$：$1$ 对应自发发射，$f$ 对应受激发射。此处 $f=\pi^2n(\omega)/\omega^2$，结合平衡分布，得
 \[
     E(\omega)=S(\omega)+I(\omega),\qquad
     S(\omega)=\frac{\omega^2}{\pi^2}\e^{-\hbar\omega/k_BT}A(\omega),\qquad
     I(\omega)=n(\omega)\e^{-\hbar\omega/k_BT}A(\omega).
 \]
-$\omega^2/\pi^2$ 是两种螺旋度的相空间因子，指数是上能级相对于下能级的 Boltzmann 权重，而 $I\propto n$ 体现引力子的 Bose 统计。这些关系只要求物质本身处于热平衡，并不要求外来引力辐射服从 Planck 分布。
+$\omega^2/\pi^2$ 是两种螺旋度的模式密度，指数来自上下能级的 Boltzmann 权重。$S,I$ 两式只要求物质处于热平衡，外来辐射可以不服从 Planck 分布。
 
-例如对非相对论高温气体，在 $\omega_c\ll\omega\ll k_BT/\hbar$ 内，由碰撞制动辐射反推的单引力子吸收率为
+例如对非相对论高温气体，沿用 \eqref{eq:gw-gas-emissivity} 的碰撞条件，并取 $\omega_c\ll\omega\ll k_BT/\hbar$。恢复谱功率中的 $G$，则 $S(\omega)=\mathcal J(\omega)/(\hbar\omega)$，细致平衡给出 $A(\omega)=\pi^2\e^{\hbar\omega/k_BT}\mathcal J(\omega)/(\hbar\omega^3)$。低频下指数近似为 $1$，得
 \[
-    A(\omega)=\frac{8\pi G}{5\hbar\omega^3}
-    \sum_{(a,b)}\mu_{ab}^2n_an_b
-    \left\langle v_{ab}^5\int\d\Omega\,dv{\sigma_{ab}}{\Omega}\sin^2\theta\right\rangle,
+    A(\omega)\simeq\frac{8\pi G}{5\hbar\omega^3}
+    \sum_{a\leq b}\frac{\mu_{ab}^2n_an_b}{1+\delta_{ab}}
+    \left\langle v_{ab}^5\int\d\Omega_{\mathrm{sc}}\,
+      \dv{\sigma_{ab}}{\Omega_{\mathrm{sc}}}\sin^2\theta\right\rangle.
 \]
-其中 $\mu_{ab},n_a,v_{ab}$ 分别是粒子对的约化质量、数密度和相对速度。低频处 $A\propto\omega^{-3}$ 虽可很大，受激发射却把净吸收再乘以 $1-\exp[-\hbar\omega/k_BT]\simeq\hbar\omega/k_BT$。在现今宇宙已知环境中，引力辐射的物质吸收仍无显著作用。
+粒子对计数、散射角及热平均均与经典发射谱相同。低频处 $A\propto\omega^{-3}$ 虽可很大，受激发射却把净吸收再乘以 $1-\exp[-\hbar\omega/k_BT]\simeq\hbar\omega/k_BT$。在现今宇宙已知环境中，引力辐射的物质吸收仍无显著作用。
 
-上述讨论只量子化自由弱场，并以经典辐射公式估算跃迁率。真正的微扰量子引力还须允许引力子的产生、湮灭及相互作用。取一种常用归一化，TT 自由场算符可展开为
+以上是经典辐射公式的量子解释。要计算引力子的相互作用，还须把 $h_{\mu\nu}$ 提升为场算符。令 $\omega_{\bm k}=\abs{\bm k}$，TT 自由场展开为
 \[
     \widehat h_{\mu\nu}(x)=\sqrt{32\pi G\hbar}
     \sum_{\lambda=\pm2}\int\frac{\d[3]{k}}{(2\pi)^3\sqrt{2\omega_{\bm k}}}
-    \big(a(\bm k,\lambda)e_{\mu\nu}(\bm k,\lambda)\e^{\i kx}+a^\dagger(\bm k,\lambda)e_{\mu\nu}^*(\bm k,\lambda)\e^{-\i kx}\big),
+    \big(a(\bm k,\lambda)\varepsilon_{\mu\nu}^{(\lambda)}(\bm k)\e^{\i kx}+a^\dagger(\bm k,\lambda)\varepsilon_{\mu\nu}^{(\lambda)*}(\bm k)\e^{-\i kx}\big),
 \]
-其中 $a^\dagger,a$ 分别产生、湮灭一个动量为 $\hbar\bm k$、螺旋度为 $\lambda$ 的引力子，并满足
+其中 $\varepsilon_{\mu\nu}^{(\lambda)}$ 采用 \eqref{eq:gw-circular-polarization} 的单位归一化，$a^\dagger,a$ 分别产生、湮灭一个动量为 $\hbar\bm k$、螺旋度为 $\lambda$ 的引力子，并满足
 \[
     [a(\bm k,\lambda),a^\dagger(\bm k',\lambda')]
        =(2\pi)^3\delta^3(\bm k-\bm k')\delta_{\lambda\lambda'},\quad
@@ -2495,24 +2574,18 @@ $\omega^2/\pi^2$ 是两种螺旋度的相空间因子，指数是上能级相对
 \]
 把这一场与 $T^{\mu\nu}$ 耦合，并加入 Einstein-Hilbert 作用量展开所得的自耦合顶角，就可逐阶计算跃迁振幅。
 
-这里首先遇到 Lorentz 协变性与物理自由度之间的张力。若场展开只保留 $\lambda=\pm2$，便等于选定了辐射规范；该规范并不被一般 Lorentz 变换保持。因此变换后除张量变换外还要补作一次规范变换，形如
-\[
-    h_{\mu\nu}\longmapsto
-    \Lambda_\mu{}^\rho\Lambda_\nu{}^\sigma h_{\rho\sigma}
-    +\p_\mu\epsilon_\nu+\p_\nu\epsilon_\mu.
-\]
-这并不表示物理的 Lorentz 对称性破坏，而是说只含两个物理螺旋度的势不能同时保持简单的张量变换律与固定规范。正则量子化可以接受这种非显式协变性；协变量子化则保留 $h_{\mu\nu}$ 的冗余分量，再以规范固定、Faddeev-Popov 鬼场或等价的 BRST 条件保证物理态和散射振幅中只剩 $\pm2$。两条路线在可比较的微扰阶给出相同物理结果。
+只保留两个物理偏振的 TT 场，在 Lorentz 变换后仍须按 \eqref{eq:gw-lorentz-compensation} 补作规范变换。这是固定规范的代价，物理的 Lorentz 对称性仍保持。正则量子化可直接使用这些物理自由度；协变量子化则保留冗余分量，再用规范固定及 Faddeev-Popov 鬼场消除非物理贡献。鬼场是计算用的辅助场，不是可观测粒子；等价地，也可用 BRST 对称性筛选物理态。两条路线在可比较的微扰阶给出相同结果。
 
-更深的困难来自紫外区。取 $\hbar=c=1$，并在此平直背景展开中令 $\Lambda=0$。四维作用量无量纲，而 $[\d^4x]=-4,[R]=2$，故 $[G]=-2$。前文的 $h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 是无量纲扰动；为使自由场具有标准归一化，现改记 $h_{\mu\nu}=\kappa_g\gamma_{\mu\nu}$，其中 $\kappa_g:=\sqrt{32\pi G}$。于是
+更深的困难来自高能即\textbf{紫外}区。取 $\hbar=c=1$，在平直背景展开中令 $\Lambda=0$，并以方括号表示质量维数。四维作用量无量纲，而 $[\d^4x]=-4,[R]=2$，故 $[G]=-2$。度规扰动 $h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 无量纲；为取得标准动能项，令 $h_{\mu\nu}=\kappa_g\gamma_{\mu\nu}$，其中 $\kappa_g:=\sqrt{32\pi G}$。下标用于区别场方程中的 $\kappa=8\pi G$，二者满足 $\kappa_g^2=4\kappa$。于是
 \[
     g^{\mu\nu}=\eta^{\mu\nu}-\kappa_g\gamma^{\mu\nu}
        +\kappa_g^2\gamma^\mu{}_\rho\gamma^{\rho\nu}+O(\kappa_g^3),
     \quad
-    \sqrt{-g}=1+\frac{\kappa_g}{2}\tau
-       +\frac{\kappa_g^2}{8}\left(\tau^2-2\gamma_{\rho\sigma}\gamma^{\rho\sigma}\right)
+    \sqrt{-g}=1+\frac{\kappa_g}{2}\gamma
+       +\frac{\kappa_g^2}{8}\left(\gamma^2-2\gamma_{\rho\sigma}\gamma^{\rho\sigma}\right)
        +O(\kappa_g^3),
 \]
-其中 $\tau:=\eta^{\mu\nu}\gamma_{\mu\nu}$ 是迹。按照弱场曲率展开，亦有 
+其中 $\gamma:=\eta^{\mu\nu}\gamma_{\mu\nu}$ 是迹。按照弱场曲率展开，亦有
 \[
 R=\kappa_gR^{(1)}[\gamma]+\kappa_g^2R^{(2)}[\gamma,\gamma]+\kappa_g^3R^{(3)}[\gamma,\gamma,\gamma]+\cdots.
 \]
@@ -2520,53 +2593,53 @@ R=\kappa_gR^{(1)}[\gamma]+\kappa_g^2R^{(2)}[\gamma,\gamma]+\kappa_g^3R^{(3)}[\ga
 \begin{align*}
     \mathscr L_{\mathrm{EH}}:=\frac{2}{\kappa_g^2}\sqrt{-g}R
     ={}&\frac{2}{\kappa_g}R^{(1)}
-    +2\left(R^{(2)}+\frac12\tau R^{(1)}\right)\\
-    &+2\kappa_g\left[R^{(3)}+\frac12\tau R^{(2)}
-      +\frac18\left(\tau^2-2\gamma_{\rho\sigma}\gamma^{\rho\sigma}\right)R^{(1)}\right]
+    +2\left(R^{(2)}+\frac12\gamma R^{(1)}\right)\\
+    &+2\kappa_g\left[R^{(3)}+\frac12\gamma R^{(2)}
+      +\frac18\left(\gamma^2-2\gamma_{\rho\sigma}\gamma^{\rho\sigma}\right)R^{(1)}\right]
     +O(\kappa_g^2).
 \end{align*}
-由 $R^{(1)}=\p_\mu\p_\nu\gamma^{\mu\nu}-\square\tau$，第一项只是全微分。舍去边界项，第二项正是自由无质量自旋 $2$ 场的 Fierz-Pauli 拉氏量，也可由前文 $G_{\mu\nu}^{(1)}$ 写成 $\mathscr L_2\simeq-\gamma^{\mu\nu}G_{\mu\nu}^{(1)}(\gamma)$，即
+由 $R^{(1)}=\p_\mu\p_\nu\gamma^{\mu\nu}-\square\gamma$，第一项只是全微分。舍去边界项，第二项正是自由无质量自旋 $2$ 场的 Fierz-Pauli 拉氏量，也可由前文 $G_{\mu\nu}^{(1)}$ 写成 $\mathscr L_2\simeq-\gamma^{\mu\nu}G_{\mu\nu}^{(1)}(\gamma)$，即
 \[
     \mathscr L_2=-\frac12\p_\lambda\gamma_{\mu\nu}\p^\lambda\gamma^{\mu\nu}
       +\p_\mu\gamma^{\mu\nu}\p^\lambda\gamma_{\lambda\nu}
-      -\p_\mu\gamma^{\mu\nu}\p_\nu\tau
-      +\frac12\p_\lambda\tau\p^\lambda\tau.
+      -\p_\mu\gamma^{\mu\nu}\p_\nu\gamma
+      +\frac12\p_\lambda\gamma\p^\lambda\gamma.
 \]
-第三项给出完整的三引力子顶角；继续展开 $g^{\mu\nu}$ 与 $\sqrt{-g}$ 就依次得到四、五引力子顶角。略去指标缩并，它们的结构为
+在 TT 规范中只剩第一项。配合单位偏振基，它使各独立实模具有标准动能；恢复 $\hbar$ 后，便得到前述场展开的系数 $\kappa_g\sqrt{\hbar}$。
+三次项给出三引力子\textbf{顶角}，即三个场相乘的相互作用项；继续展开便得到四、五引力子顶角。略去指标缩并，其结构为
 \[
     \mathscr L_{\mathrm{EH}}\simeq\mathscr L_2
       +\kappa_g\,\gamma(\p\gamma)^2
       +\kappa_g^2\gamma^2(\p\gamma)^2
       +\kappa_g^3\gamma^3(\p\gamma)^2+\cdots,
 \]
-其中每一项代表所有允许的 Lorentz 缩并。标准动能项给出 $[\gamma]=1$，而 $[\kappa_g]=-1$，故 $m$ 点引力子顶角的耦合 $\kappa_g^{m-2}$ 具有质量维数 $2-m<0$。每个顶角始终只有两个导数，但每增加一条引力子腿就多一个负质量维数的 $\kappa_g$。因此真正控制微扰的无量纲参数不是 $G$，而是 $GE^2\sim(E/M_{\mathrm{Pl}})^2$，其中 $M_{\mathrm{Pl}}\sim G^{-1/2}$；能量愈高，展开反而愈差。若各圈发散都能由有限种场与耦合常数的重定义吸收，理论称为\textbf{微扰可重整}。负质量维数的耦合预示 Einstein 引力不满足这一条件，下面用圈图计数具体说明。
+各项代表 Einstein-Hilbert 作用量确定的指标缩并组合，且始终只有两个导数。标准动能给出 $[\gamma]=1$、$[\kappa_g]=-1$，故 $m\geq3$ 点顶角的耦合 $\kappa_g^{m-2}$ 具有负质量维数 $2-m$。定义 Planck 质量 $M_{\mathrm{Pl}}:=G^{-1/2}$，约化 Planck 质量为 $\bar M_{\mathrm{Pl}}:=(8\pi G)^{-1/2}$，故 $\kappa_g=2/\bar M_{\mathrm{Pl}}$。控制微扰的无量纲参数是 $GE^2=(E/M_{\mathrm{Pl}})^2$；能量愈高，展开愈差。若发散只需重定义有限个场和耦合常数便能吸收，理论称为\textbf{微扰可重整}。
 
-现在直接数圈图的动量幂次。一个含 $L$ 个圈、$I$ 条内线和 $V$ 个顶角的图中，每个圈积分贡献四次动量，每条传播子贡献 $p^{-2}$，每个顶角贡献 $p^2$，故表面发散次数为
-\[
-    D=4L-2I+2V=2L+2,
-\]
-其中用了连通图关系 $L=I-V+1$。相应的 $L$ 圈反项示意为 $G^{L-1}\nabla^{2r}R^s$，其中 $r+s=L+1$，总共恰有 $2L+2$ 个导数。所以一圈需要曲率平方型的四导数反项，二圈需要曲率三次型的六导数反项，更高圈又依次要求更多导数。微分同胚不变性虽将反项限制为曲率及其协变导数的标量缩并，却不能把无穷多个导数阶化为有限组参数。
+具体看圈图。圈表示须积分的独立内部动量；固定规范后，传播子由二导数动能的逆给出，故按 $p^{-2}$ 衰减。若图有 $L$ 个圈、$I$ 条内线和 $V$ 个顶角，每个圈积分贡献四次动量，每个顶角贡献两次，\textbf{表面发散次数}便为 $D=4L-2I+2V=2L+2$，其中用了连通图关系 $L=I-V+1$。
+为抵消发散而加入作用量的局域项称为\textbf{反项}。$L$ 圈所允许的反项示意为 $G^{L-1}\nabla^{2r}R^s$，其中 $r+s=L+1$；此处 $R^s$ 泛指 $s$ 个曲率张量的缩并，共有 $2L+2$ 个导数。一圈允许曲率平方型的四导数项，二圈允许六导数项，如三个 Riemann 张量的缩并。幂次计数只给出可能的发散，实际系数还可能抵消。微分同胚不变性限制了反项的形式，却不能把各导数阶合成有限组参数。
 
 一圈情形有一个四维特例。定义\textbf{Gauss--Bonnet 项}
 \[
     E_4:=R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}
     -4R_{\mu\nu}R^{\mu\nu}+R^2.
 \]
-对紧致无边界的四维流形，Gauss-Bonnet 定理给出 $\frac{1}{32\pi^2}\int\d^4x\sqrt{\lvert g\rvert}\,E_4=\chi(M)$；有边界时须再加入相应的边界项。因此在固定拓扑和适当边界条件下，$\int\sqrt{\lvert g\rvert}\,E_4$ 的度规变分没有体贡献。作用量积分中遂可写成
+四维中，$\int\d^4x\sqrt{-g}\,E_4$ 的度规变分只有边界项，不改变内部场方程。因此在固定拓扑和适当边界条件下，作用量积分中可写
 $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 其中 $\simeq$ 表示两边只相差拓扑项和边界项，并非逐点成立的张量恒等式。因此四维曲率平方反项只需取两个独立的局域组合。
 对于四维、$\Lambda=0$ 的纯引力，经典在壳条件又给出 $R_{\mu\nu}=0$，从而 $R=0$；曲率平方反项不是在壳消失，就是化为不影响局域动力学的 Gauss--Bonnet 项，故一圈在壳紫外发散不影响散射振幅。这只是特殊的低圈偶然：加入物质、取 $\Lambda\neq0$ 或考察离壳作用量时，结论通常不再成立。二圈已经出现不能如此消去的三次 Riemann 张量发散，所以一圈例外并不恢复可重整性。
 
-纯 Einstein 引力作为紫外基本微扰理论因而\textbf{不可重整}(nonrenormalizable)，但这不等于低能下不可计算。设 $M$ 是理论尚能适用的最高能标；当过程的外线能量 $E$ 和典型曲率能标 $\sqrt{\mathcal R}$ 均远小于 $M$，且 $E\ll M_{\mathrm{Pl}}$ 时，称为\textbf{低能}范围。在此范围内，实验只探测波长远大于某个短程尺度 $M^{-1}$，便无须显式分辨能量高于 $M$ 的自由度，只需把它们的作用吸收到局域耦合常数中。这样只描述给定能标以下自由度的理论称为\textbf{有效场论}(effective field theory, EFT)，$M$ 称为其\textbf{截止能标}(cutoff scale)。因此引力 EFT 从一开始就写出所有对称性允许的局域项：
+纯 Einstein 引力作为紫外基本微扰理论因而\textbf{不可重整}(nonrenormalizable)，低能下却仍可计算。设适用上限为 $M$，典型曲率分量的大小为 $\mathcal R$。当外线能量 $E$、曲率能标 $\sqrt{\mathcal R}$ 均远小于 $M$，且 $E\ll M_{\mathrm{Pl}}$ 时，实验无须分辨更短尺度的自由度，只需把它们的影响记入局域耦合常数。这称为\textbf{有效场论}(effective field theory, EFT)，$M$ 称为\textbf{截止能标}(cutoff scale)。
+写回一般协变形式，并允许宇宙学常数，作用量为 $S_{\mathrm{eff}}=\int\d[4]{x}\sqrt{-g}\,\Lag_{\mathrm{eff}}$。沿用前文约定，$\Lag_{\mathrm{eff}}$ 是标量；上面的 $\mathscr L_{\mathrm{EH}}$ 则已包含 $\sqrt{-g}$。所有对称性允许的局域项都应写入：
 \eq{
     \Lag_{\mathrm{eff}}=\frac{1}{16\pi G}(R-2\Lambda)
     +c_1R^2+c_2R_{\mu\nu}R^{\mu\nu}+\frac{1}{M^2}\left(d_1R^3+d_2R\square R+\cdots\right)+\cdots.
 }
-这里 $c_i,d_i,\ldots$ 称为 Wilson 系数。圈图发散带有相应的 $\hbar$ 次数，由它们的重定义逐阶吸收，其有限部分则记录未知短程物理。作用量虽含无穷多个算符，适当归一化后，高导数项却按 $E/M$ 的幂次受抑制，引力圈修正也按 $GE^2$ 的幂次受抑制。因此给定所需精度后，只有有限多个算符能够贡献，也只需测定有限多个 Wilson 系数，理论仍有确定的低能预言。Fermi 四费米理论同样具有负质量维数的耦合，却在远低于弱作用尺度时十分有效，正是这种逻辑的简单例子。
+省略号还包括三个 Riemann 张量的缩并等项。$c_i,d_i,\ldots$ 称为 Wilson 系数，其重定义逐阶吸收发散，有限部分记录未知短程物理。高导数修正按能量与相应高能尺度之比的幂次受抑制，引力圈修正则按 $GE^2$ 的幂次展开。因此给定精度后，只需保留有限项、测定有限个系数，仍有确定的低能预言。Fermi 四费米理论虽也不可重整，却在远低于弱相互作用尺度时有效，正是类似例子。
 
-计算时仍可引入动量截止或其它调节方法，但其作用只是暂时标记紫外敏感性；逐阶把调节参数依赖吸收到上述 Wilson 系数后，可观测量在该精度内应与调节方法无关。所谓有效，并非容许物理答案保留无穷大，而是承认理论只在 $E\ll M$ 的范围内使用，并以可控的 $E/M$ 展开估计遗漏项。到 $E\sim M$ 或 $M_{\mathrm{Pl}}$ 时，无穷塔不再受抑制，EFT 失效，才必须由新的自由度或某种紫外完备量子引力理论取代。
+计算中引入的动量截止等调节参数也须被系数吸收，物理结果不应依赖它们。到 $E\sim M$ 或 $M_{\mathrm{Pl}}$ 时，现有展开失去控制，便须考虑新的自由度或更完整的理论。
 
-最后有一项结构性结论。无质量螺旋度 $\pm2$ 的量子若要具有 Lorentz 不变的散射振幅，就必须带有规范冗余；它与物质的一致长程耦合又被迫普适地作用于守恒能动张量。引力子自身也携带能动量，反复加入这种自耦合便把线性规范对称性推广为微分同胚不变性，低能领头作用量正是 Einstein-Hilbert 项，另允许受抑制的高曲率修正。因此，等效原理与广义协变性并非和量子论无关的附加装饰，而可视为一致的 Lorentz 不变无质量自旋 2 理论在低能处必须呈现的结构。
+最后看普适耦合从何而来。用局域场描述无质量螺旋度 $\pm2$ 的粒子时，规范冗余使两个物理偏振与 Lorentz 对称性相容。设各粒子的引力耦合为 $g_N$；前节软辐射因子 $p_N^\mu p_N^\nu/(p_N\cdot k)$ 与纯规范偏振 $k_\mu a_\nu+k_\nu a_\mu$ 缩并后，分母消去。要求它不改变振幅，便有 $\sum_N\eta_Ng_Np_N^\mu=0$。要使这对任意碰撞都由动量守恒 $\sum_N\eta_Np_N^\mu=0$ 保证，同一相互作用系统中的 $g_N$ 就须相同。
+引力子自身也携带能动量，因而也须耦合。逐次加入一致的自耦合，在局域、最低两导数的理论中便得到 Einstein-Hilbert 作用量和微分同胚不变性；高曲率修正属于上述 EFT 的高阶项。这说明等效原理与广义协变性也可从一致的无质量自旋 $2$ 量子理论得到理解。
 
 \subsection{标架表述}\label{sec:tetrad}
 
