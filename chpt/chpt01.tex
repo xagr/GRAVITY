@@ -672,11 +672,11 @@ $g_{\mu\nu}\d x^\mu \d x^\nu$ 具有广义不变性。绝对对象 $\eta_{\mu\nu
     g_{\mu\nu} = \tilde g_{\alpha\beta}\pdv{\xi_p^\alpha}{x^\mu}\pdv{\xi_p^\beta}{x^\nu} \xRightarrow{\text{取 $p$}} g_{\mu\nu}(p) = \tilde g_{\alpha\beta}|_p e^\alpha_\mu(p) e^\beta_\nu(p),
 \]
 或直接用 $\tilde g_{\alpha\beta} = g_{\mu\nu}\pdv{x^\mu}{\xi_p^\alpha}\pdv{x^\nu}{\xi_p^\beta}$。这说明 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$ 等价于正交归一性 $ g_{\mu\nu}e^\mu_\alpha e^\nu_\beta=\eta_{\alpha\beta}$，也等价于度规标架定义 $ g_{\mu\nu}=\eta_{\alpha\beta}e^\alpha_\mu e^\beta_\nu$。
-但进一步，拉氏形式的 E-L 方程也应恢复狭义相对论，才符合等效原理最初想描述的局域\emph{惯性}系。
+但进一步，\emph{拉氏形式的 E-L 方程也应恢复狭义相对论}，才符合等效原理最初想描述的局域\emph{惯性}系。
 对度规变换求偏导再取 $p$
 \begin{align*}
     g_{\mu\nu,\lambda}(p) &= \tilde g_{\alpha\beta,\gamma}|_p e^\gamma_\lambda(p) e^\alpha_\mu(p) e^\beta_\nu(p) + \eta_{\alpha\beta}\left(\pdv{\xi_p^\alpha}{x^\lambda}{x^\mu}\bigg|_p e^\beta_\nu(p) + \pdv{\xi_p^\beta}{x^\lambda}{x^\nu}\bigg|_p e^\alpha_\mu(p)\right)\\
-    \iff\tilde g_{\alpha\beta,\gamma}|_p &= (e^\lambda_\gamma e^\mu_\alpha e^\nu_\beta)|_p(g_{\mu\nu,\lambda} - \{^\rho_{\lambda\mu}\}g_{\rho\nu} - \{^\rho_{\lambda\nu}\}g_{\rho\mu})|_p,\enspace\{^\lambda_{\mu\nu}\}(p):=e^\lambda_\alpha(p)\pdv{\xi_p^\alpha}{x^\mu}{x^\nu}\bigg|_p.  
+    \iff\tilde g_{\alpha\beta,\gamma}|_p &= (e^\lambda_\gamma e^\mu_\alpha e^\nu_\beta)_p(g_{\mu\nu,\lambda} - \{^\rho_{\lambda\mu}\}g_{\rho\nu} - \{^\rho_{\lambda\nu}\}g_{\rho\mu})_p,\enspace\{^\lambda_{\mu\nu}\}(p):=e^\lambda_\alpha(p)\pdv{\xi_p^\alpha}{x^\mu}{x^\nu}\bigg|_p.  
 \end{align*}
 这里 $\tilde g_{\alpha\beta,\gamma} = \pdv*{\tilde g_{\alpha\beta}}{\xi_p^\gamma}$，并将 $\{^\lambda_{\mu\nu}\}(p)$ 逐点拼成\textbf{Christoffel 符号} $\{^\lambda_{\mu\nu}\}$，简称\textbf{克氏符}。
 可见 $\tilde g_{\alpha\beta,\gamma}|_p = 0$ 等价于
@@ -759,7 +759,7 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
 固定 $\{\xi_p\}$，对克氏符的变换式求导，再取 $p$ 点。由于 $\widetilde{\{^\alpha_{\beta\delta}\}}|_p=0$，对其前方 Jacobi 矩阵元求导的各项皆消去，故
 \[
 \p_\nu\{^\lambda_{\mu\kappa}\}|_p
-=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)|_p
+=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)_p
 \widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p
 +\left.\pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}\p_\nu\pdv{x^\lambda}{\xi_p^\alpha}\right|_p
 +e^\lambda_\alpha(p)
@@ -768,13 +768,13 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
 先考虑 $p$ 点处局域惯性系间的变换 $\{\xi_p\}\to\{x\}$，即 ${\p\xi_p^\alpha}/{\p x^\mu}{\p x^\kappa} |_p=0$。于是
 \begin{align*}
     \left.\p_\nu\{^\lambda_{\mu\kappa}\}\right|_p
-&=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)|_p
+&=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)_p
 \widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p
 +e^\lambda_\alpha(p)
 \p_\nu\p_\mu\p_\kappa\xi_p^\alpha|_p\\
-    \text{或者}&=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)|_p
+    \text{或者}&=(e^\lambda_\alpha e^\beta_\mu e^\delta_\kappa e^\gamma_\nu)_p
 \widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p
-- (e^\alpha_\kappa e^\beta_\mu e^\gamma_\nu)|_p \pdv{\xi_p^\gamma}\pdv{x^\lambda}{\xi_p^\beta}{\xi_p^\alpha}\bigg|_p.
+- (e^\alpha_\kappa e^\beta_\mu e^\gamma_\nu)_p \pdv{\xi_p^\gamma}\pdv{x^\lambda}{\xi_p^\beta}{\xi_p^\alpha}\bigg|_p.
 \end{align*}
 两种表达式皆可看出，
 额外项由坐标变换三阶导决定，不改变一、二阶导的前提下可任意选取，唯一约束为 $\mu\nu\kappa$（$\alpha\beta\gamma$）的全对称性。
@@ -808,14 +808,14 @@ R^\lambda{}_{\mu\nu\kappa}
 :=e^\lambda_\alpha e^\beta_\mu e^\gamma_\nu e^\delta_\kappa
 \tilde R^\alpha{}_{\beta\gamma\delta}.
 \]
-现考虑 $\{x\}$ 下表达式。注意固定 $\{\xi_p\}$，对 Jacobi 矩阵的互逆关系求导，再取 $p$ 点，有
+现考虑 $\{x\}$ 下表达式。注意固定 $\{\xi_p\}$，对 Jacobi 矩阵的互逆关系求导再取 $p$ 点有
 \begin{align*}
 \left.e^\alpha_\sigma(p)\p_\nu
 \pdv{x^\lambda}{\xi_p^\alpha}\right|_p
 &=-\{^\lambda_{\nu\sigma}\}(p)
 \iff\left.\p_\nu\pdv{x^\lambda}{\xi_p^\alpha}\right|_p
 =-\{^\lambda_{\nu\sigma}\}(p)e^\sigma_\alpha(p)\\
-\xRightarrow{\text{由克氏符的定义}} \left.\pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}\right|_p
+\xRightarrow{\text{由克氏符定义}} \left.\pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}\right|_p
 &=e^\alpha_\sigma(p)\{^\sigma_{\mu\kappa}\}(p)\iff
 \left.
 \pdv{\xi_p^\alpha}{x^\mu}{x^\kappa}
@@ -1119,10 +1119,9 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 但这其实易混淆：若把积分域显式写为同时面 $\Sigma_t:x^0=t$，易认为积分域随 $t$ 可变，从而不能放心将 $\dv*{t}$ 移进积分成 $\pdv*{t}$；但 $\Sigma_t$ 对任意 $t$ 都是 $\R^3$，它其实又“没变”。这再次涉及主被动观点的辨析，见 \S\ref{appx:form}。
 考虑以下办法。
 注意同时面是时空的超曲面，因此三维积分可通过如下挑选法转写为四维积分。而全时空怎般变化都是 $\R^4$，规避混淆。
-$\delta$ 函数具有性质 $f(x)\delta(x)=f(0)\delta(x)$。
 对一维 $\delta(s)$，若自变量 $s'=s$ 是不变标量，则 $\delta(s)$ 直接不变。$t$ 时刻 $Q$ 显式写为
 \begin{align}
-    Q(t) &= \int_{x^0=t} \d[3]{x} J^0 = \int \d[4]{x} J^0\delta(x^0-t) = \int \d[4]{x} J^\mu\p_\mu\theta(x^0 - t),\\
+    Q(t) &= \int_{x^0=t} \d[3]{x} J^0 = \int \d[4]{x} J^\mu\delta^0_\mu\delta(x^0-t) = \int \d[4]{x} J^\mu\p_\mu\theta(x^0 - t),\\
     \theta(x)&=\int_{-\infty}^x \d{y}\delta(y)=\begin{cases}1,& x>0\\ 0,& x<0\end{cases} \text{ 为阶梯函数。}
 \end{align}
 由于不关心 $x=0$，还可用符号函数 $\sgn x=|x|/x$ 表示为 $\theta(x)=(1+\sgn x)/2$。
@@ -1130,10 +1129,11 @@ $\delta$ 函数具有性质 $f(x)\delta(x)=f(0)\delta(x)$。
 \[
     \dv{Q}{t} = \int \d[4]{x} J^\mu\p_\mu\left(\pdv{t}\theta(x^0 - t)\right) = - \int \d[4]{x} J^\mu\p_\mu \delta(x^0 - t) = - \int \d[4]{x} \p_\mu (J^\mu \delta(x^0 - t)),
 \]
-注意 $\delta(x^0 - t)$ 在 $x^0\ne t$ 都为零，因此无穷远时间边界本就无贡献。由 $\bm J=o(1/\bm r^2)$ 严格得证守恒性，并显然地对应了时间平移对称性。
+注意 $\delta(x^0 - t)$ 在 $x^0\ne t$ 都为零，因此无穷远时间边界本就无贡献。由 $\bm J=o(1/\bm r^2)$ 严格得证守恒性，并显然对应时间平移对称性。
 但 $Q$ 真是\emph{标量}吗？答案是微妙的，并不显然，因为 $Q$ 是一个积分。
 直接证明 $\int_{x^0=0}\d[3]{x} J^0=\int_{x'^0=0}\d[3]{x'} J'^0$ 来说明 $Q$ 不变是困难的，但考虑四维就轻松了。$\{x'\}$ 系测得 $Q' = \int \d[4]{x'} J'^\mu\p'_\mu\theta(x'^0) = \int \d[4]{x} J^\mu\p_\mu\theta(x'^0)$，故其实是讨论相同 $\d[3]{x} J^0$ 在不同 $x^0=0,x'^0=0$ 的积分，应用 Gauss 定理可知相等。或显式地代入 $x'^\mu = \Lambda^\mu{}_\nu x^\nu$，则 $Q'-Q=\int\d[4]{x} \p_\mu(J^\mu f)$，其中 $f=\theta(\Lambda^0{}_\nu x^\nu)-\theta(x^0)$ 只在两同时面之间所夹的楔形区域非零，因此时间无穷远本就 $f=0$，结合空间无穷远条件得 $Q'=Q$。
 同理，总 4-动量 $p^\nu=\int\d[3]{x}T^{0\nu}$ 如果守恒，它就也是 Lorentz 矢量。
+同时面积分的 Lorentz 性依赖于守恒性，根本原因是不同系选取同时面不同，便不足为奇。即使是粒子系统，$\int\d[3]{x}T^{0\nu}=\sum_n p^\nu_n$ 照样是世界线与所选同时面的交点处的求和，变换会重新选取这些事件。纯粹逐点求和仅是 $\sum_n p^\mu_n(x_n)$，这组事件已经固定，变换也不会重新选取，随后 Lorentz 变换矩阵处处一致可提出求和，也就 Lorentz 矢量。
 
 在弯曲时空中，$\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$ 则代表某种\emph{局域}守恒性。
 但所谓“局域守恒”究竟什么意思？它一般只能逐点取 $\{\xi_p\}$ 恢复偏导守恒形式 $\tilde T^{\alpha\beta}{}_{,\alpha}|_p=0$，但这些 $\{\xi_p\}$ 并非同一坐标系，不能积分。更根本地说，不同点处的矢量本就不能直接相加。合理的空间积分只能是对同一个坐标系。取固定区域 $V$ 有
@@ -1143,6 +1143,8 @@ $\delta$ 函数具有性质 $f(x)\delta(x)=f(0)\delta(x)$。
     -\int_V\d[3]x\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}.
 \]
 可见即使没有第一项的边界通量，总 4-动量也未必守恒。原因恰恰在于 $\{^\nu_{\lambda\mu}\}$ 项只可逐点为零，而非邻域内处处为零。
+即使能守恒，也不能保证其逆变矢量性。
+若考虑逐点矢量求和，坐标变换矩阵逐点不同，故也无法提出求和。甚至原则上，不同事件处的矢量不存在天然的加法，这种逐点求和或积分本就无清晰意义。
 
 当然，若时空具有额外的对称性，物质本身仍可能存在守恒量。
 记 $\delta x^\mu(x)=\epsilon\xi^\mu(x)$，这里无穷小参数 $\epsilon$ 无关于 $x$，只是为了分离出有限矢量 $\xi$。
@@ -1183,6 +1185,11 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
 也可用 E-L 方程 $\dv*{p_\mu}{\tau}=\frac 12 mg_{\alpha\beta,\mu} U^\alpha U^\beta$
 看出，显然 $g_{\alpha\beta,0}=0$ 给出 $p_0$ 守恒。
 类似地，也可给出连续物质场的积分守恒量。
+借矢量场缩并构造
+\[
+    Q_\xi:=\int\d[4]x\sqrt{-g}T^{\mu\nu}\xi_\nu\p_\mu\theta(x^0-t)=\int_{x^0=t}\d[3]x\sqrt{-g}T^{0\nu}\xi_\nu.
+\]
+则积分对象不再具有自由指标，得到具有明确几何意义的标量；若该矢量场为 Killing 矢量场，则还可进一步保证守恒性。
 置 $J^\mu:=T^{\mu\nu}\xi_\nu$，由在壳守恒性及对称性，
 \[
     \p_\mu(\sqrt{-g}J^\mu)
@@ -1190,17 +1197,8 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
     +\sqrt{-g}T^{\mu\nu}\p_\mu\xi_\nu=\sqrt{-g}T^{\mu\nu}
     (\p_{(\mu}\xi_{\nu)}-\{^\lambda_{\mu\nu}\}\xi_\lambda)=0.
 \]
-故有真正的偏导守恒形式。取固定区域 $V$，得
-\[
-    Q_\xi:=\int_V\d[3]x\sqrt{-g}T^{0\nu}\xi_\nu,\quad
-    \dot Q_\xi=-\int_{\p V}\sqrt{-g}J^i\d S_i.
-\]
-若无边界通量，则 $Q_\xi$ 守恒。在适配坐标系 $x^I=\sigma$ 下，$J^\mu=T^\mu{}_I$，故无非是沿对称方向的广义动量守恒。特别地，若存在类时 Killing 矢量 $\xi=\p_t$，则物质场的总 Killing 能量 $E=-Q_\xi=-\int_V\d[3]x\sqrt{-g}T^0{}_0$ 守恒。注意这里并未要求物质场本身沿 $\xi$ 不变。可见弯曲时空一般虽无物质总 4-动量守恒，但每个 Killing 矢量场仍可给出一个积分守恒量。平直时空总 4-动量守恒实质是 4 个平移 Killing 矢量场的结果。
-
-平直时空中同时面积分的 Lorentz 性依赖于守恒性（平移对称），根本原因是不同系选取同时面不同，便不足为奇。即使是粒子系统，$\int\d[3]{x}T^{0\nu}=\sum_n p^\nu_n$ 照样是世界线与所选同时面的交点处的求和，变换会重新选取这些事件。纯粹逐点求和仅是 $\sum_n p^\mu_n(x_n)$，这组事件已经固定，变换也不会重新选取，随后 Lorentz 变换矩阵处处一致可提出求和，也就 Lorentz 矢量。
-弯曲时空上，即使使用超曲面积分定义的量能守恒，也不能保证其逆变矢量性。
-若考虑逐点矢量求和，坐标变换矩阵逐点不同而无法提出求和。甚至原则上，不同事件处的矢量不存在天然的加法，这种逐点求和乃至积分本身就没有清晰的意义。
-若借助矢量场缩并构造 $Q_\xi=\int_\Sigma T^{\mu\nu}\xi_\nu\mathrm d\Sigma_\mu$，则求和或积分对象不具有自由指标，能得到具有明确几何意义的标量；若该矢量场为 Killing 矢量场，则还可进一步保证守恒性。
+故有真正的偏导守恒。取固定区域 $V$ 得 $\dot Q_\xi=-\int_{\p V}\sqrt{-g}J^i\d S_i$，
+若无边界通量，则 $Q_\xi$ 守恒。适配坐标系 $x^I=\sigma$ 下，$J^\mu=T^\mu{}_I$，故无非是沿对称方向的广义动量守恒。特别地，若存在类时 Killing 矢量 $\xi=\p_t$，则物质场的总 Killing 能量 $E=-Q_\xi=-\int_V\d[3]x\sqrt{-g}T^0{}_0$ 守恒。注意这里并未要求物质场本身沿 $\xi$ 不变。可见弯曲时空一般虽无物质总 4-动量守恒，但每个 Killing 矢量场仍可给出一个积分守恒量。平直时空总 4-动量守恒实质是 4 个平移 Killing 矢量场的结果。
 
 一般时空未必具有上述对称性，物质能动量也就未必全局守恒。观察 $\p_\mu(\sqrt{-g}T^{\mu\nu})=-\sqrt{-g}\{^\nu_{\lambda\mu}\}T^{\lambda\mu}$，
 自然想到这是源于物质与引力场间的能动量交换，
@@ -1384,11 +1382,11 @@ $\mathcal H-\mathcal H^{(0)}-\mathcal H^{(1)}=O(r^{-2})$，
 \end{center}
 于是 $(k,l)$-张量的 Levi-Civita 导数为（记作逗号或 $\cd_\mu$）
 \begin{align*}
-    T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}&=\pdv{x^{\mu_1}}{\xi^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\xi^{\alpha_k}}\pdv{\xi^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\xi^{\beta_l}}{x^{\nu_l}}\pdv{\xi^\kappa}{x^\lambda}\pdv{\xi^\kappa}\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}\\
-    &=\pdv{x^{\mu_1}}{\xi^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\xi^{\alpha_k}}\pdv{\xi^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\xi^{\beta_l}}{x^{\nu_l}}\pdv{x^\lambda}( T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}\pdv{\xi^{\alpha_1}}{x^{\rho_1}}\cdots\pdv{\xi^{\alpha_k}}{x^{\rho_k}}\pdv{x^{\sigma_1}}{\xi^{\beta_1}}\cdots\pdv{x^{\sigma_l}}{\xi^{\beta_l}})\\
+    T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}&=(e^{\mu_1}_{\alpha_1}\cdots e^{\mu_k}_{\alpha_k}e^{\beta_1}_{\nu_1}\cdots e^{\beta_l}_{\nu_l}e^\kappa_\lambda)_p\pdv{\xi^\kappa}\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}\bigg|_p\\
+    &=(e^{\mu_1}_{\alpha_1}\cdots e^{\mu_k}_{\alpha_k}e^{\beta_1}_{\nu_1}\cdots e^{\beta_l}_{\nu_l})_p\pdv{x^\lambda}( T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}\pdv{\xi^{\alpha_1}}{x^{\rho_1}}\cdots\pdv{\xi^{\alpha_k}}{x^{\rho_k}}\pdv{x^{\sigma_1}}{\xi^{\beta_1}}\cdots\pdv{x^{\sigma_l}}{\xi^{\beta_l}})\bigg|_p\\
     &=T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l,\lambda}+\sum_{i=1}^k \{^{\mu_i}_{\lambda \sigma}\} T^{\mu_1\cdots\sigma\cdots\mu_k}{}_{\nu_1\cdots\nu_l}-\sum_{j=1}^l\{^{\sigma}_{\lambda \nu_j}\} T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\sigma\cdots\nu_l}.
 \end{align*}
-注意中间过程均是求导再取 $p$，但结果可由 $p$ 任意性推广成张量等式，索性略去 $p$ 记号。
+注意中间过程均是求导再取 $p$，但结果由 $p$ 任意性推广成张量等式，索性略去 $p$ 记号。
 故协变导数的确通过相加项来修改偏导。
 记忆技巧：先填上一个偏导，再对所有指标依次添加相应的克氏符修正项（正负取决于指标上下），并满足指标平衡。
 举例，标量：$\cd_\nu f = f_{;\nu} =f_{,\nu}$，梯度 $f_{,\nu}$ 已是张量；逆变矢量：$V^\mu{}_{;\nu}=\cd_\nu V^\mu :={V^\mu}{}_{,\nu}+\{^\mu_{\sigma\nu}\}V^\sigma$。协变矢量：$\omega_{\mu;\nu}=\omega_{\mu,\nu}-\{^\sigma_{\mu\nu}\}\omega_\sigma$。
@@ -1735,6 +1733,7 @@ $m_n$ 可强调地称\textbf{固有质量}。
 这里的“几乎必然”是指，若宏观应力在所考察区域内为零，则在系综测度下的几乎所有微观态中，位于该区域内的粒子均与宏观流场共动。
 于是进一步 $\bm q=\bm 0$。所以对质点气，实际上无应力一定会导致无热流，于是直接成为尘埃。
 也可从另一视角看，$\bm p_n = \bm 0$ 等价于 $U^\mu(t,\bm x_n)=u_n^\mu(t)$，换言之局域流体元中 $u_n^\mu$ 几乎一致，$u_n^\mu$ 几乎能嵌进整体流场 $U^\mu$。此称\textbf{单流}(single-stream)情形。
+注意性质 $f(x)\delta(x)=f(0)\delta(x)$。
 故 $U^\mu(t,\bm x)\delta_n=u_n^\mu(t)\delta_n$ 几乎必然，说明随机量 $\hat T^{\mu\nu}=U^\mu U^\nu\sum_n m_n\delta_n/(u^0_n\sqrt{-g})=-\hat T^\kappa{}_\kappa U^\mu U^\nu$ 几乎相等，等式两边的平均则完全相等，即 $T^{\mu\nu}=-T^\kappa{}_\kappa U^\mu U^\nu=\varepsilon U^\mu U^\nu$，这里注意 $U^\mu$ 已经是宏观量，无关于系综平均中的具体微观态，从而提出。可以看到，尘埃的能量密度还是有些不同，由于无压强，其微观机理直接是固有质量密度 $\sum_n m_n\delta_n/(u^0_n\sqrt{-g})$。
 
 质点系的动量守恒其实是个微妙的话题。令 $\bm Y(x) = \bm x-\bm x_n(t)$，由链式法则
@@ -4025,9 +4024,8 @@ Klein-Gordon 方程变为
     \item 它应当具有 Leibniz 规则和线性性；
     \item 显然希望“先缩并再求导”、“先求导再缩并”结果一致。
 \end{compactitem}
-以下均理解成先对 Jacobi 矩阵元求导后才取 $p$ 点，最后再逐点推广为张量场，省略 $p$ 符号。设 $\{\xi\}$ 中它表为 $\tilde\cd_\mu$，逐点构造法就是对任意 $(k,l)$-张量有
-\[T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}=\pdv{x^{\mu_1}}{\xi^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\xi^{\alpha_k}}\pdv{\xi^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\xi^{\beta_l}}{x^{\nu_l}}\pdv{\xi^\kappa}{x^\lambda}\tilde\cd_\kappa\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l},\]
-代入以
+以下中间过程是对 Jacobi 矩阵元求导后才取 $p$ 点，结果逐点推广为张量场而省略 $p$ 符号。设 $\{\xi\}$ 中它表为 $\tilde\cd_\mu$，逐点构造法就是对任意 $(k,l)$-张量有
+\[T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l;\lambda}=(e^{\mu_1}_{\alpha_1}\cdots e^{\mu_k}_{\alpha_k}e^{\beta_1}_{\nu_1}\cdots e^{\beta_l}_{\nu_l}e^\kappa_\lambda)_p\tilde\cd_\kappa\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}|_p,\]
 \[
 \tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}=T^{\rho_1\cdots\rho_k}{}_{\sigma_1\cdots\sigma_l}\pdv{\xi^{\alpha_1}}{x^{\rho_1}}\cdots\pdv{\xi^{\alpha_k}}{x^{\rho_k}}\pdv{x^{\sigma_1}}{\xi^{\beta_1}}\cdots\pdv{x^{\sigma_l}}{\xi^{\beta_l}},
 \]
@@ -4099,7 +4097,7 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
 由球面度规可计算球面曲率不为零。
 可见度规在非欧或非闵时，内禀曲率非零而使测地间隔变化。但内禀曲率其实只由度规和坐标系计算而来，甚至无需嵌入某个高维背景来定义度规和曲率——对于四维时空，我们就只能抛弃嵌入思想来想象它。内禀曲率只反应内禀的弯曲程度而与曲面本身无关：球面在内禀意义下弯曲，但圆柱面在内禀意义下平直（借柱坐标发现柱面度规平直），尽管它在直观上弯曲。数学上，描述圆柱面这种对象的弯曲程度就需要嵌入思想，称为\textbf{外}(extrinsic)\textbf{曲率}。一个直观理解是，凡能连续地展平的曲面，尽管外曲率可不为零，但内禀曲率为零；真正不可连续展平的曲面内禀曲率、外曲率都非零。读者可观察纸塑地球仪是如何尝试将平面纸张大致贴合球面的。
 
-以下取度规适配的无挠联络。运用局域惯性系的技巧（$\tilde R^\lambda{}_{\mu\nu\kappa}=-2\tilde \Gamma^\lambda_{\mu[\nu,\kappa]}$），可证明曲率具有若干性质：
+以下取度规适配的无挠联络。运用局域惯性系的技巧（$\tilde R^\lambda{}_{\mu\nu\kappa}|_p=-2\tilde \Gamma^\lambda_{\mu[\nu,\kappa]}|_p$），可证明曲率具有若干性质：
 \begin{itemize}
     \item $2\cd_{[\nu}\cd_{\kappa]} \omega_\mu = - R^\lambda{}_{\mu\nu\kappa} \omega_\lambda$，因为无挠性导致 $\cd_{[\nu}\cd_{\kappa]}(V^\mu \omega_\mu)=0$。
     \item ${R^\lambda}_{\mu\nu\kappa}={R^\lambda}_{\mu[\nu\kappa]}$，根据定义即知；
