@@ -18,7 +18,7 @@ Download the latest version in [GitHub Releases](https://github.com/xiaxuan1989/
 
 ### Compilation
 
-Simply use **XeLaTeX**(and BibLaTeX) to compile `main.tex`. Check the `src_fig` directory for codes of figures.
+Simply use **XeLaTeX**(and BibLaTeX) to compile `main.tex`. Figure source code and input data are kept in `src_fig/<chapter>/`; the finished figures and photographs used by the book are kept in `fig/<chapter>/`. Rebuilding figures is a separate step from compiling the book. The plotting scripts write their results to the corresponding `fig/<chapter>/` directory; source and license records remain alongside the finished figures.
 
 ### License
 
