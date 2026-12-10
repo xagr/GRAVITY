@@ -1,0 +1,21 @@
+% Compile with XeLaTeX; copy the resulting PDF to fig/chpt02/.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+\draw[color=gray] (0,0)--(2,2);
+\draw[color=gray] (1,0)--(3,2);
+\draw (0,0)--(3,0) node[right]{$\scriptstyle X$};
+\draw[dashed] (0,0)--(-0.3,0);
+\draw[dashed] (0,0)--(0,-0.3);
+\draw (0,0)--(0,2) node[above]{$\scriptstyle T$};
+\draw (0,0)--(2.5,1) node[right]{$\scriptstyle\hat{X}$};
+\draw (0,0)--(0.8,0.8*2.5) node[above]{$\scriptstyle\hat{T}$};
+\draw[domain=0:1.4,thick,samples=100] plot({cosh(\x)},{sinh(\x)});
+\draw[domain=0:1.4,thick,samples=100] plot({cosh(\x)+1},{sinh(\x)});
+\fill (1,0) circle(0.03);
+\fill (2,0) circle(0.03);
+\end{tikzpicture}
+\end{document}

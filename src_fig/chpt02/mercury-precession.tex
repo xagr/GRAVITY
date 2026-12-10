@@ -1,0 +1,11 @@
+% Compile with XeLaTeX; copy the resulting PDF to fig/chpt02/.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[scale=.5]
+\draw[domain=0.4*180/pi:21.6*180/pi,samples=300] plot ({cos(\x)/(1-0.5*cos(0.97*(\x-45)))},{sin(\x)/(1-0.5*cos(0.97*(\x-45)))});
+\fill (0,0) circle(3pt);
+\end{tikzpicture}
+\end{document}
