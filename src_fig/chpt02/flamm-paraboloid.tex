@@ -1,0 +1,114 @@
+% Compile with XeLaTeX; copy the PDF to fig/chpt02/.
+% Flamm surface: lengths are in units of 2M, so R(Z)=1+Z^2/4.
+% Original drawing; palette and line hierarchy follow Izaak Neutelings:
+% https://tikz.net/relativity_kruskal_diagram/
+% https://tikz.net/relativity_penrose_diagram/
+% https://tikz.net/relativity_minkowski_diagram/
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usetikzlibrary{arrows.meta}
+
+\colorlet{myblue}{blue!80!black}
+\colorlet{mydarkblue}{blue!50!black}
+\colorlet{mylightblue}{mydarkblue!6}
+\colorlet{mypurple}{blue!40!red!80!black}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.08cm,y=1.08cm,line cap=round,line join=round,
+  >=latex,
+  % Reference coordinate colours; compensate the stroke weights for the
+  % book's .4\textwidth insertion; strokes increased by about one third.
+  parallel/.style={myblue!60,line width=.8pt},
+  meridian/.style={mypurple!60,line width=.8pt},
+  rear parallel/.style={myblue!40,line width=.55pt,dash pattern=on 1pt off 1pt},
+  rear meridian/.style={mypurple!40,line width=.55pt,dash pattern=on 1pt off 1pt},
+  rim/.style={mydarkblue,line width=1.3pt},
+  declare function={
+    radius(\z)=1+\z*\z/4;
+    px(\z,\a)=radius(\z)*cos(\a);
+    py(\z,\a)=\z*cos(18)+radius(\z)*sin(\a)*sin(18);
+    tangent(\z)=asin(\z*tan(18)/2);
+    edgeX(\z)=radius(\z)*cos(tangent(\z));
+    edgeY(\z)=\z*cos(18)-radius(\z)*sin(tangent(\z))*sin(18);
+  }
+]
+  \def\Zmax{3}
+  \pgfmathsetmacro\rimangle{tangent(\Zmax)}
+
+  % Orthographic view from 18 degrees above the equatorial plane.
+  % The silhouette is the true projected tangency curve, not phi=0,pi.
+  \path[shade,left color=mydarkblue!12,right color=myblue!5,middle color=white]
+    plot[domain=-\Zmax:\Zmax,samples=81,variable=\z]
+      ({edgeX(\z)},{edgeY(\z)})
+    -- plot[domain=-\rimangle:180+\rimangle,samples=81,variable=\a]
+      ({px(\Zmax,\a)},{py(\Zmax,\a)})
+    -- plot[domain=\Zmax:-\Zmax,samples=81,variable=\z]
+      ({-edgeX(\z)},{edgeY(\z)})
+    -- plot[domain=180-\rimangle:360+\rimangle,samples=81,variable=\a]
+      ({px(-\Zmax,\a)},{py(-\Zmax,\a)}) -- cycle;
+
+  % A transparent wireframe: far-side coordinate curves are pale and dashed.
+  \foreach \z in {-2.7,-2.25,-1.8,-1.35,-.9,-.45,.45,.9,1.35,1.8,2.25,2.7}{
+    \pgfmathsetmacro\b{tangent(\z)}
+    \draw[rear parallel,domain=-\b:180+\b,samples=61,variable=\a]
+      plot ({px(\z,\a)},{py(\z,\a)});
+  }
+  \foreach \a in {15,45,...,345}{
+    % The outward normal faces the viewer iff Z < -2 sin(phi)/tan(18).
+    \pgfmathsetmacro\cut{max(-\Zmax,min(\Zmax,-2*sin(\a)/tan(18)))}
+    \ifdim\cut pt<\Zmax pt
+      \draw[rear meridian,domain=\cut:\Zmax,samples=71,variable=\z]
+        plot ({px(\z,\a)},{py(\z,\a)});
+    \fi
+  }
+
+  % Near-side meridians and parallels.
+  \foreach \a in {15,45,...,345}{
+    \pgfmathsetmacro\cut{max(-\Zmax,min(\Zmax,-2*sin(\a)/tan(18)))}
+    \ifdim\cut pt>-\Zmax pt
+      \draw[meridian,domain=-\Zmax:\cut,samples=71,variable=\z]
+        plot ({px(\z,\a)},{py(\z,\a)});
+    \fi
+  }
+  \foreach \z in {-2.7,-2.25,-1.8,-1.35,-.9,-.45,.45,.9,1.35,1.8,2.25,2.7}{
+    \pgfmathsetmacro\b{tangent(\z)}
+    \draw[parallel,domain=180+\b:360-\b,samples=61,variable=\a]
+      plot ({px(\z,\a)},{py(\z,\a)});
+  }
+
+  % Truncation rims: neither rim is a physical boundary or infinity.
+  \foreach \z in {-\Zmax,\Zmax}{
+    \draw[rim,domain=0:360,samples=121,variable=\a]
+      plot ({px(\z,\a)},{py(\z,\a)});
+  }
+  \draw[rim,domain=-\Zmax:\Zmax,samples=101,variable=\z]
+    plot ({edgeX(\z)},{edgeY(\z)})
+    plot ({-edgeX(\z)},{edgeY(\z)});
+
+  % The throat is a regular minimum circle, not a curvature singularity.
+  \draw[black!65,line width=1pt,dash pattern=on 2pt off 1.6pt,
+        domain=0:180,samples=61,variable=\a]
+    plot ({px(0,\a)},{py(0,\a)});
+  \draw[black,line width=1.45pt,domain=180:360,samples=61,variable=\a]
+    plot ({px(0,\a)},{py(0,\a)});
+  \draw[black!65,line width=.8pt,<-]
+    (1.03,.025) -- (1.75,.48) -- (2.55,.48)
+    node[right,text=black!85] {$r=2M$};
+
+  % Draw the embedding axis last so the shaded surface cannot hide it.
+  % The upper opening leaves the axis visible down to its near (lower) rim.
+  \pgfmathsetmacro\axisrim{py(\Zmax,90)}
+  \pgfmathsetmacro\axisnear{py(\Zmax,270)}
+  \draw[black!65,line width=.85pt,dash pattern=on 3pt off 2pt]
+    (0,-\axisrim) -- (0,\axisnear);
+  \draw[black!65,line width=.85pt] (0,{-\axisrim-.3}) -- (0,-\axisrim);
+  \draw[black!65,line width=.85pt,->] (0,\axisnear) -- (0,{\axisrim+.6})
+    node[above,text=black!85] {$z$};
+
+  % Minimal labels, with the same serif mathematics as the book.
+  \node[text=mydarkblue,font=\large] at (3.25,2.12) {$\mathrm A$};
+  \node[text=mydarkblue,font=\large] at (3.25,-2.12) {$\mathrm A'$};
+\end{tikzpicture}
+\end{document}

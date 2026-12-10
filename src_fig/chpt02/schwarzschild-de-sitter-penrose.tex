@@ -1,0 +1,162 @@
+% Compile with XeLaTeX; copy the PDF to fig/chpt02/.
+% Original schematic Schwarzschild--de Sitter causal block construction.
+% Palette, grid line hierarchy, singularity and light-cone styles adapted from
+% Izaak Neutelings, https://tikz.net/relativity_penrose_diagram/ .
+% The grid is schematic: it is not an exact global (t,r) chart. In particular,
+% the two horizon surface gravities need not agree.
+\documentclass[border=3pt,tikz]{standalone}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{mathrsfs}
+\usepackage[fontset=fandol,scheme=plain]{ctex}
+\usepackage[outline]{contour}
+\usetikzlibrary{decorations.markings,decorations.pathmorphing,arrows.meta}
+\contourlength{1pt}
+
+\colorlet{myred}{red!80!black}
+\colorlet{myblue}{blue!80!black}
+\colorlet{mygreen}{green!80!black}
+\colorlet{mydarkred}{red!50!black}
+\colorlet{mydarkblue}{blue!50!black}
+\colorlet{mylightblue}{mydarkblue!6}
+\colorlet{mypurple}{blue!40!red!80!black}
+\colorlet{mydarkpurple}{blue!40!red!50!black}
+\colorlet{mylightpurple}{mydarkpurple!80!red!6}
+\colorlet{myorange}{orange!40!yellow!95!black}
+\tikzset{
+  world line/.style={myblue!60,line width=.4pt},
+  world line t/.style={mypurple!60,line width=.4pt},
+  particle/.style={mygreen,line width=.5pt},
+  photon/.style={-{Latex[length=4pt,width=3pt]},myorange,line width=.4pt,
+    decorate,decoration={snake,amplitude=.9pt,segment length=4pt,post length=3.8pt}},
+  horizon/.style={mydarkblue,line width=.8pt},
+  conformal boundary/.style={mydarkpurple,line width=.8pt},
+  singularity/.style={myred,line width=.6pt,decorate,
+    decoration={zigzag,amplitude=2pt,segment length=6.17pt}},
+  cone/.style={mydarkblue,line width=.2pt,top color=blue!60!black!30,
+    bottom color=blue!60!black!50!red!30,shading angle=60,fill opacity=.9},
+  cone back/.style={mydarkblue,line width=.1pt,dash pattern=on 1pt off 1pt},
+  declare function={grid(\x,\c)=asin(\c*sin(90*\x))/90;}
+}
+
+% The same projected light cone as the reference source.
+\def\R{.105}
+\def\e{.08}
+\def\ang{45}
+\pgfmathsetmacro\angb{acos(sqrt(\e)*sin(\ang))}
+\pgfmathsetmacro\a{\R*sin(\ang)*sqrt(1-\e*sin(\ang)^2)/(1-\e*sin(\ang)^2)}
+\pgfmathsetmacro\b{\R*sqrt(\e)*sin(\ang)*cos(\ang)/(1-\e*sin(\ang)^2)}
+\newcommand{\coneback}[1]{
+  \draw[cone back] (#1)++(-45:\R) arc({90-\angb}:{90+\angb}:{\a} and {\b});
+  \draw[cone,shading angle=-60]
+    (#1)++(0,{\R*cos(\ang)/(1-\e*sin(\ang)^2)}) ellipse({\a} and {\b});
+}
+\newcommand{\conefront}[1]{
+  \draw[cone] (#1)--++(45:\R)
+    arc({\angb-90}:{-90-\angb}:{\a} and {\b})
+    --++(-45:2*\R) arc({90-\angb}:{-270+\angb}:{\a} and {\b})--cycle;
+}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.8,line cap=round,line join=round,>=latex]
+  % Two complete static diamonds and half diamonds at the cut edges.
+  \fill[mylightpurple] (0,-1) rectangle (6,1);
+  \begin{scope}
+    \clip (0,-1) rectangle (6,1);
+    \foreach \h in {0,2,4,6}{
+      \fill[mylightblue] (\h,-1)--(\h+1,0)--(\h,1)--(\h-1,0)--cycle;
+      \draw[world line] (\h,-1)--(\h,1);
+      \draw[world line t] (\h-1,0)--(\h+1,0);
+      \foreach \c in {.382683,.707107,.923880}{
+        \draw[world line,samples=61,smooth,variable=\y,domain=-1:1]
+          plot ({\h-grid(\y+1,\c)},\y)
+          plot ({\h+grid(\y+1,\c)},\y);
+        \draw[world line t,samples=61,smooth,variable=\x,domain=-1:1]
+          plot ({\h+\x},{-grid(\x+1,\c)})
+          plot ({\h+\x},{grid(\x+1,\c)});
+      }
+    }
+    % In dynamical regions the radial and Killing directions exchange roles.
+    \foreach \h in {1,3,5}{
+      \draw[world line t] (\h,-1)--(\h,1);
+      \foreach \c in {.382683,.707107,.923880}{
+        \draw[world line,samples=61,smooth,variable=\x,domain=-1:1]
+          plot ({\h+\x},{1-grid(\x+1,\c)})
+          plot ({\h+\x},{-1+grid(\x+1,\c)});
+        \draw[world line t,samples=61,smooth,variable=\y,domain=-1:1]
+          plot ({\h-grid(\y,\c)},\y)
+          plot ({\h+grid(\y,\c)},\y);
+      }
+    }
+  \end{scope}
+
+  % Cosmological horizons at the outer bifurcations; black-hole horizons
+  % at the central bifurcation. All null directions remain at 45 degrees.
+  \foreach \h in {1,3,5}{
+    \draw[horizon] (\h-1,-1)--(\h+1,1);
+    \draw[horizon] (\h-1,1)--(\h+1,-1);
+  }
+  \foreach \h in {1,5}{
+    \draw[conformal boundary] (\h-1,1)--(\h+1,1);
+    \draw[conformal boundary] (\h-1,-1)--(\h+1,-1);
+    \node[mydarkpurple,above=3pt] at (\h,1) {$\mathscr I^+$};
+    \node[mydarkpurple,below=3pt] at (\h,-1) {$\mathscr I^-$};
+  }
+  \draw[singularity] (2,1)--(4,1);
+  \draw[singularity] (2,-1)--(4,-1);
+  \node[myred,above=4pt] at (3,1) {$r=0$};
+  \node[myred,below=4pt] at (3,-1) {$r=0$};
+
+  % Small background masks follow the reference's region labels.
+  \foreach \h in {1,5}{
+    \node[fill=mylightpurple,inner sep=1.5pt,font=\small] at (\h,.65) {膨胀区};
+    \node[fill=mylightpurple,inner sep=1.5pt,font=\small] at (\h,-.65) {收缩区};
+  }
+  \node[fill=mylightpurple,inner sep=1.5pt,font=\small] at (3,.65) {黑洞};
+  \node[fill=mylightpurple,inner sep=1.5pt,font=\small] at (3,-.65) {白洞};
+  \foreach \h in {2,4}{
+    \node[fill=mylightblue,inner sep=2pt] at (\h,0) {静态区};
+  }
+  \path (1,0)--(2,1)
+    node[pos=.63,rotate=45,above=1pt,mydarkblue,font=\small]
+      {\contour{mylightblue}{$r=r_c$}};
+  \path (2,-1)--(3,0)
+    node[pos=.7,rotate=45,below=1pt,mydarkblue,font=\small]
+      {\contour{mylightpurple}{$r=r_b$}};
+  \path (3,0)--(4,1)
+    node[pos=.63,rotate=45,above=1pt,mydarkblue,font=\small]
+      {\contour{mylightblue}{$r=r_b$}};
+  \path (4,1)--(5,0)
+    node[pos=.38,rotate=-45,above=1pt,mydarkblue,font=\small]
+      {\contour{mylightblue}{$r=r_c$}};
+
+  % Two successive events on ONE future timelike test-particle world line.
+  % x(y)=2.42+.26*y+.06*y^2, -.65<=y<=1.  Hence
+  % .182<=dx/dy<=.38<1 throughout, and y strictly increases to the future.
+  % P is in the left static diamond; Q is beyond the future black-hole
+  % horizon x+y=3.  The endpoint lies on the spacelike r=0 singularity.
+  \coordinate (S) at (2.27635,-.65);
+  \coordinate (P) at (2.33635,-.35);
+  \coordinate (Q) at (2.6314,.7);
+  \coordinate (F) at (2.74,1);
+  % Exact cubic Bezier representations of that quadratic, split at P,Q.
+  % Follow the reference compositing order: cone backs, world line,
+  % cone fronts, then the photon emitted from Q.
+  \coneback{P}
+  \coneback{Q}
+  \draw[particle,postaction={decorate},decoration={markings,
+    mark=at position .28 with {\arrow{latex}},
+    mark=at position .60 with {\arrow{latex}},
+    mark=at position .94 with {\arrow{latex}}}]
+    (S)..controls (2.29455,-.55) and (2.31455,-.45)..(P)
+       ..controls (2.41265,0) and (2.511,.35)..(Q)
+       ..controls (2.6658,.8) and (2.702,.9)..(F);
+  \conefront{P}
+  \conefront{Q}
+  % Its null carrier has slope +1 through Q and also ends at r=0.
+  % Start the visible wave at the cone rim, as in the reference drawing.
+  \draw[photon] (Q)++(45:\R)--(2.9314,1);
+  \node at (-.25,0) {$\cdots$};
+  \node at (6.25,0) {$\cdots$};
+\end{tikzpicture}
+\end{document}

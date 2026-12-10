@@ -1,0 +1,152 @@
+% Compile with XeLaTeX; copy the PDF to fig/chpt02/.
+% Original de Sitter geometry, following Izaak Neutelings' Penrose style:
+% https://tikz.net/relativity_penrose_diagram/
+% https://tikz.net/relativity_kruskal_diagram/
+% Palette, world-line styles, event-anchored light cones and layer order
+% follow those sources.
+\documentclass[border=3pt,tikz]{standalone}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[fontset=fandol,scheme=plain]{ctex}
+\usepackage[outline]{contour}
+\usetikzlibrary{decorations.markings,decorations.pathmorphing,arrows.meta}
+\contourlength{1.1pt}
+\tikzset{>=latex}
+\colorlet{myred}{red!80!black}
+\colorlet{myblue}{blue!80!black}
+\colorlet{mygreen}{green!80!black}
+\colorlet{mydarkred}{red!50!black}
+\colorlet{mydarkblue}{blue!50!black}
+\colorlet{mylightblue}{mydarkblue!6}
+\colorlet{mypurple}{blue!40!red!80!black}
+\colorlet{mydarkpurple}{blue!40!red!50!black}
+\colorlet{mylightpurple}{mydarkpurple!80!red!6}
+\colorlet{myorange}{orange!40!yellow!95!black}
+\tikzset{
+  world line/.style={myblue!60,line width=.4pt},
+  world line t/.style={mypurple!60,line width=.4pt},
+  particle/.style={mygreen,line width=.5pt},
+  photon/.style={-{Latex[length=4,width=3]},myorange,line width=.4pt,
+    decorate,decoration={snake,amplitude=.9,segment length=4,post length=3.8}},
+  cone/.style={mydarkblue,line width=.2pt,
+    top color=blue!60!black!30,bottom color=blue!60!black!50!red!30,
+    shading angle=60,fill opacity=.9},
+  cone back/.style={mydarkblue,line width=.1pt,dash pattern=on 1pt off 1pt}
+}
+% Same projected light cones as the reference; null rays are at 45 degrees.
+\def\R{.075}
+\def\e{.08}
+\def\ang{45}
+\pgfmathsetmacro\angb{acos(sqrt(\e)*sin(\ang))}
+\pgfmathsetmacro\ca{\R*sin(\ang)*sqrt(1-\e*sin(\ang)^2)/(1-\e*sin(\ang)^2)}
+\pgfmathsetmacro\cb{\R*sqrt(\e)*sin(\ang)*cos(\ang)/(1-\e*sin(\ang)^2)}
+\newcommand{\coneback}[1]{%
+  \draw[cone back] (#1)++(-45:\R)
+    arc({90-\angb}:{90+\angb}:{\ca} and {\cb});
+  \draw[cone,shading angle=-60]
+    (#1)++(0,{\R*cos(\ang)/(1-\e*sin(\ang)^2)})
+    ellipse({\ca} and {\cb});
+}
+\newcommand{\conefront}[1]{%
+  \draw[cone] (#1)--++(45:\R)
+    arc({\angb-90}:{-90-\angb}:{\ca} and {\cb})
+    --++(-45:2*\R)
+    arc({90-\angb}:{-270+\angb}:{\ca} and {\cb})--cycle;
+}
+
+\begin{document}
+\begin{tikzpicture}[scale=2.65]
+  % x=2 chi/pi, y=2 eta/pi.  Domain: 0<x<2, -1<y<1.
+  % Areal radius: r/L = sin(chi)/cos(eta).
+  % Static Killing-time levels: tanh(t/L)=sin(eta)/cos(chi).
+  \coordinate (O) at (1,0);
+  \coordinate (L-) at (0,-1);
+  \coordinate (L+) at (0,1);
+  \coordinate (R-) at (2,-1);
+  \coordinate (R+) at (2,1);
+  \coordinate (P) at (.20,-.40);
+  \coordinate (Q) at (.84,.44);
+  \coordinate (X0) at (.06,-1);
+  \coordinate (X3) at (1.04,1);
+
+  \fill[mylightblue] (L-)--(O)--(L+)--cycle;
+  \fill[mylightblue] (R-)--(O)--(R+)--cycle;
+  \fill[mylightpurple] (L+)--(O)--(R+)--cycle;
+  \fill[mylightpurple] (L-)--(O)--(R-)--cycle;
+
+  % Constant-r curves in both static patches and the expanding/contracting
+  % patches. These are exact curves, rather than a decorative square grid.
+  \foreach \c in {.3,.6,.85}{
+    \draw[world line,domain=-1:1,samples=81,variable=\y]
+      plot ({asin(\c*cos(90*\y))/90},\y)
+      plot ({2-asin(\c*cos(90*\y))/90},\y);
+  }
+  \foreach \c in {1.2,1.6,2.5}{
+    \draw[world line,domain=0:2,samples=81,variable=\x]
+      plot (\x,{acos(sin(90*\x)/\c)/90})
+      plot (\x,{-acos(sin(90*\x)/\c)/90});
+  }
+  \foreach \c in {-.85,-.55,.55,.85}{
+    \draw[world line t,domain=0:2,samples=81,variable=\x]
+      plot (\x,{asin(\c*cos(90*\x))/90});
+    \pgfmathsetmacro\xmin{acos(abs(\c))/90}
+    \pgfmathsetmacro\sgn{sign(\c)}
+    \draw[world line t,domain=\xmin:2-\xmin,samples=81,variable=\x]
+      (\xmin,\sgn)--
+      plot (\x,{asin(max(-1,min(1,cos(90*\x)/\c)))/90})
+      --({2-\xmin},{-\sgn});
+  }
+  \draw[world line t] (0,0)--(2,0);
+
+  \coneback{P}
+  \coneback{Q}
+  % One future-directed timelike trial observer passes exactly through P,Q.
+  % Each cubic uses equally spaced y controls, so dy/ds is positive and
+  % dx/dy is a quadratic Bernstein polynomial. Its control values are:
+  % X0->P: .05, 0, .65; P->Q: .65, .985714..., .65;
+  % Q->X3: .65, .271428..., .15. Thus |dx/dy|<1 on every segment.
+  % The polar observer gamma below remains the observer defining the patch.
+  \draw[particle,postaction={decorate},decoration={markings,
+    mark=at position .19 with {\arrow{latex}},
+    mark=at position .52 with {\arrow{latex}},
+    mark=at position .86 with {\arrow{latex}}}]
+    (X0) .. controls (.07,-.80) and (.07,-.60) .. (P)
+    .. controls (.382,-.12) and (.658,.16) .. (Q)
+    .. controls (.961333333,.626666667) and (1.012,.813333333) .. (X3);
+  \conefront{P}
+  \conefront{Q}
+  \draw[photon] (Q)++(45:.105)--++(45:.25);
+
+  % The full diagonals are regular null horizons. Only their left halves
+  % bound the static patch of gamma; extensions have a subordinate weight.
+  \draw[mydarkblue!45,line width=.5pt] (O)--(R-) (O)--(R+);
+  \draw[mydarkblue,line width=.8pt] (L-)--(O)--(L+);
+  \fill[mydarkblue] (O) circle(.7pt);
+
+  % Regular polar axes and spacelike conformal infinities; no singularity.
+  \draw[black,line width=.7pt] (L-)--(L+) (R-)--(R+);
+  \draw[mydarkpurple,line width=.8pt] (L+)--(R+) (L-)--(R-);
+  \draw[particle,postaction={decorate},decoration={markings,
+    mark=at position .35 with {\arrow{latex}},
+    mark=at position .8 with {\arrow{latex}}}]
+    (0,-.92)--(0,.92);
+
+  \node[mydarkpurple,above=3pt] at (1,1) {$\mathscr I^+$};
+  \node[mydarkpurple,below=3pt] at (1,-1) {$\mathscr I^-$};
+  \node[mygreen,left=3pt] at (0,.40) {$\gamma$};
+  \node[rotate=90,above=5pt] at (0,-.42) {$\chi=0$};
+  \node[rotate=90,below=5pt] at (2,0) {$\chi=\pi$};
+  \node[mydarkblue,rotate=45,above=1.5pt] at (.48,-.52)
+    {\contour{mylightblue}{$\mathcal H^-$}};
+  \node[mydarkblue,rotate=-45,above=1.5pt] at (.48,.52)
+    {\contour{mylightblue}{$\mathcal H^+$}};
+  \node[font=\small,fill=mylightblue,inner sep=1.5pt] at (.215,0) {静态区};
+  \node[font=\small,fill=mylightblue,inner sep=1.5pt] at (1.66,0) {静态区};
+  \node[font=\small,fill=mylightpurple,inner sep=1.5pt] at (.68,.85) {膨胀区};
+  \node[font=\small,fill=mylightpurple,inner sep=1.5pt] at (1,-.83) {收缩区};
+  \draw[->,line width=.6pt] (2.34,.30)--(2.34,.66)
+    node[above=2pt,font=\small] {未来};
+\end{tikzpicture}
+\end{document}
