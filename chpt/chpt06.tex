@@ -1333,7 +1333,7 @@ $R_T=1-2\xi/5+9\xi^2/35+O(\xi^3)$。
 数密度的径向权重只有 $p^2\d p$，因而角积分变成
 $\int_0^1\d\mu_p/(1+\xi\mu_p^2)^{3/2}$。
 其原函数为 $\mu_p/\sqrt{1+\xi\mu_p^2}$，所以
-$n=n_{\rm iso}(\Lambda)/\sqrt{1+\xi}$。同一个结果也可由线性换元 $q_z=\sqrt{1+\xi}\,p_z$ 的体积 Jacobian 直接得到。
+$n=n_{\rm iso}(\Lambda)/\sqrt{1+\xi}$。同一个结果也可由线性换元 $q_z=\sqrt{1+\xi}\,p_z$ 的体积 Jacobi 行列式直接得到。
 
 接下来要区分动量尺度 $\Lambda$ 与匹配温度 $T$。以下将 $F$ 取为零化学势的平衡函数，并不要求粒子数单独守恒；此时无质量积分有 $\varepsilon_{\rm iso}(\Lambda)\propto\Lambda^4$。沿用 Landau 能量匹配，要求 $\varepsilon_{\rm eq}(T)=\varepsilon$，故 $T=\Lambda R^{1/4}$。$T$ 是具有相同能量密度的参考平衡态的温度，并不表示真实分布已恢复平衡。在\emph{固定匹配能量}下，应力应写成 $P_L=\varepsilon R_L/(3R)$、$P_T=\varepsilon R_T/(3R)$；分别展开这两个比值，才得到
 $P_L=\varepsilon[1-8\xi/15+O(\xi^2)]/3$、
@@ -1641,7 +1641,7 @@ $G_R(\omega)=\int\rho(\omega')\d\omega'/[2\pi(\omega-\omega'+i0)]$。
 
 取服从 Gauss 分布的白噪声，权重为 $\mathcal P[\xi]\propto\exp[-\int\bm\xi^2\d^4x/(4T\sigma_Q)]$。协方差 $2T\sigma_Q$ 决定了分母，这与普通 Gauss 变量的权重 $e^{-x^2/(2\langle x^2\rangle)}$ 相同，只是每个时空小格点都有一组变量。含源的连续性要求 $\mathcal E:=\p_t\delta n-D\bm\nabla^2\delta n+\sigma_Q\bm\nabla^2\delta\mu_{\rm ext}+\bm\nabla\cdot\bm\xi=0$。在对所有密度历史积分时，应逐点插入 delta 函数，只保留满足方程的历史；这些 delta 函数的乘积简记为 $\delta[\mathcal E]$。
 
-白噪声在一个时间步内的累积量，其方差正比于步长，典型大小因而按步长的平方根变化，不能把所得轨道当作普通光滑曲线。时间积分须先规定离散规则。当前噪声的系数不依赖正在涨落的密度，称为\textbf{加性噪声}。取每步的确定性项在步初密度上计算，使步末密度由步初密度与该步噪声决定，这称为\textbf{It\^o 离散}。由方程约束改用密度历史积分时，须乘 Jacobian $\det(\delta\mathcal E/\delta n)$；在这种离散下，约束对各步末密度的导数构成三角矩阵，对角元为常数，所以目前的 Jacobian 可吸入归一化。
+白噪声在一个时间步内的累积量，其方差正比于步长，典型大小因而按步长的平方根变化，不能把所得轨道当作普通光滑曲线。时间积分须先规定离散规则。当前噪声的系数不依赖正在涨落的密度，称为\textbf{加性噪声}。取每步的确定性项在步初密度上计算，使步末密度由步初密度与该步噪声决定，这称为\textbf{It\^o 离散}。由方程约束改用密度历史积分时，须乘 Jacobi 行列式$\det(\delta\mathcal E/\delta n)$；在这种离散下，约束对各步末密度的导数构成三角矩阵，对角元为常数，所以目前的 Jacobi 行列式可吸入归一化。
 
 普通 delta 函数可写成 $\delta(z)=\int\d a\,e^{iaz}/(2\pi)$；逐点使用同一恒等式，便有 $\delta[\mathcal E]\propto\int\mathcal D\widehat n\,e^{i\int\widehat n\mathcal E}$。辅助变量 $\widehat n$ 称为\textbf{响应场}：对外源求导会从指数中带下它或它的导数，因此它与密度的混合关联给出响应。帽号在这里并非量子算符。把 $\widehat n\bm\nabla\cdot\bm\xi$ 分部积分为 $-\bm\nabla\widehat n\cdot\bm\xi$，噪声积分就成了可逐点完成的 Gauss 积分：
 \[
@@ -1706,7 +1706,7 @@ MSR 从经典随机方程出发；若要保留量子统计，适合的起点是�
 
 一个单模计算可以把抽象约束落实。令时间反演下不变的变量 $x$ 的自由能为 $\mathcal F(x)$，无噪声运动沿自由能下降：$\dot x=-M\mathcal F'(x)$，其中 $M>0$ 衡量给定自由能梯度引起多快的变化。加入噪声后为 $\dot x+M\mathcal F'(x)=\xi$。暂将噪声系数 $D_{\rm n}$ 当成独立常数，$\langle\xi(t)\xi(t')\rangle=2D_{\rm n}\delta(t-t')$，MSR 作用量为 $I=\int[a(\dot x+M\mathcal F')+iD_{\rm n}a^2]\d t$；这里 $D_{\rm n}$ 与前面的扩散常数 $D$ 不同。
 
-这次允许 $\mathcal F$ 非线性，必须明确积分规则。为在时间反演中使用通常的链式法则，本例在相邻两个时刻的平均位置计算确定性项，称为中点规则或\textbf{Stratonovich 离散}。加性噪声下它与 It\^o 描述同一随机过程，但场积分的 Jacobian 与取样规则必须配套。离散约束写为 $x_{j+1}-x_j+M\Delta t\,\mathcal F'((x_{j+1}+x_j)/2)-\Delta W_j=0$；它对 $x_{j+1}$ 的导数为 $1+(M\Delta t/2)\mathcal F''$。各步相乘，在连续极限给 $J[x]\propto\exp[(M/2)\int\mathcal F''(x)\d t]$，故完整路径权重是 $J[x]e^{iI}$。这个 Jacobian 在路径反转下不变，下面只需检查 $I$ 的变化；中点规则则保证 $\int\mathcal F'\dot x\,\d t=\mathcal F(x_f)-\mathcal F(x_i)$。
+这次允许 $\mathcal F$ 非线性，必须明确积分规则。为在时间反演中使用通常的链式法则，本例在相邻两个时刻的平均位置计算确定性项，称为中点规则或\textbf{Stratonovich 离散}。加性噪声下它与 It\^o 描述同一随机过程，但场积分的 Jacobi 行列式与取样规则必须配套。离散约束写为 $x_{j+1}-x_j+M\Delta t\,\mathcal F'((x_{j+1}+x_j)/2)-\Delta W_j=0$；它对 $x_{j+1}$ 的导数为 $1+(M\Delta t/2)\mathcal F''$。各步相乘，在连续极限给 $J[x]\propto\exp[(M/2)\int\mathcal F''(x)\d t]$，故完整路径权重是 $J[x]e^{iI}$。这个 Jacobi 行列式在路径反转下不变，下面只需检查 $I$ 的变化；中点规则则保证 $\int\mathcal F'\dot x\,\d t=\mathcal F(x_f)-\mathcal F(x_i)$。
 
 对时间反演后的历史取 $x'(t)=x(-t)$、$a'(t)=-a(-t)+i\mathcal F'(x(-t))/T$。换回积分变量后，$\dot x$ 改变符号，而三项分别变成
 \[
