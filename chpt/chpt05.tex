@@ -1,6 +1,19 @@
 \chapter{宇宙学}\label{chpt:cosmology}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[height=.47\linewidth]{fig/chpt05/webb-first-deep-field.jpg}\hfill
+\includegraphics[height=.47\linewidth]{fig/chpt05/jades-deep-field.jpg}
+\captionsetup{font=small,hypcap=false}
+\captionof{figure}[Webb 首张深场与 JADES 深场]{2022 年，NASA 公布了 Webb 空间望远镜首张全彩深空照片，如左图星系团 SMACS~0723。右图来自 2024 年 JADES 河外星系深巡天，这是用长时间曝光搜寻暗弱星系的观测计划，提供了迄今最深的星系近红外图像之一。它们展示了一些星系在 130 多亿年前的样貌。图中颜色区分不同红外波段。}\label{fig:cosmo-webb-deep-fields}
+\par\smallskip
+{\scriptsize\raggedright
+左：\href{https://esawebb.org/images/webb-first-deep-field/}{NASA, ESA, CSA, and STScI}。右：\href{https://esawebb.org/images/jades5/}{NASA, ESA, CSA, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), JADES Collaboration}。\par}
+\end{minipage}
+\end{center}
 
-现在将引力理论用于整个宇宙。星系虽聚散不均，观测却支持在足够大的尺度上用均匀、各向同性的物质分布近似。若把这种分布无限延伸，Newton 理论首先遇到一个困难：求某点引力须对全空间积分，而不同的有限区域趋于全空间时，所得极限可能不同。这称为\textbf{Neumann--Zeeliger 疑难}。广义相对论改由物质分布求时空几何，可以直接研究这样的平均宇宙，再以扰动描述星系等结构。
+现在将我们对时空流形的野心施以整个宇宙上。
+星系虽聚散不均，观测却支持在足够大的尺度上用均匀、各向同性的物质分布近似。若把这种分布无限延伸，Newton 理论首先遇到一个困难：求某点引力须对全空间积分，而不同的有限区域趋于全空间时，所得极限可能不同。这称为\textbf{Neumann-Zeeliger 疑难}。宇宙学的早期发展无疑是 Einstein 带头，广义相对论改由物质分布求时空几何，可以直接研究这样的平均宇宙，再以扰动描述星系等结构。
 
 \section{运动学}\label{sec:cosmo-kinematics}
 
@@ -341,7 +354,23 @@ Ia 型超新星不是等光度的爆炸。测得峰值视星等 $m_B$、光变�
 
 数值积分得到今日年龄 $t_0\simeq13.791\,{\rm Gyr}$，今日共动粒子视界约 $14.145\,{\rm Gpc}$。在 $z=1$，发射时刻约为 $5.841\,{\rm Gyr}$，回看时间为 $7.950\,{\rm Gyr}$，$D_{\rm C}\simeq3.401\,{\rm Gpc}$、$d_A\simeq1.700\,{\rm Gpc}$、$d_L\simeq6.802\,{\rm Gpc}$。将回看时间乘 $c$ 约得 $2.44\,{\rm Gpc}$，与上述三种距离都不同，因为它未将各段光程统一到同一尺度因子。
 在 $z=3$，$t\simeq2.138\,{\rm Gyr}$、$D_{\rm C}\simeq6.505\,{\rm Gpc}$，而 $d_A\simeq1.626\,{\rm Gpc}$ 已小于 $z=1$ 的值。等密度红移由 $1+z_{\rm eq}=\Omega_{\rm m0}/\Omega_{\rm r0}$ 得 $z_{\rm eq}\simeq3423$，年龄约 $5.04\times10^4$ 年、$\ell_{\eta,\rm eq}\simeq112.2\,{\rm Mpc}$。以 $z_*=1090$ 作为指定的最后散射红移，即背景光子大多完成最后一次散射时的红移，得 $t_*\simeq3.712\times10^5$ 年、$\ell_{\eta,*}\simeq280.2\,{\rm Mpc}$、$D_{\rm C}(z_*)\simeq13.864\,{\rm Gpc}$。这里的 $z_*$ 是算例输入，电子与原子核结合的速率及光子散射率才决定它的预言值，见 \S\ref{sec:cosmo-recombination}。
+图~\ref{fig:cosmo-distances} 将同一背景下的三种距离画在一起。角直径距离的极大值约在 $z=1.59$；故前述 $z=3$ 的标准尺虽比 $z=1$ 的更远，张角却略大。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.92\linewidth]{fig/chpt05/distances.pdf}
+\caption[同一背景下的三种距离]{本节背景算例的径向共动距离 $D_{\rm C}$、光度距离 $d_L$ 与角直径距离 $d_A$，由式~\eqref{eq:cosmo-background-integrals} 数值积分。右图单独展开 $d_A$，可见它先增后减；三种距离只在低红移极限相等。}\label{fig:cosmo-distances}
+\end{figure}
+
 \section{星系计数与星系际物质}\label{sec:cosmo-surveys}
+
+深场观测在一小片天空上积累长时间曝光，以探测暗弱星系。图~\ref{fig:cosmo-hudf} 所见的星系分处不同距离，也处于不同演化年代；把天球上的计数换成空间密度，须先给每个源确定红移，并计入漏掉暗源的概率。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.64\linewidth]{fig/chpt05/hubble-ultra-deep-field.jpg}
+\caption[Hubble 超深场]{Hubble 超深场，2004 年公布，视场约为 $3.1'\times3.1'$。这片天空中可见近万个星系；图像合并可见光与近红外曝光，红色也承载近红外信号。明暗、颜色和张角共同受距离及星系自身性质影响。图像：\href{https://esahubble.org/images/heic0406a/}{NASA, ESA, and S. Beckwith (STScI) and the HUDF Team}。}\label{fig:cosmo-hudf}
+\end{figure}
 
 给定立体角 $\d\Omega$ 和红移宽度 $\d z$，它们选出多少共动体积？壳层的横向面积为 $D_{\rm M}^2\d\Omega$，径向厚度为 $c\,\d z/H(z)$。若 $\phi(L,z)$ 是单位共动体积、单位光度的源数，$p_{\rm sel}(L,z)$ 是落入样本的概率，计数的期望为
 \begin{equation}\label{eq:cosmo-sourcecounts}
@@ -783,11 +812,11 @@ Liouville 流保持质量壳测度。对动量作分部积分并使无穷动量�
 \]
 非相对论远离共振时，若 $\sigma v_{\rm rel}=a_s+b_s v_{\rm rel}^2+\cdots$，则两独立粒子的速度方差相加给 $\langle v_{\rm rel}^2\rangle=6T/m_\chi$，恢复上述幂展开的前两项。
 
-用完整的式~\eqref{eq:cosmo-y-freeze} 可检验匹配近似。固定上例中的自由度和常数截面，以 $x=5$ 的平衡丰度为初值积分，结果列于表~\ref{tab:cosmo-freeze-example}。冻结以后丰度仍缓慢减少，直到 $x$ 远大于 $x_{\rm f}$。在某个大 $x_1$ 停止数值积分，可用 $Y_\infty^{-1}=Y(x_1)^{-1}+\lambda/x_1$ 接上解析尾部，因此不必把积分上限任意推远。本例得到 $Y_\infty\simeq3.72\times10^{-12}$ 和 $\Omega_\chi h^2\simeq0.102$。这些数是所设常自由度模型的计算结果。
+用完整的式~\eqref{eq:cosmo-y-freeze} 可检验匹配近似。固定上例中的自由度与热平均湮灭率系数，以 $x=5$ 的平衡丰度为初值积分，结果列于表~\ref{tab:cosmo-freeze-example}。冻结以后丰度仍缓慢减少，直到 $x$ 远大于 $x_{\rm f}$。在某个大 $x_1$ 停止数值积分，可用 $Y_\infty^{-1}=Y(x_1)^{-1}+\lambda/x_1$ 接上解析尾部，因此不必把积分上限任意推远。本例得到 $Y_\infty\simeq3.72\times10^{-12}$ 和 $\Omega_\chi h^2\simeq0.102$。这些数是所设常自由度模型的计算结果。
 
 \begin{table}[htbp]
 \centering\small
-\caption{常数湮灭截面的冻结算例。取 $m_\chi=100\,{\rm GeV}$、$g_\chi=2$、$g_*=g_{*s}=85$，$\sigma_0=2\times10^{-9}\,{\rm GeV}^{-2}$。}\label{tab:cosmo-freeze-example}
+\caption{热平均湮灭率系数恒定的冻结算例。取 $m_\chi=100\,{\rm GeV}$、$g_\chi=2$、$g_*=g_{*s}=85$，$\sigma_0=2\times10^{-9}\,{\rm GeV}^{-2}$。}\label{tab:cosmo-freeze-example}
 \begin{tabular}{@{}rrr@{}}\toprule
 $x=m_\chi/T$ & $Y_{\rm eq}$ & 实际 $Y$ \\ \midrule
 $10$ & $5.85\times10^{-6}$ & $5.85\times10^{-6}$ \\
@@ -799,6 +828,14 @@ $50$ & $2.41\times10^{-22}$ & $6.68\times10^{-12}$ \\
 $100$ & $1.29\times10^{-43}$ & $4.78\times10^{-12}$ \\ \bottomrule
 \end{tabular}
 \end{table}
+
+图~\ref{fig:cosmo-freezeout-evolution} 显示从跟随平衡到留下热遗迹的连续过程；冻结并非在某个温度突然停止全部反应。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.92\linewidth]{fig/chpt05/thermal-freezeout.pdf}
+\caption[热遗迹的冻结过程]{本章热平均湮灭率系数 $\langle\sigma v_{\rm rel}\rangle$ 恒定的热遗迹冻结算例。实线由式~\eqref{eq:cosmo-y-freeze} 数值积分，虚线为平衡丰度，参数见表~\ref{tab:cosmo-freeze-example}。离开平衡后湮灭仍继续，最终趋向水平点线。计算取辐射主导及恒定的有效自由度。}\label{fig:cosmo-freezeout-evolution}
+\end{figure}
 
 这一计算可用 $u=\ln Y$ 作未知量，从而自动保持丰度正定，方程化为 $\d u/\d x=-\lambda x^{-2}[\e^u-Y_{\rm eq}^2\e^{-u}]$。平衡时期两个大项相消，偏离平衡的短弛豫时标与丰度随膨胀变化的长时标并存，这种微分方程称为刚性方程。若只用显式大步长推进，数值丰度可能先振荡再变负。改变变量不能代替对刚性的处理。另一个检查是把 $Y-Y_{\rm eq}$ 与前面的准静态公式比较，高温下相对偏离必须随反应率增大而减小。可利用冻结后 $1/Y$ 对 $1/x$ 近似线性，独立核对积分尾部的符号。
 
@@ -1185,6 +1222,14 @@ $50$ & 极小 & $2.36\times10^{-4}$ & $139$ & $50.5$ \\ \bottomrule
 \end{equation}
 $\,p_{\rm last}(z)\d z$ 是最后散射发生在该红移段的概率。若初始光学深度无限大，积分为一。在共形时 $\eta$ 上，定义正的微分散射率 $\dot\kappa=a n_e\sigma_{\rm T}$，则 $\tau(\eta)=\int_\eta^{\eta_0}\dot\kappa\,\d\eta'$，将每单位共形时的最后散射概率密度称为\textbf{可见度}，有 $g(\eta)=\dot\kappa\e^{-\tau}$。这里点只在 $\dot\kappa$ 这个惯用符号中表示每共形时的率，其他章节的宇宙时导数仍按原约定。
 
+图~\ref{fig:cosmo-recombination-evolution} 将同一复合解的 $x_e$ 与 $p_{\rm last}$ 对照，可见电子份额持续下降，而最后散射概率集中在其中的一段红移范围。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.92\linewidth]{fig/chpt05/thermal-recombination.pdf}
+\caption[原子复合与最后散射]{本章三能级复合算例，参数见表~\ref{tab:cosmo-recomb-example}。(a) 联立复合与物质温度方程所得的自由电子份额，与 Saha 平衡比较；反应来不及完成，留下残余自由电子。(b) 由同一解算得的每单位红移最后散射概率，峰在 $z\simeq1079$。横轴向右为降温，计算未计晚期再电离和多能级修正。}\label{fig:cosmo-recombination-evolution}
+\end{figure}
+
 峰的位置同时受电离下降和之前散射的遮蔽控制。在共形时变量中，$g'=\e^{-\tau}(\dot\kappa'+\dot\kappa^2)$，故峰满足 $\dot\kappa'/\dot\kappa=-\dot\kappa$。仅取 $\tau=1$ 能估量位置，但不等价于这个极值条件，更不能把它误换成 $n_e\sigma_{\rm T}=H$。$\tau=1$ 是从该时刻到今天的累计条件，后一式是一个瞬时比较。改变红移、温度或共形时作为横轴，概率密度的峰也会有 Jacobi 因子所引起的小位移，比较不同论文给的最后散射时刻时须辨明定义。
 标准热史的氢复合使主要可见度集中在 $z$ 约 $1100$，且有有限厚度。定义加权均值 $\bar z=\int z\,p_{\rm last}(z)\d z$ 与方差 $\sigma_z^2=\int(z-\bar z)^2p_{\rm last}(z)\d z$ 可量化厚度，但在有晚期再电离后要分开主要峰与低红移尾。用一张无限薄的面代替全部分布，在足够大的尺度上方便，在沿视线变化显著的小尺度上却会抹去真实的平均效应。再电离还会使未重散射的早期光子振幅乘 $\e^{-\tau_{\rm reio}}$，这项衰减可以直接从存活概率读出。
 
@@ -1409,6 +1454,14 @@ $\mathcal J_\mu,\mathcal J_y$ 表示在该红移释放的能量留下相应形�
 \subsection{暴涨背景与再加热}\label{sec:cosmo-infl-clock}\label{sec:cosmo-inf-matching}\label{sec:cosmo-inf-reheat}
 
 减速膨胀时，共动 Hubble 半径 $(aH)^{-1}=1/\dot a$ 随时间增大。若曾有一段 $\dot a>0$、$\ddot a>0$ 的早期膨胀，则共动 Hubble 半径反而缩小，今天相距遥远的两点可以来自同一小块已热化的物质。这一设想称为\textbf{暴涨}(inflation)。加速的条件为 $\rho+3p<0$，关键在于压强。共动 Hubble 半径缩小，使一个固定共动区域的固有尺度能够先小于 $H^{-1}$，后来又大于它；是否曾有充分时间建立热平衡，仍须检查粒子视界和相互作用率。
+
+图~\ref{fig:cosmo-inflation-hubble} 将共动 Hubble 半径与累计光程所定的粒子视界分开画出；固定模式离开前者，并不表示它刚与一切因果联系隔绝。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.92\linewidth]{fig/chpt05/inflation-hubble.pdf}
+\caption[暴涨前后的共动尺度]{共动 Hubble 半径与固定模的交越。以暴涨结束时的 $L_e=(a_eH_e)^{-1}$ 归一，依次拼接近 de Sitter、辐射和尘埃阶段，阶段长短与瞬时转折为示意。$q$ 为共动波数，水平线 $1/q$ 是共动波长除以 $2\pi$。灰虚线为共动粒子视界，满足 $\d\chi_{\rm p}/\d\ln a=(aH)^{-1}$；本例在暴涨开始时取 $\chi_{\rm p}(a_i)=(a_iH_i)^{-1}$，两模离开 Hubble 半径时仍在粒子视界内。}\label{fig:cosmo-inflation-hubble}
+\end{figure}
 
 Guth（1981）用一次大统一相变说明这种压强如何产生。以 $\mathrm{SU}(5)$ 型大统一模型为例，它把强作用的 $\mathrm{SU}(3)$ 与电弱作用的 $\mathrm{SU}(2)\times\mathrm U(1)$ 嵌入同一个作用于五分量复向量的特殊酉群。用一个分量 $\phi$ 代表选定真空方向的 Higgs 场，$V(\phi,T)$ 是计入热粒子影响后、随均匀场值变化的自由能密度，即有限温度有效势。高温时只有 $\phi=0$ 处能量最低，强、电弱作用尚未分开。降至临界温度 $T_{\rm c}$ 时，$\phi=0,\phi_{\rm T}$ 两个极小值等深。再降温，$\phi_{\rm T}$ 成了能量较低的\textbf{真真空}，$\phi=0$ 仍是局部极小的\textbf{假真空}。两者间有势垒，处于 $\phi=0$ 的区域能在低于 $T_{\rm c}$ 后继续膨胀、冷却而暂不转相，称为\textbf{过冷}。
 在这个示例中 $k_{\rm B}T_{\rm c}\sim10^{14}\,{\rm GeV}$，即 $T_{\rm c}\sim10^{27}\,{\rm K}$。假真空能的量级由临界能量的四次方给出（取 $\hbar=c=1$），对应质量密度约 $10^{76}\,{\rm kg\,m^{-3}}$。辐射随膨胀稀释后，近于常数的 $\rho_{\rm F}$ 占优。由能量守恒，$p_{\rm F}=-\rho_{\rm F}$，曲率项可忽略时，沿用 $G=1$ 的几何单位有 $H_{\rm F}^2\simeq8\pi\rho_{\rm F}/3$。这正给出式 \eqref{eq:dS-flat-slicing} 的膨胀律。取 $H_{\rm F}\sim10^{34}\,{\rm s}^{-1}$，从 $t_{\rm i}\sim10^{-34}\,{\rm s}$ 持续至 $t_{\rm f}\sim10^{-32}\,{\rm s}$，便有 $N\equiv\ln(a_{\rm f}/a_{\rm i})\simeq H_{\rm F}(t_{\rm f}-t_{\rm i})\sim100$，长度增大 $Z=\e^N\sim10^{43}$ 倍。这些数取决于所选势。
@@ -2645,6 +2698,14 @@ $F$ 的慢项来自 $-R_{\rm b}\Psi$，描述平衡位置的偏移，故不应�
 \]
 若保留观者附近带偏振的切应力或在非零能见度的时刻截断，应一并保留分部积分的端点。这个写法的好处是先对每个 $q$ 演化少数低阶源，再把同一源投到许多 $\ell$。不必从退耦起一直跟踪所有高阶温度矩。$\kappa$ 很大时改用紧耦合展开可避免时间步长小于一个极短的散射时标，到可见度峰前再接回完整方程。\footnote{沿视线积分的数值构造见 Seljak、Zaldarriaga，\href{https://doi.org/10.1086/177793}{ApJ 469, 437 (1996)}。}
 
+图~\ref{fig:cosmo-planck-map} 给出全天温度起伏；要将斑纹与理论比较，还须把它们分成不同角尺度的贡献。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.92\linewidth]{fig/chpt05/cmb-planck-map.jpg}
+\caption[Planck 全天温度起伏]{Planck 2018 年发布的全天微波背景温度各向异性图。暖色与冷色分别表示相对于平均温度偏热与偏冷的方向；椭圆只是把整个天球展开到平面的画法，斑纹的角尺度及相关性可用角功率谱描述。原图：\href{https://www.esa.int/media/planck-s-view-of-the-cosmic-microwave-background-en-213137}{\copyright\ ESA/Planck Collaboration}。}\label{fig:cosmo-planck-map}
+\end{figure}
+
 一张温度图可按普通球谐 $Y_{\ell m}$ 分解：$\ell$ 规定角尺度，同一 $\ell$ 下的 $m=-\ell,\ldots,\ell$ 规定不同方向组合。令 $a_{\ell m}^T=\int Y_{\ell m}^*(\bm n)\Theta(\bm n)\d\Omega$，它就是这张图在该图形上的振幅。平面波展开与球谐加法定理给出
 \[
  a_{\ell m}^T=4\pi(-\i)^\ell
@@ -2768,6 +2829,14 @@ $E$ 称电型偏振，$B$ 称磁型偏振，名称指它们在空间反演下的
 这样温度和电型交叉谱便可直接用式 \eqref{eq:cl-Cls} 求出，不须分别为每个 $\bm q$ 旋转整张偏振图。
 
 紧耦合中 $\Pi=(5/2)\Theta_2\simeq(4q/3\kappa)\Theta_1$，而 $\Theta_1$ 与重子速度成正比。偏振故以声波的\emph{速度相}为主，密度达到极值处速度小，$EE$ 峰与温度的主要压缩峰交错。更具体地，在势近定常的算例中有效温度含 $A\cos(qr_s)-R_{\rm b}\Psi$，四极源则含 $A(q/\kappa)c_s\sin(qr_s)$。$TE$ 的交叉项因而含 $\sin(2qr_s)$，在不同峰间变号。重子负载的零点偏移、速度温度投影及势驱动让这个图像有修正，但相位信息仍能检验原初扰动是否具有共同的相干起点。
+
+这些相位关系可在图~\ref{fig:cosmo-planck-spectra} 的实测峰列与交叉谱中辨认。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\linewidth]{fig/chpt05/cmb-planck-spectra.pdf}
+\caption[Planck 温度和偏振角功率谱]{Planck 2018 的 $TT,TE,EE$ 角功率谱。点及误差棒为官方 $\ell\ge30$ 的分箱数据，实线为含透镜约束的标准 $\Lambda$CDM 联合最佳拟合。纵轴为 $T_0^2\mathcal D_\ell^{XY}$，即将正文的无量纲角谱换成温度平方，单位为 $\mu{\rm K}^2$。可见温度与偏振的峰交错，$TE$ 交替变号。数据：\href{https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/}{Planck Collaboration / NASA/IPAC IRSA}，据公开数据重绘。}\label{fig:cosmo-planck-spectra}
+\end{figure}
 散射能生成偏振，却也抹平产生它所需的四极。若永远精确紧耦合，$\kappa\to\infty$ 导致 $\Pi\to0$。若完全不散射，$g=0$ 也不能生成新偏振。实际偏振主要生于平均自由程开始变长而仍有显著散射概率的短时段。因此把退耦简单取为零厚度、并把四极也置零，会预言错误的零偏振。要用瞬时近似，必须先由有限厚度算出已形成的四极源及其积分强度。
 
 复合后，光子自由传播把原先的单极、偶极逐渐变为四极。到再电离时残留电子可再散射这个四极，生成尺度很大的新 $E$ 模。设再电离层薄、光深小，源幅线性于 $\tau_{\rm re}$，其 $EE$ 功率约正比于 $A_s\tau_{\rm re}^2$，而 $TE$ 在相同近似中线性于 $\tau_{\rm re}$。峰位粗略由再电离前光子已自由飞行的距离除以再电离层到今天的距离决定，主要落在很小的 $\ell$。因此测量 $\tau_{\rm re}$ 须依赖大角偏振，不能仅凭高 $\ell$ 温度和偏振的整体幅度。
@@ -3146,6 +3215,14 @@ $\Psi$ 是相对于均匀背景的势，$\nabla$ 对共动坐标求导。这里�
 \]
 这是以速度场测增长率时的基本式。若暗能量均匀、$w$ 恒定且背景平直，则 $\d\ln H/\d\ln a=-3[1+w(1-\Omega_m)]/2$、$\d\Omega_m/\d\ln a=3w\Omega_m(1-\Omega_m)$。在 $\Omega_m=1-\epsilon$ 附近试 $f=\Omega_m^\gamma=1-\gamma\epsilon+\cdots$，零阶两边均为 $3/2$，一次阶给 $3w\gamma-5\gamma/2-3w/2=-3/2$，即 $\gamma=3(1-w)/(5-6w)$。对 $w=-1$ 是 $6/11$。该式是物质期附近的近似，不适用于尺度依赖的自由流或任意修改引力。给定 $f(a)$ 后可用 $D(a)/D(a_i)=\exp\int_{a_i}^a f\,\d\ln a$ 重建增长。
 
+图~\ref{fig:cosmo-structure-growth} 对照了纯尘埃与尘埃加 $\Lambda$ 的增长；增长率趋零时，密度起伏趋于定值。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.92\linewidth]{fig/chpt05/structure-growth.pdf}
+\caption[真空能对结构增长的影响]{平直尘埃加 $\Lambda$ 背景中的线性增长。取 $\Omega_{\rm m0}=0.315$、$\Omega_{\Lambda0}=0.685$，按物质期 $D_+/a\to1$ 归一，用式~\eqref{eq:cosmo-growth-integral} 计算。上图灰虚线为纯尘埃解，下图橙点线为 $f\simeq\Omega_{\rm m}^{6/11}$。真空能主导后 $D_+$ 趋常，$f$ 趋零；阴影区为同一常 $\Lambda$ 模型向未来的外推。}\label{fig:cosmo-structure-growth}
+\end{figure}
+
 还可将背景与增长互相约束。例如在同一个早期归一的平直 $\Lambda$ 模型中，固定 $H_0$ 而增加 $\Omega_{\Lambda0}$ 会同时改变距离积分和 $D_+(1)$。因此把某个低红移幅度单独读成原初幅度，会漏去增长史。所谓较低的今日 $\sigma_8$ 既可能来自原初谱较低，也可能来自晚期增长较慢。微波背景、红移空间速度和弱透镜分别涉及这条因果链上的不同部分。
 
 瞬时 Jeans 判据的演化意义可再用一个完整解检验。取物质主导背景，令 $a/a_i=(t/t_i)^{2/3}$、声速 $c_s/c_{s,i}=a_i/a$，这是已热退耦的绝热单原子气体的标度。若暂把全部引力源看成同一气体，则式 \eqref{eq:cosmo-linear-growth} 化成
@@ -3438,6 +3515,14 @@ X 射线面亮度是 $\int n_en_i\Lambda_{\rm cool}(T,Z)\,\d\ell$ 的投影，�
 $\Sigma$ 为固有投影质量密度。第二式是对同一薄面上每一个局域质量元的偏折作线性叠加，隐含了在未偏折路径上积分的近似。$D_{ls}$ 是从透镜处看源的角直径距离，一般不能写为 $D_s-D_l$。在 FLRW 背景上 $D_{ls}=a_s S_k(\chi_s-\chi_l)$。
 
 点质量有 $\hat\alpha=4GM/(c^2\xi)$，定义 $\theta_E^2=4GMD_{ls}/(c^2D_lD_s)$。源、透镜与像共线，带符号的标量式是 $\beta=\theta-\theta_E^2/\theta$。两根为 $\theta_\pm=(\beta\pm\sqrt{\beta^2+4\theta_E^2})/2$，在 $\beta=0$ 时形成 Einstein 环。$\theta_E$ 因而称 Einstein 角半径。这里把质量决定的角尺度与几何距离的组合分开，单独测到 $\theta_E$ 只约束两者的乘积。由镜像变形或延迟同时取多个观测，才有机会再分开部分参数。
+图~\ref{fig:cosmo-einstein-ring} 给出近乎对准时的真实成像。实际透镜是扩展星系，环的细节须用其投影质量分布计算。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.56\linewidth]{fig/chpt05/euclid-einstein-ring.jpg}
+\caption[Euclid 所见的 Einstein 环]{Euclid 空间望远镜所见 NGC~6505 中心附近的 Einstein 环，2025 年公布。中央亮斑属于前景星系，环则是更远星系的光受偏折后形成的像；它并非围绕前景星系的一圈发光物质。图像：\href{https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505}{ESA/Euclid/Euclid Consortium/NASA}；处理：J.-C. Cuillandre, G. Anselmi, T. Li。}\label{fig:cosmo-einstein-ring}
+\end{figure}
+
 把角偏折写成梯度 $\bm\alpha=\bm\nabla_\theta\psi$。对式 \eqref{eq:cosmo-lenseq} 的二维对数核取 Laplace 算子，$\nabla_\theta^2\ln|\bm\theta-\bm\theta'|=2\pi\delta_{\rm D}^{(2)}(\bm\theta-\bm\theta')$，得到
 \[
  \psi(\bm\theta)=\frac1\pi\int \d^2\theta'\,\kappa(\bm\theta')
@@ -3525,6 +3610,14 @@ $\kappa$ 称为会聚，给出各方向相同的角尺度压缩，继而决定�
 
 普通视线没有明显多像，微小剪切却累积在许多背景星系的形状中。以像的两主轴长度 $a,b$ 和长轴方位 $\varphi$ 定义复椭率 $\epsilon=(a-b)e^{2i\varphi}/(a+b)$，源本身的对应量记为 $\epsilon_s$。在正宇称、局域 Jacobi 矩阵为常量的区域，像的椭率满足 $\epsilon=(\epsilon_s+g)/(1+g^*\epsilon_s)$，其中 $g=(\gamma_1+i\gamma_2)/(1-\kappa)$。若源方位在集合中均匀且无选择偏置，平均像形状给 $g$。实际常用另一种二阶矩椭率，其响应系数不同，须用所选形状定义校准。弱场首阶 $g\simeq\gamma$，非线性约化剪切改正则在高密区更明显。
 在平天近似，把 $\psi_{,ij}$ Fourier 变换。若二维波矢与第一坐标轴夹角为 $\varphi_\ell$，便有 $\gamma_1(\bm\ell)=\cos2\varphi_\ell\,\kappa(\bm\ell)$、$\gamma_2(\bm\ell)=\sin2\varphi_\ell\,\kappa(\bm\ell)$。因此 $\kappa(\bm\ell)=\cos2\varphi_\ell\,\gamma_1+\sin2\varphi_\ell\,\gamma_2$，与其正交的组合在标量势的一阶近似为零。这是剪切反演投影质量的依据。$\ell=0$ 模没有给定方向，恰对应不可由剪切确定的常质量片。天区边界和洞也会混合两种旋转性质，不能直接将缺失像素填零当作真实天空。
+
+将反演的质量图与发光物质比较，就能检验质量是否随光分布。图~\ref{fig:cosmo-bullet-cluster} 中，子弹星系团是两个星系团碰撞后的系统。热气体相撞减速，星系及大部分透镜质量却越过气体，显示主要引力质量与主要重子成分已经分离。把这种分离解释为暗物质时，所依赖的是透镜质量重建与气体测量，蓝色本身并非暗物质发出的光。
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.96\linewidth]{fig/chpt05/bullet-cluster-2025.jpg}
+\caption[子弹星系团的气体与透镜质量]{2025 年公布的子弹星系团合成图。Webb 空间望远镜的近红外成像显示星系，Chandra X 射线天文台的信号以粉红色标出热气体，蓝色叠层表示由引力透镜推断的暗物质分布。比较两者的峰位即可看出分离。图像：\href{https://chandra.harvard.edu/photo/2025/bullet/}{X-ray: NASA/CXC/SAO; Near-infrared: NASA/ESA/CSA/STScI; Image processing: NASA/STScI/J. DePasquale}。}\label{fig:cosmo-bullet-cluster}
+\end{figure}
 
 对以透镜为中心的方位平均，$\gamma_t(R)=[\bar\Sigma(<R)-\Sigma(R)]/\Sigma_{\rm crit}$。把许多星系周围背景形状叠加，便测到\textbf{超额面密度} $\Delta\Sigma(R)$。其符号、源的红移分布、星系群误认中心和与透镜重叠的前景污染都影响质量换算。与透镜星系的团聚联合，则可同时约束星系偏置和物质相关。真实背景源还有对共同潮汐场的本征排列，可生成与引力剪切相关的形状。仅增加星系数不会将这种关联当作随机噪声平均掉。
 

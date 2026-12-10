@@ -443,7 +443,7 @@ $\omega_2$ 的方程平方后，右边即为两个关于 $\omega_2^2$ 的一次�
        =\frac{k}{n\pi}\int_0^{2\pi}\sin(ku_b)
                 \sin[n(u_b-e\sin u_b)]\,\mathrm du_b .
 \]
-第二步是对 $\mathrm d(\sin n\ell)$ 分部积分，故 Jacobi 行列式 $1-e\cos u_b$ 不应再乘一次。同样对 $\mathrm d(\cos n\ell)$ 分部积分求 $S_{kn}$，用整数阶 Bessel 函数的积分定义 $J_n(z)=(2\pi)^{-1}\int_0^{2\pi}\cos(nu-z\sin u)\,\mathrm du$，积化和差就得到
+第二步是对 $\mathrm d(\sin n\ell)$ 分部积分，故 Jacobi 行列式 $1-e\cos u_b$ 不应再乘一次。同样对 $\mathrm d(\cos n\ell)$ 分部积分求 $S_{kn}$。Bessel 函数定义为 $J_n(z)=(2\pi)^{-1}\int_0^{2\pi}\cos(nu-z\sin u)\,\mathrm du$，积化和差便得
 \[
  C_{kn}=\frac{k}{n}[J_{n-k}(ne)-J_{n+k}(ne)],\qquad
  S_{kn}=\frac{k}{n}[J_{n-k}(ne)+J_{n+k}(ne)] .
@@ -458,7 +458,14 @@ $e^2(J_{n-2}-J_{n+2})=2e(J_{n-1}-J_{n+1})-2e(J_{n-1}+J_{n+1})/n$，后一和为 
  Y_n&=\tfrac2n\sqrt{1-e^2}\, B_n,\quad B_n=J_{n-2}-2J_n+J_{n+2},\qquad
  Z_n=-\tfrac4{n^2}J_n .
 \end{align*}
-$X_n,Y_n,Z_n$ 是有符号系数。对给定的观测方向先把这些系数作 TT 投影，乘 $-(n\Omega)^2$ 便给出应变；若先逐项平方便不能重建偏振。特别地 $Z_n$ 虽是平面内的径向二次矩，除去的是三维迹，其贡献并不整个消失。
+$X_n,Y_n,Z_n$ 是有符号系数。对给定的观测方向先把这些系数作 TT 投影，乘 $-(n\Omega)^2$ 便给出应变；若先逐项平方便不能重建偏振。特别地 $Z_n$ 虽是平面内的径向二次矩，除去的是三维迹，其贡献并不整个消失。沿轨道法线观察时，只需 $X,Y$ 的二阶时间导数便可得到图 \ref{fig:gw-a-eccentric} 中的两种偏振。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{fig/chpt04/eccentric_time_polarizations.pdf}
+ \caption{Newton 四极近似下一个轨道周期的波形，固定两星质量、半长轴和观者距离。以同半长轴圆轨道的振幅 $h_0=4G\mu a^2\Omega^2/(c^4D)$ 归一，三图共用纵坐标；$P_b=2\pi/\Omega$，偏心轨道的时间零点取近心点，圆轨道则任选相位原点。偏心率增大后，波形集中于近心点附近，两种偏振的相位仍有区别。}
+ \label{fig:gw-a-eccentric}
+\end{figure}
 
 具体地，$I_{xx}/(\mu a^2)=Z/6+X/2$、$I_{yy}/(\mu a^2)=Z/6-X/2$、$I_{zz}/(\mu a^2)=-Z/3$、$I_{xy}/(\mu a^2)=Y/2$。于是第 $n$ 分量的三阶导缩并周期平均正比于 $(n\Omega)^6[Z_n^2/6+(X_n^2+Y_n^2)/2]/2$。除以同半长轴圆轨道的通量便得第三章所列的 $g_n$，其中 $4J_n^2/(3n^2)$ 恰来自 $Z_n^2/6$，前述三维去迹在这里可以检查。若取相位原点偏离 $t_p$，每个系数只多一个 $n$ 倍的相位转动，$g_n$ 不改变。
 还有两种敏感的极限检验。先取 $e\ll1$，用 $J_s(z)=(z/2)^s/s!+O(z^{s+2})$（$s\ge0$）及 $J_{-s}=(-1)^s J_s$。保留功率到 $e^2$，得 $g_1=29e^2/192$、$g_2=1-5e^2$、$g_3=729e^2/64$，其余至少从 $e^4$ 起。相加为 $1+(157/24)e^2$，恰与总通量的偏心增强因子展开相同。三倍频比基频强很多，不仅因系数不同，也因三次时间导数的 $n^3$ 在功率中要平方。$e=0$ 应直接取极限，避免在前面的 Bessel 递推中除以零。
@@ -1345,6 +1352,15 @@ $A_s,B_s$ 有时间量纲，随星的自转方位改变。在圆轨道极限，�
 光行时是分光镜上一只钟读出的量，应当与所选坐标无关。以垂直入射、$x$ 臂取 $h_{xx}=h$ 为例，在分光镜的局域自由落体系中，若只保留首个曲率项，$g_{00}=-1-R_{0x0x}X^2$，臂线上 $g_{0x}$ 和 $g_{xx}-1$ 的同阶项因 Riemann 的反称性为零。$R_{0x0x}=-\ddot h/(2c^2)$。端镜坐标移动约 $Lh(t)/2$；反射发生在 $t-T_L$，因此移动端点带来的双程时间约为 $T_L h(t-T_L)$。零线元还给光的坐标时增量 $\d t\simeq[1-R_{0x0x}X^2/2]\d X/c$（回程取路径正长度）。两段合计，在这一阶可把曲率取在中点时刻，额外贡献为 $T_L^3\ddot h(t-T_L)/6$。
 同 TT 系的精确结果比较，垂直入射时任一波形均有 $\delta T=\frac12\int_{t-2T_L}^{t}h(t')\d t'$。绕中点 Taylor 展开，奇次项互相抵消，得 $\delta T=T_L h(t-T_L)+T_L^3\ddot h(t-T_L)/6+\cdots$。两种作法给出的时间一致。只追踪端镜而令光速严格等于其平直坐标值会漏掉后一项。反之，在 TT 坐标中若已沿光路积分，又给端镜重复添加同一物理臂长变化，会把信号算两次。
 
+图 \ref{fig:gw-b-hanford} 将上述两臂光路与实际探测器对应起来。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.88\linewidth]{fig/chpt04/hanford-aerial.jpg}
+ \caption{LIGO Hanford 探测器的航拍（2008 年）。两臂各长 $4\,\mathrm{km}$，在地面上互相垂直；一臂可见至远处端站，另一臂伸出画面。激光在臂内真空管中传播，读数比较两臂的光程变化。照片：\href{https://www.ligo.caltech.edu/image/ligo20150731f}{Caltech/MIT/LIGO Laboratory}。}
+ \label{fig:gw-b-hanford}
+\end{figure}
+
 为增大相移，可让光在两面部分透射镜之间多次往返，构成 Fabry--Pérot 腔。各次往返的场在共振时相长叠加。两镜的振幅反射率取实数 $r_1,r_2$，相位约定使共振时往返因子 $a=r_1r_2$ 为正。透射振幅满足 $t_i^2=1-r_i^2$，暂不计额外损耗。令激光失谐引起的往返相位为 $\delta=2\omega_{\rm L}T_L-2\pi m$，第 $n$ 次往返带因子 $(a\e^{\i\delta})^n$。于是腔内行波振幅相对于入射振幅为 $t_1/(1-a\e^{\i\delta})$，腔的功率透射率为
 \[
  {\cal P}_{\rm tr}=\frac{t_1^2t_2^2}{(1-a)^2+4a\sin^2(\delta/2)} .
@@ -1359,7 +1375,14 @@ $A_s,B_s$ 有时间量纲，随星的自转方位改变。在圆轨道极限，�
  =\frac{1-a}{1-a\e^{-2\i\omega T_L}}
  \simeq\frac{1}{1+\i\omega\,2aT_L/(1-a)} .
 \]
-最后一步要求 $\omega T_L\ll1$；高精细度时其中的时间趋近于 $\tau_E$。信号先经式 \eqref{eq:gw-b-arm} 的单次光路平均，再经储光平均。这两个平均各有自己的时间尺度。把精细度提高一倍，低频增益近乎加倍，通带宽度约减半。接近自由光谱范围时应使用几何级数的精确形式，不能把单极点延拓到任意高频。
+最后一步要求 $\omega T_L\ll1$；高精细度时其中的时间趋近于 $\tau_E$。信号先经式 \eqref{eq:gw-b-arm} 的单次光路平均，再经储光平均。这两个平均各有自己的时间尺度。把精细度提高一倍，低频增益近乎加倍，通带宽度约减半。接近自由光谱范围时应使用几何级数的精确形式，不能把单极点延拓到任意高频。图 \ref{fig:gw-b-cavity} 将储光平均与单次光路平均分开比较。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{fig/chpt04/cavity_and_flight_response.pdf}
+ \caption{腔储光与单次光行时的频率响应，均除以自身的零频增益。上图比较精确储光因子与单极点近似；下图在垂直入射时再乘 $|\sin x/x|$。在 $x=\pi,2\pi$ 处，储光因子虽恢复为一，完整信号却因单次光路上的相位抵消而为零。增大 $a=r_1r_2$ 会缩窄低频通带；归一化后未显示绝对低频增益的增加。}
+ \label{fig:gw-b-cavity}
+\end{figure}
 
 以上把光视作轴上的一条线。实际光束有有限横宽，衍射会使它展宽，镜面形状须保证每次返回时仍能与腔内场重合。将电场写成 $u(x,y,z)\exp[\i(kz-\omega_{\rm L}t)]$，其中 $k=2\pi/\lambda_{\rm L}$，$\lambda_{\rm L}$ 为激光波长。若纵向包络变化缓慢，波动方程中的 $\partial_z^2u$ 可略，这一近轴近似将 Helmholtz 方程化为 $2\i k\partial_z u+\nabla_\perp^2u=0$。取轴对称 Gauss 解，光束最细处称束腰，置于 $z=0$，其强度取 $I(r,0)\propto\e^{-2r^2/w_0^2}$。离开腰斑后斑半径、波前曲率半径及相对平面波多出的 Gouy 相位（有限光束经过束腰时积累的额外相位）分别为
 \[
@@ -1635,7 +1658,14 @@ $r_*=r+2M\ln(r/2M-1)$ 将视界送到 $-\infty$。势在两端消失，在中间
  \left[\lambda^2(\lambda+1)r^3+3\lambda^2Mr^2
                          +9\lambda M^2r+9M^3\right].
 \]
-两者远处的首项均为 $\ell(\ell+1)/r^2$。近视界处 $F$ 乘有限函数，势随 $r_*$ 指数趋零，$r$ 坐标下很短的一段却是无限长的传播区。
+两者远处的首项均为 $\ell(\ell+1)/r^2$。近视界处 $F$ 乘有限函数，势随 $r_*$ 指数趋零，$r$ 坐标下很短的一段却是无限长的传播区。图 \ref{fig:gw-c-potentials} 将这两种势与标量势放在同一尺度上比较。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth]{fig/chpt04/black-hole-potentials.pdf}
+ \caption{Schwarzschild 外区的 $\ell=2$ 径向势，由正文公式计算，取 $G=c=1$。虚竖线标出光子圆轨道 $r=3M$，各势峰并不恰在此处。横轴是乌龟坐标，视界在其左端无穷远；势垒两侧分别容许波向视界和远区传播。}
+ \label{fig:gw-c-potentials}
+\end{figure}
 
 这两个不同的势可以通过一阶微分变换联系，从而给出相同的振铃频率。设 $W=W_0+3MF/[r(\lambda r+3M)]$，$W_0=\lambda(\lambda+1)/(3M)$。直接求导可验 $V_{\rm o}=W^2-\partial_*W-W_0^2$，$V_{\rm e}=W^2+\partial_*W-W_0^2$。故两个一维算符可分别分解成 $(-\partial_*+W)(\partial_*+W)-W_0^2$ 与次序颠倒的乘积。若 $Q$ 为频率 $\omega$ 的奇解，$(\partial_*+W)Q$ 即同频的偶解。在两端 $W\to W_0$，微分只给进出射波各乘常数，所以一般的进出射边界条件也保留。若在某个频率该变换把一支非零解消为零，映射便不可逆；这类代数特殊频率需单独处理。两组的谱相同并不要求某个物体以相同强度激发它们；源对两种宇称的投影可以全然不同。
 
@@ -1971,7 +2001,14 @@ Kerr 准正规模的缩放仍写作 $\omega_{\ell mn}=M^{-1}\hat\omega_{\ell mn}
 
 \section{引力波源的观测}\label{sec:gw-cobs}
 
-对一段随频率升高而增强的信号，可先估算源的长度与时间尺度，再据此辨认天体。以第三章讨论过的 GW150914 为例，在旋近波形远离峰值处取一个时刻，由 $f,\dot f$ 代入 \S\ref{sec:pn-wave-energy} 的最低阶啁啾关系，估得红移后的啁啾质量为几十个太阳质量。这个估计只利用相位，未用距离或仪器天线方位。由 $\mathcal M=\nu^{3/5}M$ 且 $\nu\le1/4$，可知总质量至少为 $4^{3/5}\mathcal M$；故在相同啁啾质量下，不对称的系统需要更大的总质量。再从较晚时的旋转频率估分离 $a\sim[GM/(\pi f)^2]^{1/3}$。若把质量和长度均按观者系的红移尺度表示，取 $M=65M_\odot$、$f=150$\,Hz，得 $a\sim340$\,km，而该质量的 $2GM/c^2$ 约 $190$\,km。轨道已深处强场，Newton 数值只能说明两个物体极其紧致，最后的质量与自旋应由完整强场波形估计。
+对一段随频率升高而增强的信号，可先估算源的长度与时间尺度，再据此辨认天体。以第三章讨论过的 GW150914 为例，在旋近波形远离峰值处取一个时刻，由 $f,\dot f$ 代入 \S\ref{sec:pn-wave-energy} 的最低阶啁啾关系，估得红移后的啁啾质量为几十个太阳质量。这个估计只利用相位，未用距离或仪器天线方位。由 $\mathcal M=\nu^{3/5}M$ 且 $\nu\le1/4$，可知总质量至少为 $4^{3/5}\mathcal M$；故在相同啁啾质量下，不对称的系统需要更大的总质量。再从较晚时的旋转频率估分离 $a\sim[GM/(\pi f)^2]^{1/3}$。若把质量和长度均按观者系的红移尺度表示，取 $M=65M_\odot$、$f=150$\,Hz，得 $a\sim340$\,km，而该质量的 $2GM/c^2$ 约 $190$\,km。轨道已深处强场，Newton 数值只能说明两个物体极其紧致，最后的质量与自旋应由完整强场波形估计。图 \ref{fig:gw-c-gw150914} 给出两台仪器在这次事件中的应变记录。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{fig/chpt04/gw150914-observed.pdf}
+ \caption{GW150914 在 Hanford（H1）与 Livingston（L1）的实测应变。横轴从 2015 年 9 月 14 日 09:50:45（协调世界时，UTC）起算，两台保留各自的到达时刻与符号；记录已作 $35$--$350\,\mathrm{Hz}$ 带通及窄谱线带阻处理，仍含噪声。图据\href{https://gwosc.org/events/GW150914/}{引力波开放科学中心（GWOSC）}发布的 LIGO 数据重绘；开放数据说明见\href{https://doi.org/10.1016/j.softx.2021.100658}{Abbott 等}。}
+ \label{fig:gw-c-gw150914}
+\end{figure}
 
 这类极强候选的显著性仍须用 \S\ref{sec:gw-b-match} 的错时背景估计：给真实台间序列施加超过物理传播时差的平移，再运行同一搜索，以保留单台偶发尖峰的影响。在等效背景时间 $T_{\rm bg}$ 内若有 $k$ 个背景触发超过候选阈值，估计假警率约 $k/T_{\rm bg}$。若没有一个超过，能给的是与 $T_{\rm bg}^{-1}$ 同量级的上限，其置信系数取决于所用统计量。假警率为 $R_{\rm FA}$ 时，在未经人为错时的观测时间 $T$ 内至少出现一个的概率为 $1-\exp(-R_{\rm FA}T)$。搜索不同的质量区间和波形类别会增加试验次数，所引阈值必须与实际搜索流程相配。假警概率本身没有用到天体发生率的先验，不能直接充当“源为黑洞双星”的后验概率。
 
@@ -1991,7 +2028,14 @@ Kerr 准正规模的缩放仍写作 $\omega_{\ell mn}=M^{-1}\hat\omega_{\ell mn}
 
 GW170817 的旋近波给出紧致双星的啁啾与距离，短伽马暴给相对论外流的到达方向和时刻，随后光学至近红外瞬变给抛射物的质量、速度和组分信息。三种信号来自不同区域。若把伽马光子离开喷流的时刻与两星表面相接强行视为同一事件，就会把发动喷流、穿出包层和辐射的时间全部混入传播速度。第三章给出的时差讨论之外，还可直接从光变理解喷流与抛射物各自起什么作用。
 
-并合把低电子丰度物质抛进低压区，大量中子迅速被已有的种子核俘获。记自由中子数密度为 $n_n$，截面与相对速率乘积的平均为 $\langle\sigma v\rangle$；若俘获时间 $[n_n\langle\sigma v\rangle]^{-1}$ 短于 $\beta$ 衰变时间，便发生快中子俘获过程，简称 $r$ 过程：核素即可先沿同位素链远离稳定线，待自由中子耗尽后再由衰变走向稳定核。许多核素的不同衰变时间叠加，给膨胀物质持续加热；由此产生的短暂光学至红外发光称为千新星。这里的能量储库来自核结合能；快衰减的中子丰度、电子丰度、逃逸中微子和 $\gamma$ 射线均决定最后能热化多少。潮汐尾倾向于保留低 $Y_e$，受激波或强中微子照射的物质可有较高 $Y_e$，即使同一次并合也可发生不同的核合成。
+并合把低电子丰度物质抛进低压区，大量中子迅速被已有的种子核俘获。记自由中子数密度为 $n_n$，截面与相对速率乘积的平均为 $\langle\sigma v\rangle$；若俘获时间 $[n_n\langle\sigma v\rangle]^{-1}$ 短于 $\beta$ 衰变时间，便发生快中子俘获过程，简称 $r$ 过程：核素即可先沿同位素链远离稳定线，待自由中子耗尽后再由衰变走向稳定核。许多核素的不同衰变时间叠加，给膨胀物质持续加热；由此产生的短暂光学至红外发光称为千新星。这里的能量储库来自核结合能；快衰减的中子丰度、电子丰度、逃逸中微子和 $\gamma$ 射线均决定最后能热化多少。潮汐尾倾向于保留低 $Y_e$，受激波或强中微子照射的物质可有较高 $Y_e$，即使同一次并合也可发生不同的核合成。图 \ref{fig:gw-c-kilonova} 给出 GW170817 的光学对应体。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.86\linewidth]{fig/chpt04/gw170817-vimos.jpg}
+ \caption{GW170817 的千新星，红箭头标出它在宿主星系 NGC~4993 中的位置。图像由欧洲南方天文台甚大望远镜（VLT）在多个波段的成像观测合成；瞬变的光来自并合后的抛射物。图源：\href{https://www.eso.org/public/images/eso1733k/}{ESO}。}
+ \label{fig:gw-c-kilonova}
+\end{figure}
 
 令抛射质量为 $M_{\rm ej}$，特征膨胀速度 $v$，时刻 $t$ 的半径为 $R\simeq vt$，以对频率平均的单位质量消光截面 $\kappa$ 描述吸收与散射，称为灰不透明度。均匀球的径向光深 $\tau\simeq3\kappa M_{\rm ej}/(4\pi R^2)$，随机行走使 $t_{\rm diff}\sim\tau R/c$。早期扩散比膨胀慢，到了 $t_{\rm diff}\sim t$ 光开始有效逃逸，故
 \[
@@ -2422,7 +2466,14 @@ $\int_0^y[1-\sin u/u]\mathrm du/u=\gamma_{\rm E}+\ln y-\operatorname{Ci}(y)+\sin
  T_h^{(m)}(x)=\frac{3j_1(x)}{x}
    =3\frac{\sin x-x\cos x}{x^3}.
 \end{equation}
-这里 $j_\ell$ 是第一类球 Bessel 函数。两者都在 $x=0$ 归一为一。短波包络分别按 $\eta^{-1},\eta^{-2}$，与各自的 $a^{-1}$ 相符。第二个解在物质时代只适用于该模在物质时代仍有常模初值；不能把辐射时代已经振荡过的波重新从 $T_h(0)=1$ 开始计起。
+这里 $j_\ell$ 是第一类球 Bessel 函数。两者都在 $x=0$ 归一为一。短波包络分别按 $\eta^{-1},\eta^{-2}$，与各自的 $a^{-1}$ 相符。第二个解在物质时代只适用于该模在物质时代仍有常模初值；不能把辐射时代已经振荡过的波重新从 $T_h(0)=1$ 开始计起。图 \ref{fig:gw-d-transfer} 显示这两个规则解如何从常模过渡到衰减振荡。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{fig/chpt04/tensor_transfer.pdf}
+ \caption{辐射主导与物质主导背景中的张量传递函数，由式 \eqref{eq:gw-d-trans} 计算。竖点线标出 $k=aH$，对应 $x=1,2$；虚线为短波渐近包络 $\pm x^{-1}$ 与 $\pm3x^{-2}$。两图分别取各自纯时代的常模初值，跨越辐射、物质交接的模式仍须匹配。}
+ \label{fig:gw-d-transfer}
+\end{figure}
 
 例如在 $\eta_{\rm e}$ 作突然的等密度近似，要求 $a,a'$ 连续。辐射段 $a=A\eta$，物质段选 $a=A(\eta+\eta_{\rm e})^2/(4\eta_{\rm e})$。从式 \eqref{eq:gw-d-wave} 积分经过交接点，$h$ 和 $a^2 h'$ 连续。设 $F(x)=3j_1(x)/x$、$Y(x)=3y_1(x)/x$，这里 $y_1$ 是第二类球 Bessel 函数，物质段 $x=k(\eta+\eta_{\rm e})$。令 $q=k\eta_{\rm e}$，初态振幅取一，则匹配给出
 \[
@@ -2625,7 +2676,14 @@ Thomson 散射振幅正比于入射与出射偏振矢量的点积。设沿 $z$ �
  E=Q\cos2\phi_\ell+U\sin2\phi_\ell,\qquad
  B=-Q\sin2\phi_\ell+U\cos2\phi_\ell
 \]
-（允许同时翻转 $E,B$ 的整体符号约定）。给一条轴对称的标量平面波，取径向基沿波矢与出射方向所张的平面。关于该平面作反射不改变波，却改变 $45^\circ$ 交叉分量的符号，故 $U=0$，线性标量只能产生 $E$。张量的两偏振打破此轴对称，一般 $E,B$ 皆有。
+（允许同时翻转 $E,B$ 的整体符号约定）。给一条轴对称的标量平面波，取径向基沿波矢与出射方向所张的平面。关于该平面作反射不改变波，却改变 $45^\circ$ 交叉分量的符号，故 $U=0$，线性标量只能产生 $E$。张量的两偏振打破此轴对称，一般 $E,B$ 皆有。图 \ref{fig:gw-d-eb} 给出两种偏振图样的局部例子。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.86\linewidth]{fig/chpt04/cmb-eb-patterns.pdf}
+ \caption{平面天空中的纯 $E$、纯 $B$ 图样。短线的方向与长度分别表示线偏振方向和强度；它们没有箭头，转半周即等同。左图由圆对称函数的无迹二阶导数生成，右图将每根短线转过 $45^\circ$；关于过中心的直线反射，前者不变，后者的偏振张量变号。这是按定义绘制的示意，并非天空实测。}
+ \label{fig:gw-d-eb}
+\end{figure}
 
 对 $X,Y=T,E,B$ 定义 $\langle a^X_{\ell m}a^{Y*}_{\ell'm'}\rangle=C_\ell^{XY}\delta_{\ell\ell'}\delta_{mm'}$，其中 $T$ 指温度涨落。全天数据遂给出 $TT,TE,EE,BB$ 等自身和交叉角谱。在统计宇称对称时，$TB$、$EB$ 变号而期望为零。$BB$ 中还含银河系尘埃等前景发射，以及引力透镜对原有偏振的改变。后一项可从偏折 $\bm\alpha=\nabla\phi_{\rm L}$ 看出，将原偏振图在 $\bm n+\bm\alpha$ 取值，一阶增加 $\nabla\phi_{\rm L}\cdot\nabla(Q\pm\mathrm iU)$。在平面 Fourier 空间，这是两个不同方向波矢的卷积，偏振相对于总波矢不再纯为 $E$，遂产生 $B$。以重建的偏折与实测 $E$ 估计并扣掉这部分称为去透镜。复合时代与再电离时代的原初张量印记、较小角尺度的透镜及多频前景各有自己的频率或角尺度依赖，只有分开它们才能把 $BB$ 换成原初张量振幅。
 
@@ -3067,6 +3125,15 @@ $u_-''/u_-=9-12\operatorname{sech}^2x$ 立即得 $\mathcal M u_-=-(5\omega^2/4)u
  S_3(R_c)=\frac{16\pi\sigma^3}{3\Delta V^2},\qquad
  \left.\frac{\mathrm d^2S_3}{\mathrm dR^2}\right|_{R_c}=-8\pi\sigma .
 \]
+图 \ref{fig:gw-d-phase} 将场值方向的势垒与半径方向的自由能极大值并列，两者分别说明亚稳相为何能滞留、临界泡为何能决定是否长大。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{fig/chpt04/phase_transition.pdf}
+ \caption{一阶相变中的两种势垒。左图为本节四次热势，取 $E^2/(D\lambda)=1/4$、$\psi=\phi/\phi_c$、$V_0=\lambda\phi_c^4/4$；在 $T_c$ 两极小等深，降温后非零极小更低。右图为薄壁近似的半径自由能：$r=R/R_c$ 时有 $S_3(R)/S_3(R_c)=3r^2-2r^3$。临界泡位于极大值，箭头表示自由能降低的方向。}
+ \label{fig:gw-d-phase}
+\end{figure}
+
 若 $\Delta V\simeq\Delta\rho_c(T_c-T)/T_c$，则在微小过冷处 $S_3/T\propto(T_c-T)^{-2}$，说明成核几乎不可能恰在 $T_c$ 发生。薄壁条件随过冷加深而变差，须回式 \eqref{eq:gw-d-bounce}。四维零温类比有 $S_4(R)=2\pi^2R^3\sigma-\pi^2R^4\Delta V/2$，给 $R_c^{(4)}=3\sigma/\Delta V$、$S_4=27\pi^2\sigma^4/(2\Delta V^3)$，不能把三维解直接除以一个温度外推到零温。
 
 一个 Hubble 体积中平均出现一枚气泡给出成核温度的估计。在辐射主导且热自由度近乎不变时，$\dot T=-HT$，取物理体积 $H^{-3}$，将单位时间的成核数 $\Gamma H^{-3}$ 对时间积分，再用 $\mathrm dt=-\mathrm dT/(HT)$，条件写成 $\int_{T_n}^{\infty}\Gamma(T)\,\mathrm dT/[T H^4(T)]\sim1$。仅就指数精度，令 $\Gamma\sim H^4$ 得 $S_3/T\sim4\ln(T/H)$；电弱量级时这可达一百余，故用指数相当大的鞍点计算仍有每 Hubble 体积一次的机会。成核温度、泡相互接触的温度和释放热量后的温度应分开。同样把成核率在碰撞时期附近展开为 $\Gamma(t)\simeq\Gamma_*e^{\beta(t-t_*)}$，忽略前因子的缓变，以 $\beta^{-1}$ 表示率显著改变的时间尺度，得

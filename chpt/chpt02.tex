@@ -156,10 +156,7 @@ $R_{01}=0$ 给出 $\dot\mu=0$，从而 $R_{00}=8\pi T_{00},R_{11}=8\pi T_{11},R_
 \subsection{水星进动}
 
 \begin{wrapfigure}{r}{2.9cm}\centering
-    \begin{tikzpicture}[scale=.5]
-    \draw[domain=0.4*180/pi:21.6*180/pi,samples=300] plot ({cos(\x)/(1-0.5*cos(0.97*(\x-45)))},{sin(\x)/(1-0.5*cos(0.97*(\x-45)))});
-    \fill (0,0) circle(3pt);
-    \end{tikzpicture}
+    \includegraphics{fig/chpt02/mercury-precession.pdf}
     \caption{\small 轨道进动（离心率和进动角均夸大）}
 \end{wrapfigure}
 
@@ -315,39 +312,10 @@ u(\phi)\simeq \frac{1}{b}\sin\phi+\frac{3M}{2b^2}+\frac{M}{2b^2}\cos2\phi,
 \begin{figure}[ht!]
     \centering
     \subfloat[\centering 按 $A=1/x$ 分布]{
-    \begin{tikzpicture}[scale=1.2]
-    \draw[color=gray] (0,0)--(2,2);
-    \draw (0,0)--(4,0) node[right]{$\scriptstyle X$};
-    \draw[dashed] (0,0)--(-0.3,0);
-    \draw[dashed] (0,0)--(0,-0.3);
-    \draw (0,0)--(0,2) node[above]{$\scriptstyle T$};
-    \draw (0,0)--({1.3*sinh(0.42)*2.5},{1.3*sinh(0.42)}) node[midway,sloped,above]{$\scriptstyle x$};
-    \draw (0,0)--(1.5*2.5,1.5) node[right]{$\scriptstyle\hat{X}$};
-    \draw (0,0)--(0.8,0.8*2.5) node[above]{$\scriptstyle\hat{T}$};
-    \draw[domain=0:1.4,thick,samples=100] plot({cosh(\x)},{sinh(\x)});
-    \draw[domain=0:0.85,thick,samples=100] plot({2*cosh(\x)},{2*sinh(\x)});
-    \draw[domain=0:0.6,thick,samples=100] plot({3*cosh(\x)},{3*sinh(\x)});
-    \foreach \n in {1,2,3}{
-    \fill (\n,0) circle(0.03);
-    \fill ({\n*cosh(0.42)},{\n*sinh(0.42)}) circle(0.03);
-    \draw[dashed] (\n*0.915,0)--(0.8+\n*0.915,0.8*2.5) node[above]{$\scriptstyle\hat{X}=\n$};}
-    \end{tikzpicture}
+    \includegraphics{fig/chpt02/rindler-observers.pdf}
     }
     \quad
-    \subfloat[\centering 按 $A$ 相等分布]{\begin{tikzpicture}[scale=1.2]
-    \draw[color=gray] (0,0)--(2,2);
-    \draw[color=gray] (1,0)--(3,2);
-    \draw (0,0)--(3,0) node[right]{$\scriptstyle X$};
-    \draw[dashed] (0,0)--(-0.3,0);
-    \draw[dashed] (0,0)--(0,-0.3);
-    \draw (0,0)--(0,2) node[above]{$\scriptstyle T$};
-    \draw (0,0)--(2.5,1) node[right]{$\scriptstyle\hat{X}$};
-    \draw (0,0)--(0.8,0.8*2.5) node[above]{$\scriptstyle\hat{T}$};
-    \draw[domain=0:1.4,thick,samples=100] plot({cosh(\x)},{sinh(\x)});
-    \draw[domain=0:1.4,thick,samples=100] plot({cosh(\x)+1},{sinh(\x)});
-    \fill (1,0) circle(0.03);
-    \fill (2,0) circle(0.03);
-    \end{tikzpicture}
+    \subfloat[\centering 按 $A$ 相等分布]{\includegraphics{fig/chpt02/equal-acceleration.pdf}
     }
     \caption{\small 欧氏空间中向心加速率恒为 $a$、匀速率 $v=1$ 转动的质点将走 $X^2+Y^2=R^2$ 且 $a=1/R$，弧长为 $\ell=R\theta$。从而预料，物体在加速率恒定时经伪转动走 $X^2-T^2=x^2$ 且 $A=1/x$，固有时为 $\tau=x\theta$。若观者按 $A=1/x$ 分布，则在共动系看来间距恒定，因为 $\d t = 0$ 时 $\d s^2 = \d x^2$。但若各观者 $A$ 一致，则双曲线成平移关系，间距不恒定，不同于 Newton 力学。}
 \end{figure}
@@ -797,6 +765,15 @@ Newton 均匀球的引力势能为 $W=-3M^2/(5R)$；这一结果稍后也可作�
 \end{equation}
 这里 $\kappa_{\rm TF}^{-1}\simeq7.8\times10^3\mu_e^{-1}\,\mathrm{km}$，长度尺度已与地球半径同量级。数值解中 $M$ 随 $z_c$ 单调增加；$z_c\to\infty$ 时式 \eqref{eq:white-dwarf-chandrasekhar-ode} 化为前述 $n_*=3$ Lane--Emden 方程，$\xi_1^2|\varphi'(\xi_1)|\to\omega_3$，因而回到 $M_{\rm Ch}$。更精细的模型还需计入带电粒子间的库仑相互作用、电子俘获，以及冷却后原子核排列成晶格的结晶过程。早期可通过等离激元，即电子气体集体振荡的能量量子，衰变成中微子对而散热；在高密度下，相邻核即使温度很低也可能借量子隧穿发生核反应。这些过程影响物态或演化，但不改变上述主导质量尺度。
 
+图~\ref{fig:white-dwarf-mass-radius} 把完整物态与非相对论近似的质量--半径关系画在一起。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[draft=false,width=.84\linewidth]{fig/chpt02/white-dwarf-mass-radius.pdf}
+    \caption[白矮星的质量--半径关系]{取 $\mu_e=2$，由零温电子物态及 Newton 静力方程数值积分。质量越大，半径越小；相对论电子逐渐占主导时，质量趋于 Chandrasekhar 极限。非相对论幂律只适用于低密度一端；图中未计电子俘获、核反应和广义相对论修正。}
+    \label{fig:white-dwarf-mass-radius}
+\end{figure}
+
 \subsection{中子星的物态与质量界*}
 
 若电子被质子俘获，物质趋于中子化。先把中子视为零温、无相互作用的费米气体，仍有 $n_n=p_F^3/(3\pi^2\hbar^3)$，以 $m_n$ 表示中子质量，其静能与动能都必须计入能量密度：
@@ -813,7 +790,16 @@ $x=1$ 对应的静质量密度 $m_nn_n$ 约为 $6.03\times10^{18}\,\mathrm{kg\,m
 
 在 $x\gg1$ 时动能主导，$p\simeq\rho/3$，必须用 TOV 方程。若勉强在全星取 $\rho=C/r^2$，TOV 方程给出 $C=3/(56\pi)$、$2m/r=3/7$；中心密度发散，而星体表面又要求密度下降，故这不是完整正则中子星，极端相对论区只能构成其内核。自由中子星还须在能量上比核物质更有利：通常每个核子的核结合能约为 $A_b\simeq8\,\mathrm{MeV}$，须由星体的引力结合能补偿。在 $n_*=3/2$ 的 Newton 多方球中，每个中子的净结合能为 $3Mm_n/(7R)\simeq0.32E_{F,c}$，约为中心费米动能的 $1/3$。于是取 $p_{F,c}^2/(2m_n)\gtrsim3A_b$，有 $\rho_{\min}\simeq m_n(6m_nA_b)^{3/2}/(3\pi^2\hbar^3)\simeq7.03\times10^{16}\,\mathrm{kg\,m^{-3}}$；代入 Newton 多方球质量式，自由中子模型给出约 $0.296M_\odot$ 的质量下限。
 
-自由中子气体代入 TOV 方程的 Oppenheimer--Volkoff 模型，质量峰约为 $0.71M_\odot$，位于中心质量当量密度约 $4\times10^{15}\,\mathrm{g\,cm^{-3}}$，半径约 $9.6\,\mathrm{km}$，且峰处 $2M/R\simeq0.23$。在固定自由气体模型中，峰后的分支已有不稳定径向模；质量和半径尺度均随费米子质量如 $m_f^{-2}$ 缩放：自由气体的密度尺度正比于 $m_f^4$，而 TOV 方程的质量、长度尺度均正比于密度尺度的 $-1/2$ 次幂。观测到约 $2M_\odot$ 的中子星说明这一纯自由中子模型缺少足够的核力压强。上述质量上下限都依赖纯中子近似；下面将逐步加入实际组成和核力，自转的影响则留到恒星终态中讨论。
+自由中子气体代入 TOV 方程的 Oppenheimer--Volkoff 模型，质量峰约为 $0.71M_\odot$，位于中心质量当量密度约 $4\times10^{15}\,\mathrm{g\,cm^{-3}}$，半径约 $9.2\,\mathrm{km}$，且峰处 $2M/R\simeq0.23$。\footnote{Straumann 第 7.6.3 节列出的半径近似值为 $9.6\,\mathrm{km}$；按本节完整物态和标准粒子质量重新积分，图~\ref{fig:free-neutron-sequence} 的质量峰为 $0.710M_\odot$、半径为 $9.16\,\mathrm{km}$，与紧致度 $2M/R\simeq0.23$ 一致。}在固定自由气体模型中，峰后的分支已有不稳定径向模；质量和半径尺度均随费米子质量如 $m_f^{-2}$ 缩放：自由气体的密度尺度正比于 $m_f^4$，而 TOV 方程的质量、长度尺度均正比于密度尺度的 $-1/2$ 次幂。观测到约 $2M_\odot$ 的中子星说明这一纯自由中子模型缺少足够的核力压强。上述质量上下限都依赖纯中子近似；下面将逐步加入实际组成和核力，自转的影响则留到恒星终态中讨论。
+图~\ref{fig:free-neutron-sequence} 展示这一模型沿中心密度增加的完整变化。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[draft=false,width=.94\linewidth]{fig/chpt02/neutron-star-sequence.pdf}
+    \caption[自由中子气体的 TOV 平衡序列]{由本节完整自由中子物态数值积分 TOV 方程。左：质量随中心总能密度的质量当量变化；右：同一序列的质量--半径关系。实线为第一质量峰以前、固定自由气体物态下的径向稳定支，峰后虚线已有不稳定模；低质量端未计核结合态的竞争。约 $0.71M_\odot$ 的峰值属于无核相互作用模型，真实中子星的质量界须使用相应核物态。}
+    \label{fig:free-neutron-sequence}
+\end{figure}
+
 
 Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot$、$R\simeq10.9(\rho_*/\rho_c)^{1/6}\,\mathrm{km}$，因而 $M/R=\tfrac12(\omega_{3/2}/\xi_1)(\rho_c/\rho_*)^{2/3}$。观测中，转动中子星的辐射束可周期性扫过地球，形成脉冲信号，因而称为\textbf{脉冲星}；其名称前缀 PSR 是 pulsar 的缩写。以双星中的脉冲星 PSR 1913+16 的 $M=1.441M_\odot$ 作示例，此模型推得 $\rho_c/\rho_*\simeq0.277$、$M/R\simeq0.16$、表面红移 $z\simeq0.21$。同一模型在 $\rho_c/\rho_*=1/3,1/5$ 时分别给出 $2M/R\simeq0.357,0.254$，即 $R\simeq5.6M,7.9M$；前者甚至小于外部 Schwarzschild 几何中仍能抵抗微小径向扰动的最内圆轨道，即最内稳定圆轨道 $6M$。这些数已显示相对论修正不能忽略，故它们只是 Newton 模型的量级演示，实际半径须由可靠的物态与 TOV 方程决定。
 
@@ -872,6 +858,17 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
 质量较大的星核可继续聚变至平均每核子结合能接近最大的铁族核，再聚变已不能供能。高能光子把重核打碎的\textbf{光分裂}过程还会吸收热能；电子俘获 $e^-+p\to n+\nu_e$ 减少提供简并压的电子，并可由逸出的中微子带走能量，促使核心坍缩。到核密度附近，核子短程排斥使物态变硬，即压强随密度上升得更快，核心反弹形成向外冲击波。若冲击波在中微子输运和能量沉积帮助下抛去外层，可产生超新星爆发，留下中子星；若剩余核心仍超出物态可支撑的范围，则继续形成黑洞。
 
 刚形成的高温、含大量轻子（这里主要是电子和中微子）的中子星称为\textbf{原中子星}。它经数秒至数十秒的中微子冷却，逐渐趋向前述冷的 $\beta$ 平衡模型；中微子逸出同时带走净轻子数，即轻子数与反轻子数之差，称为\textbf{失轻子}。释放的结合能可达重子静质量所对应能量的约一成。超新星 1987A 的数秒中微子脉冲为此提供了早期观测检验。有些原中子星还会吸收未能逃离的外层物质，即发生\textbf{回落吸积}，超过稳定质量后再坍缩成黑洞。
+两类恒星残骸的观测例子见图~\ref{fig:stellar-remnant-images}。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[draft=false,height=4.6cm]{fig/chpt02/sirius-ab-hubble.jpg}
+    \hspace{.04\linewidth}
+    \includegraphics[draft=false,height=4.6cm]{fig/chpt02/crab-pulsar-chandra.jpg}
+    \caption[白矮星与脉冲星的观测图像]{左：Hubble 所见天狼星双星，左下方小亮点是白矮星天狼星 B；中央天狼星 A 的过曝亮斑、衍射尖角和光环来自成像过程。右：Chandra 所见蟹状星云，中央亮点是脉冲星，周围环与喷流属于星外辐射区；蓝色编码 X 射线亮度。两图视场不同。左图：\href{https://esahubble.org/images/heic0516a/}{NASA, ESA, H. Bond (STScI), and M. Barstow (University of Leicester)}；右图：\href{https://chandra.harvard.edu/photo/2002/0052/more.html}{NASA/CXC/ASU/J. Hester et al.}。}
+    \label{fig:stellar-remnant-images}
+\end{figure}
+
 
 转动也能支撑星体，但赤道处的离心效应超过引力时，物质便会被甩出。以圆轨道频率估计这一\textbf{质量抛射极限}，有 $\Omega\lesssim\Omega_K\sim(GM/R^3)^{1/2}$，或 $P=2\pi/\Omega\gtrsim2\pi(R^3/GM)^{1/2}$；形变和广义相对论会改变准确极限。对 $M=1.4M_\odot$、$R\sim13\,\mathrm{km}$，$\Omega_K$ 约为 $0.9\times10^4\,\mathrm{s^{-1}}$。早期发现的脉冲星 PSR B1937+21 自转周期为 $1.558\,\mathrm{ms}$，其角速度仍低于上述尺度，非转动模型尚可作初步估计；更短的周期连同质量测量会对物态提出更强约束，精确判断仍须转动星模型。
 
@@ -903,6 +900,15 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
 运动方程还含转动系的 Coriolis 加速度 $-2\bm\Omega_b\times\bm v$；它垂直于速度，不做功，所以右式守恒，称为\textbf{Jacobi 积分}。静止流体满足 $\bm\nabla p=-\rho_m\bm\nabla\Psi$，其中 $\rho_m$ 是质量密度，因此星面是等势面。
 
 满足 $\bm\nabla\Psi=0$、能在转动系中保持静止的五个位置称为\textbf{Lagrange 点}。三个共线点不稳定，其中 $L_1$ 位于两星之间；通过这个鞍点的临界等势面，在两星周围各围成一个\textbf{Roche 瓣}。恒星膨胀到充满其瓣后，气体可从 $L_1$ 附近的窄口流向伴星。另两个点与两星构成等边三角形；若较小质量占比 $\mu:=\min(M_1,M_2)/(M_1+M_2)<(9-\sqrt{69})/18\simeq0.03852$，线性扰动只有振荡模，称为椭圆型；这一线性判据本身不保证非线性稳定。
+图~\ref{fig:stellar-roche-lobes} 给出共转平面内的等势线及两瓣相接的窄口。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[draft=false,width=.80\linewidth]{fig/chpt02/roche-lobes.pdf}
+    \caption[双星的 Roche 瓣]{取 $M_1/M_2=1/2$，以两星间距 $a$ 为单位，原点为质心。彩色临界等势线通过 $L_1$，围出两颗星各自的 Roche 瓣；恒星填满其瓣后，气体可经 $L_1$ 流向伴星。曲线由正文的 Newton 有效势计算；圆点标记星体中心及五个 Lagrange 点，未按恒星实际半径绘制。}
+    \label{fig:stellar-roche-lobes}
+\end{figure}
+
 
 X 射线天文学原先曾以寻找冷却中子星为目标。1962 年发现的天蝎座 X-1（Sco X-1）却远比单纯冷却面明亮，后来识别为吸积双星。1970 年发射的 Uhuru 是 X 射线观测卫星，发现了大量源，包括以 $1.24\,\mathrm s$ 自转周期和 $1.70017\,\mathrm d$ 轨道周期改变亮度的武仙座 X-1（Her X-1），以及后来成为黑洞候选的天鹅座 X-1。1970 年代中期发现的分钟量级 X 射线暴，是亮度突然上升再衰减的暂现现象，显示中子星表层还有不同于持续吸积的过程。Uhuru 也揭示星系团中约 $10^7$--$10^8\,\mathrm K$ 的热气体；1978 年发射的 Einstein 空间天文台则大幅提高 X 射线成像的角分辨。这些是观测史的例子。
 
@@ -1314,6 +1320,15 @@ $s=+1$ 表示顺自转方向，$s=-1$ 表示逆行。视界外的两支光子圆
     r_{\mathrm{ms}}^s=M\left[3+Z_2-s\sqrt{(3-Z_1)(3+Z_1+2Z_2)}\right].
 \end{equation}
 当 $a=0$ 时，$r_{\mathrm{ph}}=3M$、$r_{\mathrm{mb}}=4M$、$r_{\mathrm{ms}}=6M$。此时 $E=(1-2M/r)/\sqrt{1-3M/r}$、$L=s\sqrt{Mr}/\sqrt{1-3M/r}$；ISCO 上 $E=\sqrt{8/9}$、$|L|=2\sqrt3M$。随自转增大，顺行三者向内移动，逆行三者向外移动；在 $a\to M^-$ 时，逆行支依次趋于 $4M,(3+2\sqrt2)M,9M$，顺行支的三个坐标半径都趋于 $M=r_+$，其中顺行 ISCO 的能量趋于 $E=1/\sqrt3$。这些轨道族的坐标极限重合，不表示类时粒子能在类光视界上作圆轨道；还须注意前述极端空间喉的切片几何。
+各临界半径随自旋的变化见图~\ref{fig:kerr-critical-radii}。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[draft=false,width=.94\linewidth]{fig/chpt02/kerr-orbit-radii.pdf}
+    \caption[Kerr 临界轨道半径随自旋的变化]{取 $Q=0$，按式~\eqref{eq:kerr-photon-radii}、边际束缚轨道公式及式~\eqref{eq:kerr-isco-radius} 绘制。顺行轨道随自旋增大向内移动，逆行轨道向外移动；灰色部分位于外视界以内。纵轴是 Boyer--Lindquist 坐标半径；极端极限中顺行各支的坐标重合，须按正文所述的极限几何理解。}
+    \label{fig:kerr-critical-radii}
+\end{figure}
+
 
 联立圆轨道与边际稳定条件得 $E_{\rm ms}^s=\sqrt{1-2M/(3r_{\rm ms}^s)}$。若冷物质从远处沿盘缓慢螺旋下降，穿过 ISCO 后不再有效辐射，每单位静质量能释放的结合能便是初始能量 $1$ 与 $E_{\rm ms}^s$ 之差，故理想吸积效率为 $\eta_{\rm disk}=1-E_{\rm ms}^s$。Schwarzschild 情形为 $1-\sqrt{8/9}\simeq5.7\%$；顺行轨道在 $a\to M^-$ 时趋于 $1-1/\sqrt3\simeq42.3\%$，逆行极端极限为 $1-\sqrt{25/27}\simeq3.8\%$。这些是忽略光子回落、磁应力和盘内耗散细节的理想值。
 
@@ -1347,6 +1362,15 @@ $s=+1$ 表示顺自转方向，$s=-1$ 表示逆行。视界外的两支光子圆
 \end{equation}
 所以等压面也是 $W$ 的等势面。常 $\ell_{\rm f}$ 时直接由 Euler 方程取 $W=\ln e$；对 Schwarzschild 度规，等势面由 $e^{-2}=(1-2M/r)^{-1}-\ell_{\rm f}^2/(r^2\sin^2\theta)$ 决定。在赤道的势驻点，压力梯度为零，流体元恰沿圆测地线运动，故 $\ell_{\rm f}=L_{\rm circ}/E_{\rm circ}$。存在两个驻点时，外侧的势极小值是环中心，内侧的不稳定圆轨道则对应鞍点；穿过鞍点的临界等势面在内缘形成尖点，像一个通向黑洞的窄口。
 对 Schwarzschild 情形，$\ell_{\rm ms}<\ell_{\rm f}<\ell_{\rm mb}$ 时尖点位于 $r_{\rm mb}<r<r_{\rm ms}$，其中 $\ell_{\rm ms}=L_{\rm ms}/E_{\rm ms}=3\sqrt{3/2}\,M$、$\ell_{\rm mb}=4M$。流体填满并略超过临界等势面后，可由压力梯度越过尖点，几乎保持角动量落入黑洞，无需依赖黏滞输运。平衡厚环模型由此给出吸积开始的门槛；轴旁的漏斗还可能帮助喷流集中方向，但实际加速常需磁场参与。
+图~\ref{fig:relativistic-torus} 显示尖点与环中心的不同作用。
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[draft=false,width=.91\linewidth]{fig/chpt02/schwarzschild-torus.pdf}
+    \caption[常比角动量厚环的尖点]{Schwarzschild 背景中取 $\ell_{\rm f}=3.8M$，按 $W=\ln e$ 绘出子午面的半截面。蓝线是等压面，橙线通过内侧鞍点，围出临界厚环；外侧势极小值对应压强最大处。填满临界面后，气体可经尖点向内溢流，箭头示其方向。坐标为 $r\sin\theta,r\cos\theta$，图上距离并非固有距离。}
+    \label{fig:relativistic-torus}
+\end{figure}
+
 
 \subsection{Kerr 轴向延拓}
 
@@ -1385,6 +1409,15 @@ $\Omega_H$ 与 $\theta$ 无关，表示视界的所有生成线具有同一角�
        \sqrt{M^2-Q^2-a^2\cos^2\theta},
 \end{equation}
 称为\textbf{外静止极限面}(outer stationary-limit surface)。在旋转轴上 $r_{\rm s}=r_+$，在其他纬度则 $r_{\rm s}>r_+$。夹在 $r_+$ 与 $r_{\rm s}(\theta)$ 之间的区域称为\textbf{能层}(ergoregion)。其中 $\xi$ 是类空的，保持 $r,\theta,\phi$ 全部不变的“静止”世界线不可能为类时；任何物体都必须随黑洞作某种程度的同向旋转。
+视界与静界的位置见图~\ref{fig:kn-horizons-ergoregion} 左图。
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[draft=false,width=.96\linewidth]{fig/chpt02/kn-horizons-ergoregion.pdf}
+    \caption[KN 的视界、能层与 Penrose 过程]{左：取 $a/M=0.8$、$Q/M=0.3$，画出子午截面的右半，坐标为 $X=\sqrt{r^2+a^2}\sin\theta$、$Z=r\cos\theta$；黑点是环奇性与截面的交点，图上距离并非固有距离。右：取 $Q=0$、$a/M=0.8$，示意下文的 Penrose 过程：能量为 $E_0$ 的粒子在能层分裂，$E_-<0$ 的一支落入，另一支以 $E_+=E_0-E_->E_0$ 逃出；能量均按无穷远 Killing 时间定义，箭头仅示意方向。}
+    \label{fig:kn-horizons-ergoregion}
+\end{figure}
+
 同一方程还有内支 $r_{\rm s}^-(\theta)=M-\sqrt{M^2-Q^2-a^2\cos^2\theta}\leqslant r_-$。在理想的内视界以内，$r_{\rm s}^-<r<r_-$ 也有 $g_{tt}>0$，可称为内能层；两根在旋转轴上分别与 $r_\pm$ 重合。由于 $\Delta<0$ 于 $r_-<r<r_+$，此间 $r$ 成为时间方向，而 $r=\text{常数}$ 面为类空。
 沿用前文的红移因子，静止发射者趋近 $r=r_{\rm s}$ 时有 $\sqrt{-g_{tt}}\to0$，所以静止无限红移面就是能层外边界，仅在轴上与事件视界相接。旋转观者沿 $\xi+\Omega\psi$ 运动，其红移还依赖 $\Omega$ 与光子的角动量。将本节开头的类时二次不等式求根，离开旋转轴的视界外允许的稳态角速度为
 \begin{equation}
@@ -1942,6 +1975,15 @@ Hawking 的原始半经典计算中，外部辐射模式与视界内的伙伴模
 引力波则直接反映双致密天体的运动及外部几何。GW150914 的螺旋靠近、并合与\textbf{振铃}信号符合双黑洞模型；振铃就是并合后的强扰动逐渐衰减、新生黑洞趋于稳态的阶段。满足视界处纯入射、无穷远处纯出射条件的特征衰减振荡称为\textbf{准正规模}；能量不断流入视界或辐射到远处，因而振幅逐渐减小。若末态属于 Kerr 家族，各模的频率与衰减时间由质量、自旋决定，可据此检验末态几何；第四章将给出波动方程和具体计算。
 
 事件视界望远镜把甚长基线干涉推进到地球尺度，观测 M87 星系中心黑洞 M87* 周围的明亮辐射及中心暗区；该源质量约为 $6.5\times10^9M_\odot$，距离约为 $17\,\mathrm{Mpc}$。光线受强引力偏折，其中一部分被俘获，由此形成的暗区称为\textbf{黑洞阴影}。对于无自旋黑洞，前述临界光线的冲量参数为 $b_c=3\sqrt3M$，即光线在远处相对中心的横向偏离尺度；阴影角直径约为 $2b_c/D$，其中 $D$ 是观测距离，仍取几何单位。这联系了光线俘获截面与图像中的角尺度，而不是把视界当作一个发光表面直接拍照。
+图~\ref{fig:eht-black-hole-images} 并列给出 M87* 与 Sgr A* 的观测重建图。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[draft=false,width=.90\linewidth]{fig/chpt02/eht-m87-sgra.jpg}
+    \caption[EHT 所见的 M87* 与 Sgr A*]{事件视界望远镜（EHT）在 $1.3\,\mathrm{mm}$ 波段得到的 M87*（左）与 Sgr A*（右）图像，橙色编码射电亮度。两图比较的是天空中的角尺度；明环由黑洞附近的发光气体及光线偏折共同形成，中央暗区对应阴影。图像：\href{https://www.eso.org/public/images/eso2208-eht-mwd/}{EHT Collaboration}。}
+    \label{fig:eht-black-hole-images}
+\end{figure}
+
 
 星系并合还可留下超大质量黑洞对。它们先把轨道能量交给周围恒星和气体而逐渐靠近，足够近后再由引力波带走能量；各阶段能否顺利衔接，留待第四章 \S\ref{sec:gw-csmbh} 讨论。一个历史性候选是活动星系核 OJ287：其光学暴发约十二年一周期，每周期两次，可尝试解释为次黑洞两次穿过主黑洞吸积盘引起的亮变。2007 年暴发时刻与纳入引力波能损的模型预报相差约一天；若在同一模型中略去该损失，预报将晚约二十天。这是对该轨道与盘模型的检验，其他光变解释仍可能存在。
 
