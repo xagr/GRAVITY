@@ -297,7 +297,7 @@ $\Xi$ 称为\textbf{巨配分函数}。它先在固定 $N$ 的全部态上求和
 系综边界条件不同，为何仍常给出相同的物态方程？把能量区间 $[E,E+\mathrm dE]$ 内的状态数记为 $\omega(E)\mathrm dE$，其中 $\omega(E)$ 称为能量的\textbf{态密度}。将正则配分函数按能量分组，便有 $Z=\int\mathrm dE\,\omega(E)e^{-\beta E}$。同一窄能量层有 $\Omega_\Delta(E)\simeq\omega(E)\Delta E$，故 $S(E)=\ln[\omega(E)\Delta E]$；选固定层宽后，积分中的能量权重便正比于 $e^{S(E)-\beta E}$。大体系的 $S$ 与 $E$ 都随粒子数增长，指数会压低偏离最大值的能量。若只有一个稳定峰，其驻点满足 $\p S/\p E=\beta$，恰为微正则温度；在 $C_V>0$ 的峰附近，二次展开为 $S(E)-\beta E=\text{常数}-(E-\mathcal E)^2/(2T^2C_V)+\cdots$，又给出上述 Gauss 涨落。只要峰相对于平均能量足够窄，依赖能量密度的光滑局域量便可在峰值计算：固定这一能量与让能量在峰附近涨落，给出相同的宏观极限。
 这种\textbf{系综等价}针对合适热力学极限下的宏观或局域平均，并不意味着涨落也相同。微正则能量被限制在给定窄层中，正则能量则按热浴权重涨落；粒子总数在正则系综固定，在巨正则系综涨落。相共存可出现多个峰，长程相互作用也可能使熵的凹性及峰的结构改变。选系综时仍应先说明系统实际允许交换什么。
 
-\subsection{量子统计与经典极限}\label{sec:statq-density}\label{sec:statq-occupation}\label{sec:statq-statedensity}
+\subsection{量子统计与经典极限}\label{sec:statq-density}
 
 前面的系综给每个微观态分配概率。量子统计还须区分两层不确定性：一次制备究竟得到哪个量子态，以及在这个态内进行测量会得到什么结果。即使波函数已知，后一层不确定性通常仍然存在。设实验每次以概率 $w_a$ 制备归一化态 $|\psi_a\rangle$。沿用第 1 章的量子规则，可观测量对应满足 $\widehat A^\dagger=\widehat A$ 的 Hermite 算符。在给定态内先取量子平均，再对制备概率求和，得到 $\sum_a w_a\langle\psi_a|\widehat A|\psi_a\rangle$。引入\textbf{密度算符} $\widehat\varrho=\sum_a w_a|\psi_a\rangle\langle\psi_a|$，便可把全部平均统一写成 $\langle A\rangle=\operatorname{Tr}(\widehat\varrho\widehat A)$。迹将各基矢方向的贡献相加。插入完备关系 $\sum_i|i\rangle\langle i|=1$，就有
 \begin{equation}\label{eq:statq-trace}
@@ -361,7 +361,7 @@ $\Xi$ 称为\textbf{巨配分函数}。它先在固定 $N$ 的全部态上求和
 
 当对粒子数有主要贡献的各态占据都很小时，可忽略分布分母中的 $\epsilon$，得到 $f\simeq e^{\mu_{\rm nr}/T}e^{-q^2/(2mT)}$。用式~\eqref{eq:stat-ideal-Z} 已求出的动量积分，数密度为 $n=g_{\rm s}e^{\mu_{\rm nr}/T}/\lambda_T^3$，而零动量附近的最大占据约为 $e^{\mu_{\rm nr}/T}=n\lambda_T^3/g_{\rm s}$。因此稀薄经典条件是 $n\lambda_T^3/g_{\rm s}\ll1$，即每个内部态在一个热波长尺度的体积内平均远少于一个粒子。恢复单位后 $\lambda_T=\sqrt{2\pi\hbar^2/(mk_BT)}$。当热波长与每个内部态对应的平均粒子间距可比时，主要单态的占据不再都远小于一，玻色、Fermi 的占据规则便显著改变气体性质，称为\textbf{量子简并}。这里指统计规律偏离稀薄经典极限，须与“几个态具有相同能量”的能级简并区分。\emph{经典}与\emph{非相对论}是两项独立近似：前者限制占据数，后者限制典型动量与质量之比；高速气体也可以稀薄，低速气体也可以简并。
 
-\subsection{简并气体与玻色凝聚}\label{sec:statq-fermigas}\label{sec:statq-bosegas}
+\subsection{简并气体与玻色凝聚}\label{sec:statq-fermigas}
 
 先考虑三维均匀、非相对论的理想 Fermi 气体。降温不能让所有粒子都落到最低能级，因为每个由动量和内部态共同指定的单粒子态只能容纳一个粒子。固定粒子数时，使总能量最低的办法是由低到高填满能级，最高占据态的动能称为\textbf{Fermi 能} $e_F$，对应的动量模称为\textbf{Fermi 动量} $p_F$。在动量空间中，占满的球与空态之间的球面称为\textbf{Fermi 面}。在热力学极限，$T\to0$ 给 $f(q)=\Theta(p_F-q)$，即球内占据为一、球外为零，且 $\mu_{\rm nr}(0)=e_F=p_F^2/(2m)$。球内的态数直接确定
 \begin{equation}\label{eq:statq-fermisea}
@@ -432,7 +432,7 @@ $\Xi$ 称为\textbf{巨配分函数}。它先在固定 $N$ 的全部态上求和
 \end{equation}
 低温熵的极限有直接的量子解释。对能够达到平衡、具有唯一基态的有限体系，各激发态相对基态的权重随 $T\to0$ 而消失，体系只占据该基态，熵便趋于零。这是\textbf{热力学第三定律}的零熵表述。若有 $\mathcal G_0$ 重基态，零温平衡熵则为 $\ln\mathcal G_0$；它是否形成有限剩余熵密度，还取决于简并度随体积的增长。玻色气体的计算给出了熵密度趋零的具体规律；经典熵公式的低温发散则出现在 $n\lambda_T^3/g_{\rm s}\ll1$ 已经失效的范围，不能据此外推真正的低温性质。
 
-\subsection{局域平衡与相对论相空间}\label{sec:stat-local}\label{sec:stat-rel-phase}
+\subsection{局域平衡与相对论相空间}\label{sec:stat-local}
 
 前面的盒子在整体上处于平衡，温度、压强不随位置改变。实际流体可以一边流动，一边传热，仍常能给每个位置指定温度。依据是：一小块物质的内部可以先恢复平衡，而整块物质的变化还没有完成。这需要内外两种变化尺度充分分开。
 粒子在两次有效碰撞之间通常走过的距离称为\textbf{平均自由程}，一个受扰分布恢复到平衡形状的典型时间称为\textbf{弛豫时间}。粒子间的统计关联还可能延伸到两次碰撞之间的运动范围之外，因此取平均自由程与前面定义的相关长度中较大的尺度为 $\ell_{\rm mic}$，宏观量明显变化的尺度为 $L$。选取大小 $\ell$ 满足 $\ell_{\rm mic}\ll\ell\ll L$ 的小块，并要求其中仍含许多粒子。小块足够大，温度、密度的平均才稳定；又足够小，内部宏观量才近乎均匀。时间上也须使弛豫时间远短于宏观变化时间。将这样的小块作为\textbf{流体元}，可以在其静止系中沿用平衡态的状态方程，把 $T,\mu,n,\varepsilon$ 等改为随时空缓变的量，称为\textbf{局域平衡}。

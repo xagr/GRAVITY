@@ -49,7 +49,7 @@
 \]
 这里的共形因子一般随时空点改变，故共形平直与时空曲率消失是两件事。
 
-\section{动力学}\label{sec:cosmo-dynamics}\label{sec:cosmo-alternatives}
+\section{动力学}\label{sec:cosmo-dynamics}
 
 Slipher 测过 41 个河外星系的光谱，其中 36 个的谱线向长波方向移动。Hubble 又测量星系距离，于 1929 年指出，近邻星系的红移随距离近似线性增长。测红移只须比较同一谱线的观测波长与实验室波长，距离却要另找标尺。星系本身的运动也会使谱线移动，近邻中甚至有蓝移的例子。
 在共动星系间的固有距离 $D=a\chi$ 中，$\chi$ 不随时间变，故对时间求导便得\textbf{Hubble 定律} $v_{\rm rec}(t):=\dot D(t)=H(t)D(t)$。其中 $H(t)$ 称\textbf{Hubble 参数}。下标 $0$ 表示今天，$H_0=H(t_0)$ 称\textbf{Hubble 常数}。$H_0>0$ 时，每个共动星系都看到其余星系退行，均匀膨胀没有中心。$D>H^{-1}$ 时 $\dot D>1$，因为此处求导比较的是两张同时面上端点间的距离。共动星系经过某一局域观者时，这位观者所测的相对速率仍小于光速。
@@ -189,7 +189,7 @@ Friedmann 于 1922 年求得随时间演化的正曲率解，Einstein 于次年�
              +\frac{\omega}{2}\left(\frac{\dot\phi}{\phi}\right)^2,\qquad
  \frac{\d}{\d t}(a^3\dot\phi)=\frac{8\pi a^3(\rho-3p)}{2\omega+3}.
 \]
-辐射期右端消失，常标量解容许通常的辐射膨胀。尘埃期右端为常数。试取 $a\propto t^u$、$\phi\propto t^v$，守恒式给 $\rho\propto t^{-3u}$，第一式要求 $3u+v=2$。代入标量方程并消去密度系数，在通常正密度尘埃支有 $u=(2+2\omega)/(4+3\omega)$、$v=2/(4+3\omega)$。于是 $G_{\rm cav}\propto1/\phi$，$\dot G_{\rm cav}/G_{\rm cav}=-v/t$，系数见 \S\ref{sec:pn-bd-parameters}。此支只是取特定积分常数的幂律解。核合成对早期膨胀率敏感，月球测距与行星星历则测今日附近的导数。若无演化律，不能把这两类限制直接换算。
+辐射期右端消失，常标量解容许通常的辐射膨胀。尘埃期右端为常数。试取 $a\propto t^u$、$\phi\propto t^v$，守恒式给 $\rho\propto t^{-3u}$，第一式要求 $3u+v=2$。代入标量方程并消去密度系数，在通常正密度尘埃支有 $u=(2+2\omega)/(4+3\omega)$、$v=2/(4+3\omega)$。于是 $G_{\rm cav}\propto1/\phi$，$\dot G_{\rm cav}/G_{\rm cav}=-v/t$，系数见 \S\ref{sec:pn-source-stress}。此支只是取特定积分常数的幂律解。核合成对早期膨胀率敏感，月球测距与行星星历则测今日附近的导数。若无演化律，不能把这两类限制直接换算。
 
 还可放宽各向同性。以 Bianchi I 模型为例，其空间均匀且平直，三个方向却可有不同的尺度，线元为 $-\d t^2+\sum_i a_i^2(\d x^i)^2$ 为例，记 $H_i=\dot a_i/a_i$，$a=(a_1a_2a_3)^{1/3}$，$H=(H_1+H_2+H_3)/3$。均匀且各向同性的压强使两个对角空间场方程之差化为 $\dot H_i-\dot H_j+3H(H_i-H_j)=0$。故 $(H_i-H)a^3$ 为常数，剪切标量 $\sigma^2=\frac12\sum_i(H_i-H)^2$ 按 $a^{-6}$ 减小，而约束方程为 $3H^2=8\pi G\rho+\sigma^2+\Lambda$。一次足够长的真空占优时期能迅速稀释剪切。反向外推时，剪切却比辐射增长得快。取真空、$\Lambda=0$，试 $a_i\propto t^{p_i}$，这类方向各异的幂律解称 Kasner 解，各向异性解要求 $\sum_i p_i=\sum_i p_i^2=1$。由此可见，均匀性本身不足以给出前文的早期热史。
 
@@ -458,7 +458,7 @@ $r_\parallel$ 为固有距离，$v_\parallel$ 为本动速度。系数可从吸�
 \]
 这里 DM 是色散量（dispersion measure），量度使不同频率积累不同延迟的电子柱；并非暗物质的缩写。以平均电子密度 $\bar n_{e0}(1+z)^3 f_e(z)$计算，平均星系际色散量是 $c\bar n_{e0}\int_0^{z_s} f_e(z)(1+z)\,\d z/H(z)$。这里将已电离且落在所选气体中的份额并入 $f_e$。源端的局部色散量则按 $1/(1+z_s)$ 传至观者。持续通常仅为毫秒的明亮射电脉冲称快速射电暴。已定位到宿主的这类源可同时给出谱延迟和光谱红移。扣除银河盘、银晕与宿主后，用多条视线的均值测稀薄重子柱密度，用散布研究前景团块。相较之下，热气体的 X 射线发射近于按 $n_e^2$ 加权，特别偏重致密区。
 
-\section{热力学}\label{sec:cosmo-thermal}\label{sec:cosmo-bbn}\label{sec:cosmo-cmb}\label{sec:cosmo-dark-matter}\label{sec:cosmo-vacuum}
+\section{热力学}\label{sec:cosmo-thermal}
 
 怎样给早期宇宙的钟标上温度？前文从能量守恒得到了 $\rho_{\rm r}\propto a^{-4}$，只须再知道同一能量密度对应的温度。在热平衡下，暂取 $\hbar=c=k_{\rm B}=1$，有 $\rho_{\rm r}=(\pi^2/30)g_*T^4$。这里 $g_*$ 计入当时仍为相对论性的粒子自由度，自由度指独立的自旋、偏振等内部态。服从不相容原理的费米子与可重占同一态的玻色子具有不同平衡分布，同温时前者每一自由度只按后者的 $7/8$ 计，推导见 \S\ref{sec:cosmo-plasma}。$g_*$ 不变时有 $aT=\text{常数}$。若有粒子湮灭并把熵交给尚未退耦的热浴，应用共动熵守恒，即 $g_{*s}(aT)^3=\text{常数}$，其中 $g_{*s}$ 为熵的有效自由度数。
 以大爆炸为时间零点。辐射为主时 $a\propto t^{1/2}$，曲率可忽略时 Friedmann 方程给出 $H=1/(2t)$。结合辐射的能量密度，得 $t\propto g_*^{-1/2}T^{-2}$；在秒和开尔文单位下，一秒左右的粗估是 $T\sim10^{10}\,{\rm K}\,(t/{\rm s})^{-1/2}$。同温下能参与热平衡的粒子种类越多，膨胀越快，宇宙的年龄越小。
@@ -551,7 +551,7 @@ $1\,{\rm s}$ & $10^{10}\,{\rm K}$ & 中微子退耦，中、质子互变冻结 \
 
 观测问的是另一件事。令 $\Omega_{\Lambda0}=\Lambda_{\rm eff}/(3H_0^2)$。忽略今日的辐射，由式 \eqref{eq:cosmo-friedmann} 得 $1=\Omega_{\rm m0}+\Omega_{\Lambda0}-k/(a_0H_0)^2$，且减速参量 $q_0=-(a\ddot a/\dot a^2)_0=\Omega_{\rm m0}/2-\Omega_{\Lambda0}$。所以测到空间接近平直与测到膨胀加速是两种约束。前文超新星测得的加速正对应 $q_0<0$。\footnote{Riess 等，\href{https://arxiv.org/abs/astro-ph/9805201}{AJ 116, 1009 (1998)}；Perlmutter 等，\href{https://arxiv.org/abs/astro-ph/9812133}{ApJ 517, 565 (1999)}。} 在尘埃加 $\Lambda$ 的模型中，这要求 $\Omega_{\Lambda0}>\Omega_{\rm m0}/2$。其量级足以决定晚期膨胀，却比零点能的朴素估算小得多。距离测加速度的几何依据已见 \S\ref{sec:cosmo-distances}；其他物态能否产生同样的效应，将在 \S\ref{sec:cosmo-dark-energy} 讨论。
 
-\section{原初等离子体}\label{sec:cosmo-plasma}\label{sec:cosmo-kinetic-gas}\label{sec:cosmo-kinetic-moments}
+\section{原初等离子体}\label{sec:cosmo-plasma}
 
 表~\ref{tab:cosmo-thermal} 给出了热史的轮廓。在任一温度，怎样求出各粒子的密度、谱形和反应率？早期的带电粒子尚未束缚成原子，正负电荷虽在大尺度上抵消，仍能各自运动并响应电磁场，构成\textbf{等离子体}。与它频繁交换能量的粒子共同组成热浴，退耦粒子的分布则须另行追踪。下文取 $\hbar=c=k_{\rm B}=1$，保留 $G$，并用 $M_{\rm Pl}=G^{-1/2}$ 表示未约化的 Planck 质量。粒子的能量、动量、温度均由当地共动标架测量。在这些单位下，温度以能量计，速率也以能量计，$1\,{\rm MeV}^{-1}=6.58\times10^{-22}\,{\rm s}$。下文将动量大小记为 $p$，热力学压强记为 $P$。
 
@@ -706,7 +706,7 @@ Liouville 流保持质量壳测度。对动量作分部积分并使无穷动量�
 
 现在把这些方法用于最早能较可靠计算的退耦。在 $T\ll m_W$ 而轻子仍相对论性的等离子体中，交换重 $W,Z$ 玻色子的作用距离远小于所考察波长，可近似为同一点的四费米场耦合，强度由 Fermi 常数 $G_{\rm F}$ 决定，$m_W$ 为 $W$ 玻色子质量。二体散射截面的量纲为能量的负二次方，局域四费米顶点给出 $\sigma\sim G_{\rm F}^2 T^2$，靶密度给出 $T^3$。故 $\Gamma_\nu/H\sim G_{\rm F}^2M_{\rm Pl}T^3/\sqrt{g_*}$ 随降温而减小，并在 MeV 温区通过一。交换带电 $W$ 的作用称带电流，能把中微子变为对应的带电轻子；交换中性 $Z$ 的作用称中性流，保持电荷种类。电子型中微子可经带电流和中性流与电子散射，另两味在这一温区只有中性流的弹性电子散射，因此各味的退耦历时并非完全相同。
 
-瞬时退耦近似在 \S\ref{sec:cosmo-bbn} 给出 $T_\nu/T_\gamma=(4/11)^{1/3}$。前面的费米积分遂给出每味含反中微子的 $n_{\nu_i+\bar\nu_i}/n_\gamma=(3/4)(T_\nu/T_\gamma)^3=3/11$，约为 $112\,{\rm cm}^{-3}$。所有超相对论性非光子辐射常统一写为
+瞬时退耦近似在 \S\ref{sec:cosmo-thermal} 给出 $T_\nu/T_\gamma=(4/11)^{1/3}$。前面的费米积分遂给出每味含反中微子的 $n_{\nu_i+\bar\nu_i}/n_\gamma=(3/4)(T_\nu/T_\gamma)^3=3/11$，约为 $112\,{\rm cm}^{-3}$。所有超相对论性非光子辐射常统一写为
 \begin{equation}\label{eq:cosmo-neff-thermal}
  \rho_{\rm rad}=\rho_\gamma\left[1+\frac78
   \left(\frac{4}{11}\right)^{4/3} N_{\rm eff}\right] .
@@ -906,13 +906,13 @@ $100$ & $1.29\times10^{-43}$ & $4.78\times10^{-12}$ \\ \bottomrule
 粒子在一段时间内能走多远，要积分速率而不能只看某个时刻的 $v/H$。以下取 $a_0=1$。均匀背景上从退耦到时刻 $a$ 的共动自由传播长度为 $\lambda_{\rm fs}(a)=\int_{a_{\rm d}}^a\langle v(a')\rangle/[a'^2H(a')]\d a'$。为估量一个早期热遗迹，设它在 $a_{\rm nr}$ 前 $v\simeq1$，以后 $v\simeq a_{\rm nr}/a$，且 $a_{\rm d}\ll a_{\rm nr}\ll a_{\rm eq}$。在辐射时代 $H\simeq H_0\sqrt{\Omega_r}a^{-2}$，于是 $\lambda_{\rm fs}(a_{\rm eq})\simeq\allowbreak{} \frac{a_{\rm nr}}{H_0\sqrt{\Omega_r}} \left[1+\ln\!\left(\frac{a_{\rm eq}}{a_{\rm nr}}\right)\right]$。
 进入物质时代后再积到 $a\gg a_{\rm eq}$，新增长度约为 $2a_{\rm nr}/(H_0\sqrt{\Omega_m a_{\rm eq}})$。用 $\Omega_r=\Omega_ma_{\rm eq}$ 可见这是一项有限修正。相对论阶段给长度的主尺度，非相对论但仍辐射主导的阶段给对数增长。扰动如何被这个传播抹平，要把完整的速度分布带入其动理方程，而不是把所有粒子都赋成同一速率。
 
-费米子遗迹还有独立的相空间限制。由 \S\ref{sec:cosmo-kinetic-gas} 的无碰撞方程，沿轨道精细占据数不变。不同轨道在相空间交错后，实际观测只能在有限体元中平均，即作粗粒化，局部最大值不会超过初始最大值。若初始是零化学势的相对论费米谱，每内态 $f_{\max}=1/2$。假设今日某近似均匀的暗晕核心可用一维速度弥散 $\sigma_v$ 的 Maxwell 形状描述， $f_{\rm cg}(p)=\allowbreak{} \frac{(2\pi)^{3/2}n_\chi}{g_\chi m_\chi^3\sigma_v^3} \exp\!\left(-\frac{p^2}{2m_\chi^2\sigma_v^2}\right)$。
+费米子遗迹还有独立的相空间限制。由 \S\ref{sec:cosmo-plasma} 的无碰撞方程，沿轨道精细占据数不变。不同轨道在相空间交错后，实际观测只能在有限体元中平均，即作粗粒化，局部最大值不会超过初始最大值。若初始是零化学势的相对论费米谱，每内态 $f_{\max}=1/2$。假设今日某近似均匀的暗晕核心可用一维速度弥散 $\sigma_v$ 的 Maxwell 形状描述， $f_{\rm cg}(p)=\allowbreak{} \frac{(2\pi)^{3/2}n_\chi}{g_\chi m_\chi^3\sigma_v^3} \exp\!\left(-\frac{p^2}{2m_\chi^2\sigma_v^2}\right)$。
 这个归一化可直接用 $n_\chi=g_\chi\int f_{\rm cg}\d^3p/(2\pi)^3$ 检查。中心最大值须小于 $1/2$，故 $m_\chi^4\geq \frac{2(2\pi)^{3/2}}{g_\chi}\frac{\rho_\chi}{\sigma_v^3}$
 在 $\hbar=c=1$ 下成立。若恢复速度的通常单位，右侧补 $\hbar^3$。较高密度、较小速度弥散的核心要求更大的费米子质量，这就是相空间下限的物理来源。使用实际星系时，密度与速度弥散从投影运动学推断，还要处理轨道各向异性、可见物质和粗粒化模型。该下限针对给定的初始 $f_{\max}$，不能原封不动用于任意非热分布，更不能用于高占据的玻色凝聚态。
 
 粒子与反粒子的初始差额也会改变暗物质遗迹。设 $\chi$ 与 $\bar\chi$ 只作成对湮灭，令 $Y_-=Y_\chi-Y_{\bar\chi}$。两方的输运方程相减，湮灭项完全消去，因此 $Y_-$ 保持常数。若初始差额远大于对称冻结所会留下的每熵粒子数，反粒子被高效消灭后 $Y_\chi\simeq Y_-$，总密度不再主要由 $\langle\sigma v\rangle^{-1}$ 决定。若暗荷与重子荷由共同反应产生，质量密度之比约为 $\rho_\chi/\rho_b=(m_\chi/m_N)(Y_-/Y_{\Delta B})$。这只给出两种质量与荷丰度的关系，要由接近的密度推定粒子质量，仍须先算两个净荷如何关联。
 
-热平衡中的重子对湮灭能留下多少物质？若开始时正反核子等多，则 $n_{\rm b}=n_{\bar{\rm b}}$，每消去一个反重子也消去一个重子。即使湮灭没有进行到底，也只会剩下相同数目的两种遗迹。要解释观测到的净重子数，须演化的是 $Y_{\Delta B}$。从 \S\ref{sec:cosmo-dark-matter} 给出的重子质量密度及 $s/n_\gamma$，有 $Y_{\Delta B}\simeq8.7\times10^{-11}$。用共动熵计量这个很小的数，可把各种机制在不同年代给出的结果相互比较。
+热平衡中的重子对湮灭能留下多少物质？若开始时正反核子等多，则 $n_{\rm b}=n_{\bar{\rm b}}$，每消去一个反重子也消去一个重子。即使湮灭没有进行到底，也只会剩下相同数目的两种遗迹。要解释观测到的净重子数，须演化的是 $Y_{\Delta B}$。从 \S\ref{sec:cosmo-thermal} 给出的重子质量密度及 $s/n_\gamma$，有 $Y_{\Delta B}\simeq8.7\times10^{-11}$。用共动熵计量这个很小的数，可把各种机制在不同年代给出的结果相互比较。
 将前述 $C,P$ 再与时间反演 $T$ 联合，称为 CPT。重子数给每个夸克 $1/3$、反夸克 $-1/3$，轻子数给每个轻子 $1$、反轻子 $-1$。在守恒 CPT 的局域理论中，若平衡态的哈密顿量与密度算符都在 CPT 下不变，重子荷在该变换下反号，故平衡平均的净重子数为零。若精确守恒重子数，初始为零的总荷也无法增长。还有，若每个增加重子数的过程都与减少重子数的电荷共轭或 CP 共轭过程等速，平均变化同样为零。这给出 Sakharov 条件：重子数可改变、$C$ 与 $CP$ 可破坏，并有偏离热平衡的演化。它们指明要计算哪些反应，尚不决定产生多少不对称。
 
 看一个有两种衰变渠道的重粒子 $X$。设末态 $f_1,f_2$ 携带重子数 $B_1,B_2$，产生 $f_1$ 的分支比为 $r$，而 $\bar X$ 产生 $\bar f_1$ 的分支比为 $\bar r$。CPT 要求两粒子的总宽度相等，容许分支比不同。对同样多的 $X$ 和 $\bar X$，每一对衰变的净荷为
@@ -1087,7 +1087,7 @@ $D=\langle\Gamma_X\rangle/(Hz)$ 是热平均后的无量纲衰变率，$W$ 包�
 
 反应记号 $A(b,c)D$ 表示 $A+b\to c+D$。网络先经 $p(n,\gamma)D$ 生成氘，随后有 $D(p,\gamma)^3{\rm He}$、$D(D,n)^3{\rm He}$ 和 $D(D,p)^3{\rm H}$。再由 $^3{\rm He}(D,p)^4{\rm He}$ 或 $^3{\rm H}(D,n)^4{\rm He}$ 进入氦。质量数七的链有 $^3{\rm He}(\alpha,\gamma)^7{\rm Be}$ 和 $^3{\rm H}(\alpha,\gamma)^7{\rm Li}$，其中 $\alpha$ 表示 $^4{\rm He}$。另有 $^7{\rm Be}(n,p)^7{\rm Li}$、$^7{\rm Li}(p,\alpha)^4{\rm He}$ 等破坏过程。高温初始化时可先只用平衡的中子、质子，极少的轻核按核统计平衡赋值。随后与温度时钟一起积分，直到所有改变主要丰度的反应远慢于 $H$。若某一步使 $y_i<0$ 或 $\sum A_i y_i$ 漂移，通常意味着刚性方程的步长或反应率对各丰度的导数矩阵（雅可比矩阵）处理有问题。
 
-氦产额最容易用核子守恒估计。若核反应打开时还有 $n_n$ 个中子，且几乎都进 $^4{\rm He}$，则 $n_\alpha\simeq n_n/2$。因此氦质量分数为 $Y_{\rm p}\simeq4n_\alpha/n_b=2X_n$。用比值 $r=n_n/n_p$ 改写才得到 \S\ref{sec:cosmo-bbn} 的 $2r/(1+r)$。这个估算将所有剩余中子配对，故对某些核截面的中等改变不敏感。改变弱率、时间温度关系或中微子分布却能系统地改变所有进入网络的中子，影响更显著。
+氦产额最容易用核子守恒估计。若核反应打开时还有 $n_n$ 个中子，且几乎都进 $^4{\rm He}$，则 $n_\alpha\simeq n_n/2$。因此氦质量分数为 $Y_{\rm p}\simeq4n_\alpha/n_b=2X_n$。用比值 $r=n_n/n_p$ 改写才得到 \S\ref{sec:cosmo-thermal} 的 $2r/(1+r)$。这个估算将所有剩余中子配对，故对某些核截面的中等改变不敏感。改变弱率、时间温度关系或中微子分布却能系统地改变所有进入网络的中子，影响更显著。
 氦为何没有继续烧成更重的核？质量数五的稳定核缺口阻断了 $\alpha$ 单次俘获核子的长期累积，质量数八的 $^8{\rm Be}$ 又极短命。三氦反应须在短命 $^8{\rm Be}$ 分解前再遇到一个 $\alpha$，单位体积速率带三个粒子数密度，而每重子的反应率带密度平方。BBN 的温度足够高，但密度和可用时间远不足于恒星核心。因此不能仅以每核子结合能在铁、镍附近较大，便推断原初宇宙会迅速合成到这些核种。
 
 原初氘保留的是没有来得及继续反应的那一小部分。若可把某温区的主破坏项写为 $\dot y_D\simeq-n_b\langle\sigma v\rangle_{\rm burn}y_D$，积分得 $y_D(t)=y_D(t_i)\exp[-\int n_b\langle\sigma v\rangle_{\rm burn}\d t]$。增大 $\eta_{\rm b}$ 同时增加破坏靶密度，并让瓶颈更早打开，通常留下更少氘。在接近观测重子密度的窄范围内，网络给出 $\mathrm{D/H}$ 对 $\eta_{\rm b}$ 的负幂响应，幂指数约 $1.6$。这个局部斜率不能外推到任意密度。氘进入恒星后易被消耗，而通常的晚期环境难以在不产生其他过量核或辐射的条件下制造大量氘，所以低金属丰度吸收系统可尽量接近原初值。
@@ -1451,7 +1451,7 @@ $\mathcal J_\mu,\mathcal J_y$ 表示在该红移释放的能量留下相应形�
 
 \section{暴涨理论}\label{sec:cosmo-inflation}
 
-\subsection{暴涨背景与再加热}\label{sec:cosmo-infl-clock}\label{sec:cosmo-inf-matching}\label{sec:cosmo-inf-reheat}
+\subsection{暴涨背景与再加热}\label{sec:cosmo-infl-clock}
 
 减速膨胀时，共动 Hubble 半径 $(aH)^{-1}=1/\dot a$ 随时间增大。若曾有一段 $\dot a>0$、$\ddot a>0$ 的早期膨胀，则共动 Hubble 半径反而缩小，今天相距遥远的两点可以来自同一小块已热化的物质。这一设想称为\textbf{暴涨}(inflation)。加速的条件为 $\rho+3p<0$，关键在于压强。共动 Hubble 半径缩小，使一个固定共动区域的固有尺度能够先小于 $H^{-1}$，后来又大于它；是否曾有充分时间建立热平衡，仍须检查粒子视界和相互作用率。
 
@@ -1552,7 +1552,7 @@ $\xi_V^2$ 的符号由两个导数决定。慢滚支上一阶有 $\epsilon_1\sim
 \end{equation}
 这就是 Mathieu 方程，$Q$ 量出频率调制的强弱。短时间固定 $Q,A_q$，解可写成周期函数乘 $\exp(\mu_q y)$，$\mathop{\rm Re}\mu_q>0$ 的参数区间称为不稳定带。在窄共振 $Q\ll1$ 的第一条带，保留 $Y=c_+(y)\e^{\i y}+c_-(y)\e^{-\i y}$，系数慢变。略去 $\e^{\pm3\i y}$ 后，有 $2\i c_+'+(A_q-1)c_+-Qc_-=0$、$-2\i c_-'+(A_q-1)c_--Qc_+=0$，这里导数暂对 $y$。将 $c_\pm\propto\e^{\mu_q y}$ 代入，两个一阶方程的行列式给出 $4\mu_q^2\simeq Q^2-(A_q-1)^2$。于是 $|A_q-1|<Q$ 的模指数增长。对宽共振，$\phi$ 每次过零时粒子频率变化最快；在该处用 $\phi\simeq Fm(t-t_j)$，振子频率在一个振荡周期内改变明显时，振子不能一直跟随瞬时的无粒子态，这里称为非绝热产生；其典型物理波数满足 $(q/a)^2+m_\chi^2\lesssim gFm$。膨胀使共振带移动，产生的 $\chi$ 还通过 $g^2\langle\chi^2\rangle$ 改变 $\phi$ 的频率，故固定背景的指数增长只描述初期。这种\textbf{预加热}把能量转成非平衡的激发，随后的散射和数目改变反应才建立热平衡。
 
-\subsection{原初谱与暴涨模型}\label{sec:cosmo-inf-constraints}\label{sec:cosmo-inf-vac}\label{sec:cosmo-inf-spectra}\label{sec:cosmo-inf-models}\label{sec:cosmo-inf-scale}
+\subsection{原初谱与暴涨模型}\label{sec:cosmo-inf-constraints}
 
 均匀背景决定膨胀，下一步要算各处偏离这一背景多少。标量场的涨落 $\delta\phi(t,\bm x)$ 指实际场值减去同一坐标时刻的背景值，因此依赖同时面的选择。在等 $\phi$ 面上它按定义为零。先用空间坐标自由消去由标量的二阶空间导数构成的纵向度规项，写空间度规的标量部分为 $a^2\e^{2C}\delta_{ij}$；$C$ 就是局域尺长相对背景的对数扰动。若重新标定时间 $\widetilde t=t+T$，则 $\delta\widetilde\phi=\delta\phi-\dot\phi T$，$\widetilde C=C-HT$。两个与时间标号无关的组合为
 \begin{equation}\label{eq:cosmo-inf-RQ}
@@ -1772,7 +1772,7 @@ $\alpha,\beta$ 均无自身时间导数。共动面上动量密度为零，由�
 \]
 求导用 $\d\ln q=(1-\epsilon_1-s)\d N$。张量仍在 $q=aH$ 时离开；在两次出界间的 $H$ 改变可忽略的精度内有 $r\simeq16\epsilon_1 c_s$。例如取正函数 $f(\phi)$，令 $P=-f^{-1}(\sqrt{1-2fX}-1)-V$；$f$ 的量纲为质量的负四次方，小 $fX$ 时这退化为 $X-V$。对它求导给 $P_{,X}=(1-2fX)^{-1/2}$、$c_s^2=1-2fX$。小声速可放大三点关联，也会降低微扰展开的有效截止，因此不能只在单场一致性关系中任意替换一个常数。
 
-\subsection{多场演化与非 Gauss 性}\label{sec:cosmo-inf-multifield}\label{sec:cosmo-inf-transfer}\label{sec:cosmo-inf-adiabatic-end}\label{sec:cosmo-inf-dN}\label{sec:cosmo-inf-NG}\label{sec:cosmo-inf-massive}\label{sec:cosmo-inf-inin}
+\subsection{多场演化与非 Gauss 性}\label{sec:cosmo-inf-multifield}
 
 此前的单钟演化用一个场值标记背景进程。多个场值组成一个点，所有可能场值组成\textbf{场空间}；一条背景轨道只用时间这一个参数描述，却可以在几维场空间里转弯。此时相邻区域能有相同密度和不同的场比例。把这些差别等同于同一条历史的时间平移，会漏掉能够在后来改变曲率的初值。
 
@@ -2047,7 +2047,7 @@ Wick 配对给 $B_\sigma=-\frac{\lambda\Delta N}{3H^2}\allowbreak[P_\sigma(q_1)P
 
 量子圈及重整化的计数沿用 \S\ref{sec:quantum-gravity}。圈修正包含内部波数的积分，高频部分产生的局域项需要用同一有效作用量的参数重整，低频部分则可能依赖暴涨持续时间和粗粒化尺度。把发散积分用任意波数截断以后直接解释成可观测振幅，会混淆两者。对一个具体模型，至少要固定初态、规范不变量、重整条件及观测所含的物理尺度，再判断圈修正与树级之比。式 \eqref{eq:cosmo-inf-inin} 提供组织这些项的方法；本节所用的原初二点结果保留了二次作用量的树级贡献。
 
-\subsection{暴涨初值与永恒暴涨}\label{sec:cosmo-inf-initial}\label{sec:cosmo-inf-bubbles}\label{sec:cosmo-inf-eternal}
+\subsection{暴涨初值与永恒暴涨}\label{sec:cosmo-inf-initial}
 
 式 \eqref{eq:cosmo-inf-HJ} 的局部吸引性是在两条均匀膨胀轨道之间比较 $H(\phi)$。给定势以后，哪些初值能走进足够长的慢滚区，还要另外算。最容易显算的是一个完全平坦的平台 $V=V_c>0$。令 $H_c^2=V_c/(3M^2)$，能量方程给 $\dot\phi\propto a^{-3}$，Friedmann 方程则给 $\dot H=-3(H^2-H_c^2)$。取动能占优的初端为 $t=0$，积分得
 \begin{equation}\label{eq:cosmo-inf-flatplateau}
@@ -2061,7 +2061,7 @@ Wick 配对给 $B_\sigma=-\frac{\lambda\Delta N}{3H^2}\allowbreak[P_\sigma(q_1)P
 
 指数势还有一张可画相图的例子。令 $x=\dot\phi/(\sqrt6MH)$、$y=\sqrt V/(\sqrt3MH)$，平直纯标量背景有 $x^2+y^2=1$。对 $V=V_0\e^{-\lambda\phi/M}$，由场方程可得 $\frac{\d x}{\d N} =(1-x^2)\left(\sqrt{\frac32}\lambda-3x\right)$。当 $|\lambda|<\sqrt6$ 时，内部定点为 $x=\lambda/\sqrt6$，线性本征值 $-3+\lambda^2/2<0$。故纯膨胀背景会趋向前述幂律解。定点加速还须 $\epsilon_1=3x^2=\lambda^2/2<1$。若势太陡，吸引支存在也不必暴涨。$x=\pm1$ 是动能边界，$y=0$ 意味势相对总能量可忽略。不同定点之间的区分有助于说明，背景稳定性与加速条件应分别检验。
 
-各向异性可直接利用 \S\ref{sec:cosmo-alternatives} 的 Bianchi I 解。无各向异性压强时 $\sigma^2\propto a^{-6}$，而正的平台势能保持近常数。若膨胀能够持续到势能占优，剪切相对 $H^2$ 便迅速下降。这给已经建立的暴涨提供了一项稳定性检验。它以约束允许的膨胀初值为前提，没有处理起初就在回缩的分支。
+各向异性可直接利用 \S\ref{sec:cosmo-dynamics} 的 Bianchi I 解。无各向异性压强时 $\sigma^2\propto a^{-6}$，而正的平台势能保持近常数。若膨胀能够持续到势能占优，剪切相对 $H^2$ 便迅速下降。这给已经建立的暴涨提供了一项稳定性检验。它以约束允许的膨胀初值为前提，没有处理起初就在回缩的分支。
 对空间不均匀的初始场，还要有梯度能 $G=(\bm\nabla\phi)^2/(2a^2)$。冻结的共动梯度按 $a^{-2}$ 稀释，短波的传播激发则近似像辐射。若起初梯度很大，它也会驱动场运动和空间曲率，局部区域可能先坍缩或离开平台。以均匀 $a(t)$ 代进梯度能的稀释式，不能证明任意不均匀初值都必进入暴涨。实际的初值问题要求同时满足 Einstein 约束，给出场、速度与三维几何，再作演化。\S\ref{sec:Hamilton} 的初值表述提供这一步的几何框架；此处的均匀及 Bianchi 算例只划出了可控的边界。
 
 从热大爆炸的初值疑难出发，暴涨解释的是一旦有足够长的加速阶段，后来的曲率、热化区和扰动谱如何产生。起始平台的宽度、可暴涨区域所占初值份额、此前是否经历收缩或非经典阶段，仍取决于更完整的模型。关于测地完备性和因果边界应按 \S\ref{sec:causal} 的定义检查。某个坐标片可向过去延伸到无限坐标时，并不自动给出无限的固有时或仿射长度。
@@ -2320,7 +2320,7 @@ $-(q^2-3K)\Phi=4\pi Ga^2\delta\rho_{\rm com}$。这示范了曲率修正来自�
 
 在很长波的每个小区域也可直接数膨胀量。由 $\dot\rho=-3H(\rho+p)$，从初始平直面到末态等密度面，局域 $N=\int H_{\rm loc}\d\tau$ 与均匀解的差就是 $\zeta$，因为末面的空间尺度是 $a\e^{\zeta}$。对压强为密度单值函数 $p=p(\rho)$ 的流体，这段膨胀量为 $-\int \d\rho/[3(\rho+p)]$，只看端点。若有组分比等独立状态量，具有同一起始密度的质元也能积累不同的膨胀量。这是式 \eqref{eq:cl-zeta-conserve} 在梯度展开最低阶的物理含义。
 
-\section{粒子输运与原初声波}\label{sec:cosmo-radiation-perturb}\label{sec:cosmo-transfer-three}\label{sec:cosmo-form-factors}
+\section{粒子输运与原初声波}\label{sec:cosmo-radiation-perturb}
 
 理想流体只记录密度、压强与平均速度。粒子退耦后，从不同方向来的粒子可自由穿过同一点，这些量不足以决定下一时刻的应力，须回到热史部分的相空间分布函数。以下在其均匀解上加入位置和方向的扰动。
 
@@ -3503,7 +3503,7 @@ X 射线面亮度是 $\int n_en_i\Lambda_{\rm cool}(T,Z)\,\d\ell$ 的投影，�
 \]
 这里 $R$ 是投影半径，$\Sigma_g$ 是投影星系数密度，$\sigma_{\rm los}$ 是视线速度弥散。因此速度弥散低，既可能是势浅，也可能是轨道各向异性不同。更多速度矩、空间分辨谱或透镜质量可缓和这种简并。将团内气体、恒星和冷气体相加得重子质量，再与总质量比较，应说明所取半径以及重子被反馈推出该半径的校正。以星系团重子份额估 $\Omega_b/\Omega_m$ 的方法建立在这一步上。
 
-\section{引力透镜与质量分布}\label{sec:cosmo-lensing}\label{sec:cosmo-lens-sphere}\label{sec:cosmo-lens-nonlimber}
+\section{引力透镜与质量分布}\label{sec:cosmo-lensing}
 
 前面用恒星亮度、速度和气体压强称量质量，光路的形变又给一项独立测量。局域弱场的偏折律已在 \S\ref{sec:pn-light} 给出。此处只将它放在宇宙学背景上。若引力质量沿视线的厚度远小于源和观者的距离，就可把偏折压在一张薄透镜面上。设源、薄透镜和观者的角直径距离为 $D_s,D_l,D_{ls}$，$\bm\theta$ 为像相对光轴的角位置，$\bm\beta$ 为没有透镜时的源角位置。用几何关系把局域偏折 $\hat{\bm\alpha}$ 投到源面，即
 \begin{equation}\label{eq:cosmo-lenseq}
@@ -3841,7 +3841,7 @@ Planck 的基准拟合在本章仍作为可复算的算例，新数据的结果�
 
 对两个独立、近 Gauss 的同名量，常用 $T=|x_1-x_2|/\sqrt{\sigma_1^2+\sigma_2^2}$ 作一维差异估计。若共享误差，应将分母改成 $\sqrt{\sigma_1^2+\sigma_2^2-2\,\mathrm{Cov}(x_1,x_2)}$。多参数则需考虑差向量与完整差协方差。用单参数边际曲线衡量两个完整模型的相容性可能遗漏退化方向。由后验产生模拟数据并对未参与拟合的统计量作预测检验，则可检查模型究竟在哪类可观测量上失配。
 
-这些检验共同约束了背景的组分。在 \S\ref{sec:cosmo-dark-matter} 所用的 Planck 基准拟合中，扣除物质与少量辐射，余下约 $68.5\%$ 的临界密度归于 $\Lambda$。光子按今日黑体温度折算约占临界密度的 $0.0054\%$，相对论性中微子另计。几何测量给出的近于平直约束的是全部分量之和，早年的小 $\Omega_{\rm m0}$ 与之可以相容。
+这些检验共同约束了背景的组分。在 \S\ref{sec:cosmo-thermal} 所用的 Planck 基准拟合中，扣除物质与少量辐射，余下约 $68.5\%$ 的临界密度归于 $\Lambda$。光子按今日黑体温度折算约占临界密度的 $0.0054\%$，相对论性中微子另计。几何测量给出的近于平直约束的是全部分量之和，早年的小 $\Omega_{\rm m0}$ 与之可以相容。
 一旦容许负压分量，只给定 $k$ 还能预言宇宙的命运吗？即使固定 $k=0$，未来也取决于物态。若 $\Lambda>0$ 恒定，物质逐渐稀释，$H\to\sqrt{\Lambda/3}$，宇宙趋于式 \eqref{eq:dS-flat-slicing} 的 de Sitter 膨胀。若动态暗能量衰减得比尘埃快，物质可重新占优，宇宙渐近于 $a\propto t^{2/3}$ 的永远减速膨胀。若有效势转负，负能量分量还能抵消尘埃的正密度，使 $H$ 降至零而后转入收缩。反过来，若有正密度的分量长期满足常数 $w<-1$，它的密度随 $a$ 增大，主导时 $H\propto a^{3|1+w|/2}$。膨胀至无穷大所需的固有时 $\int_{a_0}^\infty \d a/(aH)$ 竟然有限，称为\textbf{大撕裂}(big rip)。观测今日的 $q_0$ 只能给出这段历史的局部性质，要预言结局还须知道暗能量往后的演化。
 
 大撕裂的时标也可显式求出。假定从 $t_i$ 开始一个常数 $w<-1$ 的组分完全主导，记 $x=a/a_i$、$\beta=3|1+w|/2$，则 $H=H_i x^\beta$。积分 $\dot x=H_i x^{1+\beta}$，得到
