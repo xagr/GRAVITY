@@ -2,7 +2,7 @@
 
 黑洞是广义相对论提出之后，首个也是最重要的研究课题。百年来围绕着黑洞的研究，使我们对相对论、引力、量子场论、统计物理都有了崭新的认识。
 
-\section{Birkhoff 定理}
+\section{Birkhoff 定理}\label{sec:schwarzschild}
 
 取球坐标 $x^\mu=(\bar t,\bar r,\theta,\phi)$，并以 $A,B=0,1$ 和 $i,j=2,3$ 分别表示 $\bar t,\bar r$ 与 $\theta,\phi$ 两组指标。球对称性是指旋转群 $\mathrm{SO}(3)$ 在每个 $(\bar t,\bar r)$ 不变的 2-球面上等距作用，其三个 Killing 矢量场可取为
 \[
@@ -131,7 +131,7 @@ $R_{01}=0$ 给出 $\dot\mu=0$，从而 $R_{00}=8\pi T_{00},R_{11}=8\pi T_{11},R_
 
 自 Einstein 论文发表以来，对广义相对论的若干实验验证相继提出，其中最为著名的是引力红移、水星进动和星光偏折，它们都与 Schwarzschild 度规有关。
 
-\subsection{引力红移}
+\subsection{引力红移}\label{sec:gravitational-redshift}
 
 回忆一下。设观者、光源各有 4-速 $U^\mu,V^\mu$。光源发光时测得 $\omega=-k^\mu V_\mu$，观者接收时测得 $\omega'=-k^\mu U_\mu$。记 $\gamma = - V^\mu U_\mu$，沿 $V^\mu$ 分解 $k^\mu=\omega V^\mu + \bm k^\mu,U^\mu = \gamma V^\mu + \gamma \bm u^\mu$。则
 \[\omega'=-\gamma (\omega V_\mu + \bm k_\mu) (V^\mu + \bm u^\mu) = \gamma (\omega - \bm k_\mu \bm u^\mu) = \gamma \omega (1 - u \cos \theta),\]
@@ -153,7 +153,7 @@ $R_{01}=0$ 给出 $\dot\mu=0$，从而 $R_{00}=8\pi T_{00},R_{11}=8\pi T_{11},R_
 渐近平直平稳时空中，取 $\xi=\p_t$，按 $\xi_\mu\xi^\mu\to-1$ 于无穷远归一化。由前式，当光源趋近 $\xi^\mu\xi_\mu|_e=0$（即适应平稳坐标系下 $g_{00}=0$）的曲面时，无穷远静止观者测得的红移趋于无穷，故称该曲面为\textbf{无限红移面}(infinite-redshift surface)。此处 $\xi^\mu$ 由类时变为类光，沿其静止的观者达到光速极限，故无限红移面就是静止极限面。静态时空中它常与视界重合，如 Schwarzschild 时空中它是 $r=2M$；旋转时空中一般不重合，见 \S\ref{sec:KN}。
 无限红移面须指定稳态观者族：若取刚性转动的 Killing 场 $\xi_\Omega=\p_t+\Omega\p_\phi$，红移因子是 $\chi_\Omega=\sqrt{1-2M/r-\Omega^2r^2\sin^2\theta}$，只在根号内为正的区域对应实际观者；$\chi_\Omega=0$ 的位置依赖 $\Omega$。Schwarzschild 下通常专指静态场 $\p_t$，其类光面才是 $r=2M$。这里讨论光源\emph{趋近}视界的极限，视界上不存在静止光源，沿视界出射的光线不可能到达外部观者。
 
-\subsection{水星进动}
+\subsection{水星进动}\label{sec:schwarzschild-precession}
 
 \begin{wrapfigure}{r}{2.9cm}\centering
     \includegraphics{fig/chpt02/mercury-precession.pdf}
@@ -271,7 +271,7 @@ L^2(u')^2
 
 又因 $p=a(1-e^2)$，其中 $a$ 是半长轴，令 $M\mapsto GM/c^2$ 恢复国际单位，便有 $\Delta\phi_{\rm prec}\simeq6\pi GM/[c^2a(1-e^2)]$。代入水星轨道半长轴和太阳质量，得进动约 $43''$/世纪。
 
-\subsection{星光偏折}
+\subsection{星光偏折}\label{sec:schwarzschild-deflection}
 
 星体附近的光线因引力偏离直线，由此形成\textbf{引力透镜}(gravitational lensing)。现计算 Schwarzschild 时空中的弱场偏折角。
 
@@ -657,7 +657,7 @@ RN 度规的静态函数可分解为 $f(r)=1-2M/r+Q^2/r^2=(r-r_+)(r-r_-)/r^2$，
     p_{\rm N}(r)=\frac{\rho M}{2R}\left(1-\frac{r^2}{R^2}\right).
 \]
 广义相对论的严格内解也可直接积分。记 $A(r)=\sqrt{1-2Mr^2/R^3}$、$A_R=\sqrt{1-2M/R}$，则
-\eq{
+\eq{\label{eq:stellar-uniform-interior}
     \e^{\nu(r)}=\frac{3A_R-A(r)}2,\qquad
     \e^{-2\lambda(r)}=A(r)^2,\qquad
     p(r)=\rho\frac{A(r)-A_R}{3A_R-A(r)}.
@@ -774,7 +774,7 @@ Newton 均匀球的引力势能为 $W=-3M^2/(5R)$；这一结果稍后也可作�
     \label{fig:white-dwarf-mass-radius}
 \end{figure}
 
-\subsection{中子星的物态与质量界*}
+\subsection{中子星的物态与质量界*}\label{sec:stellar-neutron-matter}
 
 若电子被质子俘获，物质趋于中子化。先把中子视为零温、无相互作用的费米气体，仍有 $n_n=p_F^3/(3\pi^2\hbar^3)$，以 $m_n$ 表示中子质量，其静能与动能都必须计入能量密度：
 \eq{
@@ -851,7 +851,7 @@ Newton 近似的 $n_*=3/2$ 模型给出 $M\simeq2.74(\rho_c/\rho_*)^{1/2}M_\odot
 
 从 $(r_t,m_t)$ 向外积分已知包层物态，得 $M=m_t+M_{\rm env}(r_t,m_t)$。以 $\rho_t=5.1\times10^{14}\,\mathrm{g\,cm^{-3}}$ 及早期采用的 Baym--Bethe--Pethick--Sutherland 包层物态为例。这一模型用核、滴出中子和简并电子描述物质，并由能量平衡确定组成。此时算得 $p_t/(\rho_tc^2)\simeq0.016$、包层对极限质量的贡献不足约 $1\%$。这里数值的 $\rho_t$ 以通常的质量密度表示，代入几何单位公式时须作 $\rho_{\rm geom}=G\rho_t/c^2$ 的换算。仅用非负压强和微观稳定条件，该模型的上界约 $5M_\odot$；若再要求因果声速 $\d p/\d\rho\leqslant1$，约降为 $3M_\odot$。这两个数依赖所选的匹配密度与包层物态。采用另一组低密度物态及匹配条件、同样要求 $0\leqslant\d p/\d\rho\leqslant1$，可得常引用的约 $3.2M_\odot$ 因果上界；这些数不能混作同一个无条件定理。
 
-\subsection{恒星终态与中子星演化}
+\subsection{恒星终态与中子星演化}\label{sec:stellar-evolution}
 
 普通恒星由气云收缩升温而形成。中心氢聚变为氦、持续补偿辐射损失而维持静力平衡的阶段称为\textbf{主序阶段}；这里的“燃烧”指核反应。中心氢耗尽后，氦核再次收缩，外层氢壳燃烧推动包层膨胀，成为半径大、表面温度较低的红巨星。较轻星核在氦燃烧后无法继续点燃碳，抛去包层，留下由电子简并压支撑、随后缓慢冷却的白矮星。决定终态的是抛射后的\emph{剩余质量}，而非主序阶段的初始质量。
 
@@ -941,7 +941,7 @@ X 射线天文学原先曾以寻找冷却中子星为目标。1962 年发现的�
 \end{equation}
 它给出吸积把自转加速到何处的理想边界，称为\textbf{自转加速线}；准确系数取决于盘与磁场的耦合。B1937+21 的早期推算偶极场比常见射电脉冲星小约 $10^4$ 倍；B1957+20 有约 $10^{-2}M_\odot$ 的伴星，其周围外流周期性遮挡射电脉冲，故称遮食脉冲星。伴星还可能被\textbf{脉冲星风}，即自转驱动的高能粒子与电磁能流，持续加热并剥去物质。这些是回收演化的历史例子；自转能损耗的计时公式见第四章 \S\ref{sec:gw-cstars}。
 
-\subsection{球对称引力坍缩}
+\subsection{球对称引力坍缩}\label{sec:stellar-collapse}
 
 前述质量界与稳定性判据回答了何时不能维持平衡，下面考察其后的运动。先忽略自转和向外的物质、辐射通量，把内部坍缩与真空外部几何分开处理。
 
@@ -1518,7 +1518,7 @@ ZAMO 测得的中性粒子能量为 $E_{\rm loc}=-p\cdot n=(E-\omega L)/\alpha>0
 证明按静态与旋转情形分别进行：静态真空黑洞对应 Schwarzschild 解，静态电真空黑洞对应 RN 解；旋转情形先由刚性定理得到轴对称性，再证明外场只能是 KN。若坍缩后的外场确实趋于满足这些条件的稳态，其多极矩便须具有下述形式。
 
 “无毛”并不是说外场没有高阶多极矩，而是说这些多极矩不是独立参量。以渐近外场定义的质量多极矩 $M_\ell$、流多极矩 $S_\ell$ 以及电、磁多极矩 $Q_\ell,P_\ell$ 表示，KN 解满足
-\begin{equation}
+\begin{equation}\label{eq:kn-multipoles}
     M_\ell+\i S_\ell=M(\i a)^\ell,
     \quad
     Q_\ell+\i P_\ell=(Q+\i P)(\i a)^\ell .
@@ -1722,7 +1722,7 @@ RN 黑洞的热容还依赖所保持的参量。固定电荷 $Q$，由 $M=(r_+^2
 
 $S_{\rm out}$ 还包含视界两侧量子关联的贡献：即使整体态确定，只观察外部仍会丢失部分信息。连续场中任意短距离的关联使这部分熵出现紫外发散，需要用第一章介绍的重整化处理。领头的面积发散可由 Newton 常数的重定义吸收，更高阶发散还须配合引力作用量中相应曲率项的重整化。因此分开的物质熵与几何熵依赖调节方案，重整化后的广义熵才有物理意义。量子修正还可含对数项等，但在 $A_H\gg\hbar$ 时，式 \eqref{eq:bek-hawking-entropy} 是主导项。
 
-\subsection{孤立视界}
+\subsection{孤立视界}\label{sec:isolated-horizon}
 
 现在回到经典几何，把开头提出的局域平衡条件写得精确些：先要求视界截面的面积不变，再要求决定表面引力和转动的几何量不变，最后要求整个视界联络不变。这依次给出非膨胀、弱孤立和孤立视界；条件都只施加在视界上，远处仍可有辐射。沿用 \S\ref{sec:causal} 的类光几何，以下所有指标都指坐标分量：$x^\mu$ 是四维时空坐标；在类光视界 $\Delta$ 上取 $z^i=(v,y^1,y^2)$，其中 $v$ 沿生成线变化，$y^A$（$A=1,2$）标记生成线。记 $e_i^\mu=\partial x^\mu/\partial z^i$、$\ell^\mu=e_v^\mu$，取 $\ell$ 指向未来，则截面度规为 $q_{AB}=g_{\mu\nu}e_A^\mu e_B^\nu$。视界上的三维度规退化，$q_{vi}=0$；$q^{AB}$ 仅指二维正定矩阵 $q_{AB}$ 的逆。
 
@@ -1953,7 +1953,7 @@ Hawking 的原始半经典计算中，外部辐射模式与视界内的伙伴模
 \subsection{动力学与辐射证据}\label{sec:bh-observations}
 
 先从质量判断。双星中，即使看不见致密伴星，也能从可见星的谱线 Doppler 位移测出轨道运动。设可见星质量为 $M_{\rm opt}$，致密伴星质量为 $M_X$，轨道周期为 $P_b$，离心率为 $e$，可见星视向速度半振幅为 $K_{\rm opt}$，轨道法线与视线的夹角为 $i$。将可由轨道测得的 $P_b,e,K_{\rm opt}$ 组合成\textbf{光学质量函数}，有
-\begin{equation}
+\begin{equation}\label{eq:optical-mass-function}
     f_X:=\frac{P_bK_{\rm opt}^3}{2\pi G}(1-e^2)^{3/2}
       =\frac{(M_X\sin i)^3}{(M_X+M_{\rm opt})^2}
       \leqslant M_X.
