@@ -1,0 +1,169 @@
+\documentclass[tikz,border=10pt]{standalone}
+% Palette and line styles adapted from Izaak Neutelings' spacetime diagrams:
+% https://tikz.net/relativity_penrose_diagram/
+% https://tikz.net/relativity_kruskal_diagram/
+% Keep the manually calculated null grid unchanged.
+% Cone rims are fitted to touch both null generators; their original heights,
+% minor radii and rotation angles are retained.
+\usepackage{mathrsfs}
+\usepackage{ctex}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\usetikzlibrary{arrows,patterns}
+\usetikzlibrary{decorations.pathmorphing}
+\colorlet{myred}{red!80!black}
+\colorlet{myblue}{blue!80!black}
+\colorlet{mygreen}{green!80!black}
+\colorlet{mydarkblue}{blue!50!black}
+\colorlet{mylightblue}{mydarkblue!6}
+\colorlet{mypurple}{blue!40!red!80!black}
+\colorlet{mydarkpurple}{blue!40!red!50!black}
+\colorlet{mylightpurple}{mydarkpurple!80!red!6}
+\tikzset{
+  null ingoing/.style={mypurple!60,line width=0.4pt},
+  null outgoing/.style={myblue!60,line width=0.4pt},
+  particle/.style={mygreen,line width=0.65pt},
+  horizon/.style={mydarkblue,line width=0.7pt},
+  singularity/.style={myred,line width=0.6pt,decorate,
+    decoration={zigzag,amplitude=2pt,segment length=6.17pt}},
+  cone/.style={mydarkblue,line width=0.2pt,
+    top color=blue!60!black!30,bottom color=blue!60!black!50!red!30,
+    shading angle=60,fill opacity=0.9},
+  cone rim/.style={cone,shading angle=-60},
+  declare function={nullout(\x,\C)=\x+4*ln(abs(\x-2))+\C;}
+}
+
+% Future light cone: centre x/y, major radius, rotation, vertex x/y,
+% outgoing integration constant (unused on r=2), left/right contact angles.
+% The minor radius stays at the original 0.05. Both contacts are tangent to
+% the original null grid. Only centre x and major radius needed small changes.
+\newcommand{\futurecone}[9]{%
+  \begingroup
+  \pgfmathsetmacro{\coneRightX}{#1+#3*cos(#9)*cos(#4)-0.05*sin(#9)*sin(#4)}
+  \begin{scope}[shift={(#1,#2)},rotate=#4]
+    \coordinate (cone vertex) at
+      ({(#5-#1)*cos(#4)+(#6-#2)*sin(#4)},
+       {-(#5-#1)*sin(#4)+(#6-#2)*cos(#4)});
+    % The oppositely shaded opening remains behind the curved front wall.
+    \draw[cone rim] (0,0) ellipse [x radius=#3,y radius=0.05];
+    \begin{pgfonlayer}{cone fronts}
+    \def\coneFrontPath{%
+      (cone vertex) -- ({#3*cos(#8)},{0.05*sin(#8)})
+      arc[start angle=#8,end angle=#9,x radius=#3,y radius=0.05]}
+    \ifdim #5pt=2pt
+      % On the horizon the outgoing generator is the straight line r=2.
+      \draw[cone] \coneFrontPath -- (cone vertex) -- cycle;
+    \else
+      % Follow the original outgoing null curve back to the grid crossing.
+      \draw[cone] \coneFrontPath
+        plot[domain=\coneRightX:#5,samples=25,variable=\x]
+          ({(\x-#1)*cos(#4)+(nullout(\x,#7)-#2)*sin(#4)},
+           {-(\x-#1)*sin(#4)+(nullout(\x,#7)-#2)*cos(#4)})
+        -- cycle;
+    \fi
+    \end{pgfonlayer}
+  \end{scope}
+  \endgroup
+}
+
+\pgfdeclarelayer{particles}
+\pgfdeclarelayer{cone fronts}
+\pgfdeclarelayer{foreground}
+\pgfsetlayers{main,particles,cone fronts,foreground}
+\begin{document}
+\begin{tikzpicture}
+\def \h {5};
+\def \a {5.05};
+
+% Shaded cylinder, behind the flat-filled radial spacetime plane.
+\shade[left color=mydarkblue!22,right color=mydarkblue!18,middle color=myblue!3]
+  (-2,\h) -- (-2,-\h)
+  arc[start angle=180,end angle=360,x radius=2,y radius=0.5]
+  -- (2,\h) -- cycle;
+\shade[top color=mydarkblue!8,bottom color=mydarkblue!22]
+  (0,\h) ellipse [x radius=2,y radius=0.5];
+\fill[mylightblue] (0,-\h) rectangle (\a,\h);
+\fill[mylightpurple] (0,-\h) rectangle (2,\h);
+
+% Observer trajectories pass between the cone openings and their front walls.
+\begin{pgfonlayer}{particles}
+\draw[particle]    ({2*cos(-50)},{0.5*sin(-50)+\h}) .. controls (2.5,2.2) and (3.685,-2.2) .. (4,-\h) ;
+
+\draw[particle]    (4.6,-\h) -- (4.6,\h);
+\end{pgfonlayer}
+
+\begin{pgfonlayer}{foreground}
+ \draw[singularity] (0,-\h) node[below,inner sep=0pt,font=\scriptsize]{奇点} -- (0,\h) ;
+  \draw[horizon] (-2,-\h) -- (-2,\h);
+ \draw[horizon] (2,-\h) -- (2,\h);
+ \draw[horizon] (0,\h)  ellipse [x radius=2, y radius=0.5];
+    \draw[horizon,dash pattern=on 2pt off 2pt] (2,-\h) arc [start angle=0, end angle=180, x radius=2, y radius=0.5];
+    \draw[horizon] (2,-\h) arc [start angle=0, end angle=-180, x radius=2, y radius=0.5];
+\end{pgfonlayer}
+
+\draw[null ingoing] (0,2-5)--(\h+2-5,-\h);
+\draw[null ingoing] (0,4-5)--(\h+4-5,-\h);
+\foreach \n in {1,2,3}
+{\draw[null ingoing] (0,{2*(\n+2)-5})--(\a,{2*(\n+2)-5-\a});}
+\draw[null ingoing] ({2*(1+5)-5-\h},\h)--(\a,{2*(1+5)-5-\a});
+\draw[null ingoing] ({2*(2+5)-5-\h},\h)--(\a,{2*(2+5)-5-\a});
+
+\draw[null outgoing,domain=0:1.593,samples=100] plot ({\x},{\x+4*ln(2-\x)-3}); 
+\draw[null outgoing,domain=0:1.892,samples=100] plot ({\x},{\x+4*ln(2-\x)+2}); 
+
+\draw[null outgoing,domain=2.103:3,samples=100] plot ({\x},{\x+4*ln(\x-2)+2}); 
+\draw[null outgoing,domain=2.338:4.437,samples=100] plot ({\x},{\x+4*ln(\x-2)-3}); 
+\draw[null outgoing,domain=3:\a,samples=100] plot ({\x},{\x+4*ln(\x-2)-8}); 
+\draw[null outgoing,domain=4.437:\a,samples=100] plot ({\x},{\x+4*ln(\x-2)-13}); 
+
+
+\draw (3.37,-1.25) node  [rotate=-344.15,font=\scriptsize] [align=left] {\begin{minipage}[lt]{19.64pt}\setlength\topsep{0pt}
+\textcolor{mygreen}{探}\\\textcolor{mygreen}{险}\\\textcolor{mygreen}{者}
+\end{minipage}};
+
+\draw (-2,0) node  [text=mydarkblue,xshift=-1pt,font=\small,align=left] {\begin{minipage}[lt]{19.64pt}\setlength\topsep{0pt}
+事\\ \\ 件\\ \\视\\ \\界
+\end{minipage}};
+
+\draw (5,-0.8) node  [font=\scriptsize] [align=left] {\begin{minipage}[lt]{19.64pt}\setlength\topsep{0pt}
+\textcolor{mygreen}{静}\\\textcolor{mygreen}{态}\\\textcolor{mygreen}{观}\\
+\textcolor{mygreen}{者}
+\end{minipage}};
+
+
+\futurecone{1.2433075147}{-3.95}{0.2163367837}{28}{1.536078094}{-4.536078094}{-3}{184.0418486569}{355.5344781107}
+\futurecone{0.6884926407}{-1.52}{0.1226154148}{30}{1}{-2}{-3}{186.2356337514}{357.2589023025}
+
+\futurecone{1.7583359332}{-4.58}{0.1315930232}{27}{1.8885613041}{-4.8885613041}{2}{187.0379118429}{349.8654592544}
+\futurecone{1.5902726144}{-2.31}{0.2077473316}{27}{1.8087925416}{-2.8087925416}{2}{184.471469481}{353.9926717844}
+\futurecone{1.4127629498}{-0.14}{0.2044422852}{25}{1.6604871877}{-0.6604871877}{2}{185.0867994865}{355.282598373}
+\futurecone{1.0066226145}{2.27}{0.2029786437}{29}{1.3443956773}{1.6556043227}{2}{184.0403410171}{356.3145257212}
+
+\futurecone{1.9073477606}{-2.77}{0.1008169425}{27}{2}{-3}{0}{189.1541422089}{345.8183408189}
+\futurecone{1.9002739979}{-0.76}{0.105643842}{22}{2}{-1}{0}{191.3594509595}{349.1745325475}
+\futurecone{1.8126866521}{1.454}{0.2023799675}{23}{2}{1}{0}{185.7003097671}{354.0132313602}
+\futurecone{1.7155146838}{3.684}{0.3061615544}{22}{2}{3}{0}{183.9655157781}{356.2249521274}
+
+\futurecone{2.0896367443}{-2.981}{0.0814891888}{20}{2.1603828625}{-3.1603828625}{2}{195.966687482}{345.8688571331}
+\futurecone{2.1653159096}{-1.02}{0.1095915252}{22}{2.2525210819}{-1.2525210819}{2}{190.9603505329}{347.6692830202}
+\futurecone{2.2763064322}{0.923}{0.1537422081}{20}{2.3888944773}{0.6111055227}{2}{188.6233382525}{351.202802877}
+\futurecone{2.4469555023}{2.813}{0.2047227755}{18}{2.5821284167}{2.4178715833}{2}{187.0935793375}{353.2440017899}
+\futurecone{2.6653748827}{4.724}{0.3106947256}{17}{2.8425780234}{4.1574219766}{2}{184.8907619117}{355.1137609169}
+
+
+\futurecone{2.4015140231}{-3.266}{0.1052194538}{17}{2.4776700623}{-3.4776700623}{-3}{194.1799659027}{348.3940072578}
+\futurecone{2.5745927756}{-1.32}{0.203956996}{16}{2.7034674225}{-1.7034674225}{-3}{187.7384496622}{353.4256952603}
+\futurecone{2.8898338408}{0.364}{0.2033377612}{16}{3}{0}{-3}{187.7617291225}{352.5360899755}
+\futurecone{3.2272930847}{2.137}{0.3021382979}{13}{3.3701538843}{1.6298461157}{-3}{185.903848612}{354.8855661827}
+\futurecone{3.6901527109}{3.67}{0.3019138459}{12}{3.811590083}{3.188409917}{-3}{186.1384801264}{354.4615742767}
+\futurecone{4.2643157844}{4.92}{0.1535473871}{11}{4.3183170092}{4.6816829908}{-3}{192.3878416613}{348.6613251943}
+
+\futurecone{3.0474275153}{-3.74}{0.2518217522}{14}{3.1759119876}{-4.1759119876}{-8}{186.8033885577}{354.0444038592}
+\futurecone{3.4716576789}{-2.164}{0.2546167781}{13}{3.5822739533}{-2.5822739533}{-8}{186.9956678495}{353.6006101932}
+\futurecone{3.9458082799}{-0.582}{0.3050135527}{12}{4.0572549291}{-1.0572549291}{-8}{186.0765667864}{354.2040672372}
+\futurecone{4.4992721312}{0.86}{0.3045706061}{11}{4.5937729182}{0.4062270818}{-8}{186.3186810376}{353.8289963801}
+
+\futurecone{4.8420482261}{-3.682}{0.1336469013}{10}{4.8826086613}{-3.8826086613}{-13}{194.679448981}{346.300314756}
+
+\end{tikzpicture}
+\end{document}

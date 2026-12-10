@@ -1,49 +1,115 @@
-\documentclass[tikz,border=10pt]{standalone}
-\usepackage{mathrsfs}
-\usetikzlibrary{decorations.pathmorphing}
-    % this is for graphics. e.g. rectangle on title page
-\usetikzlibrary{3d,perspective}
-\usetikzlibrary{backgrounds}
-\usetikzlibrary{arrows,shapes,positioning,shadows,trees,mindmap}
-\usetikzlibrary{tikzmark}
-\usetikzlibrary{calc,math}
+% Compile with XeLaTeX; copy the PDF to fig/chpt01/twist.pdf.
+% Rotating rim worldsheet, R=c=1: a has dphi/dt=v, l has dt/dphi=v.
+% Original drawing; palette and line hierarchy follow Izaak Neutelings:
+% https://tikz.net/relativity_penrose_diagram/
+% https://tikz.net/relativity_kruskal_diagram/
+% Surface shading follows the companion flamm-paraboloid.tex.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[outline]{contour}
+\usetikzlibrary{3d,perspective,arrows.meta,decorations.markings}
 
-\usepackage{tikz-3dplot}
-\usepackage{pgfplots}
-\pgfplotsset{compat = newest}
-%\usepgfplotslibrary{colormaps}
-\usepgflibrary{shapes.geometric}
-
-\usepackage[edges]{forest}
-\usetikzlibrary{arrows.meta}
-\colorlet{linecol}{black!75}
-\usepackage{xkcdcolors} % xkcd colors
-
-\usetikzlibrary{patterns}
-\tikzset{>={Stealth[inset=0pt,angle=20:10pt]}}
-
-
-\tikzset{zigzag/.style={decorate,decoration=zigzag}}
-
+\colorlet{myblue}{blue!80!black}
+\colorlet{mydarkblue}{blue!50!black}
+\colorlet{mypurple}{blue!40!red!80!black}
+\colorlet{mydarkpurple}{blue!40!red!50!black}
+\colorlet{mygreen}{green!80!black}
+\colorlet{mydarkgreen}{green!50!black}
+\contourlength{.9pt}
 
 \begin{document}
-    \begin{tikzpicture}[3d view={0}{15},scale=1.3]
-        \def\h{5}
-    \def\f{-150}
-    \def\v{0.45}
-    \draw[thick] (0,0,\h) circle(1);
-    \draw[thick] (1,0,0) arc(0:-180:1);
-    \draw[thick,dashed] (1,0,0) arc(0:180:1);
-    \draw[thick] (1,0,0)--(1,0,\h);
-    \draw[thick] (-1,0,0)--(-1,0,\h);
-    \draw ({cos(\f)},{sin(\f)},0)--({cos(\f)},{sin(\f)},\h);
-    \draw[domain=0:180*\h/pi*\v,samples=200] plot({cos(\f+\x)},{sin(\f+\x)},{\x*pi/180/\v});
-    \draw[domain=0:-\f,samples=200] plot({cos(\f+\x)},{sin(\f+\x)},{\x*pi*\v/180});
-    \draw[dashed,domain=-\f:180-\f,samples=200] plot({cos(\f+\x)},{sin(\f+\x)},{\x*pi*\v/180});
-    \draw[domain=180-\f:360/(1-\v*\v),samples=200] plot({cos(\f+\x)},{sin(\f+\x)},{\x*pi*\v/180});
-    \node at ({cos(\f)},{sin(\f)},\h/3) [right]{$A$};
-    \node at ({cos(\f+30)},{sin(\f+30)},{30*pi/\v/180}) [right]{$a$};
-    \node at ({cos(-60)},{sin(-60)},0)[above]{$L$};
-    \node at ({cos(\f+110)},{sin(\f+110)},{110*pi*\v/180}) [below]{$l$};
-    \end{tikzpicture} 
+\begin{tikzpicture}[
+  3d view={0}{15},scale=1.3,line cap=round,line join=round,
+  >=Latex,
+  parallel/.style={myblue!55,line width=.55pt},
+  meridian/.style={mypurple!50,line width=.55pt},
+  rear parallel/.style={myblue!25,line width=.4pt,dash pattern=on 1pt off 1.4pt},
+  rear meridian/.style={mypurple!22,line width=.4pt,dash pattern=on 1pt off 1.4pt},
+  rim/.style={mydarkblue,line width=.95pt},
+  observer/.style={mygreen,line width=1.05pt},
+  inertial/.style={mydarkgreen,line width=.95pt},
+  simultaneity/.style={mypurple,line width=1.05pt},
+  rear simultaneity/.style={mypurple!55,line width=.75pt,dash pattern=on 2.2pt off 1.5pt},
+  future/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Latex[length=3.3pt,width=2.8pt]}}}}
+]
+  \def\h{5}
+  \def\v{.45}
+  \def\phiZero{-150}
+  \pgfmathsetmacro\returnAngle{360/(1-\v*\v)}
+  \pgfmathsetmacro\returnTime{\v*\returnAngle*pi/180}
+
+  % Native TikZ 3d view, as in the original drawing. Every surface point
+  % is (cos(phi),sin(phi),t); circle/arc paths lie in horizontal xy planes.
+  % Visibility is assigned manually for this view: sin(phi)<0 is near.
+  % Draw the shaded silhouette first, then rear curves, then front curves.
+  \path[shade,left color=mydarkblue!18,middle color=white,right color=myblue!10]
+    (-1,0,0) -- (-1,0,\h)
+    arc[start angle=180,end angle=0,radius=1]
+    -- (1,0,0)
+    arc[start angle=0,end angle=-180,radius=1]
+    -- cycle;
+
+  % The upper opening has a soft interior shadow, rather than a flat fill.
+  \path[shade,top color=myblue!3,bottom color=mydarkblue!13]
+    (0,0,\h) circle[radius=1];
+
+  % Rear coordinate curves show through the surface as pale dashed lines.
+  \foreach \t in {1,2,3,4}{
+    \draw[rear parallel] (1,0,\t) arc[start angle=0,end angle=180,radius=1];
+  }
+  \foreach \a in {30,60,90,120,150}{
+    \draw[rear meridian] ({cos(\a)},{sin(\a)},0)
+      -- ({cos(\a)},{sin(\a)},\h);
+  }
+  \draw[rear simultaneity,domain=150:330,samples=81,variable=\q]
+    plot ({cos(\phiZero+\q)},{sin(\phiZero+\q)},{\v*\q*pi/180});
+  \draw[rear simultaneity] (1,0,0) arc[start angle=0,end angle=180,radius=1];
+
+  % Near coordinate curves; the same blue/purple grid as the Flamm figure.
+  \foreach \a in {210,240,270,300,330}{
+    \draw[meridian] ({cos(\a)},{sin(\a)},0)
+      -- ({cos(\a)},{sin(\a)},\h);
+  }
+  \foreach \t in {1,2,3,4}{
+    \draw[parallel] (-1,0,\t) arc[start angle=180,end angle=360,radius=1];
+  }
+
+  % Truncation rims and the two projected tangent generators.
+  \draw[rim] (-1,0,0) -- (-1,0,\h) (1,0,0) -- (1,0,\h);
+  \draw[rim] (0,0,\h) circle[radius=1];
+
+  % A is an inertial observer; a is a rotating observer. Both are timelike.
+  \draw[inertial,future=.80]
+    ({cos(\phiZero)},{sin(\phiZero)},0)
+    -- ({cos(\phiZero)},{sin(\phiZero)},\h);
+  \draw[observer,future=.85,domain=0:\h,samples=101,variable=\t]
+    plot ({cos(\phiZero+180/pi*\v*\t)},
+          {sin(\phiZero+180/pi*\v*\t)},\t);
+
+  % L is inertial simultaneity; l is locally orthogonal to a in -dt^2+dphi^2.
+  % The l helix returns to a after (1-v^2)*delta_phi=2*pi, not delta_phi=2*pi.
+  \draw[simultaneity] (-1,0,0) arc[start angle=180,end angle=360,radius=1];
+  \draw[simultaneity,domain=0:150,samples=71,variable=\q]
+    plot ({cos(\phiZero+\q)},{sin(\phiZero+\q)},{\v*\q*pi/180});
+  \draw[simultaneity,domain=330:\returnAngle,samples=61,variable=\q]
+    plot ({cos(\phiZero+\q)},{sin(\phiZero+\q)},{\v*\q*pi/180});
+
+  % Initial and return events make the time offset along a explicit.
+  \fill[mydarkgreen] ({cos(\phiZero)},{sin(\phiZero)},0) circle[radius=1.25pt];
+  \fill[mydarkgreen]
+    ({cos(\phiZero+\returnAngle)},
+     {sin(\phiZero+\returnAngle)},\returnTime) circle[radius=1.25pt];
+
+  \node[anchor=west,text=mydarkgreen,inner sep=2pt]
+    at ({cos(\phiZero)},{sin(\phiZero)},3.1) {\contour{white}{$A$}};
+  \node[anchor=west,text=mydarkgreen,inner sep=3pt]
+    at ({cos(\phiZero+180/pi*\v*1.1)},
+        {sin(\phiZero+180/pi*\v*1.1)},1.1) {\contour{white}{$a$}};
+  \node[below=3pt,text=mydarkpurple,inner sep=1pt]
+    at (0,-1,0) {$L$};
+  \node[below right=1pt,text=mydarkpurple,inner sep=1pt]
+    at ({cos(-60)},{sin(-60)},{\v*pi/2}) {\contour{white}{$l$}};
+\end{tikzpicture}
 \end{document}
