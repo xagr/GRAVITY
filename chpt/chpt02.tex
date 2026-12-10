@@ -324,7 +324,7 @@ u(\phi)\simeq \frac{1}{b}\sin\phi+\frac{3M}{2b^2}+\frac{M}{2b^2}\cos2\phi,
 
 Rindler 度规的行列式 $g=-A^2x^2$ 在 $x=0$ 处为零，但闵氏时空处处平直，并无曲率奇性。事实上，Jacobi 行列式 $\pdv{(T,X)}{(t,x)}=Ax$ 恰在 $x=0$ 失去可逆性；奇性来自坐标系而非时空。Schwarzschild 坐标在 $r=2M$ 处也有类似问题，因而可先借 Rindler 系说明如何越过坐标边界。
 
-现以类光测地线作为坐标线。令 $\d s^2=0$，得 $\d t=\pm\d x/(Ax)$。相应地定义 Rindler 类光坐标 $u,v$ 及闵氏类光坐标 $U,V$：
+沿用 \S\ref{sec:AF} 的类光坐标思路，令 $\d s^2=0$，得 $\d t=\pm\d x/(Ax)$。相应地定义 Rindler 类光坐标 $u,v$ 及闵氏类光坐标 $U,V$：
 \begin{align*}
     v&=t+\frac{1}{A}\ln(Ax),&u&=t-\frac{1}{A}\ln(Ax),\\
     V&=T+X=\frac{1}{A}\e^{Av},&U&=T-X=-\frac{1}{A}\e^{-Au}.
@@ -354,12 +354,12 @@ Rindler 图中，类光测地线趋近视界时有 $|t|\to\infty$，但其闵氏
 若需反解，取满足 $y\e^y=x$、$y\geqslant-1$ 的 Lambert 函数 $\operatorname W$，有 $r=2M[1+\operatorname W(\pm\e^{r_*/2M-1})]$，正、负号分别对应视界外、内。
 在 $(t,r_*)$ 中，度规虽可写成 $\d s^2=f(-\d t^2+\d r_*^2)+r^2\d\Omega^2$，但其行列式为 $g=-f^2r^4\sin^2\theta$，仍在视界处退化；$r_*$ 只是把视界移至坐标无穷远，并未完成延拓。为穿过视界，须保留有限的 $r$ 并同时改变时间坐标。
 
-先取\textbf{超前类光坐标} $v=t+r_*$，则 $\d t=\d v-\d r/f$，代回得
+仿照 \S\ref{sec:AF}，以 $r_*$ 代替 $r$ 定义类光坐标。先取超前类光坐标 $v=t+r_*$，则 $\d t=\d v-\d r/f$，代回得
 \eq{
     \d s^2=-f\,\d v^2+2\d v\,\d r+r^2\d\Omega^2.
 }
 此称\textbf{超前 Eddington--Finkelstein 系}。分量在 $r=2M$ 均有限，且 $g=-r^4\sin^2\theta$ 不退化，故可由外部自然延拓至 $0<r<2M$。径向类光线中，内向族满足 $v=\text{常数}$，可直接穿过未来视界；外向族满足 $\d r/\d v=f/2$，在视界处与之相切。交叉项 $g_{vr}=1>0$ 因而对应黑洞的未来演化方向。
-同理取\textbf{推迟类光坐标} $u=t-r_*$ 得
+同理取推迟类光坐标 $u=t-r_*$ 得
 \[
     \d s^2=-f\,\d u^2-2\d u\,\d r+r^2\d\Omega^2.
 \]
@@ -446,17 +446,7 @@ B 区中所有指向未来的类时、类光曲线最终都到达 $r=0$；W 区�
 
 \subsection{Penrose 图}\label{sec:penrose-diagram}
 
-Kruskal 坐标消除了视界的坐标奇性，无穷远仍位于无限坐标处。若只关心因果结构，可再作共形变换，将整个时空压缩到有限图形中。根据 \S\ref{sec:cosmic-censorship}，在物理时空 $(M,g)$ 上取正函数 $\Omega$，令 $\tilde g=\Omega^2g$；由于 $\tilde g_{\mu\nu}k^\mu k^\nu=\Omega^2g_{\mu\nu}k^\mu k^\nu$，类光方向及光锥均不改变。若 $\Omega$ 在扩大的流形边界上趋于零，而 $\tilde g$ 可光滑延伸至该边界，所得构造就是共形紧化，其有限图示称为\textbf{Penrose 图}。
-
-Penrose 图依然只画二维 $(t,r)$，每个点实际代表一个对称 2-球。
-作为对照，闵氏时空的径向部分为 $-\d u\,\d v$，其中 $u=t-r,v=t+r$。令 $U=\arctan u,V=\arctan v$ 及 $T=(U+V)/2,X=(V-U)/2$，去掉正共形因子后即为 $-\d T^2+\d X^2$。物理区域 $r\geqslant0$ 压成 $X\geqslant0,\ |T|+X<\pi/2$ 的三角形；$X=0$ 是正则中心，两条斜边分别为 $\mathscr I^\pm$，顶点为 $i^0,i^\pm$。Schwarzschild 图多出视界和类空奇性边界。
-保留角方向时，同一变换给出四维度规
-\[
-    \d s^2=\frac{-\d T^2+\d X^2+\tfrac14\sin^2(2X)\d\Omega^2}
-      {\cos^2(T-X)\cos^2(T+X)}.
-\]
-再令 $\mathcal T=2T,\chi=2X$，去掉共形因子后即为 Einstein 静态圆柱的 $-\d\mathcal T^2+\d\chi^2+\sin^2\chi\d\Omega^2$；闵氏时空只占其中 $0\leqslant\chi<\pi-|\mathcal T|$ 的区域。
-对 Kruskal 类光坐标作
+Kruskal 坐标消除了视界的坐标奇性，无穷远仍位于无限坐标处。沿用 \S\ref{sec:AF} 构造闵氏 Penrose 图的方法，对 Kruskal 类光坐标作
 \[
     \hat U=\arctan U,\quad \hat V=\arctan V,\quad
     \mathcal T=\frac{\hat V+\hat U}{2},\quad
@@ -472,13 +462,13 @@ Penrose 图依然只画二维 $(t,r)$，每个点实际代表一个对称 2-球�
     \label{fig:sch-penrose}
 \end{figure}
 
-图 \ref{fig:sch-penrose} 中，$\mathscr I^\pm$ 就是 \S\ref{sec:AF} 和 \S\ref{sec:cosmic-censorship} 提过的类光无穷远，是出射、入射类光线的理想端点；类时无穷远 $i^\pm$ 是类时世界线的未来或过去端点；类空曲线趋向类空无穷远 $i^0$。A 与 A$'$ 各有一套这样的渐近边界，反映两个渐近平直外部区域。
+图 \ref{fig:sch-penrose} 中，A 与 A$'$ 各有一套 $\mathscr I^\pm,i^\pm,i^0$，其含义与闵氏图 \ref{fig:minkowski-penrose} 相同，反映两个渐近平直外部区域。相较于闵氏图，这里还多出视界和类空奇性边界。
 
 这些无穷远点是共形延拓所附加的理想边界，并不属于物理时空。$r=0$ 也不属于时空，但原因不同：它是曲率发散的真实奇性，不能作为光滑共形边界补入。视界 $\mathcal H^\pm$ 则是时空内部的正则类光超曲面，只是在图上恰好构成不同区域的分界。
 
 Penrose 图使事件视界的整体性质尤为清楚：相对于某一外部区域的 $\mathscr I^+$，能把因果信号送至该类光无穷远的事件构成其因果过去；这一集合的边界就是未来事件视界 $\mathcal H^+$。因此视界不能只凭某处的曲率或局域测量确定，而依赖整个时空的未来。B 区中未来不可延的类时、类光测地线终止于上方奇性，不能到达任一 $\mathscr I^+$；W 区则只能向外发出因果线。
 
-共形紧化保留的是光锥、因果先后和边界类型，并不保留距离、固有时或曲率大小。图上有限的线段完全可能代表无限仿射距离。对于由坍缩形成的黑洞，W 区与 A$'$ 区不再出现；其 Penrose 图将在未来视界左侧以星体内部取代，这也说明永恒 Schwarzschild 图描述的是理想化的整体真空解。
+对于由坍缩形成的黑洞，W 区与 A$'$ 区不再出现；其 Penrose 图将在未来视界左侧以星体内部取代，这也说明永恒 Schwarzschild 图描述的是理想化的整体真空解。
 
 \subsection{嵌入图与虫洞*}
 
@@ -496,27 +486,8 @@ Penrose 图强调因果结构，另一种互补的图示则强调某个空间切
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[x=1cm,y=.58cm]
-        \draw[->,gray!70] (0,-4.6)--(0,4.65)
-            node[above] {嵌入方向 $z$};
-        \fill[blue!9]
-            plot[domain=-4:4,samples=80] ({1.2+.1*\x*\x},{\x})
-            -- plot[domain=4:-4,samples=80] ({-1.2-.1*\x*\x},{\x}) -- cycle;
-        \foreach \zz in {-4,-3,-2,-1,1,2,3,4}{
-            \pgfmathsetmacro{\rr}{1.2+.1*\zz*\zz}
-            \pgfmathsetmacro{\er}{.13*\rr}
-            \draw[blue!35] (0,\zz) ellipse ({\rr} and {\er});
-        }
-        \draw[blue!65!black,thick]
-            plot[domain=-4:4,samples=80] ({1.2+.1*\x*\x},{\x});
-        \draw[blue!65!black,thick]
-            plot[domain=-4:4,samples=80] ({-1.2-.1*\x*\x},{\x});
-        \draw[black!75,thick] (0,0) ellipse (1.2 and .16);
-        \draw[->] (3,.65)--(1.18,.08) node[pos=0,left] {喉 $r=2M$};
-        \node[fill=white,inner sep=1pt] at (0,3.25) {$\mathrm A$};
-        \node[fill=white,inner sep=1pt] at (0,-3.25) {$\mathrm A'$};
-    \end{tikzpicture}
-    \caption{Schwarzschild 等时赤道面的嵌入图。上下两端分别代表两个渐近平直外部，黑色圆周是喉的赤道。}
+    \includegraphics[width=.4\textwidth]{fig/chpt02/flamm-paraboloid.pdf}
+    \caption{Schwarzschild 等时赤道面的嵌入图。上下两支分别延伸至渐近平直外部 A、A$'$；蓝线为等半径圆周，紫线为等方位角经线，背侧网格以浅色虚线表示。黑色圆周是喉的赤道，$r=2M$；外缘仅为作图截断，$z$ 为辅助嵌入坐标。}
     \label{fig:flamm-paraboloid}
 \end{figure}
 
@@ -1037,52 +1008,11 @@ $\chi$ 是固定在流体元上的径向标签，$a(\tau)$ 在这一写法中有
 真实坍缩还伴随压强、激波、磁场、自转、物质抛射和引力辐射。若坍缩后形成孤立的旋转黑洞，外部扰动通常向无穷远辐射或落入视界，几何趋向由质量和角动量描述的 Kerr 黑洞。尽管内部结构远比尘埃模型复杂，陷获面的形成、事件视界的整体定义以及测地线不完备，仍构成理解黑洞产生的基本框架。
 
 \begin{center}
-\begin{minipage}{.82\textwidth}
+\begin{minipage}{.7\textwidth}
     \captionsetup{type=figure}
     \centering
-    \begin{tikzpicture}[x=1.8cm,y=1.8cm]
-        % matter region
-        \fill[blue!8]
-            (0,-2)--(0,1.2)
-            --(.36,1.272)
-            .. controls (.42,1.02) and (.48,.77) .. (.55,.55)
-            .. controls (.64,.38) and (.75,.12) .. (.82,-.10)
-            .. controls (.75,-.70) and (.2,-1.65) .. (0,-2)--cycle;
-        % conformal boundary and regular centre
-        \draw[thick] (0,-2)--(2.5,.5)--(1.5,1.5);
-        \draw[thick] (0,-2)--(0,1.2);
-        % singularity
-        \draw[red!75!black,thick,decorate,
-            decoration={zigzag,amplitude=1.2pt,segment length=5pt}]
-            (0,1.2)--(1.5,1.5);
-        % stellar surface
-        \draw[blue!70!black,thick]
-            (0,-2)
-            .. controls (.2,-1.65) and (.75,-.70) .. (.82,-.10)
-            .. controls (.75,.12) and (.64,.38) .. (.55,.55)
-            .. controls (.48,.77) and (.42,1.02) .. (.36,1.272);
-        % event horizon and inner marginal tube
-        \draw[blue!60!black,very thick] (0,0)--(1.5,1.5);
-        \draw[orange!85!black,thick,dashed] (0,1.2)--(.55,.55);
-        % labels
-        \node[rotate=45,below] at (1.80,-.20) {$\mathscr I^-$};
-        \node[rotate=-45,above] at (2.02,.98) {$\mathscr I^+$};
-        \node[below left] at (0,-2) {$i^-$};
-        \node[right] at (2.52,.5) {$i^0$};
-        \node[above right] at (1.5,1.5) {$i^+$};
-        \node[red!75!black,above,rotate=11.3] at (.69,1.338) {$r=0$ 奇性};
-        \node[blue!60!black,rotate=45,below] at (1.12,1.12) {$\mathcal H^+$};
-        \node[orange!85!black,left,font=\small] at (-.2,.85) {内侧临界面};
-        \draw[orange!85!black,->] (-.18,.85)--(.254,.90);
-        \node[blue!70!black,font=\small,right] at (1.03,-.02) {星体表面};
-        \draw[->,blue!70!black] (1.02,-.02)--(.82,-.10);
-        \node at (.31,-.63) {物质};
-        \node at (1.72,.27) {真空外部};
-        \node[rotate=90] at (-.3,-.73) {正则中心 $r=0$};
-        \node[font=\scriptsize] at (.62,1.06) {陷获区};
-        \fill (0,0) circle(1pt);
-    \end{tikzpicture}
-    \caption{球对称恒星坍缩的 Penrose 图示意，取 $\chi_b<\pi/3$。事件视界从初始面之后的正则中心发出，穿出星体后沿外部 $r=2M$ 延伸。橙色虚线是物质内部的临界外陷获管，标示陷获球面的内界；外侧表观视界在真空段与事件视界重合。}
+    \includegraphics[width=.72\linewidth]{fig/chpt02/collapse-penrose.pdf}
+    \caption{球对称恒星坍缩的 Penrose 图示意，取 $\chi_b<\pi/3$。事件视界从初始面之后的正则中心发出，穿出星体后沿外部 $r=2M$ 延伸。绿色曲线为星体表面，光锥标在其两个发光事件上；橙黄色波线示意光信号。橙色虚线是物质内部的临界外陷获管，标示陷获球面的内界；外侧表观视界在真空段与事件视界重合。蓝紫细线示意物质壳层世界线与类空切片。}
     \label{fig:collapse-penrose}
 \end{minipage}
 \end{center}
@@ -1991,52 +1921,25 @@ Hawking 的原始半经典计算中，外部辐射模式与视界内的伙伴模
 
 \section{dS 与 AdS 时空}\label{sec:dS-AdS}
 
-含宇宙学常数的真空 Einstein 方程并不只允许平直解。正宇宙学常数给出 de Sitter 时空，负宇宙学常数给出 anti-de Sitter 时空；它们分别简称 dS 与 AdS。两者的局域曲率都极其简单，却有完全不同的共形边界和因果结构，因而也是理解宇宙学视界、黑洞热力学及全息思想的基本背景。
+含宇宙学常数的最大对称真空解，在 $\Lambda>0$ 时为 de Sitter 时空，在 $\Lambda<0$ 时为 anti-de Sitter 时空，分别简称 dS 与 AdS。两者具有不同的共形边界和因果结构，是理解宇宙学视界、黑洞热力学及全息思想的基本背景。
 
 \subsection{常曲率空间}
 
-四维无物质场方程为
-\begin{equation}
-    R_{\mu\nu}-\frac12 R g_{\mu\nu}+\Lambda g_{\mu\nu}=0.
-\end{equation}
-取迹后得到 $R=4\Lambda$，再代回原式即有 $R_{\mu\nu}=\Lambda g_{\mu\nu}$。不过，Ricci 张量与度规成比例只说明时空是 Einstein 空间，尚不自动保证其截面曲率处处相同；dS 与 AdS 还满足更强的最大对称性。定义曲率半径 $L>0$ 及符号 $\epsilon$ 为
-\[
-    \Lambda=\epsilon\frac{3}{L^2},\quad
-    \epsilon=+1\ \text{对应 dS},\quad
-    \epsilon=-1\ \text{对应 AdS},
-\]
-则其完整曲率张量为
-\begin{equation}
-    R_{\mu\nu\rho\sigma}
-      =\frac{\epsilon}{L^2}
-       \left(g_{\mu\rho}g_{\nu\sigma}-g_{\mu\sigma}g_{\nu\rho}\right),
-    \quad
-    R_{\mu\nu}=\frac{3\epsilon}{L^2}g_{\mu\nu},
-    \quad
-    R=\frac{12\epsilon}{L^2}.
-\end{equation}
-因此 Weyl 张量为零，且
+\S\ref{sec:inertial} 的含 $\Lambda$ 场方程在真空中化为 $R_{\mu\nu}=\Lambda g_{\mu\nu}$，其迹为 $R=4\Lambda$。Ricci 张量与度规成比例的时空称为 \textbf{Einstein 空间}，但未必为常曲率。dS 与 AdS 还满足最大对称性；常曲率张量见式 \eqref{eq:space-form-curvature-chpt01}，它与局部最大对称的等价关系及整体限制见 \S\ref{sec:Lie}。这里取 $K=\Lambda/3=\epsilon/L^2$，其中 $L>0$ 为曲率半径，dS、AdS 分别取 $\epsilon=+1,-1$。于是 Weyl 张量为零，且
 \[
     R_{\mu\nu}R^{\mu\nu}=\frac{36}{L^4},\quad
     R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}=\frac{24}{L^4}.
 \]
-这些不变量处处有限，故 dS、AdS 的坐标边界都不能仅凭曲率发散判作奇性。
+这些不变量处处有限；坐标边界能否延拓，仍须按 \S\ref{sec:causal} 的判据检查。
 
-四维最大对称时空具有 $4\times5/2=10$ 个独立 Killing 矢量。闵氏、dS 与 AdS 分别是零、正、负常曲率的 Lorentz 时空；忽略离散分支与万有覆盖的差别，其等距群分别为 Poincar\'e 群 $ISO(1,3)$、$SO(1,4)$ 与 $SO(2,3)$。若把宇宙学常数移到方程右侧，它等效于
-\[
-    T^{(\Lambda)}_{\mu\nu}=-\frac{\Lambda}{8\pi}g_{\mu\nu},
-    \quad
-    \rho_\Lambda=\frac{\Lambda}{8\pi},\quad
-    p_\Lambda=-\rho_\Lambda,
-\]
-即状态方程 $p=-\rho$ 的 Lorentz 不变真空能。
+由 \S\ref{sec:Lie} 的结论，四维最大对称时空有 10 个独立 Killing 场。忽略离散分支与万有覆盖的差别，闵氏、dS、AdS 的等距群分别为 $ISO(1,3)$、$SO(1,4)$、$SO(2,3)$。宇宙学常数的真空能解释见 \S\ref{sec:inertial}；其有效能动张量为 $T^{(\Lambda)}_{\mu\nu}=-\Lambda g_{\mu\nu}/(8\pi)$，即 $\rho_\Lambda=\Lambda/(8\pi)$、$p_\Lambda=-\rho_\Lambda$。
 
-常曲率与局部最大对称的等价、Killing 场数目的上界及其整体限制，已见定理 \ref{thm:killing-dimension} 及其后的讨论。这里补充一个显式的局部共形坐标形式。令 $x^\mu=(t,x,y,z)$、$\eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1)$ 及 $q=\eta_{\mu\nu}x^\mu x^\nu=-t^2+x^2+y^2+z^2$，则在 $1+Kq/4\ne0$ 的坐标域，
+常曲率度规还可显式写成局部共形形式。令 $x^\mu=(t,x,y,z)$、$\eta_{\mu\nu}=\operatorname{diag}(-1,1,1,1)$ 及 $q=\eta_{\mu\nu}x^\mu x^\nu=-t^2+x^2+y^2+z^2$，则在 $1+Kq/4\ne0$ 的坐标域，
 \begin{equation}\label{eq:constant-curvature-conformal-chart}
     \d s^2=\frac{\eta_{\mu\nu}\d x^\mu\d x^\nu}{(1+Kq/4)^2},
     \qquad K=\frac{\Lambda}{3}.
 \end{equation}
-这只是常曲率时空的局部坐标片；分母趋零表明该坐标失效，不能据此判定曲率奇性或整体边界。局部等距唯一性见引理 \ref{lem:constant-curvature-local-isometry}，dS 与 AdS 的整体覆盖则由下文的嵌入坐标讨论。
+同维数、同号差且 $K$ 相同的常曲率度规局部等距，但整体覆盖未必相同；下文将用嵌入坐标讨论 dS 与 AdS 的完整几何。
 
 更一般地，在 $\omega\ne0$ 的区域写 $\d s^2=\omega^{-2}\eta_{\mu\nu}\d x^\mu\d x^\nu$，常曲率条件使 $\partial_\mu\partial_\nu\omega=a\eta_{\mu\nu}$，其中 $a$ 为常数。积分并代回余下的曲率条件，得到充要形式
 \begin{equation}\label{eq:constant-curvature-conformal-factor}
@@ -2068,11 +1971,7 @@ $\d s_5^2=-(\d X^0)^2+\sum_{A=1}^4(\d X^A)^2$。单叶双曲面
 
 全局坐标中固定 $(\chi,\theta,\phi)$ 的共动线是类时测地线。在五维嵌入图像中，过原点的二维平面与双曲面的交线一般也是测地线；平面的诱导度规决定交线为类时、类光或类空。这说明同一 dS 时空可由不同测地观者族作不同的宇宙学分层。令点表示对仿射参数求导，并把测地线切矢的常范数归一为 $\epsilon_{\rm g}=-1,0,1$，则嵌入坐标满足 $\ddot X^A=-\epsilon_{\rm g}X^A/L^2$（$A=0,\ldots,4$）。类时、类光、类空解分别为双曲函数、直线和三角函数，均可延至任意仿射参数，故完整 dS 测地完备。
 
-为看清因果结构，定义全局共形时间
-\[
-    \tan\eta=\sinh(T/L),\quad
-    -\frac\pi2<\eta<\frac\pi2.
-\]
+沿用 \S\ref{sec:AF} 的共形完备化，定义全局共形时间 $\tan\eta=\sinh(T/L)$，其中 $-\pi/2<\eta<\pi/2$。
 将 $\d\Omega_3^2=\d\chi^2+\sin^2\chi\,\d\Omega^2$ 写成极坐标形式后，式 \eqref{eq:dS-global} 成为
 \begin{equation}
     \d s^2=\frac{L^2}{\cos^2\eta}
@@ -2081,7 +1980,7 @@ $\d s_5^2=-(\d X^0)^2+\sum_{A=1}^4(\d X^A)^2$。单叶双曲面
 \end{equation}
 去掉共形因子后，径向光线满足 $\d\chi=\pm\d\eta$。过去与未来无穷远 $\mathscr I^-$、$\mathscr I^+$ 分别位于 $\eta=-\pi/2$、$\eta=\pi/2$，都是类空边界；这与渐近平直时空的类光无穷远截然不同。
 
-图 \ref{fig:dS-penrose} 显示，一个从 $\mathscr I^-$ 延伸到 $\mathscr I^+$ 的观者不能与整个 dS 时空交换信号。相对于 $\chi=0$ 的观者 $\gamma$，其过去、未来宇宙学视界在球对称商空间中围出一个静态区域。相应的嵌入坐标变换为
+图 \ref{fig:dS-penrose} 中，$\chi=0$ 的完整观者世界线 $\gamma$ 不能与整个 dS 时空交换信号。能向 $\gamma$ 传信的区域以未来视界 $\eta+\chi=\pi/2$ 为界；能接收其信号的区域以过去视界 $\chi-\eta=\pi/2$ 为界。两条完整对角线中，靠近 $\gamma$ 的半支围出静态区域。相应的嵌入坐标变换为
 \[
     X^0=\sqrt{L^2-r^2}\sinh(t/L),\quad
     X^4=\sqrt{L^2-r^2}\cosh(t/L),\quad
@@ -2099,9 +1998,7 @@ $r=L$ 是静态 Killing 矢量 $\partial_t$ 的 Killing 视界，并非曲率奇
     \quad T_{\rm dS}=\frac{\hbar}{2\pi L},
     \quad S_{\rm dS}=\frac{4\pi L^2}{4\hbar}=\frac{\pi L^2}{\hbar}.
 \end{equation}
-这里的视界依赖观者：换一条测地观者世界线会改变静态区域的位置，但不会改变其半径和热力学量。
-
-平直、闭合的 FLRW 坐标分量虽随时间变化，dS 的每一点却都有静态邻域；但不存在处处类时的 Killing 矢量场，因而它只局域静态，并非整体稳态。选定的 $\partial_t$ 仅在相应静态区域类时，跨过视界后变为类空；换一个测地观者作球坐标原点，又得到另一静态 Killing 场。
+换一条测地观者世界线，会得到另一静态 Killing 场及视界，半径和上述热力学量不变。dS 每一点都有静态邻域，却不存在处处类时的 Killing 场，故只局域静态，并非整体稳态；FLRW 坐标分量随时间变化也与此相容。
 
 同一静态片的 $t=\text{常数}$ 空间截面令 $r=L\sin\psi$ 后有 $\d\ell^2=L^2(\d\psi^2+\sin^2\psi\,\d\Omega^2)$，其中 $0\leqslant\psi<\pi/2$，故为三维球面 $S^3$ 的一个半球。
 
@@ -2114,26 +2011,8 @@ $r=L$ 是静态 Killing 矢量 $\partial_t$ 的 Killing 视界，并非曲率奇
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[scale=1.15]
-        \fill[blue!6] (0,0)--(1.5,1.5)--(0,3)--cycle;
-        \draw[gray!65] (0,0)--(3,3);
-        \draw[gray!65] (3,0)--(0,3);
-        \draw[blue!65!black,thick] (0,0)--(1.5,1.5)--(0,3);
-        \draw[red!70!black,thick] (0,0)--(3,0);
-        \draw[red!70!black,thick] (0,3)--(3,3);
-        \draw[thick] (0,0)--(0,3);
-        \draw[thick] (3,0)--(3,3);
-        \node[red!70!black,below] at (1.5,0) {$\mathscr I^-$};
-        \node[red!70!black,above] at (1.5,3) {$\mathscr I^+$};
-        \node[left] at (0,2.2) {$\gamma$};
-        \node[right] at (3,1.5) {对跖轴};
-        \node[blue!65!black,rotate=45,above] at (.72,.72) {$\mathcal H^-$};
-        \node[blue!65!black,rotate=-45,above] at (.72,2.28) {$\mathcal H^+$};
-        \node[font=\small] at (.7,1.5) {静态区域};
-        \fill (1.5,1.5) circle(1pt);
-        \draw[->] (4.7,1.15)--(4.7,1.85) node[above] {未来};
-    \end{tikzpicture}
-    \caption{dS 时空的径向 Penrose 图。竖边 $\chi=0,\pi$ 是正则极轴而非无穷远；蓝线围出观者 $\gamma$ 的静态区域；完整视界还包括各自的灰色延长线。}
+    \includegraphics[width=.55\textwidth]{fig/chpt02/de-sitter-penrose.pdf}
+    \caption{dS 时空的径向 Penrose 图。竖边 $\chi=0,\pi$ 是正则极轴而非无穷远；蓝线围出观者 $\gamma$ 的静态区域；完整视界还包括各自的浅蓝色延长线。蓝、紫细线分别表示等半径线与 Killing 时间坐标线；另示一条带光锥的绿色类时世界线。}
     \label{fig:dS-penrose}
 \end{figure}
 
@@ -2144,9 +2023,7 @@ dS 还可写成空间平直的膨胀坐标
        \left(-\d\eta_{\rm f}^2+\d\bm x^2\right),
     \quad \eta_{\rm f}=-L\e^{-\tau/L}<0.
 \end{equation}
-此时 Hubble 参数恒为 $H=1/L$。这套坐标只覆盖完整 dS 的一个膨胀半部。
-
-完整的嵌入变换为
+此时 Hubble 参数恒为 $H=1/L$。嵌入变换为
 \[
 \begin{aligned}
     X^0&=L\sinh(\tau/L)+\frac{\e^{\tau/L}}{2L}|\bm x|^2,\\
@@ -2154,7 +2031,7 @@ dS 还可写成空间平直的膨胀坐标
     \qquad X^i=\e^{\tau/L}x^i\quad(i=1,2,3).
 \end{aligned}
 \]
-所以平直膨胀片恰为 $X^0+X^4=L\e^{\tau/L}>0$。其过去边界 $X^0+X^4=0$ 是正则类光超曲面；写成上述全局共形坐标就是 $\eta=\chi-\pi/2$。因此平直片的 $\tau\to-\infty$ 并非整个 dS 的初始奇性。早期宇宙的近似指数暴涨及宇宙学常数最终主导的膨胀，都可用这一片描述。历史上的稳恒态宇宙模型也取此膨胀形式，但额外假定物质不断产生以保持物质密度恒定；微波背景和天体源演化的观测已排除该模型。
+所以它只覆盖 $X^0+X^4=L\e^{\tau/L}>0$ 的膨胀半部。过去边界 $X^0+X^4=0$，即 $\eta=\chi-\pi/2$，正是 $\gamma$ 的过去视界，故 $\tau\to-\infty$ 并非整个 dS 的初始奇性。早期宇宙的近似指数暴涨及宇宙学常数最终主导的膨胀，都可用这一片描述。历史上的稳恒态宇宙模型也取此膨胀形式，但额外假定物质不断产生以保持物质密度恒定；微波背景和天体源演化的观测已排除该模型。
 
 还可取空间负曲率的开切片。令 $\sigma>0$、$\zeta\geqslant0$，在嵌入空间中取
 \[
@@ -2186,18 +2063,16 @@ dS 还可写成空间平直的膨胀坐标
 \end{equation}
 第一式给出\textbf{粒子视界}(particle horizon)：超出它的共动源自初始边界以来还没有足够时间把信号送到观者。第二式给出\textbf{宇宙学事件视界}(cosmological event horizon)：现在从更远处发出的信号即使等待到时空的未来端点也不能到达观者。相应积分发散时，该类非平凡视界便不存在；在闭合空间中还须把结果与空间的最大共动距离比较。
 
-粒子视界依赖所选择的初始边界或宇宙学模型，回答的是“至今已经看见什么”；事件视界则依赖完整未来，回答的是“最终还能看见什么”。后者与黑洞事件视界一样具有遥感性，不能由某一时刻的局域测量独立确定。在空间平直的 FLRW 描述中，Hubble 半径 $H^{-1}$ 只是退行速度等于光速的瞬时尺度，一般既不是粒子视界也不是事件视界。
+粒子视界依赖初始边界，事件视界则依赖完整未来，其遥感性与 \S\ref{sec:cosmic-censorship} 所述黑洞事件视界相同。在空间平直的 FLRW 描述中，Hubble 半径 $H^{-1}$ 只是退行速度等于光速的瞬时尺度，一般既不是粒子视界也不是事件视界。
 
 对式 \eqref{eq:dS-flat-slicing} 的永恒膨胀区域，$a(\tau)=\e^{H\tau}$ 且未来端点为 $\tau_f=+\infty$，所以
 \[
     \chi_{\rm e}(\tau)=\frac{\e^{-H\tau}}{H},
     \quad D_{\rm e}=a(\tau)\chi_{\rm e}(\tau)=H^{-1}=L.
 \]
-故 dS 的事件视界恰与 Hubble 半径重合；这是指数膨胀的特殊性质。若从有限初始时刻开始考察，粒子视界也随初始面的选取而出现。完整全局 dS 中，静态观者同时具有图 \ref{fig:dS-penrose} 所示的过去与未来宇宙学视界。
+故 dS 的事件视界恰与 Hubble 半径重合，这是指数膨胀的特殊性质。
 
-对完整观者世界线 $\gamma$，未来事件视界是能向它传信的区域的边界，过去视界则是能接收其信号的区域的边界。图中左轴测地观者的两类视界分别为 $\eta+\chi=\pi/2$ 与 $\chi-\eta=\pi/2$ 两条完整对角线。静态区域由靠近 $\gamma$ 的两条半支围成，另一半支仍属于相应观者的因果边界。平直膨胀片的过去类光边界正是 $\gamma$ 的过去视界。
-
-把粒子视界推广到一般时空时，应先选定一族自由落体观者世界线，再选其中的观者 $G$ 与其世界线上的事件 $p$，问族中哪些世界线能在 $p$ 以前给 $G$ 发来信号。对完整 dS 的全局共动族，若 $p$ 的共形时间为 $\eta(T)$，则 $\chi_{\rm p}(T)=\eta(T)+\pi/2<\pi$；任意有限 $T$ 都有尚不可见的共动观者。若只把平直膨胀片当作所论时空，其共动时间从 $\tau=-\infty$ 起，$\int_{-\infty}^{\tau}\e^{-\tau'/L}\d\tau'$ 发散，故这一片的共动族没有粒子视界。两种说法采用了不同的时空区域和观者族。
+把粒子视界推广到一般时空时，须先选一族自由落体观者，再问其中哪些世界线能在给定观者的事件 $p$ 以前向它传信。对完整 dS 的全局共动族，$\chi_{\rm p}(T)=\eta(T)+\pi/2<\pi$，故任意有限 $T$ 都有尚不可见的共动观者。平直膨胀片的共动族则因 $\int_{-\infty}^{\tau}\e^{-\tau'/L}\d\tau'$ 发散而没有粒子视界；若改从有限初始时刻计起，便会有粒子视界。这些结论采用了不同的时空区域、观者族或初始面。
 
 \subsection{Schwarzschild-dS 时空}
 
@@ -2245,35 +2120,8 @@ $M$ 所产生的 Weyl 曲率使
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[scale=1.12]
-        \foreach \x in {0,2,4} {
-            \draw (\x,0)--({\x+2},2);
-            \draw (\x,2)--({\x+2},0);
-        }
-        \foreach \x in {0,4} {
-            \draw[red!70!black,thick] (\x,0)--({\x+2},0);
-            \draw[red!70!black,thick] (\x,2)--({\x+2},2);
-            \node[above] at ({\x+1},2) {$\mathscr I^+$};
-            \node[below] at ({\x+1},0) {$\mathscr I^-$};
-            \node[font=\small] at ({\x+1},1.62) {膨胀区};
-            \node[font=\small] at ({\x+1},.38) {收缩区};
-        }
-        \foreach \y in {0,2} {
-            \draw[thick,decorate,decoration={zigzag,segment length=3pt,amplitude=1.3pt}]
-                (2,\y)--(4,\y);
-        }
-        \node[above] at (3,2) {$r=0$};
-        \node[below] at (3,0) {$r=0$};
-        \node[font=\small] at (3,1.62) {黑洞};
-        \node[font=\small] at (3,.38) {白洞};
-        \node at (2,1) {静态区};
-        \node at (4,1) {静态区};
-        \node[rotate=45,below,font=\scriptsize] at (1.55,1.55) {$r_c$};
-        \node[rotate=-45,below,font=\scriptsize] at (2.45,1.55) {$r_b$};
-        \node at (-.28,1) {$\cdots$};
-        \node at (6.28,1) {$\cdots$};
-    \end{tikzpicture}
-    \caption{非极端 Schwarzschild--dS 最大延拓的一部分。斜线是两类视界，波浪线是曲率奇性，红色横线是类空共形无穷远；左右可继续拼接。}
+    \includegraphics[width=.90\textwidth]{fig/chpt02/schwarzschild-de-sitter-penrose.pdf}
+    \caption{非极端 Schwarzschild--dS 最大延拓的一部分。深蓝斜线是两类视界，红色锯齿线是曲率奇性，深紫色横线是类空共形无穷远；左右可继续拼接。蓝紫细线仅示意坐标网格。绿色类时世界线穿过黑洞视界，光锥标在其上。}
     \label{fig:SdS-penrose}
 \end{figure}
 
@@ -2301,9 +2149,7 @@ $M$ 所产生的 Weyl 曲率使
     \d s^2=L^2\left(-\cosh^2\rho\,\d\tau^2
       +\d\rho^2+\sinh^2\rho\,\d\Omega^2\right).
 \end{equation}
-嵌入坐标使 $\tau$ 具有周期 $2\pi$，故原双曲面上固定 $\rho,\bm n$ 的曲线是闭合类时线。物理上通常取其\textbf{万有覆盖}(universal cover)，把 $\tau$ 展开为 $\mathbb R$；下文所谓 AdS 均指这个无闭合类时线的覆盖空间。
-
-原双曲面的拓扑为 $\mathbb R^3\times S^1$；时间方向的覆盖映射可写作 $\tau\in\mathbb R\mapsto \e^{\mathrm i\tau}\in S^1$。展开周期时间后，万有覆盖的拓扑为 $\mathbb R^4$；连通流形的万有覆盖在覆盖同构意义下唯一。这也说明原双曲面上的闭合类时线来自全局时间的周期认同，而非局域曲率奇性。
+嵌入坐标中 $\tau$ 以 $2\pi$ 为周期，原双曲面的拓扑为 $\mathbb R^3\times S^1$，固定 $\rho,\bm n$ 的曲线因而是闭合类时线。物理上通常取其\textbf{万有覆盖}(universal cover)，即沿时间方向把 $\tau$ 展开为 $\mathbb R$，覆盖映射为 $\tau\mapsto\e^{\mathrm i\tau}$。所得时空拓扑为 $\mathbb R^4$，不再有闭合类时线\footnote{连通流形的万有覆盖在覆盖同构意义下唯一。}；下文 AdS 均指此覆盖空间。
 
 令 $t=L\tau$、$r=L\sinh\rho$，则全局度规化为
 \begin{equation}
@@ -2321,28 +2167,12 @@ $M$ 所产生的 Weyl 曲率使
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[scale=1.1]
-        \fill[orange!5] (0,0)--(2,0)--(2,5)--(0,5)--cycle;
-        \fill[blue!7] (0,.5)--(2,2.5)--(0,4.5)--cycle;
-        \draw[dashed] (0,0)--(2,0);
-        \draw[dashed] (0,5)--(2,5);
-        \draw[thick] (0,0)--(0,5);
-        \draw[red!70!black,very thick] (2,0)--(2,5);
-        \draw[blue!65!black,thick,->] (0,.5)--(2,2.5);
-        \draw[blue!65!black,thick,->] (2,2.5)--(0,4.5);
-        \fill (0,.5) circle(1pt) node[left] {$p$};
-        \fill (0,4.5) circle(1pt) node[left] {$q$};
-        \node[left] at (0,2.5) {$r=0$};
-        \node[right,red!70!black] at (2,2.5) {$\mathscr I$};
-        \node[below] at (1,0) {图示截断};
-        \node[above] at (1,5) {图示截断};
-        \draw[->] (2.65,2.05)--(2.65,2.95) node[above] {未来};
-    \end{tikzpicture}
-    \caption{万有覆盖 AdS 的径向 Penrose 图。右侧是类时共形边界；上下虚线只表示无限全局时间的图示截断。若取反射边界条件，蓝色径向信号可在有限全局坐标时间内往返。浅蓝区是下述开放 RW 坐标片，$p,q$ 是其测地线的聚焦点。}
+    \includegraphics[width=.35\textwidth]{fig/chpt02/anti-de-sitter-penrose.pdf}
+    \caption{万有覆盖 AdS 的径向 Penrose 图。右侧是类时共形边界；上下虚线只表示无限全局时间的图示截断。若取反射边界条件，橙黄色径向信号可在有限全局坐标时间内往返。浅蓝区是下述开放 RW 坐标片，$p,q$ 是其测地线的聚焦点；蓝、紫细线分别为共动测地线与等时切片。绿色曲线选出其中一条共动测地线，并标出两个事件的光锥。}
     \label{fig:AdS-penrose}
 \end{figure}
 
-图 \ref{fig:AdS-penrose} 也说明 AdS 不是整体双曲时空。任取一个无边界的类空切片，总能有因果信号从类时共形边界进入而不与该切片相交，所以初值本身不能唯一决定未来；还必须在 $\mathscr I$ 指定反射、透明或其他适当边界条件。AdS 的“盒状”性质正来自信号可抵达边界并在反射条件下返回，而不是来自有限的物理空间体积。
+按 \S\ref{sec:global-hyperbolicity} 的因果菱形判据，AdS 不整体双曲：图 \ref{fig:AdS-penrose} 中 $p,q$ 之间的因果菱形可无限逼近不属于物理时空的共形边界，因而不紧致。为确定演化，除初值外还须在 $\mathscr I$ 指定反射、透明或其他适当边界条件。反射条件使信号返回，赋予 AdS “盒状”性质；其物理空间体积仍是无限的。
 
 还可取一套空间切片为负曲率双曲空间的开放 RW 坐标。令 $u=\hat t/L$、$\zeta\geqslant0$、$|u|<\pi/2$，在上述五维嵌入中置
 \begin{equation}
@@ -2355,13 +2185,13 @@ $M$ 所产生的 Weyl 曲率使
       +L^2\cos^2(\hat t/L)
        \bigl(\d\zeta^2+\sinh^2\zeta\,\d\Omega^2\bigr).
 \end{equation}
-这不是另一种完整的全局坐标。与全局共形坐标 $(\tau,\chi)$ 比较可得
+与全局共形坐标 $(\tau,\chi)$ 比较可得
 \begin{equation}
     \sin\chi=\tanh\zeta\cos\tau,\qquad
     \sin u=\frac{\sin\tau}{\cos\chi};
     \qquad |\tau|+\chi<\frac{\pi}{2}.
 \end{equation}
-故此坐标只覆盖两个聚焦点之间的因果菱形，在图 \ref{fig:AdS-penrose} 的径向表示中呈浅蓝三角形；其类光边缘为 $|\tau|+\chi=\pi/2$。固定 $\zeta,\theta,\phi$ 的曲线是正交于 RW 空间切片的类时测地线，在 $\tau=\pm\pi/2,\chi=0$ 聚焦，然后可在完整 AdS 中继续延伸。$\hat t=\pm\pi L/2$ 的尺度因子为零只表示这套坐标在聚焦点失效，时空曲率仍处处有限。沿用 dS 段的切矢范数 $\epsilon_{\rm g}$，AdS 的嵌入测地线方程为 $\ddot X^A=\epsilon_{\rm g}X^A/L^2$。其解也可延至任意仿射参数，故完整 AdS 测地完备；类时解在原双曲面上以固有时 $2\pi L$ 为周期，在万有覆盖中则继续进入下一时间段，并不闭合。
+故此坐标只覆盖两个聚焦点之间的因果菱形，在图 \ref{fig:AdS-penrose} 中呈浅蓝三角形，类光边缘为 $|\tau|+\chi=\pi/2$。固定 $\zeta,\theta,\phi$ 的类时测地线正交于 RW 切片，在 $\tau=\pm\pi/2,\chi=0$ 聚焦；$\hat t=\pm\pi L/2$ 处尺度因子为零表示坐标失效，测地线仍可继续延伸。沿用 dS 段的切矢范数 $\epsilon_{\rm g}$，AdS 的嵌入测地线方程为 $\ddot X^A=\epsilon_{\rm g}X^A/L^2$。其解也可延至任意仿射参数，故完整 AdS 测地完备；类时解在原双曲面上以固有时 $2\pi L$ 为周期，在万有覆盖中则继续进入下一时间段，并不闭合。
 
 另一套常用坐标是 Poincar\'e 坐标：
 \begin{equation}
@@ -2371,7 +2201,7 @@ $M$ 所产生的 Weyl 曲率使
 \end{equation}
 $z=0$ 是共形边界的一部分，其代表度规为三维闵氏度规；$z\to\infty$ 是 Poincar\'e 视界。两者都不是曲率奇性，这套坐标只覆盖全局 AdS 的一个区域。AdS 等距群 $SO(2,3)$ 在边界上恰表现为三维时空的共形群，这是 AdS/CFT 对应的几何起点。
 
-讨论含物质或黑洞的时空时，单凭坐标分量趋于上述 AdS 度规，不能无歧义地定义无穷远及其能量。沿用第 1 章的共形完备化，在边界附近取坐标 $(\Omega,y^i)$，其中 $\Omega>0$ 在物理时空内、$\mathscr I=\{\Omega=0\}$。若 $\widetilde g_{\mu\nu}=\Omega^2g_{\mu\nu}$ 光滑且非退化地延至 $\mathscr I$，$\d\Omega\ne0$，$\mathscr I$ 的拓扑为 $\mathbb R\times S^2$，并且带常数 $\Lambda=-3/L^2$ 的 Einstein 方程成立、$\overline T_{\mu\nu}:=\lim_{\Omega\to0}\Omega^{-2}T_{\mu\nu}$ 光滑存在，就称该时空\textbf{渐近 AdS}。在边界上，场方程还给出 $\widetilde g^{\mu\nu}(\partial_\mu\Omega)(\partial_\nu\Omega)=1/L^2$，故 $\mathscr I$ 是类时的。这里与第 1 章渐近平直时空的类光边界情形不同；能量须用类时边界上的截面定义。
+含物质或黑洞时，\textbf{渐近 AdS} 的定义沿用 \S\ref{sec:AF} 的共形完备化及物质衰减条件，并要求满足含 $\Lambda=-3/L^2$ 的 Einstein 方程，边界 $\mathscr I$ 的拓扑为 $\mathbb R\times S^2$。以下仍用该节的非物理度规 $\widetilde g_{\mu\nu}=\Omega^2g_{\mu\nu}$，在边界附近取坐标 $(\Omega,y^i)$，并记光滑的物质极限为 $\overline T_{\mu\nu}:=\lim_{\Omega\to0}\Omega^{-2}T_{\mu\nu}$。场方程在边界上给出 $\widetilde g^{\mu\nu}(\partial_\mu\Omega)(\partial_\nu\Omega)=1/L^2$，故此处的 $\mathscr I$ 为类时，能量须用其类空截面定义。
 
 上述条件本身不把渐近对称性限制为十维。这里另记单位球面线元 $\d\omega_2^2=\d\theta^2+\sin^2\theta\,\d\phi^2$，以区别于共形因子 $\Omega$。若进一步固定边界的诱导共形类为 Einstein 静态圆柱 $[-\d\tau^2+\d\omega_2^2]$，并要求允许的变换保持此条件，便得到十维 AdS 对称代数。以下边界上的法向、面元和指标升降均用 $\widetilde g$ 及其诱导度规。取 $\mathscr I$ 的一个球面截面 $C$，令 $n^\mu=\widetilde g^{\mu\nu}\partial_\nu\Omega$ 指向物理时空内部，则 $n^\mu n_\mu=1/L^2$，外向单位法矢为 $s^\mu=-Ln^\mu$。记边界坐标分量形式的 Weyl 电部为
 \begin{equation}

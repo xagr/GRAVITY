@@ -622,6 +622,7 @@ $\sqrt{-g}\d[4]{x}$ 广义不变，故 $\Lag$ 必须是广义不变标量场。�
         \textbf{最小引力}(gravitational)\textbf{耦合} \quad 拉氏量广义不变，引力通过 $\sqrt{-g}$ 耦合。
     }
 \end{center}
+各类物质都与同一个度规耦合，称为\textbf{普适耦合}(universal coupling)。这里的普适性要求耦合的共同性，最小性则约束耦合的具体形式。
 将质点系推广为流体表述就能将语言统一为场论。
 考虑粒子系统。第 $n$ 条粒子世界线在 $\{x\}$ 记作 $x_n^\mu(\lambda)$，固有时满足 $\d\tau_n^2=- g_{\mu\nu}\d x^\mu_n\d x^\nu_n$，4-速记 $u_n^\mu=\dv*{x_n^\mu}{\tau_n}$，并要求坐标时 $t=x^0$ 能使 $u_n^0=(-g_{\mu\nu}\dot x^\mu_n\dot x^\nu_n)^{-1/2}>0$，因而可用 $t$ 参数化。
 注意 Lorentz 因子要用瞬时观者测量 $\gamma_n=-Z_\mu u^\mu_n$，假使 $\{x\}$ 是 $Z$ 的瞬时共动坐标系，但 $t$ 未必是 $Z$ 的固有时。时间坐标基记 $T=\p_{t}$，要求其为未来指向类时矢量。由归一性知
@@ -1225,7 +1226,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
 \]
 展开 $\mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}$，
 可验证其中度规二阶导项恰与 $-2gG^{\mu\nu}$ 的相应项一致，故定义
-\eq{
+\eq{\label{eq:ll-pseudotensor}
     t_{\rm LL}^{\mu\nu}
     :=\frac{1}{\kappa}\left(
         \frac{1}{-2g}\mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
@@ -1656,7 +1657,7 @@ $r=0$ 的奇点称\textbf{时空奇点}或\textbf{真奇点}，因为曲率发�
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=.5\textwidth]{fig/chpt02/schBH.pdf}
+    \includegraphics[width=.5\textwidth]{fig/chpt01/schBH.pdf}
     \caption{\small 黑洞 $\{\tilde t,r\}$ 图，并设有静态观者和探险者。绘制时积分常数均匀选取。可在格处画上椭圆，构成“妙脆角”，以代表微小未来光锥，或用“沙漏”表示完整光锥。}
 \end{figure}
 
@@ -2214,7 +2215,7 @@ $\varphi:=A^0$ 就解释为电标势，$A^i$ 就是磁矢势。$A_\mu$ 称\textb
     &= \frac{1}{16\pi}\int\d[4]{x}\sqrt{-g}\,(R - F^{\mu\nu} F_{\mu\nu}) -\sum_n\int\d{\tau_n} m_n+ \sum_n q_n \int\d{x^\mu_n} A_\mu,
 \end{align}
 其中注意由 $\delta\Lag_1=J^\mu\delta A_\mu$ 可知电流密度\footnote{若非要从量子场论理解，取标量场特解 $\phi = B\e^{\i k_\mu x^\mu}$，$J^\mu_0 = 2 q B^2 k^\mu$。振幅平方代表粒子的位置概率密度，退化为数密度。}
-\eq{
+\eq{\label{eq:point-charge-current}
     J^\mu := \sum_n q_n \dot x^\mu_n \frac{\delta_n}{\sqrt{-g}} = \sum_n q_n \int\d{\tau_n} u^\mu_n\frac{\delta^4_n}{\sqrt{-g}}.
 }
 系综平均形如 $\rho U^\mu$。
@@ -2222,14 +2223,14 @@ $F_{\mu\nu}$ 的定义和无挠性自动给出 $F_{\mu\nu}=2\cd_{[\mu}A_{\nu]}=2
 耦合项对 $x^\mu$ 变分为 $\delta \int\d x^\mu A_\mu=\int\left(\p_\nu A_{\mu} \delta x^\nu \d x^\mu+A_\mu \d(\delta x^\mu)\right) \simeq \int\d x^\nu F_{\mu \nu} \delta x^\mu$，
 可以看到 $F_{\mu\nu}$ \emph{自然作为场强而出现}。
 最终 $x^\mu_n,A_\mu$ 变分结果为
-\eq{
+\eq{\label{eq:lorentz-maxwell}
     \Dv{p^\mu_n}{\tau_n}=q_n F^\mu{}_{\nu}u^\nu_n,\quad\cd_\mu F^{\mu\nu}=-4 \pi J^\nu.
 }
 称 $q F^{\mu}{}_{\nu}u^\nu$ 为\textbf{4-Lorentz 力}。 
 可见最小耦合迫使场强成为 4-速的线性变换。
 平直时空下，3-力就是\footnote{取惯性坐标时 $t$ 可直接得 3 维表述 $L=\sum_n(-m_n\sqrt{1-\dot{\bm x}_n^2}-q_n\varphi+q_n\dot{\bm x}_n\cdot\bm A)$，对 $\bm x(t)$ 变分即可。} $\dot{\bm p}_n=q_n(\bm E+\dot{\bm x}_n\times\bm B)$。
 对自由电磁场进行 $g^{\mu\nu}$ 变分得能动张量
-\eq{
+\eq{\label{eq:em-stress}
 \tcbhighmath{
     T_{\mu\nu}=\frac{1}{4\pi}\left(F_{\mu\sigma}F_{\nu}{}^{\sigma}-\frac{1}{4}g_{\mu\nu} F_{\sigma\lambda}F^{\sigma\lambda}\right).
 }
@@ -2299,7 +2300,7 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 无源仅指 $J^\mu=0$，并不保证场类光；例如点电荷外的静电场就无源而不满足上述条件。一般场的能量密度为 $u=(\bm E^2+\bm B^2)/(8\pi)$，任一观者的局域正交系中都有 $u^2-\bm S^2=[(\bm E^2-\bm B^2)^2+4(\bm E\cdot\bm B)^2]/(64\pi^2)\geqslant0$。于是电磁能流不超光速，等号恰对应类光场或零场。
 
 另一方面，经典电磁场能动张量具有无迹性 $T^\mu{}_\mu=0$，对有源、无源场都成立，并不要求 $F_{\mu\nu}F^{\mu\nu}=0$。故无迹性本身既不能判定场是否类光，也不能把任意电磁场当成单向光子束。
-黑体辐射恰好说明这一区别。设空腔内的辐射与腔壁达到热平衡，在空腔静止系中，各方向没有偏好。电磁场仍快速起伏，宏观量应对这些起伏作统计平均；若测量时间足以采样这些起伏，时间平均便给出相同结果。总场叠加后，能动张量含有不同波之间的交叉项；相位关系不固定、交叉项的平均为零，称为\textbf{非相干}叠加，此时各束的平均能动张量才可相加。若相位关系固定，交叉项可能保留，形成干涉。因此须先计算二次的 $T[F]$ 再平均，不能把平均场 $\langle F\rangle=0$ 代入 $T$。
+\textbf{黑体辐射}恰好说明这一区别。设空腔内的辐射与腔壁达到热平衡，在空腔静止系中，各方向没有偏好。电磁场仍快速起伏，宏观量应对这些起伏作统计平均；若测量时间足以采样这些起伏，时间平均便给出相同结果。总场叠加后，能动张量含有不同波之间的交叉项；相位关系不固定、交叉项的平均为零，称为\textbf{非相干}叠加，此时各束的平均能动张量才可相加。若相位关系固定，交叉项可能保留，形成干涉。因此须先计算二次的 $T[F]$ 再平均，不能把平均场 $\langle F\rangle=0$ 代入 $T$。
 在空腔内部忽略边界效应，各向同性要求 $\langle\bm E\times\bm B\rangle=0$ 及 $\langle E^iE^j+B^iB^j\rangle=\delta^{ij}\langle\bm E^2+\bm B^2\rangle/3$。记平均能量密度 $\varepsilon:=\langle\bm E^2+\bm B^2\rangle/(8\pi)$，代入场能动张量便得
 \begin{equation}\label{eq:em-radiation-fluid}
     (\langle T^{\mu\nu}\rangle)
@@ -2934,7 +2935,40 @@ Penrose 的思想是进一步用一个趋于无穷远时趋于零的因子缩放
     \item \textbf{类时无穷远} $i^\pm$：趋向无限未来、无限过去的类时测地线的理想端点。
     \item \textbf{空间无穷远} $i^0$：沿空间方向逃向无穷远的类空测地线的理想端点。
 \end{itemize}
-在闵氏时空的共形紧化中，$\mathscr I^\pm$ 各为三维类光超曲面，$i^\pm,i^0$ 各为一点。后面三点同样满足 $\Omega=0$，但 $\d\Omega=0$，故并不满足此前所要求的正则边界条件。一般渐近平直时空在这些点处未必能作正则共形延伸。图示见 \S\ref{sec:penrose-diagram}。
+
+先以闵氏时空为例。球坐标下 $\d s^2=-\d t^2+\d r^2+r^2\d\Omega^2$，令
+\[
+    u=t-r,\qquad v=t+r,\qquad
+    \d s^2=-\d u\,\d v+r^2\d\Omega^2.
+\]
+径向出射光线沿 $u=\text{常数}$ 传播，入射光线沿 $v=\text{常数}$ 传播，故称 $u,v$ 为\textbf{类光坐标}，分别称为\textbf{推迟时间}和\textbf{超前时间}。这样选坐标，正是为了让光线成为坐标线。
+取定长度单位后，仿照前面的正切变换，令
+\[
+    U=\arctan u,\quad V=\arctan v,\qquad
+    T=\frac{U+V}{2},\quad X=\frac{V-U}{2}.
+\]
+径向线元变为
+\[
+    -\d u\,\d v
+    =\frac{-\d T^2+\d X^2}{\cos^2(T-X)\cos^2(T+X)}.
+\]
+乘以正因子 $\Omega^2=\cos^2U\cos^2V$ 后，分母被消去，径向光线仍为 $45^\circ$ 的直线，而 $r\geqslant0$ 的径向区域被压入 $X\geqslant0,\ |T|+X<\pi/2$ 的三角形。这种保留因果结构、将无穷远画在有限位置的图称为\textbf{Penrose 图}\footnote{保留角方向并令 $\mathcal T=2T,\chi=2X$，则 $4\cos^2U\cos^2V\,\d s^2=-\d\mathcal T^2+\d\chi^2+\sin^2\chi\,\d\Omega^2$，即 Einstein 静态圆柱的度规；闵氏时空只占其中 $0\leqslant\chi<\pi-|\mathcal T|$ 的区域。}，见图 \ref{fig:minkowski-penrose}。图中省略角方向，$r>0$ 处每点代表一个 2-球；竖边 $X=0$ 是正则中心 $r=0$，两条斜边和三个顶点则表示不同方向的无穷远。图上有限的线段仍可能代表无限固有时或仿射距离。
+
+三角形来自半径 $r\geqslant0$ 的限制。若考察完整二维闵氏时空 $\d s^2=-\d t^2+\d x^2$，其中 $x\in\R$，以 $x$ 代替 $r$ 作同样变换，所得区域为 $|T|+|X|<\pi/2$ 的菱形，见图 \ref{fig:minkowski-penrose-diamond}。左右顶点 $i_{\mathrm L}^0,i_{\mathrm R}^0$ 分别对应 $x\to-\infty,+\infty$，四条斜边也以 $\mathrm L,\mathrm R$ 区分左右；这里每点表示一个二维时空事件。
+
+\begin{figure}[htbp]
+    \centering
+    \subfloat[四维时空的径向图\label{fig:minkowski-penrose}]{%
+        \includegraphics[height=.52\textwidth]{fig/chpt01/minkowski-penrose.pdf}%
+    }
+    \subfloat[二维 $(t,x)$ 时空\label{fig:minkowski-penrose-diamond}]{%
+        \includegraphics[height=.52\textwidth]{fig/chpt01/minkowski-penrose-diamond.pdf}%
+    }
+    \caption{闵氏时空的两种 Penrose 图。蓝线为等 $r$ 或等 $x$ 线，紫线为等 $t$ 线；绿色类时世界线串联起两个光锥，橙色光线沿 $45^\circ$ 方向传播。}
+    \label{fig:minkowski-penrose-comparison}
+\end{figure}
+
+在图 \ref{fig:minkowski-penrose} 中，上、下斜边分别为 $\mathscr I^+,\mathscr I^-$，上、下顶点为 $i^+,i^-$，右顶点为 $i^0$。恢复角方向后，$\mathscr I^\pm$ 各为三维类光超曲面，$i^\pm,i^0$ 各为一点。后面三点同样满足 $\Omega=0$，但 $\d\Omega=0$，故并不满足此前所要求的正则边界条件。一般渐近平直时空在这些点处未必能作正则共形延伸。
 
 共形完备化并不唯一：任取在 $\widetilde M$ 上光滑且处处为正的 $\omega$，以 $\Omega'=\omega\Omega$ 和 $\tilde g'=\omega^2\tilde g$ 替换原共形因子及非物理度规，仍满足上述条件，且 $\mathscr I$ 不变。这是非物理度规的共形规范自由，并不改变物理度规 $g$。
 
@@ -4095,11 +4129,11 @@ $
 考虑迹方程与标量自由度。
 对度规方程取迹，得
 \[
-\phi R-2V+3\Box\phi=\kappa T.
+-\phi R+2V+3\Box\phi=\kappa T.
 \]
 再利用标量方程 $R=V'(\phi)$，得到
 \[
-3\Box\phi+\phi V'(\phi)-2V(\phi)=\kappa T.
+3\Box\phi-\phi V'(\phi)+2V(\phi)=\kappa T.
 \]
 这显然是一个二阶微分方程，说明 $\phi$ 不是代数约束，而是一个真正的额外标量自由度。
 
