@@ -1335,6 +1335,7 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 \]
 右侧一阶扰动二次项解释为 $h_{\mu\nu}^{(1)}$ 的能量动量（相应为 $t_{\mu\nu}$ 的最低二阶项），它作为二阶源进一步激发 $h_{\mu\nu}^{(2)}$。
 而这种引力场与自身的非线性相互作用，会进一步贡献能量动量，体现为 $t_{\mu\nu}$ 的三阶及以上项。
+这种“场产生能动量，能动量再激发场”的逐阶反馈，将在 \S\ref{sec:quantum-gravity} 中反过来用于构造非线性作用量。
 完整 Einstein 方程没有线性叠加原理，故两列足够强的引力波相遇时会发生散射。
 
 可证线性无散性 $\p^\mu G_{\mu\nu}^{(1)}=0$，得守恒性 $\p^\mu(T_{\mu\nu} + t_{\mu\nu})=0$。
@@ -2128,12 +2129,12 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 \end{align*}
 且由 $X^{\alpha\mu\nu}=X^{[\alpha\mu]\nu}$ 和Ricci 张量对称可知 $\nabla_\mu\nabla_\alpha
 (X^{\alpha\mu\nu}\epsilon_\nu)=0$。
-若认为微分同胚不变性指 $\delta S_M=0$，则还需考虑紧支撑 $\epsilon^\mu$ 才有在壳守恒性
-\begin{align*}
-    0&\simeq \int \d[4]x\sqrt{-g} \big(-\mathcal E_M\nabla^\nu\Psi +\nabla_\mu T^{\mu\nu} - \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \big)\epsilon_\nu\\
-    &\im \nabla_\mu T^{\mu\nu} = \mathcal E_M\nabla^\nu\Psi + \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \xlongequal{\text{在壳}} 0.
-\end{align*}
-上式也称\textbf{Ward 恒等式}。
+对任意紧支撑的 $\epsilon^\mu$ 要求 $\delta S_M=0$，分部积分得
+\begin{align}
+    0&\simeq \int \d[4]x\sqrt{-g} \big(-\mathcal E_M\nabla^\nu\Psi +\nabla_\mu T^{\mu\nu} - \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \big)\epsilon_\nu\notag\\
+    &\im \nabla_\mu T^{\mu\nu} = \mathcal E_M\nabla^\nu\Psi + \nabla_\mu(\mathcal E_M J^{\mu\nu}\Psi) \xlongequal{\text{在壳}} 0.\label{eq:matter-diffeomorphism-identity}
+\end{align}
+含 $\mathcal E_M$ 的等式称为\textbf{Ward 恒等式}，它对任意场构型成立，是离壳恒等式；只有最后一步用了物质运动方程 $\mathcal E_M=0$。反过来，这一离壳恒等式也保证紧支撑变换下 $\delta S_M=0$。
 拉氏形式不变性则更强： $\bar\var(\Lag_M\sqrt{-g})+\p_\mu(\Lag_M\sqrt{-g}\epsilon^\mu) = 0$ 对任意时空点成立。$\epsilon_\nu(x)$ 是任意的，有多任意呢？总可找到光滑 $\epsilon_\nu(x)$ 同时满足任意给定点 $p$ 处的任意 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 条件。有时也称二者可彼此独立任意指定。故对 $p$ 总可取 $\epsilon_\nu(x)$ 使要么 $\epsilon_\nu(p)=0$ 要么 $\cd_\mu\epsilon_\nu(p)=0$。则 $\epsilon_\nu,\cd_\mu\epsilon_\nu$ 的系数都在 $p$ 处为零，由于 $p$ 任意，则实际为恒等式：
 \eq{
     \nabla_\mu B^{\mu\nu} =\mathcal E_M\nabla^\nu\Psi \xlongequal{\text{在壳}} 0,\quad T^{\mu\nu} = B^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Psi  \xlongequal{\text{在壳}} B^{\mu\nu}.
@@ -2555,7 +2556,7 @@ TT 投影消掉纯迹，故 $I_{ij}$ 与 $Q_{ij}$ 的辐射相同。由 \eqref{e
     -\frac12\abs{\widetilde T^\mu{}_\mu}^2\right).
 \end{equation}
 要把它用于原子，还需几条量子规则。\textbf{量子态}用复内积空间中的单位矢量 $|\psi\rangle$ 表示；在正交单位基中写为 $|\psi\rangle=\sum_a c_a|a\rangle$，测得结果 $a$ 的概率为 $|c_a|^2$，故 $\sum_a|c_a|^2=1$。$c_a$ 称\textbf{概率振幅}。$|\psi\rangle$ 在 $|a\rangle$ 的投影或内积正是 $c_a=\langle a|\psi\rangle$，这里 $\langle a|=(|a\rangle)^\dagger$，$\dagger$ 表示共轭转置。通向同一末态的不可区分途径须先相加振幅，再取模方；这使相位也影响概率。
-\textbf{算符}就是作用于态的线性映射，常用帽子标记。取实值的可观测量 $O$ 对应 Hermite 算符 $\widehat O^\dagger=\widehat O$，其本征值是可能的测量值，平均值为 $\langle\psi|\widehat O|\psi\rangle$。能量算符 $\widehat H$ 控制演化：$\i\hbar\partial_t|\psi\rangle=\widehat H|\psi\rangle$，这就是 Schrödinger 方程。若 $\widehat H|a\rangle=E_a|a\rangle$，则称 $a$ 为能量本征态，其时间因子为 $\e^{-\i E_at/\hbar}$。
+\textbf{算符}就是作用于态的线性映射，常用帽子标记。取实值的可观测量 $O$ 对应 Hermite 算符 $\widehat O^\dagger=\widehat O$，其本征值是可能的测量值，平均值为 $\langle\psi|\widehat O|\psi\rangle$。能量算符 $\widehat H$ 控制演化：$\i\hbar\partial_t|\psi\rangle=\widehat H|\psi\rangle$，这就是 Schrödinger 方程。由 $\widehat H^\dagger=\widehat H$ 可得 $\partial_t\langle\psi|\psi\rangle=0$，故初始归一的总概率在演化中仍为 $1$；这种保持内积的演化称为\textbf{幺正演化}。若 $\widehat H|a\rangle=E_a|a\rangle$，则称 $a$ 为能量本征态，其时间因子为 $\e^{-\i E_at/\hbar}$。
 
 现在改变源的含义。经典的 $\widetilde T^{\mu\nu}$ 是给定源的 Fourier 振幅；量子源发射后从初态 $a$ 变成末态 $b$。由于引力耦合对源 $T^{\mu\nu}$ 为线性，最低阶发射振幅正比于矩阵元 $\langle b|\widehat T^{\mu\nu}(\bm k)|a\rangle$，即算符作用于初态后沿末态方向的分量。因此在发射率公式中应以此代替经典源，其中
 \[
@@ -2703,7 +2704,7 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
 
 计算时还可暂时把动量积分截断，使每一步都有定义；对这类人为调节参数的依赖须被上述系数的重定义吸收，物理结果不应依赖它们。这里的调节参数应与理论的物理适用上限 $M$ 区分。到 $E\sim M$ 或 $M_{\mathrm{Pl}}$ 时，现有展开失去控制，便须考虑新的自由度或更完整的理论。
 
-尽管还有这些困难，软引力子的发射却受到很强的限制：前面为保持 Lorentz 对称性而要求的规范不变性，也限制了引力如何耦合。下面在树图层次证明这一点，即不计圈积分；仍取 $\hbar=c=1$。考虑平直背景上的局域相互作用，入、出射物质粒子取稳定单粒子态，远离碰撞区时可视为自由态。额外引力子的动量为 $k^\mu=\omega(1,\bm n)$，固定方向 $\bm n$ 而令 $\omega\to0$；其余粒子的能量保持非零且有限，称为\textbf{硬粒子}。取一般散射条件：原过程的内部传播子分母不为零，软方向也不与无质量硬粒子共线。这里沿用前文对能动张量的线性耦合，场取标准归一的 $\gamma_{\mu\nu}$，但暂允许不同粒子的顶角系数 $g_N$ 不同；共同取值将由一致性推出。
+尽管还有这些困难，软引力子的发射却受到很强的限制：前面为保持 Lorentz 对称性而要求的规范不变性，也限制了引力如何耦合。下面在树图层次证明这一点，即不计圈积分；仍取 $\hbar=c=1$。考虑平直背景上的局域相互作用，入、出射物质粒子取稳定单粒子态，远离碰撞区时可视为自由态。额外引力子的动量为 $k^\mu=\omega(1,\bm n)$，固定方向 $\bm n$ 而令 $\omega\to0$；其余粒子的能量保持非零且有限，称为\textbf{硬粒子}。取一般散射条件：原过程的内部传播子分母不为零，软方向也不与无质量硬粒子共线。这里沿用前文对能动张量的线性耦合，场取标准归一的 $\gamma_{\mu\nu}$，但暂允许不同粒子的顶角系数 $g_N$ 不同；共同取值将由一项\textbf{一致性}要求推出。一致性泛指理论的方程、约束和所采用的物理要求不能互相矛盾。它包括方程相容、初始约束在演化中保持，以及因果传播、量子概率归一等物理要求。规范不变性只处理其中一部分，例如物理信号是否遵守所要求的因果结构，仍须另行检查\cite{HenneauxGaugeCausality}。本处具体施加\textbf{规范一致性要求}：同一物理态的不同规范表示须给出相同的跃迁振幅，否则预言就会依赖人为的描述选择。也就是给引力子偏振加上不改变物理态的纯规范项时，发射振幅不变。
 
 先看发射位置。外线自由粒子的在壳条件为 $p_N^2=-m_N^2$，内线动量 $P$ 则一般离壳。由前述传播子与动能算子的关系，质量为 $m_N$ 的粒子带有分母 $P^2+m_N^2$。若软引力子从外线发射，相邻内部动量为 $P=p_N+\eta_N k$，出射取 $\eta_N=+1$，入射取 $-1$。由 $k^2=0$ 得 $(p_N+\eta_N k)^2+m_N^2=2\eta_Np_N\cdot k$，故传播子出现 $1/(2\eta_Np_N\cdot k)$，随 $\omega^{-1}$ 增长。这种分母趋零的行为称为\textbf{软极点}。若改从原图的内线发射，分母趋于原来的非零值，便无此增强；若直接从同一点的相互作用顶角发射，也没有新增的近在壳传播子。局域顶角对动量光滑，故这两类贡献在软极限下至多为 $O(1)$。
 再看分子。以实标量场描述的无自旋粒子为例，取自由拉氏量 $\Lag_\phi=-\tfrac12(\p_\rho\phi\p^\rho\phi+m^2\phi^2)$，前文的度规变分给出 $T^{\mu\nu}=\p^\mu\phi\p^\nu\phi+\eta^{\mu\nu}\Lag_\phi$。把一个场因子取作初态平面波，另一个取作末态平面波的共轭，两种放法相加；导数分别给出动量，得到能动张量顶角
@@ -2722,11 +2723,131 @@ $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\simeq4R_{\mu\nu}R^{\mu\nu}-R^2$，
     \sum_N\eta_Ng_N\frac{p_N^\mu p_N^\nu\varepsilon_{\mu\nu}^*}{p_N\cdot k}.
 \end{equation}
 这里 $\mathcal M$ 均略去整体动量守恒的 $\delta$ 函数，粒子态采用上述归一化；$p_N$ 指软极限中的硬动量，满足 $\sum_N\eta_Np_N^\mu=0$。有限 $\omega$ 时，硬动量须相应调整以补偿发射的 $k$。式中求和因子称为\textbf{领头软因子}，省略项为 $O(1)$；“领头”指保留 $1/\omega$ 阶，而非给出任意频率的完整振幅。这正是前节经典软辐射因子的量子来源。
-这些发射途径还必须共同满足规范不变性。在 $\varepsilon_{\mu\nu}^*$ 上附加纯规范项 $k_\mu a_\nu+k_\nu a_\mu$ 不改变物理态；这里 $a_\mu$ 是数值矢量，与湮灭算符无关，取 $k\cdot a=0$ 以保持横向、无迹条件。领头项的变化为 $2\mathcal M_0 a_\nu\sum_N\eta_Ng_Np_N^\nu$，已是 $O(1)$；其余有限振幅换成纯规范偏振后却只有 $O(\omega)$，无法抵消它。故对非零的 $\mathcal M_0$，矢量 $\sum_N\eta_Ng_Np_N^\mu$ 必须与每个满足 $k\cdot a=0$ 的 $a$ 正交，只能沿 $k$。但同一次硬碰撞可向任意软方向发射，而这个矢量不随方向改变，因而只能为零，即 $\sum_N\eta_Ng_Np_N^\mu=0$。
+现在检验上述规范一致性要求。在 $\varepsilon_{\mu\nu}^*$ 上附加纯规范项 $k_\mu a_\nu+k_\nu a_\mu$ 不改变物理态；这里 $a_\mu$ 是数值矢量，与湮灭算符无关，取 $k\cdot a=0$ 以保持横向、无迹条件。领头项的变化为 $2\mathcal M_0 a_\nu\sum_N\eta_Ng_Np_N^\nu$，已是 $O(1)$；其余有限振幅换成纯规范偏振后却只有 $O(\omega)$，无法抵消它。故对非零的 $\mathcal M_0$，矢量 $\sum_N\eta_Ng_Np_N^\mu$ 必须与每个满足 $k\cdot a=0$ 的 $a$ 正交，只能沿 $k$。但同一次硬碰撞可向任意软方向发射，而这个矢量不随方向改变，因而只能为零，即 $\sum_N\eta_Ng_Np_N^\mu=0$。
 例如在原二体碰撞中，一方得到动量 $q^\mu$，另一方失去同样的动量，条件便成为 $(g_A-g_B)q^\mu=0$；只要能交换非零动量，就必须有 $g_A=g_B$。一般地，要使它对任意碰撞都由动量守恒保证，同一相互作用系统中的 $g_N$ 就须取共同值 $g$。这便是引力的\textbf{普适长程耦合}。取 $g_N=g$ 后，\eqref{eq:weinberg-leading-soft} 就是 \textbf{Weinberg 领头软引力子定理}：额外发射极低能引力子的领头振幅，仅由原振幅、各外线动量及一个共同耦合确定，与碰撞内部细节无关。上面给出了物质硬外线、树图层次的证明；含圈图时还须处理前述红外问题，不能直接把光滑展开搬到圈积分中。
 这与 \S\ref{sec:inertial} 的质量讨论直接相接。以 Newton 极限固定共同耦合的大小，有 $g=\kappa_g/2$；暂记 $f_N:=g_N/g$，则线性耦合写为 $\tfrac12 f_Nh_{\mu\nu}T_N^{\mu\nu}$。对弱、静态外场中的低速试验物体，$h_{00}=-2\phi$、$T^{00}\simeq m_I\delta^3(\bm x-\bm x_N)$，故相互作用拉氏量为 $-f_Nm_I\phi$。与势能 $m_G\phi$ 比较，得到 $m_G/m_I=f_N$。配合自由动能 $\tfrac12m_I\dot{\bm x}^2$，运动方程为 $\ddot{\bm x}=-f_N\nabla\phi$。普适耦合使 $f_N$ 对各物体相同，选定 $G$ 的归一化后即为 $1$，故加速度与物体组成无关，\emph{这正是 Galileo 自由落体普适性}。对稳定复合物体，长波不能分辨其结构时，应取包含结合能的总能动量，结论仍适用。这里指由这一无质量自旋 $2$ 场产生的长程引力，并忽略自引力，以及有限大小、自旋在非均匀外场中造成的附加受力；若另有依赖物质种类的长程力，软定理本身并不排除它。故此论证说明了上述极限下的 Galileo 性却\emph{并未导出更强的 Einstein 式的等效原理}。
 
-引力子自身也携带能动量，因而一致的理论还须让它服从这一耦合。把硬引力子也作为外线时，需要由三引力子顶角验证同一软因子，不能直接把上述物质能动张量的论证套用于规范相关的局域引力能量。若引力只由度规描述，且相互作用局域、最低阶只有两个导数，逐次加入一致的自耦合便得到 Einstein-Hilbert 作用量和微分同胚不变性；高曲率修正属于上述 EFT 的高阶项。这样，前面作为计算起点的作用量，也可从无质量自旋 $2$ 场的相互作用一致性得到理解。这一自耦合构造还需另作论证；软定理本身确定的是零频长程耦合，并未单独推出有限波长下的全部引力作用。
+引力子自身也携带能动量；将它作为硬外线时，由三引力子顶角同样可得上述领头软因子，见文献 \cite[第 V 节，式 (5.1)]{BernSoftGraviton}。下面从经典场方程构造其自耦合。在这一构造中，一致性具体体现为以下\textbf{相容性要求}：引力场方程与物质运动方程须能同时满足，初始时满足的约束也须在后续演化中保持。线性算子恒有 $\p^\mu G^{(1)}_{\mu\nu}=0$，而受力物质会与场交换能动量，$T_{\mu\nu}$ 不再单独满足普通散度守恒，故源中须计入引力场及相互作用的贡献。要求这种耦合自洽地补全理论，称为\textbf{引力自耦合自举}(self-coupling bootstrap)。
+\S\ref{sec:gauge} 已说明，一阶引力波的二次能动量会激发二阶场，即 $G^{(1)}_{\mu\nu}(h^{(2)})=\kappa t^{(2)}_{\mu\nu}$。那里是已知完整方程而逐阶求解；若反过来构造相互作用，Gupta 等人的做法\cite{GuptaBootstrap}是从二次自由作用量 $S_2$ 的能动量出发，补入三次项 $S_3$；$S_3$ 又产生三次能动量，便须补 $S_4$，依次得到 $S=S_2+S_3+S_4+\cdots$，并逐阶修正规范变换以保持约束一致。这里的“无穷”指场的次数不断增加，并非引入无穷多个独立耦合常数。
+Feynman \cite[\S6.2--6.3]{FeynmanGravitation}则把相容性直接写成作用量须满足的条件。所选物质运动方程通过 \eqref{eq:matter-diffeomorphism-identity} 给出在壳关系 $\nabla_\mu T^{\mu\nu}=0$，引力方程的左端须与之匹配。用本书的完整度规记号，记待构造引力作用量的变分系数为 $\mathcal E_G^{\mu\nu}:=\tfrac1{\sqrt{-g}}\fdv{S_G}{g_{\mu\nu}}$，将相容性落实为对任意场构型成立的离壳恒等式 $\nabla_\mu\mathcal E_G^{\mu\nu}\equiv0$。取 Einstein-Hilbert 作用量时，$\mathcal E_G^{\mu\nu}=-G^{\mu\nu}/(16\pi G)$，这一要求正是前文的 $\nabla_\mu G^{\mu\nu}\equiv0$；构造时尚未确定引力方程的左端，故先对待定的 $\mathcal E_G$ 提出要求。乘以任意紧支撑的 $\epsilon_\nu$ 积分并分部积分，借 $\bar\var g_{\mu\nu}=-2\nabla_{(\mu}\epsilon_{\nu)}$，便知它等价于 $\delta S_G=0$。这正是前述物质 Ward 恒等式在纯引力部分的对应关系：要求作用量在无穷小微分同胚下积分不变，允许拉氏表达式相差全微分，不必先要求某个选定的表达式逐点按标量密度变换。这里的离壳恒等式是一项构造条件，不能仅由在壳相容性自动推出，更不能把一切一致性要求都等同于规范不变性。
+
+以下限于四维、单个无质量自旋 $2$ 场，要求相互作用局域，即由同一点的场及有限阶导数组成；引力作用量只保留两个导数，并保持原有两个物理偏振。仍以平直真空为起点，取 $\Lambda=0$，变分具有紧支撑，故可舍去边界项。这些前提不能由软定理全部推出。在此范围内，采用 Deser 的一阶方法\cite{DeserBootstrap,DeserBootstrapRedux}，可以直接完成构造，无须逐项求出上述级数。
+方法的要点是暂把联络独立出来。先令 $u^{\mu\nu}:=-\bar h^{\mu\nu}=-h^{\mu\nu}+\tfrac12\eta^{\mu\nu}h$，它只是自由场的可逆换元；另引入下两指标对称的辅助变量 $C^\lambda{}_{\mu\nu}=C^\lambda{}_{\nu\mu}$，暂不把它规定为克氏符。分别记导数项与乘积项为
+\begin{align*}
+    A_{\mu\nu}(C)&:=\p_\lambda C^\lambda{}_{\mu\nu}
+       -\p_{(\mu}C^\lambda{}_{\nu)\lambda},\\
+    B_{\mu\nu}(C)&:=C^\lambda{}_{\mu\nu}C^\rho{}_{\lambda\rho}
+       -C^\rho{}_{\mu\lambda}C^\lambda{}_{\nu\rho}.
+\end{align*}
+$A$ 对 $C$ 为线性，$B$ 为二次；二者相加正是以 $C$ 为联络时的对称 Ricci 张量。先只取二次作用量
+\begin{equation}\label{eq:bootstrap-free-first-order}
+    S_0[u,C]=\frac{1}{16\pi G}\int\d[4]{x}\,
+       \left(u^{\mu\nu}A_{\mu\nu}(C)+\eta^{\mu\nu}B_{\mu\nu}(C)\right).
+\end{equation}
+它对导数为一次，两个独立变量的场方程也至多为一阶，故称为\textbf{一阶表述}。将 $u\p C$ 分部积分成 $-(\p u)C$ 后，$C$ 的方程不再含 $C$ 的导数，可直接解出，故这个辅助变量没有增加传播自由度。
+先核验它确实等价于原来的自由理论。对 $C$ 变分并缩并整理，得到
+\[
+    \p_\lambda u^{\mu\nu}
+      +C^\mu{}_{\lambda\rho}\eta^{\rho\nu}
+      +C^\nu{}_{\lambda\rho}\eta^{\mu\rho}
+      -C^\rho{}_{\lambda\rho}\eta^{\mu\nu}=0.
+\]
+取迹、轮换指标，再用 $h_{\mu\nu}=-u_{\mu\nu}+\tfrac12\eta_{\mu\nu}u$，其中 $u:=\eta_{\mu\nu}u^{\mu\nu}$，解为 $C_0[u]^\lambda{}_{\mu\nu}=\tfrac12(\p_\mu h^\lambda{}_\nu+\p_\nu h^\lambda{}_\mu-\p^\lambda h_{\mu\nu})$，恰是线性克氏符。因此 $A_{\mu\nu}(C_0[u])=R^{(1)}_{\mu\nu}(h)$。对 $u$ 变分给出 $A_{\mu\nu}(C)=0$，也就恢复自由 Einstein 方程。
+归一化也一致：在 $C$ 的驻值处取变分 $\delta C=C$，利用两项分别对 $C$ 为一次、二次，有 $\int(u^{\mu\nu}A_{\mu\nu}+2\eta^{\mu\nu}B_{\mu\nu})\,\d[4]{x}=0$。代回得
+\[
+    S_0[u,C_0]\simeq\frac{1}{32\pi G}\int\d[4]{x}\,
+        u^{\mu\nu}R^{(1)}_{\mu\nu}(h)
+      =-\int\d[4]{x}\,\gamma^{\mu\nu}G^{(1)}_{\mu\nu}(\gamma),
+\]
+其中用了 $h_{\mu\nu}=\kappa_g\gamma_{\mu\nu}$、$\kappa_g^2=32\pi G$。正是前文 Fierz-Pauli 作用量，$\simeq$ 仍表示略去边界项。
+
+接着寻找自耦合。自由作用量显含背景 $\eta^{\mu\nu}$ 的部分是 $\eta^{\mu\nu}B_{\mu\nu}$，这提示把场自身也放到这个位置，试加
+\begin{equation}\label{eq:bootstrap-cubic}
+    S_1[u,C]=\frac{1}{16\pi G}\int\d[4]{x}\,
+        u^{\mu\nu}B_{\mu\nu}(C).
+\end{equation}
+但仅凭这个形式还不能断言自举成功：完整能动张量还含动能项产生的导数贡献。下面用一次背景变分核验它们确已补齐。
+为简写二次式的变分，定义双线性式 $B(C,X):=\tfrac12[B(C+X)-B(C)-B(X)]$，于是 $B(C,C)=B(C)$、$\delta B(C)=2B(C,\delta C)$；各式均保留同一对下指标。点号表示这对指标的缩并，如 $u\cdot A=u^{\mu\nu}A_{\mu\nu}$。对任意对称场 $v^{\mu\nu}$，记 $C_0[v]$ 为上述自由代数解。其变分方程可以不展开指标地写成
+\begin{equation}\label{eq:bootstrap-free-variation}
+    \int\d[4]{x}\,
+       \left(v\cdot A(X)+2\eta\cdot B(C_0[v],X)\right)=0
+\end{equation}
+对任意下两指标对称的试验变分 $X^\lambda{}_{\mu\nu}$ 成立。加入 $S_1$ 后，联络方程只需将第二项的 $\eta$ 换成 $\eta+u$。记实际解与自由解之差为 $\Delta C:=C-C_0[u]$，两方程相减便得 $\eta\cdot B(\Delta C,X)=-u\cdot B(C,X)$。这正是三次项对联络的修正。
+
+现在沿用前文由背景度规变分计算 Hilbert 张量的方法。引入仅供计算的度规 $b_{\mu\nu}$，记 $b:=\det b_{\mu\nu}$，并用 $\mathfrak b^{\mu\nu}:=\sqrt{-b}\,b^{\mu\nu}$ 作变分变量。这种把体积因子并入张量的写法称为\textbf{张量密度}；这里的权重为 $1$，即变换时比普通张量多一个体积 Jacobi 因子。
+把 $u$ 也按同权重密度处理，$C$ 则视为相对于背景联络的偏移；两联络之差按普通 $(1,2)$ 型张量变换。将 \eqref{eq:bootstrap-free-first-order} 中 $\eta$ 换成 $\mathfrak b$、$\p$ 换成 $b$ 的协变导数 $D$，被积函数便已含密度权重，无须再乘 $\sqrt{-b}$。这里只作最小协变化，不另加背景曲率项；背景变分时固定 $u,C$，求完变分再将 $b$ 置回 $\eta$。这个背景只是计算工具，没有增加物理引力场。
+记 $\bar\Gamma$ 为 $b$ 的 Levi-Civita 联络，$A_D(C)$ 表示将 $A(C)$ 中的导数换成 $D$。展开协变导数可得 $A_D(C)=A(C)+2B(C,\bar\Gamma)$。因此在平直背景上，$\delta\bar\Gamma=C_0[\delta\mathfrak b]$，且
+\[
+    \left.\delta_{\mathfrak b}S_0\right|_{\mathfrak b=\eta}
+      =\frac{1}{16\pi G}\int\d[4]{x}\,
+       \left(\delta\mathfrak b\cdot B(C)
+             +2u\cdot B(C,\delta\bar\Gamma)\right).
+\]
+第二项正是只对显式 $\eta$ 变分时会漏掉的部分。利用 $\Delta C$ 的方程，再在 \eqref{eq:bootstrap-free-variation} 中取 $v=\delta\mathfrak b$、$X=\Delta C$，有
+\begin{align*}
+    \int\d[4]{x}\,2u\cdot B(C,\delta\bar\Gamma)
+       &=-\int\d[4]{x}\,2\eta\cdot B(\Delta C,C_0[\delta\mathfrak b])\\
+       &=\int\d[4]{x}\,\delta\mathfrak b\cdot A(\Delta C).
+\end{align*}
+所以，在满足完整的 $C$ 方程时，背景变分的系数是 $B_{\mu\nu}(C)+A_{\mu\nu}(\Delta C)$；后一项包含所需的 $\p(uC)$，不能舍去。
+将这一结果换成通常的能动张量。记 $t_{\mu\nu}$ 为场的 Hilbert 张量，$t:=\eta^{\mu\nu}t_{\mu\nu}$，$\bar t_{\mu\nu}:=t_{\mu\nu}-\tfrac12\eta_{\mu\nu}t$。在平直背景处，$\delta\mathfrak b^{\mu\nu}=\delta b^{\mu\nu}-\tfrac12\eta^{\mu\nu}\eta_{\rho\sigma}\delta b^{\rho\sigma}$，故 Hilbert 定义可写成
+\[
+    \delta S=-\frac12\int\d[4]{x}\,t_{\mu\nu}\delta b^{\mu\nu}
+       =-\frac12\int\d[4]{x}\,\bar t_{\mu\nu}\delta\mathfrak b^{\mu\nu}.
+\]
+与背景变分的结果比较，得到
+\[
+    \bar t_{\mu\nu}
+      =-\frac{1}{8\pi G}
+          \left(B_{\mu\nu}(C)+A_{\mu\nu}(\Delta C)\right).
+\]
+另一方面，完整的 $u$ 方程是 $A_{\mu\nu}(C)+B_{\mu\nu}(C)=0$。以 $C=C_0[u]+\Delta C$ 代入，就得到
+\begin{equation}\label{eq:bootstrap-self-source}
+    A_{\mu\nu}(C_0[u])
+      =-B_{\mu\nu}(C)-A_{\mu\nu}(\Delta C)
+      =8\pi G\,\bar t_{\mu\nu}.
+\end{equation}
+左端是原来的线性 Ricci 算子，右端恰是完整能动量的迹反转；再作迹反转，就是以 $t_{\mu\nu}$ 为源的线性 Einstein 算子。这才核验了自耦合。新增的 $S_1$ 既不含辅助背景，也没有需要协变化的导数，故不再产生新的背景变分，迭代至此闭合。场的能量局域表达仍依赖规范和变量选择，不必与 \S\ref{sec:gauge} 的 Weinberg 赝张量逐项相同；这里并未构造一个规范不变的局域引力能量张量。
+
+最后识别闭合后的理论。记 $f^{\mu\nu}:=\eta^{\mu\nu}+u^{\mu\nu}$，利用 $\eta^{\mu\nu}A_{\mu\nu}(C)$ 只是全微分，有
+\begin{equation}\label{eq:bootstrap-palatini}
+    S_0+S_1\simeq\frac{1}{16\pi G}\int\d[4]{x}\,
+       f^{\mu\nu}\left(A_{\mu\nu}(C)+B_{\mu\nu}(C)\right)
+      =\frac{1}{16\pi G}\int\d[4]{x}\,f^{\mu\nu}R_{\mu\nu}(C).
+\end{equation}
+$R_{\mu\nu}(C)$ 暂可不对称，但与对称的 $f^{\mu\nu}$ 缩并只保留对称部分。原先的背景 $\eta$ 已从作用量中消失。选取与 $\eta$ 连通、非退化且保持 Lorentz 符号的分支，四维中可定义
+$g_{\mu\nu}:=\sqrt{-\det f}\,(f^{-1})_{\mu\nu}$，从而 $\det g=\det f$、$f^{\mu\nu}=\sqrt{-g}\,g^{\mu\nu}$。这说明 $f$ 是完整的逆度规密度。于是 $u^{\mu\nu}=-\bar h^{\mu\nu}+O(h^2)$，其中现在 $h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$；最初的线性换元不能再当成非线性恒等式。
+还须检验独立联络是否确实回到度规联络。用 $\nabla^{(C)}$ 表示由 $C$ 定义的协变导数，对 \eqref{eq:bootstrap-palatini} 变分给出
+\begin{align*}
+    -\nabla^{(C)}_\lambda f^{\mu\nu}
+      +\delta_\lambda^{(\mu}\nabla^{(C)}_\rho f^{\nu)\rho}&=0,\\
+    \nabla^{(C)}_\lambda f^{\mu\nu}
+       &=\p_\lambda f^{\mu\nu}
+        +C^\mu{}_{\lambda\rho}f^{\rho\nu}
+        +C^\nu{}_{\lambda\rho}f^{\mu\rho}
+        -C^\rho{}_{\lambda\rho}f^{\mu\nu}.
+\end{align*}
+最后一项来自密度的权重。令 $\lambda=\mu$ 缩并，先得 $\nabla^{(C)}_\rho f^{\nu\rho}=0$，再代回便有 $\nabla^{(C)}_\lambda f^{\mu\nu}=0$。与 $f^{-1}$ 缩并可得 $C^\rho{}_{\lambda\rho}=\p_\lambda\ln\sqrt{-g}$，于是 $\nabla^{(C)}_\lambda g^{\mu\nu}=0$。配合已假定的无挠性，唯一解就是
+\[
+    C^\lambda{}_{\mu\nu}
+       =\frac12g^{\lambda\rho}
+         (\p_\mu g_{\rho\nu}+\p_\nu g_{\rho\mu}-\p_\rho g_{\mu\nu}).
+\]
+代回作用量便得到完整的 $S_{\mathrm{EH}}=(16\pi G)^{-1}\int\sqrt{-g}R(g)\,\d[4]{x}$；对 $f$ 变分给出的 $R_{(\mu\nu)}(C)=0$ 也成为真空 Einstein 方程。上述度规与无挠联络独立变分的写法称为\textbf{Palatini 表述}。
+消去 $C$ 时出现的 $f^{-1}$，用 $h_{\mu\nu}$ 展开便恢复上述无穷级数。这解释了为何一阶变量中的三次作用量能包含全部非线性顶角。作用量已不依赖固定背景，且是标量密度的积分，故具有微分同胚不变性；写回 $h$，规范变换为 $\bar\var h_{\mu\nu}=-2\nabla^{(g)}_{(\mu}\epsilon_{\nu)}$，此处用完整度规 $g$ 降低 $\epsilon$ 的指标。最低阶正好恢复前面的线性规范变换。
+物质也须以同一个度规耦合，使完整方程的 Bianchi 恒等式与物质能动量守恒相容。最简单的选择就是前文的最小耦合；例如实标量场取
+\[
+    S_M[g,\phi]=-\frac12\int\d[4]{x}\sqrt{-g}\,
+       \left(g^{\mu\nu}\p_\mu\phi\p_\nu\phi+m^2\phi^2\right)
+      =S_M[\eta,\phi]+\frac12\int\d[4]{x}\,
+         h_{\mu\nu}T^{\mu\nu}+O(h^2).
+\]
+其余各阶由同一作用量给出；变分恢复 $G_{\mu\nu}=8\pi G T_{\mu\nu}$。上述相容性要求并不禁止 $\xi R\phi^2$ 这类另含曲率的物质耦合，$\xi$ 是独立常数，不能仅由领头软定理确定。因此这个构造完成了两导数引力的自耦合，尚不等于证明一切可能的相互作用都已唯一确定。
+
+还须区分方程相容与\textbf{稳定性}：量子理论通常要求真空是能量最低的态，规范不变性却不保证能量有下界\cite{LiGhostFramework}。例如另加一个可传播的物理标量 $\chi$，取 $\Lag_\chi=+\tfrac12g^{\mu\nu}\p_\mu\chi\p_\nu\chi$，把正常标量的动能符号反转；$\int\sqrt{-g}\,\Lag_\chi\,\d[4]{x}$ 仍微分同胚不变。但在固定平直背景上，共轭动量为 $\pi_\chi=-\dot\chi$，能量密度为 $\mathcal H_\chi=-\tfrac12(\pi_\chi^2+|\nabla\chi|^2)$，没有下界。自由波方程虽未改变，却已不存在最低能量态；与正常物质交换能量时，能量守恒也不排除同时激发正、负能量。这个物理自由度不能靠规范选择消去，与前述仅供内部计算的 Faddeev-Popov 鬼场不同。因此，方程相容和规范不变性得到满足后，仍须另行检验稳定性等物理要求。
+
+最后回到自耦合构造与 EFT 的关系。自举补齐的是\emph{同一导数阶}内任意多个引力场之间的耦合；有效场论还须加入\emph{更高导数阶}的局域项。对纯度规而言，零导数项是宇宙学常数，两导数项是这里得到的 $R$，四导数项可取前述 $R^2,R_{\mu\nu}R^{\mu\nu}$，更高阶继续加入曲率及其协变导数。于是得到前面的 $\Lag_{\mathrm{eff}}$，其 Wilson 系数仍需测量或由更高能理论确定，圈图发散也仍须由相应反项吸收。允许 $\Lambda\neq0$ 时可加 $-\Lambda(8\pi G)^{-1}\int\sqrt{-g}\,\d[4]{x}$，但真空背景便须相应改变，不能仍把平直度规当成解。
+低能条件也不要求处处 $|h_{\mu\nu}|\ll1$：只要曲率能标、典型频率与波数远低于截止能标，且圈展开仍受控，就可保留完整的非线性 Einstein 项，仅把高导数项作为小修正。比如以典型动量或逆长度 $E$ 作幂次估计，并取曲率量级为 $E^2$，则 $c_iR^2$ 相对 Einstein 项的大小约为 $16\pi G|c_i|E^2$；是否可截断须检查这些实际比值。这样，弱场展开、非线性 GR 与低能 EFT 各自的适用范围便清楚了；自耦合自举没有消除前述量子引力的紫外困难。
 
 \subsection{标架表述}\label{sec:tetrad}
 
