@@ -494,11 +494,9 @@ $\p_t\Phi_i,\p_i\Phi$ 分别是时间导数以及相邻体元间的相互作用�
 注意 Lorentz 变换的固有性 $J=\det\Lambda=1$ 或只关心积分绝对值（$|\det\Lambda|=1$），则 $\d[4]x$ 是 Lorentz 不变的。故若 $\Lag(x)=\Lag'(x')$ 是 Lorentz 标量，$S$ 也将 Lorentz 不变。
 
 我们默认被积函数只依赖同一点 $x$ 的场 $\Phi(x)$ 和有限阶导数，而不涉及多个点的直接耦合，如 $S=\int\d[4]{x}\d[4]{y}\Phi(x)K(x-y)\Phi(y)$。此称\textbf{动力学局域性}或\textbf{定域性}(locality)。场也可称\textbf{定域场}(localized field)。这进而也导致\emph{可观测量局域}：一个区域里的实验只能由这个区域附近的场描述。
-我们已经看到，Lorentz 不变性将使粒子不超光速，实际上，定域性配合 Lorentz 不变性，会导致相互作用也至多以光速影响邻域。粒子携带的信息，场的相互作用信息，都是传速有限的\footnote{光的经典表述是电磁波，这极大暗示粒子可由场解释。量子场论中，经典场提升为算符，满足对易关系，粒子是场算符的激发态。这样，粒子传播也可解释为场的相互作用传播。
-电子场的作用由电磁波包传递，粒子图像就是电子产生光子，再被另一电子吸收，在经典时表现为电磁力。
-在这里，源和被作用荷平权，即严格来说，电磁场一开始就存在，不依附于某个带电体，将总场分解为由各源所产生的部分是一种经典分析方法。
-自场也要作用自己，称为自相互作用，这会导致辐射阻尼、无穷大自能等悖论，但量子化后，可用\textbf{重整化}方法来消除无穷大。}。也就导致了\textbf{因果局域性}：两事件间通过局域相互作用涉及因果。
-经典力学原则上无定域性，因为 Newton 引力是典型的超距案例，这一定律现只作为近似。
+前文已知有质量粒子走类时线。在相对论性场论中，由定域性与 Lorentz 不变性可构造\emph{许多常见模型}，并由相应场方程证明相互作用至多以光速影响邻域。此称\textbf{因果局域性}：粒子和场所传递的信息均不超光速，类空间隔的两事件不能互为因果；因果联系须经由局域相互作用建立。当然，前两种性质本身尚不足以保证因果局域性，亦可构造反例。因果局域性仍须由具体场模型的动力学性质检验。
+场与粒子的量子联系详见 \S\ref{sec:quantum-gravity}。
+经典力学原则上无定域性或因果局域性，Newton 引力是典型的超距案例，这一定律现只作为近似。
 对不具备连续性的事件亦能定义速率，比如介质光速。谈论超光速现象时往往指这种含义，以因果为前提的速度自然默认亚光速。
 
 Fréchet 变分与 $\p,\int$ 交换而计算 $\var S=\int \d[4]{x}\var\Lag$。
@@ -1026,7 +1024,7 @@ Kretschmann 借鉴 Leibniz 的相对关系主义，进一步提出\textbf{拓扑
 举例，考虑 $t$-$x$ 伪转动 $\Lambda^0{}_0 = \Lambda^1{}_1 = \cosh\theta,\Lambda^0{}_1 = \Lambda^1{}_0 = -\sinh\theta$，Taylor 展开有非零分量 $\omega^{0}{}_{1}=\omega^{1}{}_{0}=-\epsilon$。
 即使令 $\omega_{\mu\nu}\to\omega_{\mu\nu}(x)$，也只得到特殊的 $\epsilon^\mu(x)=\omega^\mu{}_\nu(x)x^\nu$，不能覆盖任意微分同胚。
 事实上，有限变换 $\tilde x^\mu=\Lambda^\mu{}_\nu(x)x^\nu$ 的 Jacobi 矩阵为 $\pdv*{\tilde x^\mu}{x^\nu}=\Lambda^\mu{}_\nu+x^\rho\p_\nu\Lambda^\mu{}_\rho$。一般不再是 Lorentz 矩阵。
-同一时空点的变化 $\bar\var\Phi(x):=\tilde\Phi(x)-\Phi(x)$ 称\textbf{等时变分}\footnote{Fréchet 变分相当于固定端点的等时变分（$\delta t=0,\var=\bar\var$）。}。
+固定坐标值的变化 $\bar\var\Phi(x):=\tilde\Phi(x)-\Phi(x)$ 称\textbf{等时变分}\footnote{Fréchet 变分相当于固定端点的等时变分（$\delta t=0,\var=\bar\var$）。}。
 代入 $\tilde\Phi=\bar\var\Phi+\Phi$ 可见总变化（线性主部）为 $\var \Phi:=\tilde\Phi(\tilde x)- \Phi=\tilde\Phi + \var x^\nu\p_\nu\tilde{\Phi} - \Phi=\bar\var\Phi+\var x^\nu\p_\nu\Phi$，$\var$ 称\textbf{Noether 变分}，公式记作
 \eq{
     \delta=\bar\var+\delta x^\nu\p_\nu.
@@ -1142,7 +1140,10 @@ $h_{\mu\nu}$ 本身\emph{是} Lorentz 张量，但若选定非 Lorentz 协变的
 \]
 注意 $\delta(x^0 - t)$ 在 $x^0\ne t$ 都为零，因此无穷远时间边界本就无贡献。由 $\bm J=o(1/\bm r^2)$ 严格得证守恒性，并显然对应时间平移对称性。
 但 $Q$ 真是\emph{标量}吗？答案是微妙的，并不显然，因为 $Q$ 是一个积分。
-直接证明 $\int_{x^0=0}\d[3]{x} J^0=\int_{x'^0=0}\d[3]{x'} J'^0$ 来说明 $Q$ 不变是困难的，但考虑四维就轻松了。$\{x'\}$ 系测得 $Q' = \int \d[4]{x'} J'^\mu\p'_\mu\theta(x'^0) = \int \d[4]{x} J^\mu\p_\mu\theta(x'^0)$，故其实是讨论相同 $\d[3]{x} J^0$ 在不同 $x^0=0,x'^0=0$ 的积分，应用 Gauss 定理可知相等。或显式地代入 $x'^\mu = \Lambda^\mu{}_\nu x^\nu$，则 $Q'-Q=\int\d[4]{x} \p_\mu(J^\mu f)$，其中 $f=\theta(\Lambda^0{}_\nu x^\nu)-\theta(x^0)$ 只在两同时面之间所夹的楔形区域非零，因此时间无穷远本就 $f=0$，结合空间无穷远条件得 $Q'=Q$。
+直接证明 $\int_{x^0=0}\d[3]{x} J^0=\int_{x'^0=0}\d[3]{x'} J'^0$ 来说明 $Q$ 不变是困难的，但考虑四维就轻松了。$\{x'\}$ 系测得 $Q'=\int\d[4]{x'}J'^\mu\p'_\mu\theta(x'^0)=\int\d[4]{x}J^\mu\p_\mu\theta(x'^0)$。故其实在讨论不同 $x^0=0,x'^0=0$ 的积分。应用 Gauss 定理，二者欲相等，只得令边界通量为零，但怎样的衰减条件才能做到？
+代入 $x'^\mu=\Lambda^\mu{}_\nu x^\nu$，得 $Q'-Q=\int\d[4]{x}\p_\mu(J^\mu f)$，其中 $f=\theta(\Lambda^0{}_\nu x^\nu)-\theta(x^0)$ 仅在两同时面所夹的楔形区域非零。
+取积分区域 $r\leqslant R,|x^0|\leqslant R$。由 $x'^0=\gamma(x^0-\bm v\cdot\bm x)$ 知 $x'^0=0$ 是 $x^0=\bm v\cdot\bm x$，故时间边界上 $f=0$，而空间边界 $r=R$ 上 $f$ 非零的时间跨度为 $|\bm v\cdot\bm x|\leqslant|\bm v|R=O(R)$。
+可以考虑楔形区域内一致地 $\bm J=o(r^{-3})$ 使边界积分为 $O(R^2)O(R)o(R^{-3})=o(1)$，令 $R\to\infty$ 得 $Q'=Q$。
 同理，总 4-动量 $p^\nu=\int\d[3]{x}T^{0\nu}$ 如果守恒，它就也是 Lorentz 矢量。
 同时面积分的 Lorentz 性依赖于守恒性，根本原因是不同系选取同时面不同，便不足为奇。即使是粒子系统，$\int\d[3]{x}T^{0\nu}=\sum_n p^\nu_n$ 照样是世界线与所选同时面的交点处的求和，变换会重新选取这些事件。纯粹逐点求和仅是 $\sum_n p^\mu_n(x_n)$，这组事件已经固定，变换也不会重新选取，随后 Lorentz 变换矩阵处处一致可提出求和，也就 Lorentz 矢量。
 
@@ -1356,16 +1357,18 @@ $t_{\mu\nu}$ 称\textbf{Weinberg 赝张量}。
 
 如果度规\textbf{渐近平直}(asymptotically flat)，即存在坐标系使 $g_{\mu\nu}$ 在无穷远处渐近为 $\eta_{\mu\nu}$。比如当远离所关心的孤立场源时\footnote{由定域性，总能适当忽略环境对所关心的系统的作用以建立孤立系统模型。孤立系统各不影响。此乃物理研究之根基：
 宇宙是无所不包的最大时空，但我们往往只关心某些局部区域，即宇宙子系统。
-理解子系统必须且可以使用孤立系统，否则讨论任何客体时都须考虑整个宇宙的作用，结果一事无成。}，引力场不仅可线性化而且还渐近平直，这个系称为\textbf{渐近惯性系}。操作上可以认为是无穷远观者所尽可能对钟的坐标系，场源在其中近似不动。
+理解子系统必须且可以使用孤立系统，否则讨论任何客体时都须考虑整个宇宙的作用，结果一事无成。}，引力场不仅可线性化而且还渐近平直，这个系称为\textbf{渐近惯性系}。
 在离孤立场源很远的地方 $T_{\mu\nu}$ 约为零，而 $t_{\mu\nu}$ 是 $h^2$ 量级，
 对于定常的孤立系统，在适当的渐近惯性系中，场方程给出典型的远场渐近衰减行为 $h_{\mu\nu}=O(r^{-1})$ 且 $\p h=O(r^{-2}),\p^2 h=O(r^{-3})$，这里 $r$ 是任取的距离，比如欧氏距离 $r^2=x^2+y^2+z^2$。
 而 $t_{\mu\nu}$ 领头阶就已含 $R^{(2)}_{\mu\nu} \sim h \p^2 h + (\p h)^2$，更高阶无非继续乘 $h$，说明 $t_{\mu\nu}=O(r^{-4})$，于是 $P^\lambda\sim \int \d{r} 4\pi r^2 t^{0\lambda} \sim \int \d r/r^2$ 收敛。
 故 $(T_{\mu\nu} + t_{\mu\nu})$ 在远处足够快地衰减。
-所以选择渐近惯性系很关键：若 $g_{\mu\nu}$ 渐近趋于平直度规的球坐标系表达\footnote{注意 $\Omega$ 不是立体角(solid angle)，立体角满足的是 $\d\Omega=\sin\theta \d\theta\d\phi$。球面诱导度规及其与投影的关系见 \S\ref{sec:Hamilton}。}
+在此渐近惯性系中，固定空间坐标的观者具有 4-速 $U^\mu=\delta^\mu_0/\sqrt{-g_{00}}\to\delta^\mu_0$，上述衰减下其加速度模长亦趋于零，可将这族观者在 $r\to\infty$ 的极限称为该系\textbf{渐近观者}。渐近惯性系操作上可认为是这族无穷远观者所尽可能对钟而成，场源在其中近似不动。
+但这些定义都只是坐标语言，如何选择渐近惯性系很关键：若 $g_{\mu\nu}$ 渐近趋于平直度规的球坐标表达\footnote{注意 $\Omega$ 不是立体角(solid angle)，立体角满足的是 $\d\Omega=\sin\theta \d\theta\d\phi$。球面诱导度规及其与投影的关系见 \S\ref{sec:Hamilton}。}
 \eq{
     \d s^2 = -\d t^2 + \d\ell^2,\quad \d\ell^2=\delta_{ij}\d x^i\d x^j=\d r^2+r^2\d\Omega^2,\quad \d\Omega^2:=\d\theta^2+\sin^2\theta\,\d\phi^2.
 }
 注意 $g_{22,1},g_{33,1}$ 在 $r\to\infty$ 发散，那引力场的赝能量密度 $t_{00}$ 堆积在无穷远，产生虚假的能量贡献。换言之，$t_{\mu\nu}$ 会把球坐标本身愈发显著的非线性变化，混淆为引力场能量。
+关于渐近性的更严格几何语言见 \S\ref{sec:AF}。
 当然，若系统产生引力波，则即使 $h_{\mu\nu}=O(r^{-1})$，其振荡也可使 $\p h,\p^2 h$ 均为 $O(r^{-1})$，从而使 $t_{\mu\nu}=O(r^{-2})$。
 若系统以非衰减的功率不断持续向外辐射，且辐射充满整个远场区域，则总能量积分将发散。但有限时段产生的引力波并不导致这一问题。
 
@@ -1898,7 +1901,7 @@ $R_{ij}=:\Lambda_{ij}+S_{ij}$，
 \eq{
     \bar\var\Phi=\tilde\Phi(x)-\Phi(x)=\epsilon(x) F,\quad \delta x^\mu=\tilde x^\mu - x^\mu = \epsilon(x) \xi^\mu.
 }
-这里用 $\p_\mu\epsilon\ne 0$ 将局域变换和整体变换一并考虑。
+这里整体参数局域化\footnote{局域化方式（目的只是提取守恒流，见后文）并不唯一，此处仅将 $\epsilon$ 直接替换为 $\epsilon(x)$ 而保持 $\xi,F$，不在 $\bar\var\Phi$ 中引入 $\p_\mu\epsilon$ 项，并不要求局域化后的场变换仍遵循原有的张量变换律，另一种局域化见 \S\ref{sec:Lie}。}为 $\epsilon(x)$。
 $\delta=\bar\var+\delta x^\nu\p_\nu$ 作用于 $\Phi_{,\mu}$ 得 $\delta\Phi_{,\mu}=\bar\var\Phi_{,\mu}+ \delta x^\nu\Phi_{,\mu\nu}$，也可直接计算 $\pdv{\tilde x^\mu}(\tilde \Phi(\tilde x))-\Phi_{,\mu}$。同理 $\delta\Lag=\bar\var\Lag+\delta x^\nu\p_\nu\Lag$。
 一般 $\var,\p$ 不交换，但 $\bar\var\p =\p\bar\var$。
 $\d[4]\tilde x=J\d[4]x$ 中的 Jacobi 行列式为
@@ -1992,7 +1995,7 @@ $\p_\mu\epsilon$ 的系数一定是欲求的在壳整体对称流。
 }
 这里的 $\delta$ 是指 $\Lambda$ 给出，未必无穷小。
 有限变换给出 $D(\e^{tX}) = \exp(tX^\mu{}_\nu J^\nu{}_\mu)$。
-无穷小变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\p_\nu\xi^\mu + o(\epsilon)$ 给出  $D(\Lambda) = \exp(\epsilon\p_\nu\xi^\mu J^\nu{}_\mu) + o(\epsilon)$。
+无穷小整体变换 $\Lambda^\mu{}_\nu = \delta^\mu_\nu + \epsilon\p_\nu\xi^\mu + o(\epsilon)$ 给出  $D(\Lambda) = \exp(\epsilon\p_\nu\xi^\mu J^\nu{}_\mu) + o(\epsilon)$。
 
 考虑 Lorentz 变换。
 将坐标变换转述为主动变换 $x\to\tilde x$，则 Lorentz 不变性转述为 Lorentz 对称性\footnote{原则上通过坐标变换，一切单参连续变换都可解释为平移。比如用双曲坐标系将伪转动变为平移，但为处理方便，这里直接用惯性系讨论 Lorentz 变换。} $\Lag(x)=\tilde\Lag(\tilde x)$。
@@ -2095,17 +2098,14 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 局域化方法应得到 $\p_\lambda\var x_\nu=\xi_\nu\p_\lambda\epsilon - \omega_{\lambda\nu}\epsilon$ 项：
 \begin{align*}
     \delta S&=-\int\d[4]{x} J^\lambda\p_\lambda \epsilon=\int\d[4]{x} B^{\lambda\nu}\xi_\nu\p_\lambda\epsilon - \int\d[4]{x} \p_\sigma(X^{\sigma\lambda\nu}\xi_\nu) \p_\lambda\epsilon\\
-    &=\int\d[4]{x} B^{\lambda\nu} \p_\lambda\var x_\nu - \int\d[4]{x} \p_\sigma\left(X^{\sigma\lambda\nu}\xi_\nu\p_\lambda\epsilon\right).
+    &\xlongequal{\text{在壳}}\int\d[4]{x} B^{\lambda\nu} \p_\lambda\var x_\nu - \int\d[4]{x} \p_\sigma\left(X^{\sigma\lambda\nu}\xi_\nu\p_\lambda\epsilon\right).
 \end{align*}
-其中用到 $B^{\mu\nu}\omega_{\mu\nu}=0$（从而 $B^{\lambda\nu} \p_\lambda\var x_\nu=B^{\lambda\nu}\xi_\nu\p_\lambda\epsilon$），$X^{\sigma\lambda\nu}\xi_\nu\p_\sigma\p_\lambda\epsilon=0$。
+其中用到在壳时 $B^{\mu\nu}\omega_{\mu\nu}=0$（从而 $B^{\lambda\nu} \p_\lambda\var x_\nu=B^{\lambda\nu}\xi_\nu\p_\lambda\epsilon$），$X^{\sigma\lambda\nu}\xi_\nu\p_\sigma\p_\lambda\epsilon=0$。
 另一方面，在壳时 $\partial_\lambda N^{\lambda\mu\nu}=-2S^{[\mu\nu]}$，根据 $X^{\lambda\mu\nu}\omega_{\mu\nu}=\frac12 N^{\lambda\mu\nu}\omega_{\mu\nu}$，可有
 \[
     \delta S\xlongequal{\text{在壳}}\int\d[4]{x} S^{\lambda\nu} \p_\lambda\var x_\nu - \frac12\int\d[4]{x} \p_\lambda\left( N^{\lambda\mu\nu}\omega_{\mu\nu}\epsilon\right).
 \]
-可见消除不同的边界项会读出不同能动张量。
-选择 $B^{\mu\nu}$ 对应于只要求 $\p_\mu\epsilon=o(1/r^3)$ 而不要求 $\epsilon=o(1/r^3)$。这说明这里所选的局域化 $\epsilon(x)$ 在无穷远渐近为整体 Lorentz 变换。
-
-%%
+可见局域化方法读出的守恒流并不唯一：分部积分方式的不同使守恒流可相差恒等无散项，而整体变换局域化方式本身的不唯一还可使守恒流相差在壳为零的项。前者正是 Belinfante 改进的自由度，后者与下文的内容有一定联系（局域化方式的区别另见 \S\ref{sec:Lie}）。
 
 现在考虑弯曲时空。
 由群表示 $D(\e^X) = \exp(X^\mu{}_\nu J^\nu{}_\mu)$，可知 $\bar\delta = \p_\nu\epsilon^\mu J^\nu{}_\mu - \epsilon^\lambda\p_\lambda$。
@@ -2150,6 +2150,12 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
     \nabla_\mu B^{\mu\nu} =\mathcal E_M\nabla^\nu\Psi \xlongequal{\text{在壳}} 0,\quad T^{\mu\nu} = B^{\mu\nu} +\mathcal E_M J^{\mu\nu}\Psi  \xlongequal{\text{在壳}} B^{\mu\nu}.
 }
 后者即\textbf{Rosenfeld–Belinfante 在壳等价性定理}。这就解释了为何对（最小耦合）Hilbert 张量取 $g\to\eta$ 可得平直 Belinfante 能动张量。
+这也可从局域化方式的非唯一性理解。回到平直时空并固定背景度规，将整体平移直接局域化给出 $\bar\var\Psi=-\epsilon^\lambda\p_\lambda\Psi$，而按微分同胚的几何变换律局域化则多出 $\p_\mu\epsilon_\nu J^{\mu\nu}\Psi$ 项。两种方式的作用量变分之差为
+\[
+    \delta_2 S_M-\delta_1 S_M
+    \simeq \int\d[4]{x}\mathcal E_M J^{\mu\nu}\Psi\,\p_\mu\epsilon_\nu.
+\]
+故读出的能动张量可相差在壳为零的项 $\mathcal E_M J^{\mu\nu}\Psi$，恰为上述 $T^{\mu\nu}$ 与 $B^{\mu\nu}$ 之差。
 
 \subsection{电动力学}\label{sec:ED}
 
@@ -3699,14 +3705,15 @@ Misner, Hawking, Penrose 等人提出只需观察观者或光是否能无限延�
 因此我们要加上一个限制，也就是时空本身也不能扩展。
 如果 $(M,g)$ 能够保持维数地同胚于 $(\widetilde{M},\tilde g)$ 的一个真子集，$g$ 也等度规地变为子集上的 $\tilde g$，也称\textbf{等距嵌入}，就称后者是前者的\textbf{延拓}(extension)。详见 \S\ref{sec:manifold}。
 等度规保持子集部分的度规一致\footnote{注意共形完备化（\S\ref{sec:AF}）并非物理时空的延拓，因为它不保持原有度规。}，同胚性确保不发生奇怪粘连。
-不存在延拓的时空称\textbf{不可延拓}或\textbf{最大延拓}。由于类空线不是任何粒子的世界线，因而就算存在不完备类空测地线，时空仍然谈不上奇异。如此，
+不存在延拓的时空称\textbf{不可延拓}或\textbf{最大延拓}\footnote{延拓性依赖于所要求的正则性：若不存在度规为 $C^k$ 的延拓，则称时空 $C^k$ 不可延拓。解析不可延拓并不意味着光滑不可延拓，$C^2$ 不可延拓也不意味着 $C^0$ 不可延拓。此外，同一时空的最大延拓未必唯一。}。
+由于类空线不是任何粒子的世界线，因而就算存在不完备类空测地线，时空仍然谈不上奇异。如此，
 \begin{center}
     \tcbox{
         \textbf{奇性} \quad 不可延拓时空中，存在不完备的因果测地线。
     }
 \end{center}
 测地线在有限仿射参数处中止，可能只是因为时空区域取得太小。在延拓后，原本看似不可延的测地线可以继续延伸，则原时空的不完备性并非真实奇性。同理，坐标奇性是人为选择坐标系造成的。
-寻找坐标系来消除坐标奇性时，坐标变换本身不增加时空点，但新坐标系可能使度规在坐标奇点不再发散，便可将坐标覆盖域扩大，从而延拓时空。若时空已不可延拓而仍有不完备测地线，才表明存在无法用坐标变换填补的时空奇点。
+寻找坐标系来消除坐标奇性时，坐标变换本身不增加时空点，但新坐标系可能使度规在坐标奇点不再发散，便可将坐标覆盖域扩大，从而延拓时空\footnote{延拓旨在揭示时空整体几何与因果结构，但精确解的最大延拓未必对应现实动力学产生的时空。例如，\S\ref{sec:penrose-diagram} 谈及理想黑洞最大延拓包含了额外区域，但普通恒星坍缩形成的真实黑洞并无这些结构；旋转黑洞的视界也可能因扰动而演变为曲率奇性，见 \S\ref{sec:stellar-collapse}、\S\ref{sec:RN} 及 \S\ref{sec:KN}。}。若时空已不可延拓而仍有不完备测地线，才表明存在无法用坐标变换填补的时空奇点。
 
 这一定义仍不完美。
 不加“不可延拓”限制，则存在 $\R^4\backslash\{0\}$ 这种人为构造但不应称奇异的例子。加了限制，又会漏掉这样一种奇异：Geroch 构造了一种不可延拓的因果测地完备时空，但存在非测地的最大类时线，其固有时有限、4-加速大小有界。
@@ -4588,9 +4595,13 @@ Riemann 曲率恰好具有 ${n^2(n^2-1)}/{12}$ 个独立分量，用完了所有
 \eq{\label{eq:Lie-equal-time}
     \bar\var T=\var T-\epsilon\xi^\lambda\p_\lambda T=-\epsilon\Lie_\xi T.
 }
-局域性已包含在任意矢量场 $\xi(x)$ 中。若另令 $\epsilon=\epsilon(x)$，则应写 $\bar\var T=-\Lie_{\epsilon\xi}T$，一般不能把这个函数提出 Lie 导数。
+局域性已包含在任意矢量场 $\xi(x)$ 中。对标量，上述定义直接看出 $\xi$ 就是这一求导，$\Lie_\xi f=\xi^\mu\p_\mu f=\xi(f)$ 就是沿流线的变化率。
+特别地，视坐标函数 $x^\mu$ 为标量，有 $\Lie_\xi x^\mu=\xi^\mu$。
+注意坐标增量 $\var x^\mu=\epsilon\xi^\mu$ 是新旧坐标函数之差，而对旧坐标函数本身作标量场的等时变分则有 $\bar\var x^\mu=-\epsilon\Lie_\xi x^\mu=-\epsilon\xi^\mu$，二者不应混淆。
 
-对标量，上述定义直接看出 $\xi$ 就是这一求导，$\Lie_\xi f=\xi^\mu\p_\mu f=\xi(f)$ 就是沿流线的变化率。一般张量则含变换矩阵，须计入流线间的相对变化项 $\p\xi$。
+若另令 $\epsilon=\epsilon(x)$，则应写 $\bar\var T=-\Lie_{\epsilon\xi}T$，一般不能把这个函数提出 Lie 导数。此称\textbf{纯微分同胚的几何局域化}。这不同于 \S\ref{sec:Noe} 采用的直接局域化，后者将整体场变换直接乘以局域参数 $\bar\var T=-\epsilon(x)\Lie_\xi T$，并不要求保持原有张量变换律。二者对标量一致，对一般张量则相差含 $\p_\mu\epsilon$ 的项。但二者均可用于 Gell-Mann--Lévy 局域化方法（最终要取 $\epsilon$ 为常数），所得 Noether 流仅相差在壳为零的项及恒等无散项。
+
+一般张量 Lie 导数含变换矩阵，须计入流线间的相对变化项 $\p\xi$。
 具体求任意坐标系的表达。记适配坐标为 $\tilde x^\alpha$，$\tilde x^0=s$，该系中的张量分量记为 $\tilde T$。将适配系中的分量偏导变换到任意 $\{x\}$，得到 $(k,l)$-张量的 Lie 导数：
 \begin{align*}
     \Lie_\xi T^{\mu_1\cdots\mu_k}{}_{\nu_1\cdots\nu_l}&=\pdv{x^{\mu_1}}{\tilde{x}^{\alpha_1}}\cdots\pdv{x^{\mu_k}}{\tilde{x}^{\alpha_k}}\pdv{\tilde{x}^{\beta_1}}{x^{\nu_1}}\cdots\pdv{\tilde{x}^{\beta_l}}{x^{\nu_l}}\pdv{s}\tilde T^{\alpha_1\cdots\alpha_k}{}_{\beta_1\cdots\beta_l}\\
