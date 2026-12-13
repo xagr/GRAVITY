@@ -4498,7 +4498,6 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
     \qquad \d\Sigma_\lambda:=\sqrt{-g}\,\d S_\lambda.
 \]
 其中 $\d S_\lambda$ 是坐标空间的外向面元。因 $W^\lambda$ 是权重为一的矢量密度，变量替换时的 Jacobi 因子与面元的变换恰好抵消，故边界通量无关于坐标选择。若区域不能由一个坐标域覆盖，就分片计算；公共界面的外向相反，通量两两抵消，只剩外边界。
-
 再在一个非类光边界片附近取适配坐标，使边界为 $\hat x^0=C$、区域内部为 $\hat x^0<C$。由逆矩阵的余子式公式，$\hat g^{00}=\hat h/\hat g$，故 $\sqrt{-\hat g}=\sqrt{|\hat h|}/\sqrt{|\hat g^{00}|}$。法矢归一化后，其号差为 $\varepsilon=\operatorname{sgn}\hat g^{00}$；外向条件 $\hat n^0>0$ 给出 $\hat n_\lambda=\varepsilon\delta^0_\lambda/\sqrt{|\hat g^{00}|}$。普通坐标面元只有 $\d\hat S_0=\d[3]{\hat x}$ 非零，因而
 \[
     \d\hat\Sigma_\lambda
@@ -4506,7 +4505,9 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
     =\frac{\delta^0_\lambda}{\sqrt{|\hat g^{00}|}}\sqrt{|\hat h|}\d[3]{\hat x}
     =\varepsilon\hat n_\lambda\sqrt{|\hat h|}\d[3]{\hat x}.
 \]
-这就得到上述边界适配坐标中的表达，证毕。关于积分的更多介绍见 \S\ref{appx:form}。
+这就得到上述边界适配坐标中的表达。
+若直接用 Gauss 法坐标系证明则更简单，由 $g_{\mu\nu}=h_{\mu\nu}+\varepsilon n_\mu n_\nu$ 及 $n^\mu=\delta^\mu_0$ 即有 $g=\varepsilon h$、$n_\lambda=\varepsilon\delta^0_\lambda$，故 $\d\Sigma_\lambda=\sqrt{-g}\delta^0_\lambda\d[3]{x}=\varepsilon n_\lambda\sqrt{|h|}\d[3]{x}$，由协变性知任意系下成立。
+关于积分的更多介绍见 \S\ref{appx:form}。
 
 \subsection{曲率的性质}\label{sec:curvature}
 
