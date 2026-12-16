@@ -1249,7 +1249,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
         \p_\mu(\sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu))=0.
     }
 }
-然而 Noether 和 Klein 曾质疑这种守恒律的物理意义：偏导守恒方程不具协变性，$t_{\rm E}^\mu{}_\nu$ 也一般不对称，且场方程成立时，总能动量可写为反称\textbf{Freud 超势}之散度
+然而 Klein 等人曾质疑这种守恒律的物理意义：偏导守恒方程不具协变性，$t_{\rm E}^\mu{}_\nu$ 也一般不对称，且场方程成立时，总能动量可写为反称超势之散度，使守恒律仿佛纯粹的数学恒等式。用现今\textbf{Freud 超势}的说法是
 \[
     \sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu)
     =\frac{1}{2\kappa}\p_\lambda U_\nu^{\mu\lambda},\quad
@@ -1264,8 +1264,8 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
     =\mathcal H^{\nu\beta\mu\alpha}
     =-\mathcal H^{\alpha\mu\nu\beta}.
 \]
-由 $\mathcal H$ 反称性，$U_\nu^{\mu\lambda}=-U_\nu^{\lambda\mu}$，故偏导交换保证 $\p_\mu\p_\lambda U_\nu^{\mu\lambda}=0$，守恒遂成恒等式。
-对此 Einstein 反驳：超势二重散度固然恒为零，但总能动量写成超势散度仍须场方程，故守恒律并非纯粹的数学恒等式，不能断言守恒律毫无物理价值；他也承认非协变性，但认为这不足以排除其守恒表述的物理意义。
+由 $\mathcal H$ 反称性，$U_\nu^{\mu\lambda}=-U_\nu^{\lambda\mu}$，故偏导交换保证 $\p_\mu\p_\lambda U_\nu^{\mu\lambda}=0$，遂得守恒。
+对此 Einstein 反驳：超势二重散度固然恒为零，但总能动量写成超势散度仍须场方程，故不能断言守恒律毫无物理价值；他也承认非协变性，但认为这不足以排除其守恒表述的物理意义。
 对称赝张量可采用另一种构造。
 展开 $\mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}$，
 可验证其中度规二阶导项恰与 $-2gG^{\mu\nu}$ 的相应项一致，故定义
@@ -1973,7 +1973,7 @@ $S^{0i}=-\Pi\p_i\Phi$ 是动量密度。$\dot H=-\int\d[3]{x} \p_i S^{i0}$ 是�
 必须人为施加额外约束才能确定能动张量。
 
 有的 $\Lag$ 形式上不包含 $\Phi$，则很难用 $J^\mu$ 公式法计算守恒流。
-下述技巧称为\textbf{局域化}、\textbf{规范化}(gauging)或\textbf{Gell-Mann–Lévy 法}：整体变换下 $\delta S = 0$，做整体参数的任意局域化 $\epsilon\to\epsilon(x)$，$S$ 整体但不局域对称，局域变换将使 $\delta S\ne 0$，从 $\delta S$ 的具体表达式可读出守恒流。
+下述技巧称为\textbf{参数局域化}、\textbf{Gell-Mann–Lévy 法}或\textbf{Noether 技巧}：整体变换下 $\delta S = 0$，做整体参数的任意局域化 $\epsilon\to\epsilon(x)$，$S$ 整体但不局域对称，局域变换将使 $\delta S\ne 0$，从 $\delta S$ 的具体表达式可读出守恒流。
 只要局域变换常参时恢复原整体变换，便是合理选择，因而局域化方式并不唯一。
 最简单的局域化方法是仅将 $\epsilon$ 直接替换为 $\epsilon(x)$ 而保持 $\xi,F$，只考虑 $\Lag(x,\Phi,\p\Phi)$，可预料其必形如
 \[
@@ -1992,10 +1992,10 @@ $\p_\mu\epsilon$ 的系数一定是欲求的在壳整体对称流。
     &= \int\d[4]{x}\hat T^{\mu\nu} \xi_\nu\p_\mu\epsilon,\quad \hat T^{\mu\nu} := \sum_n \frac{p^\mu_n p^\nu_n}{E_n} \delta_n.
 \end{align}
 按此流程手算 $\delta S$，不用管 $\epsilon$（加起来必为零），只需盯着 $\p_\mu\epsilon$ 并全部收集起来，直接读出 $J^\mu$。最重要的是，这兼容准对称性：若整体变换下 $\Lag$ 改变了导数项 $\delta\Lag = \epsilon\p_\mu K^\mu$，局域法依然适用，此时 $\delta S = \int\d[4]{x} (-J^\mu - K^\mu)\p_\mu\epsilon$。
-无论如何，读出的系数直接是物理上真正的守恒流。
+总之，读出的系数给出与原整体对称性相应的一种守恒流。
 
-可以看到，上述最简局域化下，场的局域变换未必仍遵循原有的张量变换律，但实际上也并不要求，因为局域化技巧的目的只是提取守恒流。
-然而微妙之处在于，局域化方式的不唯一可能导致流的读取不同。
+可以看到，上述最简局域化下，场的局域变换未必仍遵循原有的张量变换律，可其实也并不要求，因为局域化技巧只是为了提取守恒流，恰恰不希望原作用量局域对称。要求新作用量局域对称相当于进一步构造真正的规范理论，见 \S\ref{sec:ED}。
+注意，局域化方式的不唯一可导致流的读取不同。
 比如含 $\p_\mu\epsilon$ 项的局域化 $\bar\var_2\Phi^A=\bar\var_1\Phi^A+K^{A\mu}\p_\mu\epsilon$，下文介绍的保持张量的局域化方式就是这样。对任意紧支撑 $\epsilon(x)$ 有
 \[
     -\int\d[4]{x}(J_2^\mu-J_1^\mu)\p_\mu\epsilon
@@ -2202,8 +2202,8 @@ $s^{\mu\nu}$ 为\textbf{自旋角动量}，来自于 $\Sigma^{\mu\nu}$。
 无论具体对象如何，只要有 U(1) 对称性，其动力学的结果都将是 Maxwell 方程。
 研究表明，电子由 Dirac 旋量场描述，实标量场可描述 $\pi^0$ 介子，复标量场及其共轭可描述 $\pi^\pm$ 介子。
 故 $\pi^\pm$ 介子、电子等都带有电荷，参与电磁相互作用。故将 U(1) 对称性的守恒流称为\textbf{4-电流密度}。
-考虑规范化 $\alpha\to \alpha(x)$，作用量中的一阶导有 $\delta(\p_\mu\Phi)=\i q \alpha \p_\mu\Phi + \i q \p_\mu\alpha \Phi$，$\p_\mu\alpha$ 项破坏原对称性。
-尝试加项使总作用量 $S$ 局域对称：$\delta S = \delta S_0 + \delta S_1 = 0$，即最小耦合项 $\Lag_1:=\Lag-\Lag_0$ 必引入规范场 $A_\mu$ 使 $\delta\Lag_1 = J^\mu_0 \p_\mu\alpha = J^\mu_0\delta A_\mu$。也就是
+考虑局域化 $\alpha\to \alpha(x)$，作用量中的一阶导有 $\delta(\p_\mu\Phi)=\i q \alpha \p_\mu\Phi + \i q \p_\mu\alpha \Phi$，$\p_\mu\alpha$ 项破坏原对称性。
+要求总作用量仍局域对称，称为\textbf{规范化}(gauging)，通常需要引入新项及其相应变换律：$\delta S = \delta S_0 + \delta S_1 = 0$，即最小耦合项 $\Lag_1:=\Lag-\Lag_0$ 必引入规范场 $A_\mu$ 使 $\delta\Lag_1 = J^\mu_0 \p_\mu\alpha = J^\mu_0\delta A_\mu$。也就是
 \eq{
     A_\mu'(x) = A_\mu(x) + \p_\mu \alpha(x) \im \delta(\D_\mu\Phi) = \i q\alpha \D_\mu\Phi,\quad\D_\mu := \p_\mu - \i q A_\mu.
 }
