@@ -1240,16 +1240,15 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
     =\left(
         \pdv{\mathcal L_{\Gamma\Gamma}}{g_{\alpha\beta}}
         -\p_\mu\pdv{\mathcal L_{\Gamma\Gamma}}{g_{\alpha\beta,\mu}}
-    \right)g_{\alpha\beta,\nu}=-\frac{\sqrt{-g}}{2\kappa}G^{\alpha\beta}g_{\alpha\beta,\nu}
-    \xlongequal{\text{场方程}}-\frac{\sqrt{-g}}2T^{\alpha\beta}g_{\alpha\beta,\nu}.
+    \right)g_{\alpha\beta,\nu}=-\frac{\sqrt{-g}}{2\kappa}G^{\alpha\beta}g_{\alpha\beta,\nu}.
 \]
 另一方面在壳守恒给出 $\p_\mu(\sqrt{-g}T^\mu{}_\nu)=\sqrt{-g}\{^\lambda_{\mu\nu}\}T^\mu{}_\lambda=\frac12\sqrt{-g}T^{\alpha\beta}g_{\alpha\beta,\nu}$，相加得
 \eq{
     \tcbhighmath{
-        \p_\mu(\sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu))=0.
+        \p_\mu(\sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu))=\frac{\sqrt{-g}}2\left(T^{\alpha\beta}-\frac1\kappa G^{\alpha\beta}\right)g_{\alpha\beta,\nu}\xlongequal{\text{场方程}}0.
     }
 }
-然而 Klein 等人曾质疑这种守恒律的物理意义：偏导守恒方程不具协变性，$t_{\rm E}^\mu{}_\nu$ 也一般不对称，且场方程成立时，总能动量可写为反称超势之散度，使守恒律仿佛纯粹的数学恒等式。用现今\textbf{Freud 超势}的说法是
+然而 Klein 等人曾质疑这种守恒律的物理意义：尽管上式在任意坐标系中成立，但左端显然不具协变性；$t_{\rm E}^\mu{}_\nu$ 也一般不对称；且场方程成立时，总能动量可写为反称超势之散度，使守恒律仿佛纯粹的数学恒等式。用现今\textbf{Freud 超势}的说法是
 \[
     \sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu)
     =\frac{1}{2\kappa}\p_\lambda U_\nu^{\mu\lambda},\quad
@@ -1277,11 +1276,12 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
     \right).
 }
 此称\textbf{Landau-Lifshitz 引力场能动赝张量}，它对称且仅含度规一阶导数的乘积。
-Einstein 方程遂可改写为
+场方程遂可改写为
 \[
     \mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
     =2\kappa(-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}) \im \tcbhighmath{\p_\mu((-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}))=0.}
 \]
+对称指标虽已恢复，偏导守恒方程仍不具协变性。
 这恰恰也说明此偏导守恒在场方程成立时仍由反称超势保证，而非独立于场方程的额外动力学约束。
 Noether 后来指出这种守恒律是\textbf{非本征的}(improper)，其特殊性正是源于作用量具有局域对称性，微分同胚不变性是其中一例，详见 \S\ref{sec:Noe}。这都不否定边界积分具有物理内容。
 由 $\mathcal H$ 的反称性，偏导守恒给出
@@ -2609,7 +2609,7 @@ TT 投影消掉纯迹，故 $I_{ij}$ 与 $Q_{ij}$ 的辐射相同。由 \eqref{e
 迄今尚无经实验证实的完整量子引力论，但经典辐射已能揭示其若干低能性质。
 沿用 \S\ref{sec:ED} 从波到粒子的办法，把平面引力波的能量按每份 $\hbar\omega$ 计数，这些量子称为引力子。由于 \eqref{eq:gw-plane-wave-stress} 给出与电磁波相同的动量和能量之比，单个引力子也有 $p^\mu=\hbar k^\mu$；因 $k^2=0$，它同光子一样无质量。
 为显示耦合量纲，本小节暂保留 $G,\hbar$，仍取 $c=1$，只在需要时恢复 $c$。
-\textbf{自旋}是粒子本身的内禀角动量，与其绕某点运动的轨道角动量不同。量子理论中，沿某轴的角动量为 $s$ 的分量，在坐标轴绕该轴转过 $\varphi$ 时带有相位 $\e^{\i s\varphi/\hbar}$。由前节 \eqref{eq:gw-helicity-rotation}，两种圆偏振带有 $\e^{\pm2\i\varphi}$，故沿运动方向的自旋分量为 $\pm2\hbar$。这就是引力子称为\textbf{自旋 2 无质量}粒子、螺旋度为 $\pm2$ 的含义。
+\textbf{自旋}是粒子本身的内禀角动量，与其绕某点运动的轨道角动量不同。量子理论中，沿某轴的角动量为 $s$ 的分量，在坐标轴绕该轴转过 $\varphi$ 时带有相位 $\e^{\i s\varphi/\hbar}$。由前节 \eqref{eq:gw-helicity-rotation}，两种圆偏振带有 $\e^{\pm2\i\varphi}$，故沿运动方向的自旋分量为 $\pm2\hbar$。这就是引力子称为\textbf{自旋 2 无质量}粒子、螺旋度为 $\pm2$ 的含义\footnote{对量子单粒子态，螺旋度亦即自旋角动量沿动量方向的投影（以 $\hbar$ 为单位） $\lambda=\bm S\cdot\bm p/(\hbar|\bm p|)$；对无质量粒子，以绕动量方向旋转的相位来表征更为基本。}。
 
 单色波中各引力子的动量相同，沿用 \S\ref{sec:ED} 的粒子束计数，有 $\langle t^{\mu\nu}_{\mathrm{GW}}\rangle=p^\mu p^\nu\mathscr N/(\hbar\omega)$，其中 $\mathscr N$ 为惯性系 $\{x\}$ 所测数密度。与 \eqref{eq:gw-plane-wave-stress}、\eqref{eq:gw-harmonic-stress} 比较并恢复 $G$，得
 \eq{
