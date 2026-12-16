@@ -860,7 +860,7 @@ R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sig
 \]
 由曲率恒为零及偏差初值为零，据常微分方程解的唯一性知偏差恒为零。
 故各方向的方程可同时满足。此即\textbf{Frobenius 定理}的一种情形，更多讨论见 \S\ref{sec:Frobenius}。
-由 $p$ 处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为坐标系，且克氏符处处为零，故由 \eqref{eq:metric-christ} 知 $\tilde g_{\alpha\beta}\equiv\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$。
+由 $p$ 处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为邻域坐标系，且克氏符处处为零，故由 \eqref{eq:metric-christ} 知 $\tilde g_{\alpha\beta}\equiv\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$。
 
 最小耦合指出自由引力作用量可取 $S=\int\d[4]{x}R\sqrt{-g}=\int\d[4]{x}\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
 必须澄清，即使 $R$ 包含 $g_{\mu\nu,\lambda\kappa}$，但实际上 $g_{\mu\nu,\lambda\kappa}$ 只以 $\p\{^\lambda_{\mu\nu}\}$ 形式出现在全散度项中：
@@ -1281,7 +1281,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
         -G^{\mu\nu}
     \right).
 }
-它对称且仅含度规一阶导数的乘积。
+它对称且仅含度规一阶导的乘积。
 场方程遂可改写为
 \[
     \mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
@@ -3415,7 +3415,7 @@ K_{ij} &= g_{\lambda(i}{n^{\lambda}}_{;j)} = g_{\lambda(i}{n^{\lambda}}_{,j)} + 
     +2\int_{\p\Sigma_t}N_i\Pi^{ij}\d S_j.
 \]
 这里 $\d S_j$ 为坐标有向面积元，在渐近 Cartesian 坐标中可取 $\d S_j=s_j\d S_0$，其中 $s_j,\d S_0$ 分别是辅助欧氏度规下的外单位法矢和面积元。
-其次，哈氏方程要求哈氏量对正则变量的泛函导数良定义，即其变分应可完全写成关于 $\var h_{ij},\var\Pi^{ij}$ 的体积分形式。然而 $H_{\mathrm{bulk}}$ 中的空间曲率含度规二阶导数，变分并分部积分后同样会产生边界项。
+其次，哈氏方程要求哈氏量对正则变量的泛函导数良定义，即其变分应可完全写成关于 $\var h_{ij},\var\Pi^{ij}$ 的体积分形式。然而 $H_{\mathrm{bulk}}$ 中的空间曲率含度规二阶导，变分并分部积分后同样会产生边界项。
 
 对于渐近平直时空，考虑渐近时空平移，即 $N\to N_\infty=\text{常数}$、$N^i\to N^i_\infty=\text{常数}$。在适当渐近条件下，保持 $N_\infty,N^i_\infty$ 不变而变分正则变量，得
 \[
@@ -4633,13 +4633,18 @@ $A^\mu_\alpha$ 的独立分量数为 $n^2$，而 $g_{\mu\nu}$ 的独立分量数
 
 情况在二阶时发生改变。为排除掉 $g_{\mu\nu},g_{\mu\nu,\lambda}$ 改变所带来的干扰，考虑能在 $p$ 点保持 $g'_{\mu\nu}= g_{\mu\nu}, g'_{\mu\nu,\lambda}=g_{\mu\nu,\lambda}$ 的坐标变换，只需取 $A^\mu_\alpha=\delta^\mu_\alpha$ 且 $B^\mu_{\alpha\beta}=0$：
 \[x^\mu=x'^\mu + \frac 16 C^\mu_{\alpha\beta\gamma} x'^\alpha x'^\beta x'^\gamma+\cdots.\]
-而 $C^\mu_{\alpha\beta\gamma}=C^\mu_{(\alpha\beta\gamma)}$，独立分量数为 $n\binom {n+2}{3}$，而 $g_{\mu\nu,\lambda\kappa}=g_{(\mu\nu),(\lambda\kappa)}$，独立分量数为 ${\binom {n+1}{2}}^2$。可见，$C^\mu_{\alpha\beta\gamma}$ 最多只能自由调节 $n\binom {n+2}{3}$ 种 $g_{\mu\nu,\lambda\kappa}$，并剩下
+而 $C^\mu_{\alpha\beta\gamma}=C^\mu_{(\alpha\beta\gamma)}$，独立分量数为 $n\binom {n+2}{3}$，而 $g_{\mu\nu,\lambda\kappa}=g_{(\mu\nu),(\lambda\kappa)}$，独立分量数为 ${\binom {n+1}{2}}^2$。
+由 \S\ref{sec:inertial} 中克氏符一阶导的变换律知，在 $p$ 点有 $\Gamma'^\mu_{\alpha\beta,\gamma}=\Gamma^\mu_{\alpha\beta,\gamma}+C^\mu_{\alpha\beta\gamma}$。
+若度规二阶导也保持不变，则克氏符一阶导必保持不变，
+故 $C^\mu_{\alpha\beta\gamma}=0$。
+因此三阶坐标变换系数到度规二阶导变化量的线性映射为单射，
+恰好能消去 $n\binom{n+2}{3}$ 个独立自由度，并剩下
 \eq{
     {\binom {n+1}{2}}^2-n\binom {n+2}{3}=\frac{n^2(n^2-1)}{12}.
 }
-因此总存在 ${n^2(n^2-1)}/{12}$ 种不受 $C^\mu_{\alpha\beta\gamma}$ 选择的影响的 $g_{\mu\nu,\lambda\kappa}$（或线性组合）。
-若我们想构造基于 $g_{\mu\nu,\lambda\kappa}$ 的张量，我们只能使用这些进行线性组合，因为张量变换律只包括 $A^\mu_\alpha=\delta^\mu_\alpha$ 而不涉及 $C^\mu_{\alpha\beta\gamma}$。这样当所构造的张量非零时，不会消除掉所有的 $g_{\mu\nu,\lambda\kappa}$。
-Riemann 曲率恰好具有 ${n^2(n^2-1)}/{12}$ 个独立分量，用完了所有可用的 $g_{\mu\nu,\lambda\kappa}$。正如前文所述，能用 $g_{\mu\nu,\lambda\kappa}$ 线性构造出的张量有且仅有 Riemann 曲率。
+这恰好是 Riemann 曲率的独立分量数。事实上，考虑 $p$ 点处度规及其一阶导相同的两组度规数据。若其曲率也相同，则 $\Delta\Gamma^\lambda_{\mu\nu,\kappa}=\Delta\Gamma^\lambda_{\mu\kappa,\nu}$。结合克氏符下指标的对称性，知 $\Delta\Gamma^\lambda_{\mu\nu,\kappa}$ 对三个下指标全对称，故恰可由上述三阶坐标变换消去。再由度规适配性即知两组度规二阶导也可完全一致。
+因此，Riemann 曲率恰好穷尽了度规二阶导中不能由坐标变换消去的全部信息。
+凡仅由度规及其一、二阶导数局域地自然构造出的张量，皆可表为度规与 Riemann 曲率的函数，且此结论无须预设对度规二阶导的线性依赖。
 
 \subsection{Lie 导数}\label{sec:Lie}
 
