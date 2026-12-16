@@ -750,7 +750,7 @@ $g_{\mu\nu}$ 在 $p$ 处展开 $g_{\mu\nu}(x)=g_{\mu\nu}(p)+g_{\mu\nu,\lambda}(p
 注意，局域惯性系影响的是 $\sqrt{-g}$，标量 $\Lag_G$ 广义不变，故它只能是引力规范不变张量的缩并。最简单的是自缩并，形如 $T^\mu{}_\mu = g^{\mu\nu} T_{\mu\nu}$。
 这种张量场应当\emph{在一点}就能直接表征引力场强弱，无需借助邻域。
 它不能是 $g_{\mu\nu}$ 级的，因为可取局域惯性系使 $\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$；也不能是 $g_{\mu\nu,\lambda}$ 级的，因为可消为 $\tilde g_{\alpha\beta,\gamma}|_p=0$ ，一阶导为零。意味着至少要考虑二阶导。为简单，先考虑至多二阶、且关于二阶线性的张量。
-物理图像上，相比于单条落体运动，潮汐现象必须在足够大邻域内，等效原理不再适用。潮汐涉及相对加速度，故可预料，包含度规二阶导的张量也代表着潮汐现象或引力场的强弱。
+物理图像上，相比于单条落体运动，潮汐现象涉及邻近落体质点间的相对加速度，不能由逐点局域惯性系消除。故可预料，包含度规二阶导的张量也代表着潮汐现象或引力场的强弱。
 
 在 $\{\xi_p\}$ 下这一张量的非平凡部分只能是 $\tilde g_{\alpha\beta,\gamma\delta}|_p$ 的线性组合。
 一阶导和克氏符按 \eqref{eq:metric-christ} 相互表出，因此等价为 $\widetilde{\{^\alpha_{\beta\delta}\}}_{,\gamma}|_p$ 的线性组合。
@@ -834,7 +834,24 @@ R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sig
 综上，在不作缩并等额外代数运算的前提下，由局域惯性系中克氏符一阶导的指标轮换与线性组合构造的张量，皆可由 $R^\lambda{}_{\mu\nu\kappa}$ 及其指标轮换线性表出。故 $R^\lambda{}_{\mu\nu\kappa}$ 是关于 $g_{\mu\nu,\lambda\kappa}$ 线性的基本非平凡张量的唯一构造。且直接具有潮汐意义，见 \S\ref{sec:tidal}，故选择用它描述引力。
 数学上称为\textbf{Riemann 内禀曲率}(intrinsic curvature)或\textbf{曲率}\footnote{\S\ref{sec:curvature} 解释为何称为曲率，并给出局域惯性系的实验适用范围。}。
 曲率为零时称度规或时空为\textbf{平直的}(flat)，非零时称\textbf{弯曲的}(curved)。
-为了让公式更加对称，考虑\textbf{降指标 Riemann 曲率} $R_{\lambda\mu\nu\kappa}=g_{\lambda\sigma}{R^\sigma}_{\mu\nu\kappa}$，它与原先 ${R^\lambda}_{\mu\nu\kappa}$ 有等价的独立分量数。
+邻域内 $R^\lambda{}_{\mu\nu\kappa}\equiv0$ 的确等价于存在坐标系使 $\tilde g_{\alpha\beta}\equiv\eta_{\alpha\beta}$。必要性显然，下证充分性。
+由克氏符变换律知，欲找到使克氏符处处为零的 $\{\xi\}$，只需求解一阶方程组
+$
+    \p_\nu\xi^\alpha=J^\alpha_\nu,
+    \p_\nu J^\alpha_\mu=\{^\lambda_{\mu\nu}\}J^\alpha_\lambda
+$。
+取 $\xi^\alpha(p)=0,J^\alpha_\mu(p)=e^\alpha_\mu(p)$ 为初值，依次沿各坐标方向按上述常微分方程延伸解。
+关键在于证明沿 $x^\kappa$ 延伸时，先前沿 $x^\nu$ 满足的方程仍成立。
+记两式的偏差分别为 $F^\alpha_\nu:=\p_\nu\xi^\alpha-J^\alpha_\nu,E^\alpha_{\mu\nu}:=\p_\nu J^\alpha_\mu-\{^\lambda_{\mu\nu}\}J^\alpha_\lambda$，由克氏符的对称性及曲率定义得
+$
+    \p_\kappa F^\alpha_\nu=E^\alpha_{\kappa\nu},
+    \p_\kappa E^\alpha_{\mu\nu}=\{^\lambda_{\mu\kappa}\}E^\alpha_{\lambda\nu}+R^\lambda{}_{\mu\nu\kappa}J^\alpha_\lambda.
+$。
+由曲率恒为零及偏差初值为零，据常微分方程解的唯一性知偏差恒为零。
+故各方向的方程可同时满足。此即\textbf{Frobenius 定理}的一种情形，更多讨论见 \S\ref{sec:Frobenius}。
+由 $p$ 处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为邻域坐标系，且克氏符处处为零，故由 \eqref{eq:metric-christ} 知 $\tilde g_{\alpha\beta}\equiv\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$。
+
+为使公式更对称，考虑\textbf{降指标 Riemann 曲率} $R_{\lambda\mu\nu\kappa}=g_{\lambda\sigma}{R^\sigma}_{\mu\nu\kappa}$，它与原先 ${R^\lambda}_{\mu\nu\kappa}$ 有等价的独立分量数。
 曲率的对称性具体在 \S\ref{sec:curvature} 中讨论，且可得唯一非平凡缩并 $R_{\mu\nu}:={R^\sigma}_{\mu\sigma\nu}$，称\textbf{Ricci 张量}，且
 \eq{
     R_{\mu\nu}=R_{(\mu\nu)}.
@@ -842,23 +859,6 @@ R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sig
 物理上的动机见 \S\ref{sec:tidal}。
 进一步的最简单缩并是求迹 $R:=R^\mu{}_\mu$，
 此即 $g_{\mu\nu,\lambda\kappa}$ 级的标量，称\textbf{Ricci 标量}。当然，还有其它的缩并方式，比如\textbf{Kretschmann 标量} $\mathcal K:=R_{\mu\nu\sigma\lambda}R^{\mu\nu\sigma\lambda}$，但不简单。
-实际上，邻域内 $R^\lambda{}_{\mu\nu\kappa}\equiv0$ 的确等价于存在坐标系使 $\tilde g_{\alpha\beta}\equiv\eta_{\alpha\beta}$。必要性显然，下证充分性。
-由克氏符变换律知，欲找到使克氏符处处为零的 $\{\xi\}$，只需求解一阶方程组
-\[
-    \p_\nu\xi^\alpha=J^\alpha_\nu,\qquad
-    \p_\nu J^\alpha_\mu=\{^\lambda_{\mu\nu}\}J^\alpha_\lambda.
-\]
-取 $\xi^\alpha(p)=0,J^\alpha_\mu(p)=e^\alpha_\mu(p)$ 为初值，依次沿各坐标方向按上述常微分方程延伸解。
-关键在于证明沿 $x^\kappa$ 延伸时，先前沿 $x^\nu$ 满足的方程仍成立。
-记两式的偏差分别为 $F^\alpha_\nu:=\p_\nu\xi^\alpha-J^\alpha_\nu,E^\alpha_{\mu\nu}:=\p_\nu J^\alpha_\mu-\{^\lambda_{\mu\nu}\}J^\alpha_\lambda$，由克氏符的对称性及曲率定义得
-\[
-    \p_\kappa F^\alpha_\nu=E^\alpha_{\kappa\nu},\qquad
-    \p_\kappa E^\alpha_{\mu\nu}=\{^\lambda_{\mu\kappa}\}E^\alpha_{\lambda\nu}+R^\lambda{}_{\mu\nu\kappa}J^\alpha_\lambda.
-\]
-由曲率恒为零及偏差初值为零，据常微分方程解的唯一性知偏差恒为零。
-故各方向的方程可同时满足。此即\textbf{Frobenius 定理}的一种情形，更多讨论见 \S\ref{sec:Frobenius}。
-由 $p$ 处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为邻域坐标系，且克氏符处处为零，故由 \eqref{eq:metric-christ} 知 $\tilde g_{\alpha\beta}\equiv\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$。
-
 最小耦合指出自由引力作用量可取 $S=\int\d[4]{x}R\sqrt{-g}=\int\d[4]{x}\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
 必须澄清，即使 $R$ 包含 $g_{\mu\nu,\lambda\kappa}$，但实际上 $g_{\mu\nu,\lambda\kappa}$ 只以 $\p\{^\lambda_{\mu\nu}\}$ 形式出现在全散度项中：
 对二阶导部分代入克氏符有
@@ -4693,21 +4693,80 @@ $A^\mu_\alpha$ 的独立分量数为 $n^2$，而 $g_{\mu\nu}$ 的独立分量数
 因此，Riemann 曲率恰好穷尽了度规二阶导中不能由坐标变换消去的全部信息。
 凡仅由度规及其一、二阶导数局域地自然构造出的张量，皆可表为度规与 Riemann 曲率的函数，且此结论无须预设对度规二阶导的线性依赖。
 
-现可给出实验操作意义的局域惯性系的定量标准。
-若在整个邻域 $U$ 内克氏符均为零，则其中曲率也必处处为零，故弯曲时空一般只能逐点建立局域惯性系。但实际实验总须占据一定的时空范围。取观者在 $p$ 处的局域惯性系，以其时间轴沿观者的 4-速，可定义该观者的\textbf{曲率尺度}或\textbf{曲率半径}
+既然如此，能否将度规二阶导中可由坐标变换消去的部分全部消去，使剩余部分直接由曲率表出？
+注意上述 $C^\lambda_{\mu\nu\kappa}$ 对三个下指标全对称，故只需取 $C^\lambda_{\mu\nu\kappa}=-\Gamma^\lambda_{(\mu\nu,\kappa)}|_p$，即可消去克氏符一阶导中的全对称部分。这一选择恰有简单的几何意义。
+回顾 \S\ref{sec:manifold} 的指数映射。在 $p$ 处取正交归一基底 $\{e_\alpha\}$，对其法邻域内任点 $q$ 规定坐标
+$\xi^\alpha(q):=(\exp_p^{-1}q)^\alpha$，
+即建立以 $p$ 为原点的\textbf{Riemann 法坐标系}。过 $p$ 的任意仿射参数测地线在该系中均表为 $\xi^\alpha(\lambda)=\lambda v^\alpha$。代入测地线方程有
+$\tilde\Gamma^\alpha_{\beta\gamma}(\lambda v)v^\beta v^\gamma=0$。
+取 $\lambda=0$，以及先对 $\lambda$ 求导再取零，由 $v^\alpha$ 的任意性分别得
+\eq{
+    \tilde\Gamma^\alpha_{\beta\gamma}|_p=0,\qquad\tilde\Gamma^\alpha_{(\beta\gamma,\delta)}|_p=0.
+}
+前者保证了局域惯性系性质，后者正是上述选择。
+以下各量均在 $p$ 处取值，暂略去波浪号。由克氏符下指标的对称性，有
+$\Gamma^\alpha_{\beta\gamma,\delta}+\Gamma^\alpha_{\gamma\delta,\beta}+\Gamma^\alpha_{\delta\beta,\gamma}=0$。
+而由曲率定义，
+\[
+    R^\alpha{}_{\beta\gamma\delta}
+    +R^\alpha{}_{\gamma\beta\delta}
+    =
+    \Gamma^\alpha_{\beta\delta,\gamma}
+    +\Gamma^\alpha_{\gamma\delta,\beta}
+    -2\Gamma^\alpha_{\beta\gamma,\delta}\\
+    =-3\Gamma^\alpha_{\beta\gamma,\delta}.
+\]
+对度规适配性 \eqref{eq:metric-christ} 求偏导，
+再用曲率的指标对称性，便有
+\[
+    g_{\alpha\beta,\gamma\delta}
+    =g_{\alpha\mu}\Gamma^\mu_{\beta\gamma,\delta}
+    +g_{\beta\mu}\Gamma^\mu_{\alpha\gamma,\delta}\\
+    =-\frac13(
+    R_{\alpha\gamma\beta\delta}
+    +R_{\alpha\delta\beta\gamma}).
+\]
+故 Riemann 法坐标系中的度规展开为
+\eq{\label{eq:Riemann-normal-metric}
+    \tcbhighmath{
+    \tilde g_{\alpha\beta}(\xi)=\eta_{\alpha\beta}-\frac13\tilde R_{\alpha\gamma\beta\delta}|_p\xi^\gamma\xi^\delta+O(|\xi|^3).
+    }
+}
+换言之，适当选取前述坐标变换的三阶导，可使度规在 $p$ 附近展开如上式。
+现在可以进一步理解截面曲率的几何意义。考虑从 $p$ 出发、初速度为 $u+s v$ 的一族测地线。在 Riemann 法坐标系中，$\xi^\alpha(\lambda,s)=\lambda(u^\alpha+s v^\alpha)$，故相应的 Jacobi 场为 $S^\alpha=\pdv*{\xi^\alpha}{s}=\lambda v^\alpha$。沿 $s=0$ 的测地线有
+\[
+    S\cdot S
+    =\lambda^2\tilde g_{\alpha\beta}(\lambda u)
+    v^\alpha v^\beta=\lambda^2 v\cdot v
+    -\frac{\lambda^4}{3}
+    R_{\alpha\gamma\beta\delta}|_p
+    v^\alpha u^\gamma v^\beta u^\delta
+    +O(\lambda^5).
+\]
+其中右侧内积均取于 $p$。特别地，若 $u,v$ 为相互正交的单位类空矢量，则
+\eq{
+    |S|=\lambda\left(
+    1-\frac16 K(u,v)\lambda^2+O(\lambda^3)
+    \right),\qquad \lambda>0.
+}
+可见，尽管由同一点出发的测地线在法坐标系中均呈直线，其间距却未必如欧氏空间中一样随线长线性增长。正截面曲率使其较平直情形更为靠拢，负截面曲率则使其更加远离。
+因此，对常曲率空间，自然定义\textbf{曲率半径}
+\eq{
+    L:=\frac1{\sqrt{|K|}}.
+}
+比如半径为 $a$ 的球面有 $K=1/a^2$，故 $L=a$。由球面上两条经线的间距 $a\sin(\lambda/a)=\lambda-\lambda^3/(6a^2)+\cdots$ 也可直接验证上述结果（取单位初始夹角的变化率）。
+一般时空各截面的曲率未必相同。在四维时空中，取观者在 $p$ 处的正交归一标架，以时间轴沿观者的 4-速，可约定该观者的\textbf{曲率尺度}为
 \eq{
     L:=\left(\frac1{24}
     \sum_{\alpha,\beta,\gamma,\delta=0}^3
     (\tilde R_{\alpha\beta\gamma\delta}|_p)^2
     \right)^{-1/4}.
 }
-这里直接对各分量平方求和，故不受空间坐标轴旋转的影响，但一般依赖于观者。系数 $1/24$ 使其与四维常曲率空间的曲率半径一致。
-注意不能一般地用 $\mathcal K^{-1/4}$ 代替，因为时空度规不正定，缩并时各项可能相互抵消。
-适当选取前述坐标变换的三阶导，可使度规在 $p$ 附近展开为
-\[
-    \tilde g_{\alpha\beta}(\xi)=\eta_{\alpha\beta}-\frac13\tilde R_{\alpha\gamma\beta\delta}|_p\xi^\gamma\xi^\delta+O(|\xi|^3).
-\]
-设实验的时空尺度为 $\ell$，则度规的二阶修正为 $O(\ell^2/L^2)$。故当 $\ell\ll L$，且高阶修正亦可忽略时，即可近似采用狭义相对论。当然，若实验范围足够大或仪器精度足够高，仍可测出曲率效应，见 \S\ref{chpt:eq-prin}。
+这里直接对各分量平方求和，故不受空间坐标轴旋转的影响，但一般依赖于观者。代入 \eqref{eq:space-form-curvature-chpt01} 即知，系数 $1/24$ 使其在常曲率情形下恰好恢复上述曲率半径。注意不能一般地用 $\mathcal K^{-1/4}$ 代替，因为时空度规不正定，缩并时各项可能相互抵消。
+
+现可给出实验操作意义的局域惯性系的定量标准。弯曲时空一般只能逐点建立局域惯性系。
+但实际实验总须占据一定的时空范围。设其特征尺度为 $\ell$，由 \eqref{eq:Riemann-normal-metric} 知度规的二阶修正为 $O(\ell^2/L^2)$。故当 $\ell\ll L$ 且高阶修正亦可忽略时，度规即可近似取闵氏形式，实验上可近似采用狭义相对论。
+当然，若实验范围足够大或仪器精度足够高，仍可测出曲率效应，见 \S\ref{chpt:eq-prin}。
 
 \subsection{Lie 导数}\label{sec:Lie}
 
