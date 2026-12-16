@@ -845,16 +845,22 @@ R^\lambda{}_{\mu\nu\kappa}=2\p_{[\nu}\{^\lambda_{\kappa]\mu}\}+2\{^\lambda_{\sig
 现可给出实验操作意义的局域惯性系的定量标准。
 数学上固然要求局域惯性系严格建立在落体线上：假若在邻域 $U$ 内 $\widetilde{\{^\alpha_{\beta\delta}\}}=0$，则在线上 $\tilde R^\alpha{}_{\beta\gamma\delta}=0$，矛盾。只要邻域足够大，曲率便可测量。但观者往往又需借助时空邻域进行实验，好在只要 $U$ 尺寸数量级远小于曲率半径（分析量纲可知在 $\mathcal K^{-1/4}$ 量级），同时也远小于其测量精度时，即使时空范围未严格至落体线，但曲率也在精度范围内为零。当然，若实验范围较大或仪器精度够高，还是可以测量曲率，见 \S\ref{chpt:eq-prin}。
 
-实际上，邻域内 $R^\lambda{}_{\mu\nu\kappa}\equiv0$ 的确等价于存在坐标系使 $g_{\mu\nu}\equiv\eta_{\mu\nu}$，亦即克氏符处处为零。由克氏符变换律知，欲找到这样的 $\{\xi\}$，须求解 $\p_\nu\p_\mu\xi^\alpha=\{^\lambda_{\mu\nu}\}\p_\lambda\xi^\alpha$。
-记 $J^\alpha_\mu:=\p_\mu\xi^\alpha$，则化为一阶方程组 $\p_\nu J^\alpha_\mu=\{^\lambda_{\mu\nu}\}J^\alpha_\lambda$。
-两边求导再反称化，得 $0=2\p_{[\nu}\p_{\kappa]}J^\alpha_\mu=R^\lambda{}_{\mu\nu\kappa}J^\alpha_\lambda$。由于 Jacobi 矩阵可逆，故曲率为零是必要条件。
-反之，若曲率恒为零，在原点任取可逆的 $(J^\alpha_\mu)$ 为初值，依次沿各坐标方向按上述常微分方程延伸解即可。
+实际上，邻域内 $R^\lambda{}_{\mu\nu\kappa}\equiv0$ 的确等价于存在坐标系使 $\tilde g_{\alpha\beta}\equiv\eta_{\alpha\beta}$。必要性显然，下证充分性。
+由克氏符变换律知，欲找到使克氏符处处为零的 $\{\xi\}$，只需求解一阶方程组
+\[
+    \p_\nu\xi^\alpha=J^\alpha_\nu,\qquad
+    \p_\nu J^\alpha_\mu=\{^\lambda_{\mu\nu}\}J^\alpha_\lambda.
+\]
+取 $\xi^\alpha(p)=0,J^\alpha_\mu(p)=e^\alpha_\mu(p)$ 为初值，依次沿各坐标方向按上述常微分方程延伸解。
 关键在于证明沿 $x^\kappa$ 延伸时，先前沿 $x^\nu$ 满足的方程仍成立。
-记其偏差为 $E^\alpha_{\mu\nu}:=\p_\nu J^\alpha_\mu-\{^\lambda_{\mu\nu}\}J^\alpha_\lambda$，直接求导得 $\p_\kappa E^\alpha_{\mu\nu}=\{^\lambda_{\mu\kappa}\}E^\alpha_{\lambda\nu}+R^\lambda{}_{\mu\nu\kappa}J^\alpha_\lambda$。
-由曲率为零及初值 $E^\alpha_{\mu\nu}=0$，据常微分方程解的唯一性知偏差恒为零。
+记两式的偏差分别为 $F^\alpha_\nu:=\p_\nu\xi^\alpha-J^\alpha_\nu,E^\alpha_{\mu\nu}:=\p_\nu J^\alpha_\mu-\{^\lambda_{\mu\nu}\}J^\alpha_\lambda$，由克氏符的对称性及曲率定义得
+\[
+    \p_\kappa F^\alpha_\nu=E^\alpha_{\kappa\nu},\qquad
+    \p_\kappa E^\alpha_{\mu\nu}=\{^\lambda_{\mu\kappa}\}E^\alpha_{\lambda\nu}+R^\lambda{}_{\mu\nu\kappa}J^\alpha_\lambda.
+\]
+由曲率恒为零及偏差初值为零，据常微分方程解的唯一性知偏差恒为零。
 故各方向的方程可同时满足。此即\textbf{Frobenius 定理}的一种情形，更多讨论见 \S\ref{sec:Frobenius}。
-再由克氏符的对称性知 $\p_\nu J^\alpha_\mu=\p_\mu J^\alpha_\nu$，故在足够小的邻域内可取 $\xi^\alpha(x)=\int_0^1 J^\alpha_\mu(tx)x^\mu\d t$，直接求导即验证 $\p_\mu\xi^\alpha=J^\alpha_\mu$。
-由初值处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为局域坐标系，且克氏符处处为零，从而度规为常数，再经线性变换即得闵氏度规。
+由 $p$ 处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为坐标系，且克氏符处处为零，故由 \eqref{eq:metric-christ} 知 $\tilde g_{\alpha\beta}\equiv\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$。
 
 最小耦合指出自由引力作用量可取 $S=\int\d[4]{x}R\sqrt{-g}=\int\d[4]{x}\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
 必须澄清，即使 $R$ 包含 $g_{\mu\nu,\lambda\kappa}$，但实际上 $g_{\mu\nu,\lambda\kappa}$ 只以 $\p\{^\lambda_{\mu\nu}\}$ 形式出现在全散度项中：
@@ -1248,7 +1254,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
         \p_\mu(\sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu))=\frac{\sqrt{-g}}2\left(T^{\alpha\beta}-\frac1\kappa G^{\alpha\beta}\right)g_{\alpha\beta,\nu}\xlongequal{\text{场方程}}0.
     }
 }
-然而 Klein 等人曾质疑这种守恒律的物理意义：尽管上式在任意坐标系中成立，但左端显然不具协变性；$t_{\rm E}^\mu{}_\nu$ 也一般不对称；且场方程成立时，总能动量可写为反称超势之散度，使守恒律仿佛纯粹的数学恒等式。用现今\textbf{Freud 超势}的说法是
+然而 Klein 等人曾质疑这种守恒律的物理意义：尽管上式在任意坐标系中成立，但左端显然不协变；$t_{\rm E}^\mu{}_\nu$ 也一般不对称；且场方程成立时，总能动量可写为反称超势之散度，使守恒律仿佛纯粹的数学恒等式。用现今\textbf{Freud 超势}的说法是
 \[
     \sqrt{-g}(T^\mu{}_\nu+t_{\rm E}^\mu{}_\nu)
     =\frac{1}{2\kappa}\p_\lambda U_\nu^{\mu\lambda},\quad
@@ -1267,7 +1273,7 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
 对此 Einstein 反驳：超势二重散度固然恒为零，但总能动量写成超势散度仍须场方程，故不能断言守恒律毫无物理价值；他也承认非协变性，但认为这不足以排除其守恒表述的物理意义。
 对称赝张量可采用另一种构造。
 展开 $\mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}$，
-可验证其中度规二阶导项恰与 $-2gG^{\mu\nu}$ 的相应项一致，故定义
+可验证其中度规二阶导项恰与 $-2gG^{\mu\nu}$ 的相应项一致，故可定义\textbf{Landau-Lifshitz 引力场能动赝张量}
 \eq{\label{eq:ll-pseudotensor}
     t_{\rm LL}^{\mu\nu}
     :=\frac{1}{\kappa}\left(
@@ -1275,14 +1281,14 @@ $x_q=x_p\cos\alpha-y_p\sin\alpha, y_q=x_p\sin\alpha+y_p\cos\alpha$。
         -G^{\mu\nu}
     \right).
 }
-此称\textbf{Landau-Lifshitz 引力场能动赝张量}，它对称且仅含度规一阶导数的乘积。
+它对称且仅含度规一阶导数的乘积。
 场方程遂可改写为
 \[
     \mathcal H^{\mu\alpha\nu\beta}{}_{,\alpha\beta}
     =2\kappa(-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}) \im \tcbhighmath{\p_\mu((-g)(T^{\mu\nu}+t_{\rm LL}^{\mu\nu}))=0.}
 \]
-对称指标虽已恢复，偏导守恒方程仍不具协变性。
-这恰恰也说明此偏导守恒在场方程成立时仍由反称超势保证，而非独立于场方程的额外动力学约束。
+对称指标虽已恢复，守恒方程仍不协变。
+这恰恰也说明此守恒在场方程成立时仍由反称超势保证，而非独立于场方程的额外动力学约束。
 Noether 后来指出这种守恒律是\textbf{非本征的}(improper)，其特殊性正是源于作用量具有局域对称性，微分同胚不变性是其中一例，详见 \S\ref{sec:Noe}。这都不否定边界积分具有物理内容。
 由 $\mathcal H$ 的反称性，偏导守恒给出
 \[
