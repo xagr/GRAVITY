@@ -2292,7 +2292,7 @@ $F_{\mu\nu}$ 的定义和无挠性自动给出 $F_{\mu\nu}=2\cd_{[\mu}A_{\nu]}=2
 }
 }
 而耦合项 $\int\d{x^\mu_n} A_\mu$ 不含度规，变分结果为零。
-注意，矢量场的正则能动张量不对称，且无规范不变性；Belinfante 张量也只是在壳才对称；直接用 Hilbert 张量即可，取平直情形，它对称且正好规范不变，$T^{00}=(\bm E^2+\bm B^2)/8\pi$ 为熟知的电磁场能量密度；能流或动量密度 $T^{i0}=-T_{i0}$ 即熟知的 Poynting 矢量 $(\bm E\times \bm B) / 4\pi$；动流密度或应力张量为 $-T^{ij}=(E^i E^j+B^i B^j)/4\pi-T^{00}\delta^{ij}$。代入 $\cd_\mu F^{\mu\nu}=-4 \pi J^\nu$ 得
+注意，矢量场的正则能动张量不对称，且无规范不变性；Belinfante 张量也只是在壳才对称；直接用 Hilbert 张量即可，取平直情形，它对称且正好规范不变，$T^{00}=(\bm E^2+\bm B^2)/8\pi$ 为熟知的电磁场能量密度；能流或动量密度 $T^{i0}=-T_{i0}$ 即熟知的 Poynting 矢 $(\bm E\times \bm B) / 4\pi$；动流密度或应力张量为 $-T^{ij}=(E^i E^j+B^i B^j)/4\pi-T^{00}\delta^{ij}$。代入 $\cd_\mu F^{\mu\nu}=-4 \pi J^\nu$ 得
 $\cd^\mu T_{\mu\nu}=-F_{\nu\lambda}J^\lambda$。
 力密度为 $\cd_\mu\hat T^{\mu\nu} = \sum_n q_n F^{\nu}{}_{\lambda}\dot x^\lambda_n \delta_n/\sqrt{-g} = F^{\nu}{}_{\lambda} J^\lambda$。
 因此总和 $T_{\mu\nu} + \hat T_{\mu\nu}$ 局域守恒。
@@ -2333,7 +2333,7 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 可以看到 $\bm E,\bm B$ 的轨迹为椭圆。
 如果 $\bm{\alpha},\bm{\beta}$ 平行，波是平面偏振或线偏振的；如果 $\bm{\alpha} \cdot \bm{\alpha}=\bm{\beta} \cdot \bm{\beta},\bm{\alpha} \cdot \bm{\beta}=0$，波则是圆偏振的。
 
-波携带能量和动量。记传播方向 $\bm n:=\bm k/\omega$，上式给出 $\bm B=\bm n\times\bm E$，故 $\bm E\cdot\bm B=0$ 且 $\bm E^2=\bm B^2$。于是能量密度 $u:=T^{00}=\bm E^2/(4\pi)$，Poynting 矢量为 $\bm S=u\bm n$。再由 $E^iE^j+B^iB^j=\bm E^2(\delta^{ij}-n^in^j)$，得
+波携带能量和动量。记传播方向 $\bm n:=\bm k/\omega$，上式给出 $\bm B=\bm n\times\bm E$，故 $\bm E\cdot\bm B=0$ 且 $\bm E^2=\bm B^2$。于是能量密度 $u:=T^{00}=\bm E^2/(4\pi)$，Poynting 矢为 $\bm S=u\bm n$。再由 $E^iE^j+B^iB^j=\bm E^2(\delta^{ij}-n^in^j)$，得
 \begin{equation}\label{eq:em-null-stress}
     T^{00}=u,\quad T^{0i}=un^i,\quad T^{ij}=un^in^j,
     \quad T^{\mu\nu}=u\ell^\mu\ell^\nu
@@ -2354,7 +2354,7 @@ Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的
 无源仅指 $J^\mu=0$，并不保证场类光；例如点电荷外的静电场就无源而不满足上述条件。一般场的能量密度为 $u=(\bm E^2+\bm B^2)/(8\pi)$，任一观者的局域正交系中都有 $u^2-\bm S^2=[(\bm E^2-\bm B^2)^2+4(\bm E\cdot\bm B)^2]/(64\pi^2)\geqslant0$。故电磁能流不超光速，等号恰对应类光或零场。
 
 另一方面，经典电磁场能动张量具有无迹性 $T^\mu{}_\mu=0$，对有源、无源场都成立，并不要求 $F_{\mu\nu}F^{\mu\nu}=0$。故无迹性本身既不能判定场是否类光，也不能把任意电磁场当成单向光子束。
-\textbf{黑体辐射}恰好说明这一区别。设空腔内的辐射与腔壁达到热平衡，在空腔静止系中，各方向没有偏好。电磁场仍快速起伏，宏观量应对这些起伏作统计平均；若测量时间足以采样这些起伏，时间平均便给出相同结果。总场叠加后，能动张量含有不同波之间的交叉项；相位关系不固定、交叉项的平均为零，称为\textbf{非相干}叠加，此时各束的平均能动张量才可相加。若相位关系固定，交叉项可能保留，形成干涉。因此须先计算二次的 $T[F]$ 再平均，不能把平均场 $\langle F\rangle=0$ 代入 $T$。
+\textbf{黑体辐射}恰好说明这一区别。设空腔内的辐射与腔壁达到热平衡，在空腔静止系中，各方向没有偏好。电磁场仍快速起伏，宏观量应对这些起伏作统计平均；若辐射系综统计平稳，且构成能动张量的各二次场量（如 $E^iE^j$、$B^iB^j$、Poynting 矢）满足适当收敛条件（例如遍历性），当测量时间长到足以充分采样这些起伏，时间平均近似给出相同结果。总场叠加后，能动张量含有不同波之间的交叉项；相位关系不固定、交叉项的平均为零，称为\textbf{非相干}叠加，此时各束的平均能动张量才可相加。若相位关系固定，交叉项可能保留，形成干涉。因此须先计算二次的 $T[F]$ 再平均，不能把平均场 $\langle F\rangle=0$ 代入 $T$。
 在空腔内部忽略边界效应，各向同性要求 $\langle\bm E\times\bm B\rangle=0$ 及 $\langle E^iE^j+B^iB^j\rangle=\delta^{ij}\langle\bm E^2+\bm B^2\rangle/3$。记平均能量密度 $\varepsilon:=\langle\bm E^2+\bm B^2\rangle/(8\pi)$，代入场能动张量便得
 \begin{equation}\label{eq:em-radiation-fluid}
     (\langle T^{\mu\nu}\rangle)
@@ -2442,6 +2442,7 @@ $H_+$ 和 $H_\times$ 分别是\textbf{加偏振}(plus polarization)和\textbf{�
        (\abs{e_{+2}}^2+\abs{e_{-2}}^2).
 \end{equation}
 它与单向电磁辐射 \eqref{eq:em-null-stress} 同为 $k^\mu k^\nu$ 形式；$\langle t^{00}_{\mathrm{GW}}\rangle$ 是平均能量密度，$\langle t^{0i}_{\mathrm{GW}}\rangle$ 是沿 $\bm k$ 的平均能流。若许多互不相干的波在某系中各向同性，其平均也如 \eqref{eq:em-radiation-fluid} 具有 $p=\varepsilon/3$ 的理想流体形式。
+须注意，电磁场能动张量严格逐点无迹，而引力波这边仅在短波、弱场近似下经平均后于领头阶成立无迹性 $\langle t^\mu_\mathrm{GW}{}_{\mu}\rangle=0$，并非完整非线性引力论的局域恒等式。
 
 一般谐和规范中仍写 $h_{\mu\nu}=e_{\mu\nu}\e^{\i kx}+e_{\mu\nu}^*\e^{-\i kx}$。注意 $e_{\mu\nu}$ 是 $h$ 的正频系数，前述 $H_{\mu\nu}$ 则是 $\bar h$ 的振幅；TT 规范中有 $e_{\mu\nu}=H_{\mu\nu}/2$，一般情形须作反迹变换。记 $s:=e^\mu{}_\mu$，谐和约束为 $k^\mu e_{\mu\nu}=k_\nu s/2$。
 剩余规范变换可写为 $\delta e_{\mu\nu}=k_\mu a_\nu+k_\nu a_\mu$，常复矢量 $a_\mu$ 吸收了相位因子。令 $b=k^\mu a_\mu$，由约束及 $k^2=0$ 得 $\delta s=2b$、$e^{\mu\nu *}\delta e_{\mu\nu}=s^*b$、$\delta e^{\mu\nu *}\delta e_{\mu\nu}=2\abs{b}^2$。因此 $\mathcal I:=e^{\mu\nu *}e_{\mu\nu}-\abs{s}^2/2$ 的交叉项和二次项分别抵消，具有规范不变性。在 TT 规范中 $\mathcal I=\sum_{\lambda=\pm2}\abs{e_\lambda}^2$，故 \eqref{eq:gw-plane-wave-stress} 可推广为
@@ -2666,13 +2667,14 @@ TT 投影消掉纯迹，故 $I_{ij}$ 与 $Q_{ij}$ 的辐射相同。由 \eqref{e
 同一碰撞的量子修正还包含引力子在中间过程被发射、再吸收的贡献；这些不作为末态粒子留下的内部传播项称为\textbf{虚引力子}修正，其低频部分也有发散。它们须与原碰撞振幅相加后再取模方，故对概率的修正可以为负。实验无法区分完全没有软辐射的碰撞与带有极低能软辐射的碰撞，故应把分辨率以下的实软引力子末态一并计入。它们与虚引力子修正的红外发散抵消，才得到有限的可观测概率。可见，即使从最简单的量子计数出发，也已经需要同时处理实引力子和虚引力子。
 
 在进一步建立相互作用理论之前，量子解释还给出一个有用的联系：由发射率可以反求吸收率。为此设想温度为 $T$ 的物体足够大、足够致密，能吸收射入其中的引力波，其内部空腔中的辐射便可与腔壁达到热平衡。
-沿用 \S\ref{sec:ED} 的模式概念，分别计数各波矢和偏振中的量子。引力子同光子一样是\textbf{Bose 子}：交换两个同种粒子时，多粒子态的概率振幅不变，同一模式可容纳任意个不可区分的量子，这种计数规则称 Bose 统计。记模式中粒子数为 $N$，每增加一个，能量就增加 $\hbar\omega$。热平衡中微观态按能量 $E$ 带有 $\e^{-E/k_BT}$ 的 Boltzmann 权重；腔壁能改变引力子数，故该模式的归一化概率为 $p_N=(1-q)q^N$，其中 $q=\e^{-\hbar\omega/k_BT}$。几何级数给出平均粒子数 $f:=\sum_{N=0}^\infty Np_N=q/(1-q)$。
+沿用 \S\ref{sec:ED} 的模式概念，分别计数各波矢和偏振中的量子。引力子同光子一样是\textbf{Bose 子}：交换两个同种粒子时，多粒子态的概率振幅不变，同一模式可容纳任意个不可区分的量子，这种计数规则称 Bose 统计。记模式中粒子数为 $N$，每增加一个，能量就增加 $\hbar\omega$。热平衡中微观态按能量 $E$ 带有 $\e^{-E/k_BT}$ 的 Boltzmann 权重；腔壁能改变引力子数，故该模式的归一化概率为 $p_N=(1-q)q^N$，其中 $q=\e^{-\hbar\omega/k_BT}$。给出平均粒子占据数 $f:=\sum_{N=0}^\infty Np_N=q/(1-q)$。
 在体积 $V$ 的大盒中暂取周期边界，即相对两面的波形相同，则每个偏振在波矢空间每 $(2\pi)^3/V$ 占一个模式。结合 $|\bm k|=\omega$，两偏振在单位体积、单位角频率内的\textbf{模式密度}为 $2\cdot4\pi\omega^2/(2\pi)^3=\omega^2/\pi^2$。乘以每模的平均数 $f$，就得到引力子数的 \textbf{Planck 分布}
 \eq{
-    n(\omega)\d\omega=\frac{\omega^2\d\omega}{\pi^2}
-    \left(\exp\left(\frac{\hbar\omega}{k_BT}\right)-1\right)^{-1}.
+    n(\omega)\d\omega=\frac{\omega^2}{\pi^2}\frac{\d\omega}{\e^{{\hbar\omega}/{k_BT}}-1}.
 }
 若 $A(\omega)$ 为腔壁吸收单个引力子的速率，$E(\omega)\d\omega$ 为单位体积在该频段的总发射率，热平衡要求吸收与发射相抵，即 $A(\omega)n(\omega)=E(\omega)$。发射又有两部分：即使没有入射引力子，物质仍可\textbf{自发发射}，记为 $S$；已有同一模式的引力子会增加发射，增加的部分称为\textbf{受激发射}，记为 $I$。
+由于光子与引力子均无质量、具有两个物理偏振且服从 Bose 统计，二者在理想热平衡下具有完全相同的 Planck 频谱；乘以单个量子的能量 $\hbar\omega$，即得能量密度谱。
+但这不意味着实际引力波具有黑体谱。不同于较易通过电磁力与物质建立热平衡的光，实验告诉我们，引力与普通物质的耦合极其微弱，通常难以充分热化。因此，现实中的随机引力波背景一般不服从 Planck 分布，其频谱主要取决于产生机制和后续传播演化。
 
 这一增强因子可用线性算符表达。以 $|N\rangle$ 表示恰有 $N$ 个量子的归一化态，Bose 模式的\textbf{产生、湮灭算符}分别满足 $a^\dagger|N\rangle=\sqrt{N+1}|N+1\rangle$、$a|N\rangle=\sqrt N|N-1\rangle$，并有 $a|0\rangle=0$。发射一个量子的振幅因而带 $\sqrt{N+1}$，取模方后便带 $N+1$；统计平均后成为 $1+f$，其中 $1,f$ 分别对应自发、受激发射。因此 $S=E/(1+f)$、$I=fS$。用 $f=\pi^2n(\omega)/\omega^2$ 代入平衡分布便有
 \[
