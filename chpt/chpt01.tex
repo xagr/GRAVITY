@@ -3760,10 +3760,30 @@ $w^\mu$ 费移等价于可选取 $\hat\Omega^{\mu\nu}=0$。令 $\hat\Omega_{ij}=
     \caption{\small 设 Cynthia、Taylor 两人坐在地面的两把椅子上：Cynthia 坐底座固定的蛋壳椅；Taylor 坐底座静置的办公椅且不停自转。二者世界线都走直线，但 Taylor 不能作为惯性观者。}
 \end{figure}
 
-现在可把 $\tilde\Omega^{\mu\nu}=2A^{[\mu}Z^{\nu]}$ 与 boost 变换联系起来。先用沿线平移识别相邻切空间，以下有限差分均在这种比较下理解。沿非测地世界线前进 $\d\tau$ 后，时间轴变为 $Z^\mu(\tau+\d\tau)=Z^\mu+A^\mu\d\tau+O(\d\tau^2)$。由于 $Z_\mu A^\mu=0$，可用仅作用于 $Z^\mu,A^\mu$ 平面的无穷小纯 boost 把旧时间轴推到新时间轴；在瞬时固有系中，其快度增量为 $\d\vartheta^i=A^i\d\tau$。
-\S\ref{sec:Noe} 讲过，无穷小变换是与恒等变换只相差参数一阶的变换；按这里对标架采用的主动变换约定，费移标架满足 $e_I^\mu(\tau+\d\tau)=[\delta^\mu_\nu-\tilde\Omega^\mu{}_\nu\d\tau]e_I{}^\nu(\tau)+O(\d\tau^2)$，出现在一阶项里的矩阵就是生成元。
-此处 $-\tilde\Omega^\mu{}_\nu$ 只有时空分量，在固有系中正是三个 boost 生成元 $\Sigma_{0i}$ 的线性组合，而不含空间转动生成元 $\Sigma_{ij}$。因此时空伪转动就是加速度引起的瞬时 boost，费移则是在相邻瞬时静止系之间不断施行这种纯 boost 而不额外加入瞬时空间转动。
-$\tilde\Omega$ 给出的是沿线的瞬时生成元，在沿线平移标架中，有限区间上的累积变换则形如 $\mathcal P\exp[-\int\tilde\Omega\,\d\tau]$。若加速度方向不断改变，不同时刻的 boost 一般不对易，其有限累积仍可产生\textbf{Thomas-Wigner 转动}，这与每一步均无额外空间转动并不矛盾。
+现在可把 $\tilde\Omega^{\mu\nu}=2A^{[\mu}Z^{\nu]}$ 与时空伪转动联系起来。先用沿线平移识别各点的切空间。设观者在两个时刻的 4-速分别为 $Z,Z'$，暂且不要求两时刻相邻。若 $Z'\ne Z$，则在二者张成的平面内可取与 $Z$ 正交的单位空间矢量 $N$，使 $Z'=Z\cosh\theta+N\sinh\theta$，其中 $\cosh\theta=-Z_\mu Z'^\mu$。将 $Z$ 变为 $Z'$ 的纯 boost $B$ 就是此平面内快度为 $\theta$ 的伪转动，它使 $N$ 变为 $N'=Z\sinh\theta+N\cosh\theta$，而与此平面正交的矢量均不变。故对任意 $Z_\mu V^\mu=0$ 的空间矢量，只需将它沿 $N$ 的分量转到 $N'$ 上，即
+\eq{
+    (BV)^\mu
+    =V^\mu+N_\nu V^\nu(N'^\mu-N^\mu)
+    =V^\mu+\frac{Z'_\nu V^\nu}{1-Z_\rho Z'^\rho}
+    (Z^\mu+Z'^\mu).
+}
+最后一步用了 $Z'_\nu V^\nu=N_\nu V^\nu\sinh\theta$ 及 $(\cosh\theta-1)/\sinh\theta=\sinh\theta/(1+\cosh\theta)$。所得结果对 $Z'=Z$ 也成立。
+这与先前定义费导时所作的投影有何关系？直接将 $V$ 投影到 $Z'$ 的静止空间，得 $h'^\mu{}_\nu V^\nu=V^\mu+Z'_\nu V^\nu Z'^\mu$，一般并不等于 $(BV)^\mu$，甚至连长度也不保持。现在才令两时刻相隔 $\d\tau$，则 $Z'^\mu=Z^\mu+A^\mu\d\tau+O(\d\tau^2)$，从而 $Z'_\nu V^\nu=A_\nu V^\nu\d\tau+O(\d\tau^2)$，$1-Z_\rho Z'^\rho=2+O(\d\tau^2)$，故
+\eq{
+    (BV)^\mu
+    =V^\mu+Z^\mu A_\nu V^\nu\d\tau+O(\d\tau^2)
+    =h'^\mu{}_\nu V^\nu+O(\d\tau^2).
+}
+可见，\emph{投影与伪转动虽不同，却只相差二阶小量}！这也就解释了为何用一般不保长的投影来定义费导，所得费移竟能保长。再结合 $BZ=Z'$，便知对任意矢量均有
+\eq{
+    B^\mu{}_\nu
+    =\delta^\mu_\nu+(Z^\mu A_\nu-A^\mu Z_\nu)\d\tau
+    +O(\d\tau^2)
+    =\delta^\mu_\nu-\tilde\Omega^\mu{}_\nu\d\tau
+    +O(\d\tau^2).
+}
+因此费移就是在相邻瞬时静止系之间不断施行纯 boost，而不额外加入瞬时空间转动。这里须注意，沿一段世界线连续施行无穷小纯 boost，一般并不等于直接在首末两个 4-速张成的平面内施行一次有限伪转动。不同方向的 boost 不对易（比如加速度方向不断改变导致 boost 方向变化），累积起来仍可产生空间转动，称为\textbf{Thomas-Wigner 转动}，这与每一步均无额外空间转动并不矛盾。
+从 Lorentz 群的 Lie 代数来看，这正是因为两个 boost 生成元的对易子是空间转动生成元的线性组合。
 
 标架只定义在世界线上，要记录邻近事件，还须将它延伸为坐标系。设观者世界线为 $G(\tau)$，从 $p=G(t)$ 发出初始切矢 $w^i e_i(t)$ 的类空测地线，其中 $\delta_{ij}w^iw^j=1$，以线长 $s$ 为仿射参数。沿线事件 $q$ 的\textbf{固有坐标}定义为 $t(q)=\tau_p$、$x^i(q)=sw^i$。等价地，利用 \S\ref{sec:manifold} 的指数映射，可写成 $q=\exp_{G(t)}(x^i e_i(t))$。
 在 $x^i=0$ 处，此映射沿 $t$ 和 $x^i$ 的导数分别是 $Z$ 和 $e_i$，构成一组基底。由逆函数定理，缩小到世界线一段的足够小邻域后，坐标存在且唯一；远处正交测地线可能相交，故不保证全局可用。此构造允许观者任意加速、自转。
