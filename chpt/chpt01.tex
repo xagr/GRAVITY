@@ -167,10 +167,9 @@
     t'=\gamma( t-u x),\quad x'=\gamma( x-u t).
 }
 }
-Einstein 最初用对钟、仿射性假设得到上式，时空线元则后来才由 Minkowski 提出，参见 \cite{PrincipleR}。
+Einstein 最初用对钟、仿射性假设得到上式，时空线元后来才由 Minkowski 提出，参见 \cite{PrincipleR}。
 由此推演的理论由 Lorentz 命名为\textbf{相对性理论}(the theory of relativity)，简称\textbf{相对论}。当下主流称呼是\textbf{狭义相对论}(special relativity)。增速变换仅为特例，一般情形及其推导见 \S\ref{sec:PoincareLorentz}。
-上式在低速极限下退回 Galileo 变换 $t'=t,x'=x-ut$，从而兼容经典力学。
-“增速”取时间轴上的推动、增加之意，但由图 \ref{fig:boost} 知另一形象称呼是\textbf{伪转动}(pseudo rotation)。
+“增速”取时间轴推动、增加之义，由图 \ref{fig:boost} 知另一直观称呼是\textbf{伪转动}(pseudo rotation)。
 
 \begin{figure}[p]
     \centering
@@ -182,11 +181,11 @@ Einstein 最初用对钟、仿射性假设得到上式，时空线元则后来�
 
     \subfloat[\centering 负方向伪转动]{\includegraphics[width=.44\textwidth]{fig/chpt01/INVERSE BOOST.pdf}
     }
-    \subfloat[\centering Galileo 变换]{\includegraphics[width=.42\textwidth]{fig/chpt01/GALILEAN.pdf}
+    \subfloat[\centering Galileo 变换 $t'=t,x'=x-ut$]{\includegraphics[width=.42\textwidth]{fig/chpt01/GALILEAN.pdf}
     }
     \caption{\small
     $x'$ 轴直线 $t'=0$ 即 $t=u x$，同理 $t'$ 轴即 $t=(1 / u) x$。速率 $u$ 代表动系时间轴斜率。以转动变换类比之，相应的三角函数应替换为双曲函数。$\theta:=\operatorname{artanh}u$不是绘图意义的倾角，称为\textbf{快度}。这样 $\cosh\theta=\gamma,  \sinh\theta=\gamma u$，变换为 $t'= t\cosh\theta - x\sinh\theta, x'= x\cosh\theta -t \sinh\theta$。
-    如图，光速相对于日常情形较大，因此图上光线应“下压”，则空间轴转动不明显，退回 Galileo 变换，大家共用绝对时间。快度概念比速度更简洁。比如，设 $u_1=\tanh\theta_{1}$ 是 $B$ 相对于 $A$ 的速度，而 $u_2=\tanh\theta_{2}$ 是 $C$ 相对于 $B$ 的速度，可证 $C$ 相对于 $A$ 的速度是 $u={(u_{1}+u_{2})}/{(1+u_{1} u_{2})}=\tanh(\theta_1+\theta_{2})$，此即速度叠加公式。
+    日常情形下光速较大 $c\to\infty$，图上光线“下压”使空间轴没转，退回到经典力学，大家共用绝对时间。快度概念比速度更简洁。比如，设 $u_1=\tanh\theta_{1}$ 是 $B$ 相对于 $A$ 的速度，而 $u_2=\tanh\theta_{2}$ 是 $C$ 相对于 $B$ 的速度，可证 $C$ 相对于 $A$ 的速度是 $u={(u_{1}+u_{2})}/{(1+u_{1} u_{2})}=\tanh(\theta_1+\theta_{2})$，此即速度叠加公式。
     }\label{fig:boost}
 \end{figure}
 
@@ -194,7 +193,7 @@ Einstein 最初用对钟、仿射性假设得到上式，时空线元则后来�
 原则上，变换可有若干参数 $\{\alpha,\beta,\cdots\}$，但只需任取一个方向来研究\textbf{单参变换}，且可从某区间 $I\subset\R$ 任意取值，称\textbf{连续变换}。
 单参连续变换 $\{\varphi_a:a\in\R\}$ 构成\textbf{单参群}，群乘可为 $\varphi_a\varphi_b:=\varphi_{a+b}$，这样 $\R$ 的加法和乘法自动给出 $\varphi_0$ 为恒等变换，$\varphi_{-a}$ 为 $\varphi_{a}$ 为逆元。加法交换律使群乘可交换。一个东西在某种变换下形式保持不变，称这个东西具有相应的\textbf{对称性}，群称对称群。除连续变换外，参数还可只取有限个值，称\textbf{分立}或\textbf{离散}变换(英语均为 discrete)，比如反射变换。}。
 若为齐次变换 $a^\mu=0$，则变换仅由线性变换的矩阵 $\Lambda$ 即可表示，群乘可对应矩阵乘法。
-$\Lambda$ 都满足类似于正交矩阵\footnote{正交矩阵满足保持单位阵不变的合同变换 $R^\mathrm{T} R = I\eqto (R^\mathrm{T})_k{}^i\delta_{ij} R^j{}_l=\delta_{ij}R^i{}_k R^j{}_l=\delta_{ij}$。
+$\Lambda$ 都满足类似于正交矩阵\footnote{正交矩阵满足保持单位阵不变的合同变换 $R^\mathrm{T} R = I\eqto \delta_{ij}R^i{}_k R^j{}_l=\delta_{ij}$。
 其中注意矩阵转置满足 $(R^\mathrm{T})_k{}^i=R^i{}_k$；矩阵乘法顺序涉及指标的相靠。从右手系 $\{x\}$ 出发，只要坐标变换是\textbf{保定向}的，即 Jacobi 行列式 $\det(\pdv*{y^i}{x^k})>0$，则新系 $\{y\}$ 也右手。$R^\mathrm{T} R = I$ 取行列式有 $|R|^2=1$。当 $|R|=1$ 时它就是旋转变换，当 $|R|=-1$ 时就存在空间反射。右手 Descartes 系间相差保定向旋转变换、原点平移，它们都保持勾股定理 $\d\ell^2=\delta_{ij}\d x^i\d x^j$。}的 \eqref{eq:Lorentz} 式（$|\Lambda|^2=1$），但无非是比空间转动还多出了时空伪转动。全体 $\Lambda$ 构成\textbf{广义正交群}，号差 $+2$ 下记 O(1,3)，前者指度规负项个数，后者指正项个数。
 号差不改变实质也可体现：可证 O(1,3),O(3,1) 同构。
 只包含时空平移的群称\textbf{时空平移群}，$P$ 可视为 O(1,3) 和平移群所张成的，数学上称为二者的半直积。
@@ -3760,7 +3759,7 @@ $w^\mu$ 费移等价于可选取 $\hat\Omega^{\mu\nu}=0$。令 $\hat\Omega_{ij}=
     \caption{\small 设 Cynthia、Taylor 两人坐在地面的两把椅子上：Cynthia 坐底座固定的蛋壳椅；Taylor 坐底座静置的办公椅且不停自转。二者世界线都走直线，但 Taylor 不能作为惯性观者。}
 \end{figure}
 
-现在可把 $\tilde\Omega^{\mu\nu}=2A^{[\mu}Z^{\nu]}$ 与时空伪转动联系起来。先用沿线平移识别各点的切空间。设观者在两个时刻的 4-速分别为 $Z,Z'$，暂且不要求两时刻相邻。若 $Z'\ne Z$，则在二者张成的平面内可取与 $Z$ 正交的单位空间矢量 $N$，使 $Z'=Z\cosh\theta+N\sinh\theta$，其中 $\cosh\theta=-Z_\mu Z'^\mu$。将 $Z$ 变为 $Z'$ 的纯 boost $B$ 就是此平面内快度为 $\theta$ 的伪转动，它使 $N$ 变为 $N'=Z\sinh\theta+N\cosh\theta$，而与此平面正交的矢量均不变。故对任意 $Z_\mu V^\mu=0$ 的空间矢量，只需将它沿 $N$ 的分量转到 $N'$ 上，即
+现在可把 $\tilde\Omega^{\mu\nu}=2A^{[\mu}Z^{\nu]}$ 与时空伪转动联系起来。先用沿线平移识别各点的切空间。设观者在两个时刻的 4-速分别为 $Z,Z'$，暂且不要求两时刻相邻。若 $Z'\ne Z$，则在二者张成的平面内可取与 $Z$ 正交的单位空间矢量 $N$，使 $Z'=Z\cosh\theta+N\sinh\theta$，其中 $\cosh\theta=-Z_\mu Z'^\mu$。将 $Z$ 变为 $Z'$ 的纯伪转动 $B$ 就是此平面内快度为 $\theta$ 的伪转动，它使 $N$ 变为 $N'=Z\sinh\theta+N\cosh\theta$，而与此平面正交的矢量均不变。故对任意 $Z_\mu V^\mu=0$ 的空间矢量，只需将它沿 $N$ 的分量转到 $N'$ 上，即
 \eq{
     (BV)^\mu
     =V^\mu+N_\nu V^\nu(N'^\mu-N^\mu)
@@ -3782,8 +3781,8 @@ $w^\mu$ 费移等价于可选取 $\hat\Omega^{\mu\nu}=0$。令 $\hat\Omega_{ij}=
     =\delta^\mu_\nu-\tilde\Omega^\mu{}_\nu\d\tau
     +O(\d\tau^2).
 }
-因此费移就是在相邻瞬时静止系之间不断施行纯 boost，而不额外加入瞬时空间转动。这里须注意，沿一段世界线连续施行无穷小纯 boost，一般并不等于直接在首末两个 4-速张成的平面内施行一次有限伪转动。不同方向的 boost 不对易（比如加速度方向不断改变导致 boost 方向变化），累积起来仍可产生空间转动，称为\textbf{Thomas-Wigner 转动}，这与每一步均无额外空间转动并不矛盾。
-从 Lorentz 群的 Lie 代数来看，这正是因为两个 boost 生成元的对易子是空间转动生成元的线性组合。
+因此费移就是在相邻瞬时静止系之间不断施行纯伪转动，而不额外加入瞬时空间转动。这里须注意，沿一段世界线连续施行无穷小纯伪转动，一般并不等于直接在首末两个 4-速张成的平面内施行一次有限伪转动。不同方向的伪转动不对易（比如加速度方向不断改变导致伪转动方向变化），累积起来仍可产生空间转动，称为\textbf{Thomas-Wigner 转动}，这与每一步均无额外空间转动并不矛盾。
+从 Lorentz 群的 Lie 代数来看，这正是因为两个伪转动生成元的对易子是空间转动生成元的线性组合。
 
 标架只定义在世界线上，要记录邻近事件，还须将它延伸为坐标系。设观者世界线为 $G(\tau)$，从 $p=G(t)$ 发出初始切矢 $w^i e_i(t)$ 的类空测地线，其中 $\delta_{ij}w^iw^j=1$，以线长 $s$ 为仿射参数。沿线事件 $q$ 的\textbf{固有坐标}定义为 $t(q)=\tau_p$、$x^i(q)=sw^i$。等价地，利用 \S\ref{sec:manifold} 的指数映射，可写成 $q=\exp_{G(t)}(x^i e_i(t))$。
 在 $x^i=0$ 处，此映射沿 $t$ 和 $x^i$ 的导数分别是 $Z$ 和 $e_i$，构成一组基底。由逆函数定理，缩小到世界线一段的足够小邻域后，坐标存在且唯一；远处正交测地线可能相交，故不保证全局可用。此构造允许观者任意加速、自转。
