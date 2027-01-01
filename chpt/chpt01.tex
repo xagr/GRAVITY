@@ -850,11 +850,10 @@ $。
 故各方向的方程可同时满足。此即\textbf{Frobenius 定理}的一种情形，更多讨论见 \S\ref{sec:Frobenius}。
 由 $p$ 处 Jacobi 矩阵可逆知 $\{\xi\}$ 确为邻域坐标系，且克氏符处处为零，故由 \eqref{eq:metric-christ} 知 $\tilde g_{\alpha\beta}\equiv\tilde g_{\alpha\beta}|_p=\eta_{\alpha\beta}$。
 
-为使公式更对称，考虑\textbf{降指标 Riemann 曲率}
+为使公式更对称，考虑\textbf{降指标 Riemann 曲率}，它与 ${R^\lambda}_{\mu\nu\kappa}$ 有等价的独立分量数：
 \eq{\label{eq:lower_Riem}
 R_{\lambda\mu\nu\kappa}=g_{\lambda\sigma}{R^\sigma}_{\mu\nu\kappa} = 2g_{[\lambda|[\kappa,\nu]|\mu]} +g_{\sigma\rho}\left(\{^\sigma_{\lambda\kappa}\}\{^\rho_{\mu\nu}\}-\{^\sigma_{\lambda\nu}\}\{^\rho_{\mu\kappa}\}\right).
 }
-它与原先 ${R^\lambda}_{\mu\nu\kappa}$ 有等价的独立分量数。
 根据上式即知 $R_{\lambda\mu\nu\kappa}=R_{[\lambda\mu][\nu\kappa]}$、\textbf{Ricci 循环恒等式} $R_{\lambda[\mu\nu\kappa]}=0$（或 $R_{\lambda\mu\nu\kappa}+R_{\lambda\nu\kappa\mu}+R_{\lambda\kappa\mu\nu}=0$）、$R_{\mu\nu\lambda\kappa}=R_{\lambda\kappa\mu\nu}$。
 用度规对曲率进行初步缩并，唯一非平凡结果可取\textbf{Ricci 张量} $R_{\mu\nu}:={R^\sigma}_{\mu\sigma\nu}$，因为其它缩并显然均是 $\pm R_{\mu\nu}$ 或零。
 先给出\textbf{缩并克氏符}
@@ -862,16 +861,16 @@ R_{\lambda\mu\nu\kappa}=g_{\lambda\sigma}{R^\sigma}_{\mu\nu\kappa} = 2g_{[\lambd
 \{_{\sigma\mu}^\sigma\}=\frac{g^{\sigma \kappa}}{2} \left( g_{\sigma \kappa,\mu}+ 2 g_{\mu [\kappa,\sigma]}\right)=\frac{g^{\sigma \kappa}}{2}   g_{\sigma\kappa,\mu}=\frac{\p_\mu g}{2g}=\frac{\p_\mu\sqrt{-g}}{\sqrt{-g}}=\p_\mu\ln\sqrt{-g},
 }
 \eq{\label{eq:Rmn=lnSqrtG}
-    \im R_{\mu\nu}=\{^\sigma_{\mu\nu}\}_{,\sigma}-(\ln\sqrt{-g})_{,\mu\nu}+(\ln\sqrt{-g})_{,\kappa}\{^\kappa_{\mu\nu}\}-\{^\kappa_{\sigma\mu}\}\{^\sigma_{\kappa\nu}\}.
+    \im R_{\mu\nu}=\{^\sigma_{\mu\nu}\}_{,\sigma}-(\ln\sqrt{-g})_{,\mu\nu}+(\ln\sqrt{-g})_{,\kappa}\{^\kappa_{\mu\nu}\}-\{^\kappa_{\sigma\mu}\}\{^\sigma_{\kappa\nu}\},
 }
-由 $R_{\mu\nu}=g^{\sigma\lambda}R_{\sigma\mu\lambda\nu}=g^{\sigma\lambda}R_{\lambda\nu\sigma\mu}=R_{\nu\mu}$ 或直接从上式看出
 \eq{
-    R_{\mu\nu}=R_{(\mu\nu)}.
+    \im R_{\mu\nu}=R_{(\mu\nu)},
 }
-缩并出 $R_{\mu\nu}$ 在物理上的动机见 \S\ref{sec:tidal}。
+或由 $R_{\mu\nu}=g^{\sigma\lambda}R_{\sigma\mu\lambda\nu}=g^{\sigma\lambda}R_{\lambda\nu\sigma\mu}=R_{\nu\mu}$ 直接看出。
+$R_{\mu\nu}$ 在物理上的动机见 \S\ref{sec:tidal}。
 进一步的最简单缩并是求迹 $R:=R^\mu{}_\mu$，
 此即 $g_{\mu\nu,\lambda\kappa}$ 级的标量，称\textbf{Ricci 标量}。当然，还有其它的缩并方式，比如\textbf{Kretschmann 标量} $\mathcal K:=R_{\mu\nu\sigma\lambda}R^{\mu\nu\sigma\lambda}$，但不简单。
-最小耦合指出自由引力作用量可取 $S=\int\d[4]{x}R\sqrt{-g}=\int\d[4]{x}\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
+\emph{最小耦合指出自由引力拉氏密度可取} $R\sqrt{-g}=\sqrt{-g}g^{\mu\nu} R_{\mu\nu}$。故为简便，通常关于 $g^{\mu\nu}$ 而非 $g_{\mu\nu}$ 变分。
 必须澄清，即使 $R$ 包含 $g_{\mu\nu,\lambda\kappa}$，但实际上 $g_{\mu\nu,\lambda\kappa}$ 只以 $\p\{^\lambda_{\mu\nu}\}$ 形式出现在全散度项中：
 据 $g_{\mu\nu,\lambda}=2\{^\rho_{\lambda(\mu}\}g_{\nu)\rho}$ 得 $\p_\lambda(\sqrt{-g}g^{\mu\nu}) = \sqrt{-g}(\{_{ \sigma\lambda}^\sigma\}g^{\mu\nu}-2\{^{(\mu}_{\lambda\rho}\}g^{\nu)\rho})$，
 从而
@@ -920,7 +919,7 @@ H^{\mu\nu}\var R_{\mu\nu}
 故 $\sqrt{-g}g^{\mu\nu}\var R_{\mu\nu}$ 为全散度，积分为边界项，在前述条件下消除。则
 \eq{\tcbhighmath{\var\int\d[4]x\sqrt{-g}\, R 
 \simeq\int \d[4]x\sqrt{-g}\, \left(R_{\mu\nu}-\frac 12 g_{\mu\nu} R\right) \var g^{\mu\nu}.}}
-称 $G_{\mu\nu}=R_{\mu\nu}-\frac 12 g_{\mu\nu} R$ \textbf{Einstein 张量}。还可有 $G:=g^{\mu\nu}G_{\mu\nu}=R-\frac{1}{2}\delta^\mu_\mu R=-R\Rightarrow R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G$。这里没有引入物质场，因此自由引力场在最小耦合意义上满足 $G_{\mu\nu}=0$ 即 $R_{\mu\nu}=0$，称\textbf{真空方程}(vacuum equation)。闵氏度规显然是一个解。
+称 $G_{\mu\nu}:=R_{\mu\nu}-\frac 12 g_{\mu\nu} R$ \textbf{Einstein 张量}。还可有 $G:=g^{\mu\nu}G_{\mu\nu}=R-\frac{1}{2}\delta^\mu_\mu R=-R\Rightarrow R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G$。这里没有引入物质场，因此自由引力场在最小耦合意义上满足 $G_{\mu\nu}=0$ 即 $R_{\mu\nu}=0$，称\textbf{真空方程}(vacuum equation)。闵氏度规显然是一个解。
 真空方程已能描述很多引力现象，因为场源往往限制在很小的区域内，而外部区域真空，可允许试验粒子运动。
 引入耦合常数 $\kappa$，总和记 $\Lag=\frac{1}{2\kappa}\Lag_G +\Lag_M$，则
 \[
@@ -934,7 +933,7 @@ $G_{\mu\nu}=\kappa T_{\mu\nu}$ 即引力场方程，但系数还未确定。还�
 \[ 
 R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G=\kappa\left(T_{\mu\nu}-\frac12 g_{\mu\nu}T\right),\quad T:=T^\mu{}_\mu.
 \]
-考虑粒子系统，由 $-\var(1/u_n^0)=\frac{1}{2}u_n^0\dot x_n^\mu \dot x_n^\nu\delta g_{\mu\nu}$，计算 $\var S=-\int\d t\sum_n m_n\var(1/u_n^0)$，并将 $\int\d t$ 改写为 $\int \d[4]x$ 后读出
+考虑粒子系统，$\var S=-\int\d t\sum_n m_n\var(1/u_n^0) = \int\d t\sum_n m_n \frac{1}{2}u_n^0\dot x_n^\mu \dot x_n^\nu\delta g_{\mu\nu}$，读出
 \eq{
     T^{\mu\nu} = \sum_n \frac{p^\mu_n p^\nu_n}{p^0_n\sqrt{-g}} \delta_n = \frac{1}{\sqrt{-g}}\sum_n\int\d{\tau_n} p^\mu_n u^\nu_n\delta^4_n,
 }
@@ -945,7 +944,7 @@ R_{\mu\nu}=G_{\mu\nu}-\frac 12 g_{\mu\nu} G=\kappa\left(T_{\mu\nu}-\frac12 g_{\m
     T^{00} = \sum_n E_n \delta_n,\quad T^{0i} = \sum_n p^i_n \delta_n = \sum_n E_n\dot x^i_n \delta_n,\quad T^{ij} = \sum_n p^i_n \dot x^j_n \delta_n.
 \]
 可见 $T^{00}$ 是\textbf{能量密度}，$T^{0i}=T^{i0}$ 是\textbf{动量密度}或\textbf{能流密度}，$T^{ij}$ 是\textbf{动流密度}或\textbf{应力张量}。
-$T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 4-动流密度。
+$T^{\mu\nu}$ 称\textbf{能动张量}(energy-momentum tensor)或\textbf{4-动流密度}。
 
 若引力足够弱，$h_{\mu\nu}=g_{\mu\nu}-\eta_{\mu\nu}$ 为小量，即 $|h_{\mu\nu}|\ll 1$，就能在 $\eta_{\mu\nu}$ 的近似惯性系下将引力解释为 $h_{\mu\nu}$，此称\textbf{线性近似}。
 比如源质量较小时或考虑孤立源在无穷远处的引力。
@@ -967,13 +966,13 @@ $T^{\mu\nu}$ 称为\textbf{能动张量}(energy-momentum tensor)，有时也称 
 $R^{(1)}_{\mu\nu}=\{^{\lambda}_{00}\}^{(1)}_\lambda-\{^{\lambda}_{0\lambda}\}^{(1)}_0$ 在 $h_{\mu\nu,0}\approx 0$ 条件下是 $R^{(1)}_{00}\approx-\frac 12 \nabla^2 h_{00}=\nabla^2\phi$。
 场源也低速，于是 $T_{00}=\sum_n E_n\delta_n\approx\sum_n m_n \delta_n=:\varrho$，$T=-\sum_n m_n \delta_n/\gamma_n\approx-\varrho$。
 直接代入反迹场方程 $\nabla^2\phi \approx \kappa(T_{00}-\frac{1}{2}g_{00}T)\approx \frac{\kappa}{2}\varrho$。
-这正是 Newton 引力的 Poisson 方程，其实验确定出 $\kappa=8\pi$，则
+这正是 Newton 引力的 Poisson 方程，其实验确定出 $\kappa=8\pi$，则有\textbf{Einstein 方程}
 \eq{
 \tcbhighmath{
     S=\int\d[4]x\sqrt{-g} \left(\frac{1}{16\pi} R + \Lag_M\right) \im R_{\mu\nu}-\frac12 g_{\mu\nu} R=8\pi T_{\mu\nu}.
 }
 }
-$\frac{1}{16\pi}\int\d[4]x\sqrt{-g}\, R$ 称\textbf{Einstein-Hilbert 作用量}，后者称\textbf{Einstein 方程}。
+$\frac{1}{16\pi}\int\d[4]x\sqrt{-g}\, R$ 称\textbf{Einstein-Hilbert 作用量}。
 
 除了 $R$，还可注意 $\sqrt{-g}\d[4]{x}$ 本身已广义不变，故可考虑
 \eq{
@@ -1481,11 +1480,18 @@ T^{\mu \nu}{}_{;\nu}&=T^{\mu \nu}{}_{,\nu}+\Gamma_{\lambda \nu}^\mu T^{\lambda \
     \square_g f=\cd_\mu\cd^\mu f=\frac{1}{\sqrt{-g}} \p_\mu\left(\sqrt{-g} g^{\mu\nu}\p_\nu f\right),
 }
 故 $g^{\mu\nu}\Gamma^\lambda_{\mu\nu}= 0$ 还可转写为 $\square_g x^\lambda=(-g)^{-1/2}\p_\mu(\sqrt{-g} g^{\mu\lambda})=-g^{\mu\nu}\Gamma^\lambda_{\mu\nu}= 0$，其中 $x^\mu$ 按函数处理，因而也称\textbf{谐和坐标}\footnote{数学上 $\square f = 0$ 的解称为谐和(harmonic)函数。}条件。
-$G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
+
+前文运用局域惯性系技巧 $\tilde R^\lambda{}_{\mu\nu\kappa}|_p=-2\tilde \Gamma^\lambda_{\mu[\nu,\kappa]}|_p$ 知 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$。
+由无挠性可知其协变写法是\textbf{Bianchi 微分恒等式}
 \eq{
-    \cd^\mu G_{\mu\nu}=\cd^\mu\left(R_{\mu\nu} - \frac12 g_{\mu\nu} R\right) = 0,\quad \cd^\mu T_{\mu\nu}=0.
+    R^\lambda{}_{ \mu [\sigma\nu ; \kappa]}=0 \xLeftrightarrow{{R^\lambda}_{\mu\nu\kappa}={R^\lambda}_{\mu[\nu\kappa]}} R^\lambda{}_{ \mu \sigma\nu ; \kappa}+R^\lambda{}_{ \mu \nu\kappa;\sigma}+R^\lambda{}_{ \mu \kappa\sigma;\nu}=0.
 }
-前者称（缩并）\textbf{Bianchi 恒等式}，直接从曲率对称性出发的证明见 \S\ref{sec:curvature}。前文用到的 $\tilde R^\lambda{}_{\mu[\sigma\nu,\kappa]} = -2\widetilde{\{^\lambda_{\mu[\sigma}\}}_{,\nu\kappa]} = 0$ 正是它在局域惯性系下的表达。
+对其缩并 $\lambda,\sigma$ 再用 $g^{\mu\kappa}$ 升指标，注意 $g^{\mu\kappa} R_{\lambda \mu\nu\kappa}=g^{\mu\kappa} R_{\mu\lambda\kappa \nu}=R_{\lambda\nu}$，则 $\cd^{\mu} R_{\mu\nu}+ \cd^\lambda R_{\lambda\nu}-\p_\nu R=0\Rightarrow\cd^{\mu} R_{\mu\nu}=\frac 12\p_\nu R$，即
+\eq{
+    \cd^\mu G_{\mu\nu}=\cd^\mu\left(R_{\mu\nu} - \frac12 g_{\mu\nu} R\right) = 0.
+}
+而这正是 $G_{\mu\nu}$ 无散性的协变导数写法。
+同理 $T_{\mu\nu}$ 在壳守恒性可写成 $\cd^\mu T_{\mu\nu}=0$。
 无穷小微分同胚下度规的变化就是
 \eq{
     \bar\var g_{\mu\nu}=-2\cd_{(\mu}\epsilon_{\nu)}.
@@ -1526,14 +1532,14 @@ $G_{\mu\nu}$ 无散性、$T_{\mu\nu}$ 在壳守恒性其实就是
     \delta S = p_i \bar\var q^i + L\delta t = p_i \delta q^i - H \delta t,
 }
 其中注意起点处 $\delta t=0,\delta q^i=0$。因此 $p_i=\pdv*{S}{q^i},H=-\pdv*{S}{t}$。因此对运动（涉及 $p^i,H$）的研究就转化为对 $S$ 的求解。$H(t,q,\dot q)$ 中 $\dot q^i$ 可由 $t,q^i,p_i$ 表出，故 $S(q,t)$ 满足如下一阶非线性偏微分方程，称\textbf{Hamilton-Jacobi 方程}：
-\eq{
+\[
     H\left(t,q,\pdv{S}{q}\right)+\pdv{S}{t}=0.
-}
+\]
 若 $H$ 为常数，说明 $S$ 关于 $t$ 线性；若还有某个正则动量守恒，比如 $\phi$ 的角动量 $L$，则可写成 $S=-Ht + L\phi + W(q^2,q^3)$，这样就分离了变量，代入上式可拆为若干常微分方程。
 相对论中，考虑 Hamilton 主函数 $S(x^\mu)$，通过在壳变分 $x^\mu\to x^\mu+\delta x^\mu$ 可分析出 $p_\mu=\pdv*{S}{x^\mu}$，得
-\[
+\eq{
 \tcbhighmath{\eta^{\mu\nu}\pdv{S}{x^\mu}\pdv{S}{x^\nu}=-m^2.}
-\]
+}
 
 \subsection{潮汐}\label{sec:tidal}
 
@@ -1834,7 +1840,8 @@ $(\varepsilon+p)$ 称\textbf{惯性系数}，恢复 $c$ 为 $(\varepsilon+p)/c^2
 故上述方程的 Newton 极限是 $\varrho\D_t\bm u+\varrho\grad\phi+\grad p=0$，
 正是考虑了引力势梯度的经典 Euler 方程。能量方程回到质量守恒 $\div(\varrho\bm u)+ \pdv*{\varrho}{t} = 0$。
 
-宏观经典流体\textbf{Fock-Dirac-Hawking 作用量}为
+系综平均与泛函变分不可交换，因而直接对微观作用量做平均并不能得到宏观能动张量。
+但拿着宏观能动张量，容易反推其\textbf{Fock-Dirac-Hawking 作用量}
 \eq{
     \tcbhighmath{
     S = -\int\d[4]{x}\sqrt{-g}\,\varepsilon,
@@ -2296,7 +2303,7 @@ $F_{\mu\nu}$ 的定义和无挠性自动给出 $F_{\mu\nu}=2\cd_{[\mu}A_{\nu]}=2
 $\cd^\mu T_{\mu\nu}=-F_{\nu\lambda}J^\lambda$。
 力密度为 $\cd_\mu\hat T^{\mu\nu} = \sum_n q_n F^{\nu}{}_{\lambda}\dot x^\lambda_n \delta_n/\sqrt{-g} = F^{\nu}{}_{\lambda} J^\lambda$。
 因此总和 $T_{\mu\nu} + \hat T_{\mu\nu}$ 局域守恒。
-$g^{\mu\nu}$ 运动方程为 $R_{\mu\nu}-\frac12 g_{\mu\nu} R=8\pi(T_{\mu\nu} + \hat T_{\mu\nu})$。
+度规运动方程为 $R_{\mu\nu}-\frac12 g_{\mu\nu} R=8\pi(T_{\mu\nu} + \hat T_{\mu\nu})$。
 许多时空点 $\hat T_{\mu\nu}=0$，$T_{\mu\nu}$ 占主导，则称\textbf{Einstein-Maxwell 方程}。
 Lorenz 规范从局域惯性系变换为 $\cd^\mu A_\mu =0$，则引力耦合的 d'Alembert 方程为
 \begin{align}
@@ -4695,16 +4702,13 @@ $\tilde{\cd}_\kappa \pdv{x^\sigma}{x^{\prime \nu}} = \pdv{\xi^\kappa}\pdv{x^\sig
 若直接用 Gauss 法坐标系证明则更简单，由 $g_{\mu\nu}=h_{\mu\nu}+\varepsilon n_\mu n_\nu$ 及 $n^\mu=\delta^\mu_0$ 即有 $g=\varepsilon h$、$n_\lambda=\varepsilon\delta^0_\lambda$，故 $\d\Sigma_\lambda=\sqrt{-g}\delta^0_\lambda\d[3]{x}=\varepsilon n_\lambda\sqrt{|h|}\d[3]{x}$，由协变性知任意系下成立。
 关于积分的更多介绍见 \S\ref{appx:form}。
 
-\subsection{曲率的性质}\label{sec:curvature}
+\subsection{曲率的更多性质}\label{sec:curvature}
 
 我们预先\emph{规定}欧氏空间是平直的，以它为基准可判断某条线、某张面的弯曲。考虑一个球面，其上任意切矢沿自身平移所得测地线即过球心的大圆。设从赤道某两处垂直延伸两条大圆弧，它们的间距逐渐缩短并交于极点。在一张平面上，初态平行的直线不可能改变间距。矢量平行移动就是相对于路径各处邻域平移，然而考虑将扇形围成圆锥面，矢量沿着包含尖端的环路平行移动后，与原矢量不重合，而直观上尖端处有曲率，故曲率非零时，平行移动结果往往与路径有关。
 由球面度规可计算球面曲率不为零。
 可见度规在非欧或非闵时，内禀曲率非零而使测地间隔变化。但内禀曲率其实只由度规和坐标系计算而来，甚至无需嵌入某个高维背景来定义度规和曲率——对于四维时空，我们就只能抛弃嵌入思想来想象它。内禀曲率只反应内禀的弯曲程度而与曲面本身无关：球面在内禀意义下弯曲，但圆柱面在内禀意义下平直（借柱坐标发现柱面度规平直），尽管它在直观上弯曲。数学上，描述圆柱面这种对象的弯曲程度就需要嵌入思想，称为\textbf{外}(extrinsic)\textbf{曲率}。一个直观理解是，凡能连续地展平的曲面，尽管外曲率可不为零，但内禀曲率为零；真正不可连续展平的曲面内禀曲率、外曲率都非零。读者可观察纸塑地球仪是如何尝试将平面纸张大致贴合球面的。
 
 取度规适配的无挠联络。
-运用局域惯性系技巧 $\tilde R^\lambda{}_{\mu\nu\kappa}|_p=-2\tilde \Gamma^\lambda_{\mu[\nu,\kappa]}|_p$ 和无挠性可证\textbf{Bianchi 微分恒等式} $R^\lambda{}_{ \mu [\sigma\nu ; \kappa]}=0$。
-同理由 ${R^\lambda}_{\mu\nu\kappa}={R^\lambda}_{\mu[\nu\kappa]}$ 知还可写作 $R^\lambda{}_{ \mu \sigma\nu ; \kappa}+R^\lambda{}_{ \mu \nu\kappa;\sigma}+R^\lambda{}_{ \mu \kappa\sigma;\nu}=0$。
-对其缩并 $\lambda,\sigma$ 再用 $g^{\mu\kappa}$ 升指标，注意 $g^{\mu\kappa} R_{\lambda \mu\nu\kappa}=g^{\mu\kappa} R_{\mu\lambda\kappa \nu}=R_{\lambda\nu}$，则 $\cd^{\mu} R_{\mu\nu}+ \cd^\lambda R_{\lambda\nu}-\p_\nu R=0\Rightarrow\cd^{\mu} R_{\mu\nu}=\frac 12\p_\nu R$，即 Einstein 张量无散性。
 对一般张量，协变导数的对易子在每个指标上各作用一次，上指标取正号，下指标取负号。例如无挠性导致 $\cd_{[\nu}\cd_{\kappa]}(V^\mu \omega_\mu)=0$，从而可证 $2\cd_{[\nu}\cd_{\kappa]} \omega_\mu = - R^\lambda{}_{\mu\nu\kappa} \omega_\lambda$。由对偶矢量的公式及乘积法则直接得到
 \eq{\label{eq:curvature-commutator-twoform}
     [\cd_\mu,\cd_\nu]A_{\rho\sigma}
